@@ -297,6 +297,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-27 · [ad hoc] S454 correction, second -- the receipt's push item and ledger size no longer state exact figures
+
+`next_steps` named the commits ahead of `origin/main` as four; the first correction made it five, and any further commit moves it again. Item (3) now names the commits and tells the reader to run `git rev-list --count origin/main..main`; the ledger size reads as approximate. Local to the fork; nothing sent to `KJ5HST/methodology`.
+
 ### 2026-11-27 · [ad hoc] S454 correction -- the receipt's dashboard gotcha is rewritten, and the ledger size it cites updated
 
 Gotcha (5) of S454's receipt told the next session to restore `dashboard_history.jsonl` after a Phase 0 dashboard run. `git log` on that file shows the claim commits of S448 to S453 each commit the snapshot, so the advice contradicted the practice; it now says so. S454 wrote no claim, so its snapshot was discarded and the history has no S454 point. The receipt's `next_steps` size for this ledger now reads the size after this entry. Local to the fork; nothing sent to `KJ5HST/methodology`.
