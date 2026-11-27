@@ -297,6 +297,14 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-27 · [ad hoc] Ledger trim: `HANDOFFS.md` → `docs/archive/HANDOFFS-through-2026-11-14-3.md` (2 record(s), 62,884 B → 40,520 B)
+
+**Written by:** `methodology_trim.py` v1.8.1 — a tool action, not a session's judgment.
+Moved the oldest **2** record(s) (2026-11-14 → 2026-11-14) out of [`HANDOFFS.md`](HANDOFFS.md) into
+[`docs/archive/HANDOFFS-through-2026-11-14-3.md`](docs/archive/HANDOFFS-through-2026-11-14-3.md). Losslessness is asserted by L1 (records-zone concatenation), L2 (zone
+pinning) and L3 (record partition), and is **re-derivable** — run [`docs/archive/HANDOFFS-through-2026-11-14-3.md.verify.sh`](docs/archive/HANDOFFS-through-2026-11-14-3.md.verify.sh)
+rather than trusting a digest printed here. Live file 62,884 B → 40,520 B (−35.6%).
+
 ### 2026-11-15 · [ad hoc] S453 push -- local `main` pushed to the fork's `origin` at the operator's Yes, 4 commits, fast-forward `69f50573..a4ed8fa5`, read back by full sha; this record kept local; nothing sent to KJ5HST/methodology
 
 The four commits: S452's push record `58018b53`, S453's claim `bf3977fa`, the merge-trial work `7e245917` and the close-out `a4ed8fa5`. `git push origin main` (the fork, `rmsharp/methodology`), no force; before it `origin/main` was `69f50573` and an ancestor of `main`; after it `git ls-remote origin refs/heads/main` and local `main` both read `a4ed8fa5553b366be2c26ba3df47d632f6d4957d`. This entry rides the next push. `upstream` was not pushed to.
