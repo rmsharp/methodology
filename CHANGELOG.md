@@ -297,6 +297,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-27 · [ad hoc] S454 correction -- the receipt's dashboard gotcha is rewritten, and the ledger size it cites updated
+
+Gotcha (5) of S454's receipt told the next session to restore `dashboard_history.jsonl` after a Phase 0 dashboard run. `git log` on that file shows the claim commits of S448 to S453 each commit the snapshot, so the advice contradicted the practice; it now says so. S454 wrote no claim, so its snapshot was discarded and the history has no S454 point. The receipt's `next_steps` size for this ledger now reads the size after this entry. Local to the fork; nothing sent to `KJ5HST/methodology`.
+
 ### 2026-11-27 · [ad hoc] S454 close-out -- the table of 19 repositories is given; `HANDOFFS.md` trimmed to three receipts and folded; the fork's 26 gates read 26/26; nothing sent to KJ5HST/methodology
 
 His task: a table of every repository in `~/Development` with its name, type (code or documentation) and number of sessions. Given in chat, nothing written to a repository file. A session count is the highest `session:` number in the repository's own `HANDOFFS.md` (receipts are fewer, because trims archive the older ones), checked against Claude Code transcript counts where those exist. The two commits are the owed trim `44248748` and its fold `d69c72f8`. Gates on `d69c72f8` in a scratch clone: `quality_ratchet: 26/26 pass · 0 fail · 0 unmeasured · results c3f115027027 · manifest 597970e9ef98`, 27 min 32 s. No claim commit was written (the claim waited on the trim's Yes/No); the receipt says so. No row appended to the fork's learnings. Local to the fork; nothing sent to `KJ5HST/methodology`.
