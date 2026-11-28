@@ -33,5 +33,25 @@ Unit suite on the tip, run in the same tree: `python3 tools/test_methodology_tri
 ## Not done
 
 * **The force-push.** `origin` has `65990cda`; the new branch is a different history, so the push is `--force-with-lease=feat/trim-session-notes-ledger-issue93:65990cda` (undo: `git push --force-with-lease=...:63f8cf28 origin 65990cda:refs/heads/feat/trim-session-notes-ledger-issue93`). His go-ahead, text shown first.
-* **The pull request's title and body.** Both describe the withdrawn commit. The title ("SESSION_NOTES.md joins the ledger table; warn of an uncommitted front-matter edit (refs #93)") and `second-pr-body.md` ("The three commits", questions 1 to 3, "Underneath", the closing 1.8.2 to 1.10.0 paragraph, the 227 to 270 test line) need a recomposition for two commits; most of the body is the withdrawn commit's questions, which his answer (a) settled. `gh api -X PATCH`, read back.
+* **The pull request's title and body.** *(Drafted 2026-11-28, local only: see the last section; still unposted.)* Both posted texts describe the withdrawn commit. The title ("SESSION_NOTES.md joins the ledger table; warn of an uncommitted front-matter edit (refs #93)") and `second-pr-body.md` ("The three commits", questions 1 to 3, "Underneath", the closing 1.8.2 to 1.10.0 paragraph, the 227 to 270 test line) need a recomposition for two commits; most of the body is the withdrawn commit's questions, which his answer (a) settled. `gh api -X PATCH`, read back.
 * **Linux, Windows**, and a `--run` of the *old* head for a like-for-like gate count (the old head's recorded run is `../gate-output-final-65990cda.txt`).
+
+## The rewritten title and body (S458, 2026-11-28; local only, NOT posted)
+
+`second-pr-rework-title.txt` and `second-pr-rework-body.md` are the text for PR #98 as it now stands (two commits on `main` `d50ce290`, tip `63f8cf28`). The posted text (`../second-pr-title.txt`, `../second-pr-body.md`) is left as it is: it records what GitHub holds until the lease push and the edit are done at his go-ahead. Order when that comes: the lease push first, read back; then `gh api -X PATCH repos/KJ5HST/methodology/pulls/98` with the title and body, read back byte for byte (the body names the new commit hashes, so it cannot go first).
+
+It is a recomposition, not an edit: the withdrawn commit's content (the table entry, its three questions, 'Underneath', the 54-proof row, the `nprcgenekeepr` adopter paragraph) is gone, and every figure it keeps was re-measured on the tip today. `draft-figures-output.txt` holds them, one section each:
+
+| Figure in the body | Was (old head `65990cda`) | Now (tip `63f8cf28`) |
+|---|---|---|
+| Suite | 227 to 270 | 227 to 232 to 251 (2 skipped), re-run today |
+| Follow-up mutants | 4 of 4 killed | 4 of 4 killed (`mutate_f1.py`), re-run today |
+| Exit by trimmer version | 1.8.0: 1; 1.8.1, 1.10.0: 3 | 1.8.0: 1; 1.8.1, 1.8.3, **1.9.0**: 3 |
+| Adopter sweep | 33 files (three ledgers), 15 reach the check | 24 files (`adopter_guard_two_ledgers.py`; `SESSION_NOTES.md` is not a ledger on this tip), 12 reach the check; 0 of 24 clean fire, 12 of 12 after a first-line edit, 0 live; the other 12 stop at `P1_UNDOCUMENTED` 7, `SRF_RED` 4, `NO_RECORDS` 1 |
+| Same exit code as `main`'s trimmer | the 22 CHANGELOG and HANDOFFS files | all 24 (`compare_with_main.py`), and the same finding codes |
+| Gates | 12/12 on `1b096f787d67` | 12/12, results `f8ff173e21f4`, manifest `6da008344f60` (the S457 run, carried: not re-run today) |
+| 12-mutant round of the new check | 11 killed | 11 killed (the S457 run, carried; M5 is the equivalent mutant) |
+
+Two things the body does NOT say, on purpose, for the maintainer to ask for or not: the merge order with the other open pull requests (#99 conflicts with this tip in 5 regions of `methodology_trim.py`, the same 5 as the old head: `outputs.txt`), and a first-person voice. The body avoids 'I' and 'my': it posts under his account, and 'I measured' would claim measurements he did not make. Reading it caught `fork-word-scan.sh`'s B pattern (first-person tokens), which is why.
+
+Not done: a cold read by a fresh agent (about 130 to 155 thousand subagent tokens and 8 to 10 minutes each in earlier runs); the PR body's wording has had no reader but its author.

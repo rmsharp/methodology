@@ -1,0 +1,85 @@
+# Figures behind the rewritten title and body of #98 (2026-11-28). Verbatim tool output, one section per measurement.
+# Tip measured: 63f8cf28 (trimmer 1.9.0), a --no-local clone of branch feat/trim-session-notes-ledger-issue93. Base: upstream/main d50ce290.
+
+===== unit suite on the tip: python3 -B tools/test_methodology_trim.py =====
+Ran 251 tests in 58.348s
+OK (skipped=2)
+
+===== mutate_f1.py (the four follow-up wording mutants; two test classes per mutant) =====
+F1a no-entry case treated as declared-none    KILLED  by test_a_ledger_the_table_has_no_entry_for_is_said_to_have_no_entry
+F1b entry case treated as no-entry            KILLED  by test_a_ledger_the_table_has_no_entry_for_is_said_to_have_no_entry, test_a_table_entry_that_declares_no_marker_is_said_to_declare_none
+F1c marker case loses the pattern text        KILLED  by test_a_proof_older_than_the_stub_label_is_rederived_with_the_label_from_the_ledger_table
+F2 refusal says depth again                   KILLED  by test_the_refusal_says_a_different_layout_not_a_different_depth
+restored; sha256 identical
+
+===== exit_by_version.py (proof exit in a depth-1 clone, by the trimmer that wrote it; 1.8.0 = 5f09130e^, 1.8.1 = 5f09130e, 1.8.3 = 5b90339d, 1.9.0 = the tip) =====
+1.8.0    proof exit 1 | verify: cannot read 33b33dd2943c94d9d28a322a96799355b59125db^:HANDOFFS.md
+1.8.1    proof exit 3 | verify: cannot read 3ef10a5c8e36a2fbda6232e38605dfa3db3bc953^:HANDOFFS.md -- the proof did not finish; this is not a verdict (exit 3)
+1.8.3    proof exit 3 | verify: cannot read dd9a7dee9cf7982be634723a76469f8395872d64^:HANDOFFS.md -- the proof did not finish; this is not a verdict (exit 3)
+1.9.0    proof exit 3 | verify: cannot read 14761141aa33846f52186fa1d78a17780446f470^:HANDOFFS.md -- the proof did not finish; this is not a verdict (exit 3)
+
+===== adopter_guard_two_ledgers.py: 12 projects, 24 ledger files (CHANGELOG.md and HANDOFFS.md), the tip's trimmer, --today 2026-11-28 =====
+airqino                    methodology/CHANGELOG.md     clean: rc=0 reached=True  fire=False | synthetic: reached=True  fire=True  | live: fire=False
+airqino                    methodology/HANDOFFS.md      clean: rc=0 reached=True  fire=False | synthetic: reached=True  fire=True  | live: fire=False
+chat_verification          methodology/CHANGELOG.md     clean: rc=2 reached=False fire=False | synthetic: reached=False fire=False | live: fire=False
+chat_verification          methodology/HANDOFFS.md      clean: rc=2 reached=False fire=False | synthetic: reached=False fire=False | live: fire=False
+church_growth              methodology/CHANGELOG.md     clean: rc=0 reached=True  fire=False | synthetic: reached=True  fire=True  | live: fire=False
+church_growth              methodology/HANDOFFS.md      clean: rc=0 reached=True  fire=False | synthetic: reached=True  fire=True  | live: fire=False
+claude_work                CHANGELOG.md                 clean: rc=0 reached=True  fire=False | synthetic: reached=True  fire=True  | live: fire=False
+claude_work                HANDOFFS.md                  clean: rc=0 reached=True  fire=False | synthetic: reached=True  fire=True  | live: fire=False
+dalia_martinez_funeral     CHANGELOG.md                 clean: rc=0 reached=True  fire=False | synthetic: reached=True  fire=True  | live: fire=False
+dalia_martinez_funeral     HANDOFFS.md                  clean: rc=0 reached=True  fire=False | synthetic: reached=True  fire=True  | live: fire=False
+feedback-loop-comparison   methodology/CHANGELOG.md     clean: rc=2 reached=False fire=False | synthetic: reached=False fire=False | live: fire=False
+feedback-loop-comparison   methodology/HANDOFFS.md      clean: rc=0 reached=False fire=False | synthetic: reached=False fire=False | live: fire=False
+model_project_constructor  CHANGELOG.md                 clean: rc=0 reached=True  fire=False | synthetic: reached=True  fire=True  | live: fire=False
+model_project_constructor  HANDOFFS.md                  clean: rc=0 reached=True  fire=False | synthetic: reached=True  fire=True  | live: fire=False
+mts-system                 CHANGELOG.md                 clean: rc=2 reached=False fire=False | synthetic: reached=False fire=False | live: fire=False
+mts-system                 HANDOFFS.md                  clean: rc=2 reached=False fire=False | synthetic: reached=False fire=False | live: fire=False
+nprcgenekeepr              methodology/CHANGELOG.md     clean: rc=2 reached=False fire=False | synthetic: reached=False fire=False | live: fire=False
+nprcgenekeepr              methodology/HANDOFFS.md      clean: rc=2 reached=False fire=False | synthetic: reached=False fire=False | live: fire=False
+Philippians                CHANGELOG.md                 clean: rc=0 reached=True  fire=False | synthetic: reached=True  fire=True  | live: fire=False
+Philippians                HANDOFFS.md                  clean: rc=0 reached=True  fire=False | synthetic: reached=True  fire=True  | live: fire=False
+vscode_quarto_ext          methodology/CHANGELOG.md     clean: rc=2 reached=False fire=False | synthetic: reached=False fire=False | live: fire=False
+vscode_quarto_ext          methodology/HANDOFFS.md      clean: rc=2 reached=False fire=False | synthetic: reached=False fire=False | live: fire=False
+wsfct                      CHANGELOG.md                 clean: rc=2 reached=False fire=False | synthetic: reached=False fire=False | live: fire=False
+wsfct                      HANDOFFS.md                  clean: rc=2 reached=False fire=False | synthetic: reached=False fire=False | live: fire=False
+{'files': 24, 'clean_fire': 0, 'crash': 0, 'reached': 12, 'syn_fire': 12, 'syn_reached': 12, 'live_fire': 0}
+
+===== compare_with_main.py: the same 24 clean files, the tip's trimmer against upstream/main's (exit code and finding codes) =====
+Philippians                CHANGELOG.md               tip rc=0 main rc=0 same | stops/ends at ['SRF_UNDEFINED', 'LEDGER_MONTH_BOUNDARY'] | codes only in tip: [], only in main: []
+Philippians                HANDOFFS.md                tip rc=0 main rc=0 same | stops/ends at ['SRF_UNDEFINED', 'DRY_RUN'] | codes only in tip: [], only in main: []
+airqino                    methodology/CHANGELOG.md   tip rc=0 main rc=0 same | stops/ends at ['SRF_UNDEFINED', 'DRY_RUN'] | codes only in tip: [], only in main: []
+airqino                    methodology/HANDOFFS.md    tip rc=0 main rc=0 same | stops/ends at ['SRF_UNDEFINED', 'DRY_RUN'] | codes only in tip: [], only in main: []
+chat_verification          methodology/CHANGELOG.md   tip rc=2 main rc=2 same | stops/ends at ['SRF_UNDEFINED', 'P1_UNDOCUMENTED'] | codes only in tip: [], only in main: []
+chat_verification          methodology/HANDOFFS.md    tip rc=2 main rc=2 same | stops/ends at ['SRF_UNDEFINED', 'P1_UNDOCUMENTED'] | codes only in tip: [], only in main: []
+church_growth              methodology/CHANGELOG.md   tip rc=0 main rc=0 same | stops/ends at ['SRF_UNDEFINED', 'DRY_RUN'] | codes only in tip: [], only in main: []
+church_growth              methodology/HANDOFFS.md    tip rc=0 main rc=0 same | stops/ends at ['SRF_UNDEFINED', 'DRY_RUN'] | codes only in tip: [], only in main: []
+claude_work                CHANGELOG.md               tip rc=0 main rc=0 same | stops/ends at ['DRY_RUN'] | codes only in tip: [], only in main: []
+claude_work                HANDOFFS.md                tip rc=0 main rc=0 same | stops/ends at ['FRONTIER_PENDING_STUB', 'DRY_RUN'] | codes only in tip: [], only in main: []
+dalia_martinez_funeral     CHANGELOG.md               tip rc=0 main rc=0 same | stops/ends at ['SRF_UNDEFINED', 'DRY_RUN'] | codes only in tip: [], only in main: []
+dalia_martinez_funeral     HANDOFFS.md                tip rc=0 main rc=0 same | stops/ends at ['SRF_UNDEFINED', 'DRY_RUN'] | codes only in tip: [], only in main: []
+feedback-loop-comparison   methodology/CHANGELOG.md   tip rc=2 main rc=2 same | stops/ends at ['SRF_UNDEFINED', 'P1_UNDOCUMENTED'] | codes only in tip: [], only in main: []
+feedback-loop-comparison   methodology/HANDOFFS.md    tip rc=0 main rc=0 same | stops/ends at ['NO_RECORDS'] | codes only in tip: [], only in main: []
+model_project_constructor  CHANGELOG.md               tip rc=0 main rc=0 same | stops/ends at ['SRF_UNDEFINED', 'DRY_RUN'] | codes only in tip: [], only in main: []
+model_project_constructor  HANDOFFS.md                tip rc=0 main rc=0 same | stops/ends at ['FRONTIER_PENDING_STUB', 'DRY_RUN'] | codes only in tip: [], only in main: []
+mts-system                 CHANGELOG.md               tip rc=2 main rc=2 same | stops/ends at ['SRF_RED'] | codes only in tip: [], only in main: []
+mts-system                 HANDOFFS.md                tip rc=2 main rc=2 same | stops/ends at ['SRF_RED'] | codes only in tip: [], only in main: []
+nprcgenekeepr              methodology/CHANGELOG.md   tip rc=2 main rc=2 same | stops/ends at ['P1_UNDOCUMENTED'] | codes only in tip: [], only in main: []
+nprcgenekeepr              methodology/HANDOFFS.md    tip rc=2 main rc=2 same | stops/ends at ['SRF_UNDEFINED', 'P1_UNDOCUMENTED'] | codes only in tip: [], only in main: []
+vscode_quarto_ext          methodology/CHANGELOG.md   tip rc=2 main rc=2 same | stops/ends at ['SRF_UNDEFINED', 'P1_UNDOCUMENTED'] | codes only in tip: [], only in main: []
+vscode_quarto_ext          methodology/HANDOFFS.md    tip rc=2 main rc=2 same | stops/ends at ['SRF_UNDEFINED', 'P1_UNDOCUMENTED'] | codes only in tip: [], only in main: []
+wsfct                      CHANGELOG.md               tip rc=2 main rc=2 same | stops/ends at ['SRF_RED'] | codes only in tip: [], only in main: []
+wsfct                      HANDOFFS.md                tip rc=2 main rc=2 same | stops/ends at ['SRF_RED'] | codes only in tip: [], only in main: []
+same exit code: 24, different: 0
+
+===== fork-word-scan.sh on the rewritten text (the PR TEXT block is the title plus the body) =====
+ok   PR TEXT block of /private/tmp/claude-501/-Users-rmsharp-Development-methodology/a1817e8e-3221-49a1-84ee-0205a84dd298/scratchpad/ev/draft-for-scan.md (7108 B): no hit
+HIT  added lines of git diff upstream/main feat/trim-session-notes-ledger-issue93
+       444:+        field is a real edit, as in the proof (BL-27)."""
+ok   commit messages in upstream/main..feat/trim-session-notes-ledger-issue93 (2 commits): no hit
+fork-word-scan: 1 place(s) with a hit
+rc=1
+--- positive control: text holding fork words must hit
+HIT  PR TEXT block of /private/tmp/claude-501/-Users-rmsharp-Development-methodology/a1817e8e-3221-49a1-84ee-0205a84dd298/scratchpad/ev/control-for-scan.md (99 B)
+       2:Control: the fork BL-118 S457 upstream D8 pr2/candidate
+       B 2:Control: the fork BL-118 S457 upstream D8 pr2/candidate
