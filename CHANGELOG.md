@@ -297,6 +297,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-28 · [BL-114] S455 close-out -- the #95 pull request is built locally (tip `30cfc3d5`, gates 12/12), text and evidence filed; nothing sent to KJ5HST/methodology
+
+Branch `fix/seed-context-budget-issue95`: three commits on `upstream/main` `d50ce290`, to his three changes of 2026-11-26; the version bump and two floor raises are left out (they added 3 conflict regions against #99 and 1 against #96). The fork's 26 gates read 26/26 on `966c6752583d`. Phase 0 found his four replies of 2026-11-26 that S454 had recorded as unchanged; shown, none answered. Receipt complete (self 7, predecessor 5); no row appended to the fork's learnings. His, open: opening the #95 pull request, the #98 rework, #96's description, the push of local `main`.
+
 ### 2026-11-28 · [BL-135] S455 backlog -- BL-135 raised; riders on BL-114, BL-130 and BL-79
 
 BL-135: the Phase 0 read-back that compared counts with a stored baseline and missed four maintainer replies, and two `bin/status` tests that flake under load. The riders record his replies of 2026-11-26.
