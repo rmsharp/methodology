@@ -301,6 +301,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-28 · [BL-79] S459 evidence -- the script and the verbatim output behind every figure of the #96 description
+
+`measure-pr96-figures.sh` reads each figure from git objects and three serial `--no-local` clones of the head `b4af3293`; `figures-output.txt` is its output: the close-out suite 89 tests OK with 18 mutant tests and 38 receipts, `bin/tests.sh` 262 passed and 0 failed, the dashboard tests 229 OK and 5 failures once a manifest row for the tool is added, `quality_ratchet.py --run` 13/13 pass, 0 unmeasured (quoted from its own clean-clone run, 7 min 52 s), and the merge trials: GitHub's view conflicts only in `CHANGELOG.md` for `main` and for #98, #102 and #103, and adds three regions in `.quality-gates.json` and `bin/tests.sh` for #99; a real merge with upstream's union driver exits 0. Local only; nothing sent to `KJ5HST/methodology`.
+
 ### 2026-11-28 · [BL-79] S459 -- the corrected description for PR #96 is DRAFTED (seven stale statements, not only the 68 tests); local only, not posted
 
 His #96 comment of 2026-11-26 asked for one fix (68 tests, the suite at the head runs 89). The whole body was read against the head `b4af3293` and each figure re-measured on clean `--no-local` clones: the tool is 298 lines (posted: 258), the test file 850 lines and 89 tests (625 and 68), the gate floor 89 (68), the hook mutants 18 (15), the ledger entries 3 (2); the sentence 'the shipped tool differs from the file run on the harness in three docstring lines only' holds for the first two commits only (the third changes the receipt reader, the first-session case and the hook's no-receipt case); the merge-tree line named two old heads and is replaced by a merge into `main` `d50ce290`. Unchanged and re-measured: `bin/tests.sh` 262 passed, ratchet 13/13, 38 receipts, +544 B, +9 lines, five dashboard checks. Draft, posted text and README in `docs/planning/pr96-description-evidence/`; editing #96 is a separate go-ahead, text shown first. Nothing sent to `KJ5HST/methodology`.

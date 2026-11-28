@@ -1,0 +1,112 @@
+
+===== head, second commit, base
+b4af3293 fix(close-out): close_out_report.py 1.1.1 reads the shipped HANDOFFS.md seed the way bin/check-handof
+ad5c980f docs(close-out): point adopters at the Phase 3G report tool (layer 2 of 2)
+f34769f3 docs(changelog): record the PR #91 comment to rmsharp; S39 receipt next step (a) done
+commits past the base: 3
+
+===== lines, tool and tests: head | second commit
+starter-kit/close_out_report.py: 298 | 258
+tools/test_close_out_report.py: 850 | 625
+
+===== gate floors: base | second commit | head
+f34769f3 12 gates [('tests-sh-passed', 261)]
+ad5c980f 13 gates [('tests-sh-passed', 262), ('close-out-report-unit-tests', 68)]
+b4af3293 13 gates [('tests-sh-passed', 262), ('close-out-report-unit-tests', 89)]
+
+===== files the three commits change, and which commit touched each
+ .quality-gates.json             |   9 +-
+ CHANGELOG.md                    |  43 ++
+ CLAUDE.md                       |   2 +
+ README.md                       |   2 +
+ bin/tests.sh                    |   7 +
+ starter-kit/BOOTSTRAP.md        |   9 +
+ starter-kit/SAFEGUARDS.md       |   1 +
+ starter-kit/close_out_report.py | 298 ++++++++++++++
+ tools/test_close_out_report.py  | 850 ++++++++++++++++++++++++++++++++++++++++
+ 9 files changed, 1220 insertions(+), 1 deletion(-)
+starter-kit/SAFEGUARDS.md     ad5c980f 
+starter-kit/BOOTSTRAP.md      ad5c980f 
+README.md                     ad5c980f 
+CLAUDE.md                     ad5c980f 
+CHANGELOG.md                  b4af3293 ad5c980f 71224c57 
+bin/tests.sh                  71224c57 
+.quality-gates.json           b4af3293 71224c57 
+
+===== byte and line deltas: base -> head
+SAFEGUARDS.md bytes 16965 -> 17509 (+544)
+BOOTSTRAP.md lines 479 -> 488 (+9)
+BOOTSTRAP snippet parses as JSON; hooks: ['SessionStart', 'Stop']
+
+===== CHANGELOG entries the PR adds
+3
++### 2026-11-07 · [ad hoc] `close_out_report.py` 1.1.1: read the shipped `HANDOFFS.md` seed the way `bin/check-handoff`
++### 2026-10-20 · [ad hoc] Phase 3G close-out report tool: where adopters find it (layer 2 of 2)
++### 2026-10-20 · [ad hoc] Phase 3G close-out report tool: `starter-kit/close_out_report.py`, its tests and its gate (l
+
+===== the tool at the head: version, lint rules, exit codes, first-session text, FIELD_MAX
+32:__version__ = "1.1.1"   # 1.1.1: the shipped seed's Format example is not a receipt; Session 1 needs no predecessor_score
+37:FIRST = "n/a, first session"  # what the predecessor line says in place of a score when there is no predecessor
+39:FIELD_MAX = 300   # characters per judgment text: one short paragraph
+41:TOTAL_MAX = 2000  # bytes for the whole report: one screen
+160:        errs.append("R1 the first line is not '## Close-out report: S<N> · <date>'")
+162:        errs.append("R1 the heading names a different session or date than the newest receipt")
+167:            errs.append(f"R2 missing label: {lab}")
+169:            errs.append(f"R2 label out of order: {lab}")
+173:        errs.append(f"R3 the last non-blank line is not '{CLOSING}'")
+175:        errs.append("R4 a score differs from the newest receipt's")
+177:        errs.append("R5 the HEAD sha is stale or absent")
+179:        errs.append("R6 a pipe character: tables do not wrap in a terminal")
+182:        errs.append(f"R7 {n} bytes exceeds {TOTAL_MAX}")
+288:        return 1 if errs else 0
+
+===== the tests at the head: twelve parity ledgers, mutants
+parity fixtures: 12
+hook mutants at the head: 18
+hook mutants at the second commit: 15
+
+===== close-out suite on a clean clone of the head: tests, mutant tests, complete receipts the property test reads
+Ran 89 tests in 37.519s
+
+OK
+test_mutant tests: 18
+complete receipts in the head's ledger and archives: 38
+
+===== bin/tests.sh on a clean clone of the head (summary)
+exit 0
+
+== Summary: 262 passed, 0 failed ==
+
+===== a manifest row for the tool: tools/test_methodology_dashboard.py without it, then with it
+Ran 229 tests in 30.038s
+
+OK
+Ran 229 tests in 19.131s
+
+FAILED (failures=5)
+      3 FAIL: test_a_synced_repo_with_each_installed_source_file_is_still_doc_only
+      1 FAIL: test_every_distributed_adopter_root_file_is_scored_or_exempt
+      1 FAIL: test_exclusion_list_matches_the_manifest
+
+===== quality_ratchet.py --run on a clean clone of the head (quoted from /private/tmp/claude-501/-Users-rmsharp-Development-methodology/9cf3a71e-0380-4064-a2d1-cff6642eb83f/scratchpad/s96/ratchet-run-head.txt)
+  check-learnings                         <= 0           0  pass
+  check-handoff-all                       <= 0           0  pass
+  check-ledger                            <= 0           0  pass
+  commit-msg-selftest                     <= 0           0  pass
+  pre-commit-selftest                     <= 0           0  pass
+  cite in the receipt: quality_ratchet: 13/13 pass · 0 fail · 0 unmeasured · results 571d09d34c3d · manifest e6210da5d324
+
+===== merge trials, each ours + the head: GitHub's view (no merge=union)
+upstream/main d50ce290: exit=1 regions=1 [ CHANGELOG.md:1 ]
+#98 63f8cf28: exit=1 regions=1 [ CHANGELOG.md:1 ]
+#99 47637be2: exit=1 regions=4 [ .quality-gates.json:2 CHANGELOG.md:1 bin/tests.sh:1 ]
+#102 c93f1feb: exit=1 regions=1 [ CHANGELOG.md:1 ]
+#103 30cfc3d5: exit=1 regions=1 [ CHANGELOG.md:1 ]
+
+===== the maintainer's view: a real merge of the head into upstream/main, upstream's own .gitattributes
+merge exit 0
+ create mode 100644 starter-kit/close_out_report.py
+ create mode 100644 tools/test_close_out_report.py
+CHANGELOG.md merge=union
+dashboard_history.jsonl merge=union
+.context-budget-history.jsonl merge=union
