@@ -297,6 +297,14 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-28 · [ad hoc] Ledger trim: `HANDOFFS.md` → `docs/archive/HANDOFFS-through-2026-11-15.md` (2 record(s), 58,819 B → 35,107 B)
+
+**Written by:** `methodology_trim.py` v1.8.1 — a tool action, not a session's judgment.
+Moved the oldest **2** record(s) (2026-11-15 → 2026-11-15) out of [`HANDOFFS.md`](HANDOFFS.md) into
+[`docs/archive/HANDOFFS-through-2026-11-15.md`](docs/archive/HANDOFFS-through-2026-11-15.md). Losslessness is asserted by L1 (records-zone concatenation), L2 (zone
+pinning) and L3 (record partition), and is **re-derivable** — run [`docs/archive/HANDOFFS-through-2026-11-15.md.verify.sh`](docs/archive/HANDOFFS-through-2026-11-15.md.verify.sh)
+rather than trusting a digest printed here. Live file 58,819 B → 35,107 B (−40.3%).
+
 ### 2026-11-28 · [BL-114] S455 close-out -- the #95 pull request is built locally (tip `30cfc3d5`, gates 12/12), text and evidence filed; nothing sent to KJ5HST/methodology
 
 Branch `fix/seed-context-budget-issue95`: three commits on `upstream/main` `d50ce290`, to his three changes of 2026-11-26; the version bump and two floor raises are left out (they added 3 conflict regions against #99 and 1 against #96). The fork's 26 gates read 26/26 on `966c6752583d`. Phase 0 found his four replies of 2026-11-26 that S454 had recorded as unchanged; shown, none answered. Receipt complete (self 7, predecessor 5); no row appended to the fork's learnings. His, open: opening the #95 pull request, the #98 rework, #96's description, the push of local `main`.
