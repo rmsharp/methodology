@@ -59,6 +59,13 @@ trim-and-fold no longer grows this front matter. The fold rule is in the index.
      trim commit the shipped .verify.sh fails L2 (fork Learning #58). -->
 
 ```handoff
+session: S456
+date: 2026-11-28
+status: pending
+active_task: **Open the #95 pull request (IN PROGRESS):** show him the exact text of `docs/planning/issue95-pr-draft.md` (the block between its `PR TEXT` markers) and its evidence, then on his Yes to that text push `fix/seed-context-budget-issue95` (tip `30cfc3d5`) to `origin` and open the pull request on `KJ5HST/methodology`, reading each step back before the next. Nothing is pushed or opened before his Yes.
+```
+
+```handoff
 session: S455
 date: 2026-11-27
 status: complete

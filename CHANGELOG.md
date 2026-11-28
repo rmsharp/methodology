@@ -301,6 +301,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-28 · [BL-114] S456 claim (in progress) -- show the #95 pull request's text for his go-ahead and, on his Yes to that text, open it on KJ5HST/methodology
+
+Claimed after 'go', a prose report and one picker ('Open the #95 PR'). Phase 0: 0 undocumented commits, 0 merges, no pending receipt, `check-handoff` and `check-ledger` exit 0, tree clean but for the dashboard snapshot (rides this claim); upstream read live today: `upstream/main` `d50ce290` unchanged, the only comment since 2026-11-26 20:19:22Z is KJ5HST's on #96 (already shown), #102, #99, #98 CLEAN at 0 comments. Before the claim, both ledgers were trimmed: `HANDOFFS.md` (`0f135100` and its fold `db969a97`, by the retention policy) and `CHANGELOG.md` (`67576665`, `--force` at his Yes). Nothing sent to `KJ5HST/methodology`. Phase 3F records the rest.
+
 ### 2026-11-28 · [ad hoc] Ledger trim: `CHANGELOG.md` → `docs/archive/CHANGELOG-through-2026-11-14.md` (64 record(s), 197,841 B → 98,788 B)
 
 **Written by:** `methodology_trim.py` v1.8.1 — a tool action, not a session's judgment.
