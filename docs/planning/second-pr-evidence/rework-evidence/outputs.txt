@@ -1,0 +1,97 @@
+# Verbatim outputs for the #98 rework (S457). One section per measurement; the commands are in README.md.
+
+===== gate-output-63f8cf28 =====
+
+──────────────────────────────────────────────────────────────────────────
+  quality gates — run  12/12 pass · 0 fail · 0 unmeasured · results f8ff173e21f4 · manifest 6da008344f60
+──────────────────────────────────────────────────────────────────────────
+  gate                                    rule    measured  status
+  tests-sh-passed                       >= 261         261  pass
+  tests-sh-failed                         <= 0           0  pass
+  dashboard-unit-tests                  >= 229         229  pass
+  context-budget-unit-tests             >= 148         148  pass
+  trimmer-unit-tests                    >= 251         251  pass
+  ratchet-unit-tests                     >= 45          45  pass
+  check-links                             <= 0           0  pass
+  check-learnings                         <= 0           0  pass
+  check-handoff-all                       <= 0           0  pass
+  check-ledger                            <= 0           0  pass
+  commit-msg-selftest                     <= 0           0  pass
+  pre-commit-selftest                     <= 0           0  pass
+──────────────────────────────────────────────────────────────────────────
+  cite in the receipt: quality_ratchet: 12/12 pass · 0 fail · 0 unmeasured · results f8ff173e21f4 · manifest 6da008344f60
+
+
+===== mutation-output =====
+M1 no blank filter                       KILLED  by test_a_front_matter_with_every_blank_line_removed_is_silent
+M2 substring membership                  KILLED  by test_a_regenerated_value_edit_beside_a_real_edit_still_fires_once, test_an_uncommitted_front_matter_edit_fires_and_names_the_way_out, test_it_counts_e
+M3 no regen carve-out                    KILLED  by test_a_change_to_a_declared_regenerated_value_alone_is_silent, test_a_regenerated_value_edit_beside_a_real_edit_still_fires_once
+M4 partner ignores residue               KILLED  by test_a_regenerated_field_line_with_other_text_changed_still_fires
+M5 partner ignores prefix group          SURVIVED   
+M6 count off by one                      KILLED  by test_a_regenerated_value_edit_beside_a_real_edit_still_fires_once, test_an_uncommitted_front_matter_edit_fires_and_names_the_way_out, test_it_counts_e
+M7 quotes last lost line                 KILLED  by test_it_counts_every_lost_line
+M8 guard never adds                      KILLED  by test_a_regenerated_value_edit_beside_a_real_edit_still_fires_once, test_it_counts_every_lost_line, test_a_regenerated_field_line_with_other_text_chang
+M10 hz None unguarded                    KILLED  by test_a_head_the_grammar_cannot_classify_is_silent_not_a_crash
+M11 CRLF not folded                      KILLED  by test_converted_line_endings_are_not_an_edit
+M12 call removed                         KILLED  by test_a_regenerated_value_edit_beside_a_real_edit_still_fires_once, test_it_counts_every_lost_line, test_a_regenerated_field_line_with_other_text_chang
+M13 compares the working tree to itself  KILLED  by test_a_regenerated_value_edit_beside_a_real_edit_still_fires_once, test_it_counts_every_lost_line, test_a_regenerated_field_line_with_other_text_chang
+restored; sha256 identical
+
+===== exit-by-version-output =====
+1.8.0    proof exit 1 | verify: cannot read 78cd3524d89591a0e652cdc7148f9a3ebe08e0a6^:HANDOFFS.md
+1.8.1    proof exit 3 | verify: cannot read ff783a85884a6987c646076a9bbb2906eee42f22^:HANDOFFS.md -- the proof did not finish; this is not a verdict (exit 3)
+1.8.3    proof exit 3 | verify: cannot read 64632eadcf03c7259724164db1d471dca8f250ee^:HANDOFFS.md -- the proof did not finish; this is not a verdict (exit 3)
+
+===== merge-trials-output =====
+### new tip 63f8cf28
+piece 63f8cf28 63f8cf28; merge-base with upstream/main d50ce290; upstream/main d50ce290
+commits past upstream/main: 2; files: .quality-gates.json CHANGELOG.md FRAMEWORK_APPARATUS.md starter-kit/methodology_trim.py tools/test_methodology_trim.py 
+#99 head 47637be2
+   (a) upstream/main + head : exit=0 regions=0
+   (b) piece        + head : exit=1 regions=5 [ .quality-gates.json:1 starter-kit/methodology_trim.py:3 tools/test_methodology_trim.py:1 ]
+#98 head 65990cda
+   (a) upstream/main + head : exit=0 regions=0
+   (b) piece        + head : exit=1 regions=14 [ .quality-gates.json:1 CHANGELOG.md:3 FRAMEWORK_APPARATUS.md:1 starter-kit/methodology_trim.py:5 tools/test_methodology_trim.py:4 ]
+#96 head b4af3293
+   (a) upstream/main + head : exit=1 regions=1 [ CHANGELOG.md:1 ]
+   (b) piece        + head : exit=1 regions=1 [ CHANGELOG.md:1 ]
+
+### old tip 65990cda (baseline)
+piece 65990cda 65990cda; merge-base with upstream/main d50ce290; upstream/main d50ce290
+commits past upstream/main: 3; files: .quality-gates.json CHANGELOG.md FRAMEWORK_APPARATUS.md README.md starter-kit/methodology_trim.py tools/test_methodology_trim.py 
+#99 head 47637be2
+   (a) upstream/main + head : exit=0 regions=0
+   (b) piece        + head : exit=1 regions=5 [ .quality-gates.json:1 starter-kit/methodology_trim.py:3 tools/test_methodology_trim.py:1 ]
+#98 head 65990cda
+   (a) upstream/main + head : exit=0 regions=0
+   (b) piece        + head : exit=0 regions=0
+#96 head b4af3293
+   (a) upstream/main + head : exit=1 regions=1 [ CHANGELOG.md:1 ]
+   (b) piece        + head : exit=1 regions=1 [ CHANGELOG.md:1 ]
+
+===== merge-trials-by-hand-output =====
+# piece-merge-trials.sh printed nothing for #102 in either run (exit 0, cause not diagnosed); #102 and #103 measured by hand.
+# git --attr-source=<empty tree> merge-tree --write-tree --name-only <tip> <head>  (the union driver does not apply, as on GitHub)
+tip 63f8cf28 + #102 head c93f1feb: exit=0
+tip 65990cda + #102 head c93f1feb: exit=0
+tip 63f8cf28 + #103 head 30cfc3d5: exit=0
+tip 65990cda + #103 head 30cfc3d5: exit=0
+
+===== fork-word-scan-output =====
+### new tip 63f8cf28
+ok   PR TEXT block of /private/tmp/claude-501/-Users-rmsharp-Development-methodology/277f6166-815d-4cee-af6b-4d1cbf76a77b/scratchpad/i98/empty-draft.md (68 B): no hit
+HIT  added lines of git diff upstream/main 63f8cf28
+       444:+        field is a real edit, as in the proof (BL-27)."""
+ok   commit messages in upstream/main..63f8cf28 (2 commits): no hit
+fork-word-scan: 1 place(s) with a hit
+rc=1
+
+### control: old pushed head 65990cda
+ok   PR TEXT block of /private/tmp/claude-501/-Users-rmsharp-Development-methodology/277f6166-815d-4cee-af6b-4d1cbf76a77b/scratchpad/i98/empty-draft.md (68 B): no hit
+HIT  added lines of git diff upstream/main 65990cda
+       662:+            self.assertIn("BL-27", v.stdout)
+       954:+        field is a real edit, as in the proof (BL-27)."""
+       1011:+# Issue #93, the abort code (the fork's BL-118). An abort BEFORE the checks is not a verdict. The
+ok   commit messages in upstream/main..65990cda (3 commits): no hit
+fork-word-scan: 1 place(s) with a hit
+rc=1

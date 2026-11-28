@@ -1,5 +1,7 @@
 # Evidence for the second upstream pull request (prepared and SENT 2026-10-26 as PR #98)
 
+> **S457 (2026-11-28): the local branch was REWORKED, not pushed.** As he asked on #100 (a), the first commit `39825279` is withdrawn and the other two sit on `upstream/main` `d50ce290`: local tip `63f8cf28` (trimmer 1.8.3, then 1.9.0; 251 tests; upstream's 12 gates 12/12). PR #98 and `origin` still hold `65990cda`, and everything below describes THAT head. The rework, its evidence and what is not done: [`rework-evidence/README.md`](rework-evidence/README.md).
+
 The branch is the local branch `feat/trim-session-notes-ledger-issue93` (tip `65990cda`), three commits on `upstream/main`
 `d50ce290` after `KJ5HST/methodology` merged pull requests #92 and #94 on 2026-10-24. At 2026-10-26 (S374) the branch was
 force-pushed to the fork's `origin` over the old single commit `8de50d23` (lease, read back `65990cda`) and opened as
