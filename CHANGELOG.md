@@ -297,6 +297,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-28 · [BL-114] S455 work -- the #95 pull request's text and its evidence are filed in `docs/planning/`
+
+`issue95-pr-draft.md` and `issue95-pr-evidence/` (two scripts and `outputs.txt`). The branch is in the repository, not in a file: `fix/seed-context-budget-issue95` (tip `30cfc3d5`), with `-as-built` and `-before-docstring` beside it. Nothing pushed or sent to KJ5HST/methodology.
+
 ### 2026-11-27 · [BL-114] S455 claim (in progress) -- build the #95 pull request locally to the maintainer's three changes; nothing sent to KJ5HST/methodology
 
 Claimed after 'go', a prose report and one picker ('Build the #95 pull request'). Phase 0: 0 undocumented commits, 0 merges, checkers exit 0, tree clean but for the dashboard snapshot (rides this claim). Found: on 2026-11-26 20:19 UTC KJ5HST answered #100 (a, transient), closed #93, said 'Yes, please open it' on #95 with three changes, and replied on #96 (description says 68 tests, suite runs 89); S454's receipt recorded these counts as unchanged. Read, shown, answered nothing. Phase 3F records the rest.
