@@ -301,6 +301,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-28 · [BL-79] S460 claim (in progress) -- post the corrected description of PR #96, the text shown to him first; nothing sent to KJ5HST/methodology
+
+Claimed after 'go', a prose Phase 0 report and one picker ('Post #96's corrected description (Recommended)'). Phase 0: 0 undocumented commits, 0 merges, no pending receipt, `check-handoff` and `check-ledger` exit 0, dashboard 72/100 and 0 high risks (the snapshot rides this claim); upstream read live today: `upstream/main` `d50ce290` unchanged, the only comment since 2026-11-26 20:19:22Z is KJ5HST's on #96 (already known), #103 `30cfc3d5`, #102 `c93f1feb`, #99 `47637be2` and #98 `63f8cf28` CLEAN at 0 comments and 0 reviews, #96 `b4af3293` DIRTY at 2, the saved read-back script 0 failed. `HANDOFFS.md` held five receipts, so before this claim it was trimmed by the written rule (trim `7a153eda`, fold `09b397fc`, own commits). The deliverable is the posting of text S459 drafted: re-read the live body of #96 first, show him the exact text, post only on his Yes, read back. Phase 3F records the rest.
+
 ### 2026-11-28 · [ad hoc] S460 fold -- the trim's pointer block leaves `HANDOFFS.md` and one row joins `docs/HANDOFFS_ARCHIVE_INDEX.md`
 
 The block (3 lines and the blank after it) became the row `| 2 | 2026-11-27 → 2026-11-28 | HANDOFFS-through-2026-11-28.md | v1.8.1 |`, inserted under the index table's last row (the `HANDOFFS-through-2026-11-27.md` row). Own commit, as the index's rule says (fork Learning #58). It follows the trim `7a153eda` (five records to three: the shard holds S456 and S455, read from its `session:` lines, and the live file keeps S459, S458 and S457; 58,500 B to 39,830 B before the fold, 39,382 B after). The trim was the written retention rule, `--cut 3 --force`; the shard's `.verify.sh` read OK. `bin/check-handoff` exits 0 after the fold. Local to the fork; nothing sent to `KJ5HST/methodology`.
