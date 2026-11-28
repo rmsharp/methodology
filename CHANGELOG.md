@@ -301,6 +301,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-28 · [BL-79] S459 -- the corrected description for PR #96 is DRAFTED (seven stale statements, not only the 68 tests); local only, not posted
+
+His #96 comment of 2026-11-26 asked for one fix (68 tests, the suite at the head runs 89). The whole body was read against the head `b4af3293` and each figure re-measured on clean `--no-local` clones: the tool is 298 lines (posted: 258), the test file 850 lines and 89 tests (625 and 68), the gate floor 89 (68), the hook mutants 18 (15), the ledger entries 3 (2); the sentence 'the shipped tool differs from the file run on the harness in three docstring lines only' holds for the first two commits only (the third changes the receipt reader, the first-session case and the hook's no-receipt case); the merge-tree line named two old heads and is replaced by a merge into `main` `d50ce290`. Unchanged and re-measured: `bin/tests.sh` 262 passed, ratchet 13/13, 38 receipts, +544 B, +9 lines, five dashboard checks. Draft, posted text and README in `docs/planning/pr96-description-evidence/`; editing #96 is a separate go-ahead, text shown first. Nothing sent to `KJ5HST/methodology`.
+
 ### 2026-11-28 · [BL-79] S459 claim (in progress) -- draft the corrected description for PR #96 (68 tests to 89), shown to him first; nothing sent to KJ5HST/methodology
 
 Claimed after 'go', a prose Phase 0 report and one picker ('#96 description fix (Recommended)'). Phase 0: 0 undocumented commits, 0 merges, no pending receipt, `check-handoff` and `check-ledger` exit 0, dashboard 72/100 and 0 high risks (the snapshot rides this claim); upstream read live today: `upstream/main` `d50ce290` unchanged, the only comment since 2026-11-26 20:19:22Z is KJ5HST's on #96 (already shown), #103, #102, #99 and #98 CLEAN at 0 comments and 0 reviews, #96 `b4af3293` DIRTY at 2, the saved read-back script 0 failed. `HANDOFFS.md` holds four receipts before this claim, so no trim. The deliverable is the TEXT only: the edit of #96 is a separate go-ahead, text shown first. Phase 3F records the rest.
