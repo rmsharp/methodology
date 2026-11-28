@@ -59,6 +59,13 @@ trim-and-fold no longer grows this front matter. The fold rule is in the index.
      trim commit the shipped .verify.sh fails L2 (fork Learning #58). -->
 
 ```handoff
+session: S459
+date: 2026-11-28
+status: pending
+active_task: **Draft the corrected description for PR #96 (IN PROGRESS):** the maintainer's reply of 2026-11-26 asked for one fix, that the description says 68 tests where the suite runs 89. Read the WHOLE body against head `b4af3293` (every figure, not only the count), draft the corrected text, show it to him inline. Local drafting only; the edit of #96 (`gh api -X PATCH`, read back) is outward and waits for his separate go-ahead. Nothing is sent to `KJ5HST/methodology`.
+```
+
+```handoff
 session: S458
 date: 2026-11-28
 status: complete

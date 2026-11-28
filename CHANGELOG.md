@@ -301,6 +301,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-28 · [BL-79] S459 claim (in progress) -- draft the corrected description for PR #96 (68 tests to 89), shown to him first; nothing sent to KJ5HST/methodology
+
+Claimed after 'go', a prose Phase 0 report and one picker ('#96 description fix (Recommended)'). Phase 0: 0 undocumented commits, 0 merges, no pending receipt, `check-handoff` and `check-ledger` exit 0, dashboard 72/100 and 0 high risks (the snapshot rides this claim); upstream read live today: `upstream/main` `d50ce290` unchanged, the only comment since 2026-11-26 20:19:22Z is KJ5HST's on #96 (already shown), #103, #102, #99 and #98 CLEAN at 0 comments and 0 reviews, #96 `b4af3293` DIRTY at 2, the saved read-back script 0 failed. `HANDOFFS.md` holds four receipts before this claim, so no trim. The deliverable is the TEXT only: the edit of #96 is a separate go-ahead, text shown first. Phase 3F records the rest.
+
 ### 2026-11-28 · [ad hoc] S458 push record -- the fork's `origin/main` fast-forwarded to `28c34968` at his 'push' (26 commits, `a4ed8fa5..28c34968`); read back equal
 
 His answer to the close-out report's last question ('push those to your fork or leave them'). Before: `origin/main` `a4ed8fa5` (live and fetched), local 26 ahead and 0 behind, a clean tree, `git merge-base --is-ancestor` yes. `git push origin main` to `rmsharp/methodology` (the fork, not `KJ5HST/methodology`); `git ls-remote` read `28c3496848585d01269f85975e3d95eb5c1c040b`, equal to local `main`. The 26 commits run from S453's push record (`6c7595dc`) through this session's post-close-out entry (`28c34968`): the sessions S454 to S458, among them this session's trim `feafeda8` and fold `8fa18d53`, the claim, the drafted text and its evidence, the receipt and the posting record. This entry is the one commit local `main` is ahead by afterwards, kept local as before. Nothing sent to `KJ5HST/methodology`.
