@@ -297,6 +297,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-28 · [ad hoc] S456 fold -- the trim's pointer block leaves `HANDOFFS.md` and one row joins `docs/HANDOFFS_ARCHIVE_INDEX.md`
+
+The block (3 lines and the blank after it) became the row `| 2 | 2026-11-15 → 2026-11-15 | HANDOFFS-through-2026-11-15.md | v1.8.1 |`, inserted under the index table's last row (the `HANDOFFS-through-2026-11-14-3.md` row). Own commit, as the index's rule says (fork Learning #58). It follows the trim `0f135100` (five records to three: the shard holds S452 and S451, and the live file keeps S455, S454 and S453; 58,819 B to 35,107 B before the fold). The trim commit's first message named the wrong two receipts; it was amended (local, unpushed) before this entry, so `0f135100` is the final hash. Local to the fork; nothing sent to `KJ5HST/methodology`.
+
 ### 2026-11-28 · [ad hoc] Ledger trim: `HANDOFFS.md` → `docs/archive/HANDOFFS-through-2026-11-15.md` (2 record(s), 58,819 B → 35,107 B)
 
 **Written by:** `methodology_trim.py` v1.8.1 — a tool action, not a session's judgment.
