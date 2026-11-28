@@ -301,6 +301,14 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-28 · [ad hoc] Ledger trim: `HANDOFFS.md` → `docs/archive/HANDOFFS-through-2026-11-28.md` (2 record(s), 58,500 B → 39,830 B)
+
+**Written by:** `methodology_trim.py` v1.8.1 — a tool action, not a session's judgment.
+Moved the oldest **2** record(s) (2026-11-27 → 2026-11-28) out of [`HANDOFFS.md`](HANDOFFS.md) into
+[`docs/archive/HANDOFFS-through-2026-11-28.md`](docs/archive/HANDOFFS-through-2026-11-28.md). Losslessness is asserted by L1 (records-zone concatenation), L2 (zone
+pinning) and L3 (record partition), and is **re-derivable** — run [`docs/archive/HANDOFFS-through-2026-11-28.md.verify.sh`](docs/archive/HANDOFFS-through-2026-11-28.md.verify.sh)
+rather than trusting a digest printed here. Live file 58,500 B → 39,830 B (−31.9%).
+
 ### 2026-11-28 · [BL-79] S459 close-out -- the corrected description for PR #96 is DRAFTED and shown to him; seven stale statements, not only the 68 tests; nothing posted, pushed or sent
 
 Deliverable: the text only, `docs/planning/pr96-description-evidence/` (draft, posted copies, README, script, verbatim output); the body was read whole against the head `b4af3293` and re-measured on clean clones, so his one-number ask (68 to 89) became seven corrections and three additions, plus two items kept out of the text and put to him (#99 adds three conflict regions with #96; the real harness was not re-run on 1.1.1). The fork's 26 gates read 26/26 on `e18ad32fe65b` (results `12f73fb70f8a`, manifest `597970e9ef98`, 28 min 47 s, load 27 at the start). `HANDOFFS.md` holds five receipts after this close-out: the next session trims before its claim. Handoff evaluation of S458's: 9/10; self 8/10. No row appended to the fork's learnings: the lesson is an instance of fork Learnings #81 and #18 (rows considered; nothing retired, so the retirement rule is not triggered). Editing #96's description is a separate go-ahead, text shown first; nothing was sent to `KJ5HST/methodology`.
