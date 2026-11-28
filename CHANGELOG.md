@@ -301,6 +301,14 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-28 · [ad hoc] Ledger trim: `HANDOFFS.md` → `docs/archive/HANDOFFS-through-2026-11-27.md` (2 record(s), 55,362 B → 36,960 B)
+
+**Written by:** `methodology_trim.py` v1.8.1 — a tool action, not a session's judgment.
+Moved the oldest **2** record(s) (2026-11-15 → 2026-11-27) out of [`HANDOFFS.md`](HANDOFFS.md) into
+[`docs/archive/HANDOFFS-through-2026-11-27.md`](docs/archive/HANDOFFS-through-2026-11-27.md). Losslessness is asserted by L1 (records-zone concatenation), L2 (zone
+pinning) and L3 (record partition), and is **re-derivable** — run [`docs/archive/HANDOFFS-through-2026-11-27.md.verify.sh`](docs/archive/HANDOFFS-through-2026-11-27.md.verify.sh)
+rather than trusting a digest printed here. Live file 55,362 B → 36,960 B (−33.2%).
+
 ### 2026-11-28 · [BL-130] S457 close-out -- #98 is reworked locally as he asked (tip `63f8cf28`, 251 tests, upstream's 12 gates 12/12, the fork's 26/26); nothing pushed or sent to KJ5HST/methodology
 
 The `HANDOFFS.md` receipt for S457 is complete (self 8, predecessor 8; the predecessor's handoff scored 8: its commands and ledger state ran as written, but it said nothing of what a drop-and-rebase costs: renumbered versions and floors, the union driver re-adding entries, a fork code in the pushed head). The fork's 26 gates read 26/26 on `8d4b757435ca` (30 min 33 s, load 82 at the start). No row appended to the fork's learnings: considered #54, #90 and #18. The S457 entries carry two tags, `[BL-98]` on the claim (chosen before checking the id) and `[BL-130]` on the rest, the row that tracks his request. His, open, each with the text shown first: the force-push of the rework and a new title and body for #98; #96's description; piece 11 and the D8 re-ask; the push of local `main`.
