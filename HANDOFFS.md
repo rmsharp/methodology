@@ -59,6 +59,13 @@ trim-and-fold no longer grows this front matter. The fold rule is in the index.
      trim commit the shipped .verify.sh fails L2 (fork Learning #58). -->
 
 ```handoff
+session: S458
+date: 2026-11-28
+status: pending
+active_task: **Draft PR #98's new title and body (IN PROGRESS):** the posted text still describes the withdrawn first commit, its three questions and 'Underneath'; the rework (local tip `63f8cf28`, two commits on `upstream/main` `d50ce290`, 251 tests, trimmer 1.9.0) needs text that matches it. Local drafting only, shown to him inline first; the lease push and the `gh api -X PATCH` on #98 are outward and wait for his separate go-ahead. Nothing is sent to `KJ5HST/methodology`.
+```
+
+```handoff
 session: S457
 date: 2026-11-28
 status: complete

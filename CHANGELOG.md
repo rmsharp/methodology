@@ -301,6 +301,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-28 · [BL-130] S458 claim (in progress) -- draft PR #98's new title and body for the two-commit rework, shown to him first; nothing sent to KJ5HST/methodology
+
+Claimed after 'go', a prose Phase 0 report and one picker ('Draft #98 text (Recommended)'). Phase 0: 0 undocumented commits, 0 merges, no pending receipt, `check-handoff` and `check-ledger` exit 0, dashboard 72/100 and 0 high risks (the snapshot rides this claim); upstream read live today: `upstream/main` `d50ce290` unchanged, the only comment since 2026-11-26 20:19:22Z is KJ5HST's on #96 (already shown), #103, #102, #99 and #98 CLEAN at 0 comments and 0 reviews, #96 DIRTY at 2, the saved read-back script 0 failed. Before this claim `HANDOFFS.md` was trimmed by the written rule (trim `feafeda8`, fold `8fa18d53`, own commits). The deliverable is the TEXT only: the lease push and the edit of #98 are separate go-aheads, text shown first. Phase 3F records the rest.
+
 ### 2026-11-28 · [ad hoc] S458 fold -- the trim's pointer block leaves `HANDOFFS.md` and one row joins `docs/HANDOFFS_ARCHIVE_INDEX.md`
 
 The block (3 lines and the blank after it) became the row `| 2 | 2026-11-15 → 2026-11-27 | HANDOFFS-through-2026-11-27.md | v1.8.1 |`, inserted under the index table's last row (the `HANDOFFS-through-2026-11-15.md` row). Own commit, as the index's rule says (fork Learning #58). It follows the trim `feafeda8` (five records to three: the shard holds S454 and S453, read from its `session:` lines, and the live file keeps S457, S456 and S455; 55,362 B to 36,960 B before the fold, 36,512 B after). The trim was the written retention rule, `--cut 3 --force`; the shard's `.verify.sh` read OK. Local to the fork; nothing sent to `KJ5HST/methodology`.
