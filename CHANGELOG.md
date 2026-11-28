@@ -301,6 +301,14 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-28 · [BL-114] S456 opened KJ5HST/methodology#103 -- the #95 fix, 3 commits on `main` `d50ce290`, tip `30cfc3d5`, CLEAN, at his Yes to the exact text
+
+After one picker ('Yes, push and open') that followed the full title and body shown inline. Re-checked first, in fresh trees: the tip's budget unit suite 161 passed; the same test file against `main`'s own tool, seeds and config 10 red of 161 (9 failures, 1 error), `main`'s own suite 148; the day-zero route exits 2 on `main` (`over=2`, `instrument,line_bytes,protected`) and 1 on the tip (`over=0`, `placeholder`); the fork-word scan 0 hits in the text, the added lines and the three commit messages; `--selftest` passes. NOT re-run: the 12-gate suite and `bin/tests.sh` on the tip (the commit S455 ran them on, 12/12 and 263 passed at a quiet load). `gh pr create -R KJ5HST/methodology --base main --head rmsharp:fix/seed-context-budget-issue95`, title and body from `docs/planning/issue95-pr-draft.md`, then read back from the API: title equal, body equal (5,459 B, same sha-256 prefix), 3 commits, 7 files, +227 -9, `mergeable` true and `clean`, not a draft, 0 comments, 0 reviews, no CI checks. `upstream/main` still `d50ce290`; #102, #99, #98 CLEAN, #96 DIRTY, all as before. The draft's status block and one wrong evidence name (`piece-merge-trials.sh` is `merge-trials.sh`) are corrected, and the BL-114 index row says OPENED (backlog 53,782 of 54,000 B; `BACKLOG-DETAIL.md.verify.sh` OK).
+
+### 2026-11-28 · [BL-114] S456 pushed `fix/seed-context-budget-issue95` (tip `30cfc3d5`) to the fork's `origin`
+
+`git push origin fix/seed-context-budget-issue95` at his Yes to the exact PR text: a new branch on `rmsharp/methodology`, which the pull request needs as its head. Read back before the pull request was opened: `git ls-remote` read `30cfc3d562d0` on `origin`, equal to the local branch. Sent nothing to `KJ5HST/methodology` by itself.
+
 ### 2026-11-28 · [BL-114] S456 claim (in progress) -- show the #95 pull request's text for his go-ahead and, on his Yes to that text, open it on KJ5HST/methodology
 
 Claimed after 'go', a prose report and one picker ('Open the #95 PR'). Phase 0: 0 undocumented commits, 0 merges, no pending receipt, `check-handoff` and `check-ledger` exit 0, tree clean but for the dashboard snapshot (rides this claim); upstream read live today: `upstream/main` `d50ce290` unchanged, the only comment since 2026-11-26 20:19:22Z is KJ5HST's on #96 (already shown), #102, #99, #98 CLEAN at 0 comments. Before the claim, both ledgers were trimmed: `HANDOFFS.md` (`0f135100` and its fold `db969a97`, by the retention policy) and `CHANGELOG.md` (`67576665`, `--force` at his Yes). Nothing sent to `KJ5HST/methodology`. Phase 3F records the rest.
