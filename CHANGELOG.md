@@ -301,6 +301,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-28 · [BL-79] S459 close-out -- the corrected description for PR #96 is DRAFTED and shown to him; seven stale statements, not only the 68 tests; nothing posted, pushed or sent
+
+Deliverable: the text only, `docs/planning/pr96-description-evidence/` (draft, posted copies, README, script, verbatim output); the body was read whole against the head `b4af3293` and re-measured on clean clones, so his one-number ask (68 to 89) became seven corrections and three additions, plus two items kept out of the text and put to him (#99 adds three conflict regions with #96; the real harness was not re-run on 1.1.1). The fork's 26 gates read 26/26 on `e18ad32fe65b` (results `12f73fb70f8a`, manifest `597970e9ef98`, 28 min 47 s, load 27 at the start). `HANDOFFS.md` holds five receipts after this close-out: the next session trims before its claim. Handoff evaluation of S458's: 9/10; self 8/10. No row appended to the fork's learnings: the lesson is an instance of fork Learnings #81 and #18 (rows considered; nothing retired, so the retirement rule is not triggered). Editing #96's description is a separate go-ahead, text shown first; nothing was sent to `KJ5HST/methodology`.
+
 ### 2026-11-28 · [BL-79] S459 evidence -- the script and the verbatim output behind every figure of the #96 description
 
 `measure-pr96-figures.sh` reads each figure from git objects and three serial `--no-local` clones of the head `b4af3293`; `figures-output.txt` is its output: the close-out suite 89 tests OK with 18 mutant tests and 38 receipts, `bin/tests.sh` 262 passed and 0 failed, the dashboard tests 229 OK and 5 failures once a manifest row for the tool is added, `quality_ratchet.py --run` 13/13 pass, 0 unmeasured (quoted from its own clean-clone run, 7 min 52 s), and the merge trials: GitHub's view conflicts only in `CHANGELOG.md` for `main` and for #98, #102 and #103, and adds three regions in `.quality-gates.json` and `bin/tests.sh` for #99; a real merge with upstream's union driver exits 0. Local only; nothing sent to `KJ5HST/methodology`.
