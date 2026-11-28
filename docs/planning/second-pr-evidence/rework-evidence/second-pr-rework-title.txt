@@ -1,0 +1,1 @@
+feat(trim): warn of an uncommitted front-matter edit; reword two messages and the exit-3 text (refs #93)
