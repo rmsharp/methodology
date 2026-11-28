@@ -301,6 +301,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-28 · [BL-98] S457 claim (in progress) -- rework #98 locally as he asked on 2026-11-26: drop its first commit, rebase the other two on `upstream/main`, retest; nothing sent to KJ5HST/methodology
+
+Claimed after 'go', a prose Phase 0 report and one picker ('Rework #98 locally (Recommended)'). Phase 0: 0 undocumented commits, 0 merges, no pending receipt, `check-handoff` and `check-ledger` exit 0, tree clean but for the dashboard snapshot (rides this claim); upstream read live today: `upstream/main` `d50ce290` unchanged, the only comment since 2026-11-26 20:19:22Z is KJ5HST's on #96 (already shown), #103, #102, #99, #98 CLEAN at 0 comments and 0 reviews, #103's body covers his three #95 requests. The deliverable is the LOCAL half only: the force-push to #98's branch and any comment on #98 are separate go-aheads, text shown first. Phase 3F records the rest.
+
 ### 2026-11-28 · [BL-114] S456 close-out -- the #95 pull request is OPEN as KJ5HST/methodology#103 (tip `30cfc3d5`, CLEAN); both ledgers trimmed; fork gates 26/26
 
 The `HANDOFFS.md` receipt for S456 is complete (self 8, predecessor 9; the predecessor's handoff scored 9 for a dated-comments command and a read-back script that ran as written, an exact ledger state and a draft whose markers extracted first time, minus the unstated fact that the CHANGELOG trim needs his Yes and one wrong evidence file name). The fork's 26 gates on a scratch clone of the last work commit `1ba0cd005f2a`: quality_ratchet 26/26 pass, 0 fail, 0 unmeasured, results `9d1da63fbe69`, manifest `597970e9ef98`, 31 min 48 s. No row appended to the fork's learnings: the one slip (two receipts named from memory in the first trim message, amended before anything was pushed) is stated at least as generally by failure mode #11 and fork Learnings #18 and #30. The only outward acts of the session are the branch push to the fork and #103 on `KJ5HST/methodology`; nothing was pushed to the fork's `main`, and local `main` stays ahead of `origin/main`.

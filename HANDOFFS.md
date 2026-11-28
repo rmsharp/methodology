@@ -59,6 +59,13 @@ trim-and-fold no longer grows this front matter. The fold rule is in the index.
      trim commit the shipped .verify.sh fails L2 (fork Learning #58). -->
 
 ```handoff
+session: S457
+date: 2026-11-28
+status: pending
+active_task: **Rework #98 locally (IN PROGRESS):** as the maintainer asked on 2026-11-26 in #100, withdraw #98's first commit `39825279` and rebase `3df5b0cd` and `65990cda` on `upstream/main` (`d50ce290`), then retest. Local half only: the force-push to #98's branch and any comment on #98 are outward and wait for his separate go-ahead with the text shown first. Nothing is sent to `KJ5HST/methodology`.
+```
+
+```handoff
 session: S456
 date: 2026-11-28
 status: complete
