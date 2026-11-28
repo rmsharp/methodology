@@ -59,6 +59,13 @@ trim-and-fold no longer grows this front matter. The fold rule is in the index.
      trim commit the shipped .verify.sh fails L2 (fork Learning #58). -->
 
 ```handoff
+session: S455
+date: 2026-11-27
+status: pending
+active_task: **Build the #95 pull request (IN PROGRESS):** on a new local branch off `upstream/main` `d50ce290`, replay the fork's two #95 commits (`cadb4780`, `19a4ecb8`) with the maintainer's three changes of 2026-11-26 (no `--layout legacy` in Test 35; drop `## Session History` and guard `^## ACTIVE TASK` with `expect_min: 1, max: 1`; state the 800 B floor in the template), run upstream's suite and gates on that tree, and write the pull request text for his go-ahead. Local only; nothing sent to `KJ5HST/methodology`.
+```
+
+```handoff
 session: S454
 date: 2026-11-27
 status: complete

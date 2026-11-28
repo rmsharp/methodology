@@ -297,6 +297,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-27 · [BL-114] S455 claim (in progress) -- build the #95 pull request locally to the maintainer's three changes; nothing sent to KJ5HST/methodology
+
+Claimed after 'go', a prose report and one picker ('Build the #95 pull request'). Phase 0: 0 undocumented commits, 0 merges, checkers exit 0, tree clean but for the dashboard snapshot (rides this claim). Found: on 2026-11-26 20:19 UTC KJ5HST answered #100 (a, transient), closed #93, said 'Yes, please open it' on #95 with three changes, and replied on #96 (description says 68 tests, suite runs 89); S454's receipt recorded these counts as unchanged. Read, shown, answered nothing. Phase 3F records the rest.
+
 ### 2026-11-27 · [ad hoc] S454 correction, second -- the receipt's push item and ledger size no longer state exact figures
 
 `next_steps` named the commits ahead of `origin/main` as four; the first correction made it five, and any further commit moves it again. Item (3) now names the commits and tells the reader to run `git rev-list --count origin/main..main`; the ledger size reads as approximate. Local to the fork; nothing sent to `KJ5HST/methodology`.
