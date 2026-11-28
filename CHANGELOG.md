@@ -297,6 +297,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-28 · [BL-135] S455 backlog -- BL-135 raised; riders on BL-114, BL-130 and BL-79
+
+BL-135: the Phase 0 read-back that compared counts with a stored baseline and missed four maintainer replies, and two `bin/status` tests that flake under load. The riders record his replies of 2026-11-26.
+
 ### 2026-11-28 · [BL-114] S455 work -- the #95 pull request's text and its evidence are filed in `docs/planning/`
 
 `issue95-pr-draft.md` and `issue95-pr-evidence/` (two scripts and `outputs.txt`). The branch is in the repository, not in a file: `fix/seed-context-budget-issue95` (tip `30cfc3d5`), with `-as-built` and `-before-docstring` beside it. Nothing pushed or sent to KJ5HST/methodology.
