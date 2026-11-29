@@ -1,0 +1,32 @@
+piece issue100-piece3 2ff995d0; merge-base with upstream/main d50ce290; upstream/main d50ce290
+commits past upstream/main: 1; files: starter-kit/SESSION_RUNNER.md 
+
+== 1. the piece against each open head
+#103 head 30cfc3d5
+   (a) upstream/main + head : exit=0 regions=0
+   (b) piece         + head : exit=0 regions=0
+#102 head c93f1feb
+   (a) upstream/main + head : exit=0 regions=0
+   (b) piece         + head : exit=0 regions=0
+#99 head 47637be2
+   (a) upstream/main + head : exit=0 regions=0
+   (b) piece         + head : exit=0 regions=0
+#98 head 63f8cf28
+   (a) upstream/main + head : exit=0 regions=0
+   (b) piece         + head : exit=0 regions=0
+#96 head b4af3293
+   (a) upstream/main + head : exit=1 regions=1 [ CHANGELOG.md:1 ]
+   (b) piece         + head : exit=1 regions=1 [ CHANGELOG.md:1 ]
+
+== 2. the piece against piece 11 (f9af858f)
+   piece + piece 11 : exit=0 regions=0
+
+== 3. the runner, merged in the order #102, #99, piece 11, piece 3
+   upstream/main               size 52839 B
+   + #102      conflicts=0  size now 52828 B
+   + #99       conflicts=0  size now 53089 B
+   + piece 11  conflicts=0  size now 53072 B
+   + piece 3   conflicts=0  size now 53044 B
+   combined runner 53044 B
+   ceiling in upstream/main: 18900 tok x 2.8107 B/tok = 53,122 B; headroom 78 B
+   ceiling in 47637be2: 18900 tok x 2.813 B/tok = 53,166 B; headroom 122 B

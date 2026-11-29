@@ -1,0 +1,9 @@
+piece 2ff995d0 (runner step 5 reads: ext_budget.py --status` and report its headline (`OK`, `UNMEASURED`, `WARN`, `INSTRUMENT-FAILED`, `OVER`). With no `.context-budget.json` (exit 3), report that and go on; `../methodology/bin/sync .` installs the seed.)
+
+(c) stock files, synced from upstream/main d50ce290        exit 2 | context budget  OVER  resident 0 B ≈ 0 tok
+(b) stock files, synced from #103's head 30cfc3d5          exit 1 | context budget  UNMEASURED  resident 0 B ≈ 0 tok
+(g) (b) plus CLAUDE.md (the template, unedited) and LEARNINGS.md exit 1 | context budget  WARN  resident 3,444 B ≈ 1,175 tok
+(a) (b) plus CLAUDE.md (a real purpose) and LEARNINGS.md   exit 0 | context budget  OK  resident 4,224 B ≈ 1,442 tok
+(f) (a) with a structure check that cannot be met          exit 2 | context budget  INSTRUMENT-FAILED  resident 4,224 B ≈ 1,442 tok
+(e) (a) moved where ../methodology does not exist          exit 1 | context budget  UNMEASURED  resident 4,224 B ≈ 1,442 tok
+(d) the tool and no .context-budget.json                   exit 3 | no .context-budget.json found at or above /private/var/folders/dg/yk5mzc3n7jj8dfhdj7wspyy80000gn/T/tmp.o1DwznRkto/d/proj
