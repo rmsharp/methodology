@@ -301,6 +301,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-28 · [BL-130] S461 -- the plan and BL-130's row record piece 11 (53,965 B to 53,903 B of 54,000 B)
+
+`docs/planning/issue100-fixes-plan.md`: piece 11's block recomposed from 'blocked on the maintainer's answer' to his answer and the build (a 'Built S461' paragraph in the style of pieces 1 to 6), the status line, §5 and §7 updated, and a §6 register row for the one finding (the first form's third file added a region against #103). `docs/planning/BACKLOG.md`: BL-130's index row says piece 11 is built (S461), that #98's rework was posted at S458 (the row still said its push and text waited for his go-ahead), and drops one clause that said piece 11 still waited for his reply; 62 B shorter. Nothing sent.
+
 ### 2026-11-28 · [BL-130] S461 -- piece 11 of the issue-100 plan is BUILT locally (commit `f9af858f` on `upstream/main` `d50ce290`, local branch `issue100-piece11`); its evidence is saved; nothing sent
 
 His answer on #100 (2026-11-26, '(a), transient') was the trigger. The commit changes two files, 3 lines added and 3 removed: runner step 3D now says to replace the previous session's section with yours, keeping the ACTIVE TASK block (paid for by one cut, a sentence that restated 3A's rubric: runner 52,839 B to 52,822 B, headroom 283 B to 300 B), and the seed's last line no longer says history accumulates. Built in a scratch clone and brought back as a local branch; the branch was not pushed. A first form also reworded the budget seed's ACTIVE TASK note; the merge trial showed one added region against #103, the note stays true, so the edit was dropped. Measured on `f9af858f`: 0 regions added against #99, #98, #96, #102 and #103; `fork-word-scan.sh` clean (its control hits); upstream's 12 gates 12/12 in a clean clone (results `b49e29a9e5ea`, manifest `06181a10ec42`); the seed pair reads the same two findings before and after. Evidence: `docs/planning/issue100-plan-evidence/piece11-evidence.sh`, `piece11-evidence-output.txt`, `piece11-gates-output.txt`. Nothing was pushed, posted or opened.
