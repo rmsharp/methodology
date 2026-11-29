@@ -301,6 +301,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-28 · [BL-79] S460 close-out -- PR #96's corrected description is POSTED at his Yes and read back exact; nothing else sent
+
+Deliverable: the corrected body of upstream pull request #96 (the maintainer's 2026-11-26 ask, 68 tests to 89, and the six other stale statements S459 found), posted by `gh api -X PATCH` at his Yes to the exact text shown inline, read back on the parsed JSON (5,839 B equal to the text sent; title and head `b4af3293` unchanged; `pr96-description-posted-v2-body.md` holds the live body). Close-out: the fork's 26 gates read 26/26 on `205d51e2f82f` (a `--no-local` clone, serial, hooks set, 30 min 22 s, load 8.46 at the start, clean tree after; results `d9ec7ccf50af`, manifest `597970e9ef98`); the `HANDOFFS.md` receipt is complete (self 8, predecessor 9) and the file holds four receipts (S460 to S457), so S461 does not trim and S462 trims before its claim; no row was appended to the fork's learnings (considered #81 and #18; nothing retired, so the retirement rule is not engaged). Owed to him, each his go-ahead with the text shown first: piece 11 of the #100 plan and the D8 re-ask; the push of local `main` to the fork (11 ahead). The one outward act was the PATCH of #96's body; nothing was pushed, and nothing else was sent to `KJ5HST/methodology`.
+
 ### 2026-11-28 · [BL-79] S460 -- BL-79's index row no longer says the description edit is owed
 
 One sentence of `docs/planning/BACKLOG.md`'s BL-79 row changed: 'so a body edit is owed (his go-ahead)' became 'the description said 68 tests and the suite runs 89' plus 'S460: the corrected description is POSTED at his Yes (seven stale statements, not the count only), read back exact'. The row's older figures (68 tests at S254 and S349) are history and stay. `BACKLOG.md` 53,884 B to 53,965 B of its 54,000 B ceiling (35 B of headroom left: the next row needs a cut first); `bin/check-backlog-anchors` exits 0. Local to the fork; nothing sent to `KJ5HST/methodology`.
