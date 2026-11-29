@@ -301,6 +301,14 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-29 · [ad hoc] Ledger trim: `HANDOFFS.md` → `docs/archive/HANDOFFS-through-2026-11-28-4.md` (1 record(s), 54,639 B → 43,070 B)
+
+**Written by:** `methodology_trim.py` v1.8.1 — a tool action, not a session's judgment.
+Moved the oldest **1** record(s) (2026-11-28 → 2026-11-28) out of [`HANDOFFS.md`](HANDOFFS.md) into
+[`docs/archive/HANDOFFS-through-2026-11-28-4.md`](docs/archive/HANDOFFS-through-2026-11-28-4.md). Losslessness is asserted by L1 (records-zone concatenation), L2 (zone
+pinning) and L3 (record partition), and is **re-derivable** — run [`docs/archive/HANDOFFS-through-2026-11-28-4.md.verify.sh`](docs/archive/HANDOFFS-through-2026-11-28-4.md.verify.sh)
+rather than trusting a digest printed here. Live file 54,639 B → 43,070 B (−21.2%).
+
 ### 2026-11-29 · [BL-130] S464 close-out -- piece 3's pull request text is DRAFTED locally (652b25b1; the commit 2ff995d0 unchanged); nothing pushed or sent
 
 Deliverable: the title and body of the pull request for piece 3 (finding 2 of #100), `docs/planning/issue100-piece3-pr-draft.md`; shown to the operator in full, not sent. Self-assessment 8/10; predecessor (S463) scored 9/10: every command and baseline ran as written and the trim prediction was exact; its list of five differences omitted a sixth (the 3F bullet's conditional) and it did not say the bullet sits after a blank line. Evidence: the fork's 26 gates 26/26 on `652b25b195e0` (results `b6b527e3fe0a`, manifest `597970e9ef98`; 43 min 26 s under a load of 18 to 80); the saved merge-trial and scratch-project scripts re-run equal to their saved output; upstream's 12 gates cited from S463's saved output for the same commit, not re-run. `HANDOFFS.md` holds four receipts of about 12 KB each, 54,639 B of its 65,536 B ceiling, so a fifth of the usual size does not fit: **S465 trims before its claim** (the header's fallback, 'goes back to above three'). No row appended to the fork's learnings (considered #76, which already states the invalid-control lesson this session repeated once; a Monitor's `pgrep` liveness arm reported 'died' twice while the run was alive, an agent habit kept in memory, not a framework learning). Nothing was pushed, posted, opened or commented; local `main` is 30 commits ahead of the fork's `origin` after this commit.
