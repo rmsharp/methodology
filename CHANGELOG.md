@@ -301,6 +301,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-29 · [BL-130] S464 claim (in progress) -- draft the pull-request text for piece 3 of the issue-100 plan locally; nothing sent to KJ5HST/methodology
+
+Claimed after 'go', a prose Phase 0 report and one picker ('Draft piece 3's PR text (Recommended)'; the other two options were: piece 7, re-measure upstream, and push local `main` to the fork). Phase 0: 0 undocumented commits, 0 merges, no pending receipt, `check-handoff` and `check-ledger` exit 0, dashboard 72/100 and 0 high risks (the snapshot rides this claim); upstream read live today and equal to S463's baseline: `upstream/main` `d50ce290`, the only comment since 2026-11-26 20:19:22Z is KJ5HST's on #96 (already known), #103 `30cfc3d5`, #102 `c93f1feb`, #99 `47637be2` and #98 `63f8cf28` CLEAN at 0 comments and 0 reviews, #96 `b4af3293` DIRTY at 2, the saved read-back script 0 failed. `HANDOFFS.md` held five receipts, so the trim ran before this claim (`78a983e8`, fold `247094d3`). The deliverable is the text only (title and body for piece 3, `2ff995d0` on `issue100-piece3`), a local file in `docs/planning/`; it is shown to him and not sent. Phase 3F records the rest.
+
 ### 2026-11-29 · [ad hoc] S464 fold -- the trim's pointer block leaves `HANDOFFS.md` and one row joins `docs/HANDOFFS_ARCHIVE_INDEX.md`
 
 The block (3 lines and the blank after it) became the row `| 2 | 2026-11-28 → 2026-11-28 | HANDOFFS-through-2026-11-28-3.md | v1.8.1 |`, inserted under the index table's last row (the `HANDOFFS-through-2026-11-28-2.md` row). Own commit, as the index's rule says (fork Learning #58). It follows the trim `78a983e8` (five records to three: the shard holds S460 and S459, read from its `session:` lines, and the live file keeps S463, S462 and S461; 62,651 B to 42,809 B before the fold). The trim was the written retention rule, `--cut 3 --force`; the shard's `.verify.sh` read OK before the trim commit. Local to the fork; nothing sent to `KJ5HST/methodology`.

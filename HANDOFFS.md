@@ -59,6 +59,13 @@ trim-and-fold no longer grows this front matter. The fold rule is in the index.
      trim commit the shipped .verify.sh fails L2 (fork Learning #58). -->
 
 ```handoff
+session: S464
+date: 2026-11-29
+status: pending
+active_task: **Draft the pull request text (title and body) for piece 3 of `docs/planning/issue100-fixes-plan.md` (IN PROGRESS):** finding F2 of upstream issue #100, a session runs the budget tool; the change is already built, one commit `2ff995d0` on the local branch `issue100-piece3` (runner Phase 0 step 5 runs `context_budget.py --status`; a 3F bullet; the failure mode #28 Degradation row; -28 B). The deliverable is a local file, `docs/planning/issue100-piece3-pr-draft.md`, in the shape of piece 11's `issue100-piece11-pr-draft.md`, shown to the operator and NOT sent. It must say that the step reads `OVER` on a freshly synced project until #103 (or an equal fix for #95) merges, so it does not go ahead of #103. Nothing is pushed, posted, opened or commented; any outward act is his go-ahead with the exact text shown first.
+```
+
+```handoff
 session: S463
 date: 2026-11-28
 status: complete
