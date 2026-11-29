@@ -1,0 +1,90 @@
+piece issue100-piece11 f9af858f on upstream/main d50ce290; files: starter-kit/SESSION_NOTES.md starter-kit/SESSION_RUNNER.md 
+
+[bytes]
+  starter-kit/SESSION_RUNNER.md 52839 B -> 52822 B (-17 B)
+  starter-kit/SESSION_NOTES.md 1093 B -> 1176 B (83 B)
+
+[statements]  (a line that says the notes file is transient, overwritten or accumulating)
+  -- at upstream/main
+     FRAMEWORK_APPARATUS.md:552:`SESSION_NOTES.md` is the **transient handoff** — *"what's next, what traps?"* — overwritten
+     HOW_TO_USE.md:765:- **3D: Write handoff notes** — Update SESSION_NOTES.md for the next session, and write the same handoff as a durable ` ```handoff ` receipt in `HANDOFFS.md` — the six minimum requirements
+     HOW_TO_USE.md:767:- **3F: Commit** — All changes committed. **Record the action ledger:** prepend one dated, source-tagged entry per action to `CHANGELOG.md` and co-stage it with the commit (Failure Mode #27)
+     ITERATIVE_METHODOLOGY.md:172:2. Open a `HANDOFFS.md` close-out receipt stub — a durable receipt block with `status: pending` — and commit it with the claim; unlike the transient session-notes stub it surviv
+     ITERATIVE_METHODOLOGY.md:295:7. **Write handoff notes for the next session.** (See below.) You will be judged on these — the next session will score your handoff just as you scored your predecessor's. Write t
+     ITERATIVE_METHODOLOGY.md:400:- **Session notes are rewritten, not merged.** `SESSION_NOTES.md` is branch-local transient state — overwritten every session, by its seed's own definition — so each line keeps 
+     starter-kit/BOOTSTRAP.md:72:`bin/sync` copies the full methodology corpus into the target: the operating files (`SESSION_RUNNER.md`, `FRAMEWORK_LEARNINGS.md`, `SAFEGUARDS.md`, `RECOMMENDED_SKILLS.md`, `CONTEXT_
+     starter-kit/BOOTSTRAP.md:87:**Updating an existing project from an earlier methodology version:** re-run `bin/sync`. Either source carries the git history that recognizes a file as merely behind: `--source=loca
+     starter-kit/HANDOFFS.md:6:transient `SESSION_NOTES.md` (overwritten every session) or the spoken report (which leaves no file
+     starter-kit/HANDOFFS.md:169:- **`SESSION_NOTES.md`** — the *transient scratchpad*: rich working notes, overwritten every session.
+     starter-kit/SESSION_NOTES.md:5:**This file is transient — it is overwritten every session** (*"what's next, what traps?"*). The cumulative, append-only record of *what was done, ever* lives in `CHANGELOG.md`;
+     starter-kit/SESSION_NOTES.md:27:*Session history accumulates below this line. Newest session at the top.*
+     starter-kit/SESSION_RUNNER.md:262:Complete this session's ` ```handoff ` block in `HANDOFFS.md` (opened as a `status: pending` stub in 1B): set `status: complete` and fill the six requirements as its fields (th
+     starter-kit/SESSION_RUNNER.md:333:| 27 | **Unrecorded action** | Complete an action and commit it, then close out without recording it in the authoritative ledger (`CHANGELOG.md`) because the work already feels
+  -- at issue100-piece11
+     FRAMEWORK_APPARATUS.md:552:`SESSION_NOTES.md` is the **transient handoff** — *"what's next, what traps?"* — overwritten
+     HOW_TO_USE.md:765:- **3D: Write handoff notes** — Update SESSION_NOTES.md for the next session, and write the same handoff as a durable ` ```handoff ` receipt in `HANDOFFS.md` — the six minimum requirements
+     HOW_TO_USE.md:767:- **3F: Commit** — All changes committed. **Record the action ledger:** prepend one dated, source-tagged entry per action to `CHANGELOG.md` and co-stage it with the commit (Failure Mode #27)
+     ITERATIVE_METHODOLOGY.md:172:2. Open a `HANDOFFS.md` close-out receipt stub — a durable receipt block with `status: pending` — and commit it with the claim; unlike the transient session-notes stub it surviv
+     ITERATIVE_METHODOLOGY.md:295:7. **Write handoff notes for the next session.** (See below.) You will be judged on these — the next session will score your handoff just as you scored your predecessor's. Write t
+     ITERATIVE_METHODOLOGY.md:400:- **Session notes are rewritten, not merged.** `SESSION_NOTES.md` is branch-local transient state — overwritten every session, by its seed's own definition — so each line keeps 
+     starter-kit/BOOTSTRAP.md:72:`bin/sync` copies the full methodology corpus into the target: the operating files (`SESSION_RUNNER.md`, `FRAMEWORK_LEARNINGS.md`, `SAFEGUARDS.md`, `RECOMMENDED_SKILLS.md`, `CONTEXT_
+     starter-kit/BOOTSTRAP.md:87:**Updating an existing project from an earlier methodology version:** re-run `bin/sync`. Either source carries the git history that recognizes a file as merely behind: `--source=loca
+     starter-kit/HANDOFFS.md:6:transient `SESSION_NOTES.md` (overwritten every session) or the spoken report (which leaves no file
+     starter-kit/HANDOFFS.md:169:- **`SESSION_NOTES.md`** — the *transient scratchpad*: rich working notes, overwritten every session.
+     starter-kit/SESSION_NOTES.md:5:**This file is transient — it is overwritten every session** (*"what's next, what traps?"*). The cumulative, append-only record of *what was done, ever* lives in `CHANGELOG.md`;
+     starter-kit/SESSION_RUNNER.md:239:Update `SESSION_NOTES.md`: replace the previous session's section with yours, keeping the ACTIVE TASK block. **You will be judged on this.** The next session will score your ha
+     starter-kit/SESSION_RUNNER.md:262:Complete this session's ` ```handoff ` block in `HANDOFFS.md` (opened as a `status: pending` stub in 1B): set `status: complete` and fill the six requirements as its fields (th
+     starter-kit/SESSION_RUNNER.md:333:| 27 | **Unrecorded action** | Complete an action and commit it, then close out without recording it in the authoritative ledger (`CHANGELOG.md`) because the work already feels
+  control: 'Session history accumulates' at upstream/main x1, at issue100-piece11 x0
+
+[seed-budget]  (seed pair against the seed budget; both rows must read the same findings, sizes aside)
+  [before]   SESSION_NOTES.md                       1,093 B   120,000 B  over
+  [before]   SESSION_RUNNER.md                       synced   canonical  unmeasured
+  [before]   SESSION_NOTES.md — 1 line(s) exceed 280 B — worst is line 5 at 317 B. A line ceiling alone just creates longer lines.
+  [before]   SESSION_NOTES.md — pattern '^## ' matched 1, fewer than the declared minimum 2 — the check is not measuring what it claims
+  [before] exit 2
+  [after]   SESSION_NOTES.md                       1,176 B   120,000 B  over
+  [after]   SESSION_RUNNER.md                       synced   canonical  unmeasured
+  [after]   SESSION_NOTES.md — 1 line(s) exceed 280 B — worst is line 5 at 317 B. A line ceiling alone just creates longer lines.
+  [after]   SESSION_NOTES.md — pattern '^## ' matched 1, fewer than the declared minimum 2 — the check is not measuring what it claims
+  [after] exit 2
+  the two readings are identical apart from the two size rows
+  the seed footer is 156 characters (line limit 280)
+
+[trials]
+piece issue100-piece11 f9af858f; merge-base with upstream/main d50ce290; upstream/main d50ce290
+commits past upstream/main: 1; files: starter-kit/SESSION_NOTES.md starter-kit/SESSION_RUNNER.md 
+#99 head 47637be2
+   (a) upstream/main + head : exit=0 regions=0
+   (b) piece        + head : exit=0 regions=0
+#98 head 63f8cf28
+   (a) upstream/main + head : exit=0 regions=0
+   (b) piece        + head : exit=0 regions=0
+#96 head b4af3293
+   (a) upstream/main + head : exit=1 regions=1 [ CHANGELOG.md:1 ]
+   (b) piece        + head : exit=1 regions=1 [ CHANGELOG.md:1 ]
+
+[trials-more]
+#102 head c93f1feb
+   (a) upstream/main + head : exit=0 regions=0
+   (b) piece + head         : exit=0 regions=0
+   merged tree: runner 52811 B; new 3D wording x1; new seed footer x1
+#103 head 30cfc3d5
+   (a) upstream/main + head : exit=0 regions=0
+   (b) piece + head         : exit=0 regions=0
+   merged tree: runner 52822 B; new 3D wording x1; new seed footer x1
+#99 head 47637be2
+   (a) upstream/main + head : exit=0 regions=0
+   (b) piece + head         : exit=0 regions=0
+   merged tree: runner 53083 B; new 3D wording x1; new seed footer x1
+#98 head 63f8cf28
+   (a) upstream/main + head : exit=0 regions=0
+   (b) piece + head         : exit=0 regions=0
+   merged tree: runner 52822 B; new 3D wording x1; new seed footer x1
+
+[runner-budget]
+piece issue100-piece11 f9af858f; upstream/main d50ce290
+upstream/main: runner at head 52839 B; merged with piece 52822 B (delta -17); ceiling at that head 53122; headroom before 283, after 300; sentence occurs 1x
+#99 head 47637be2: runner at head 53100 B; merged with piece 53083 B (delta -17); ceiling at that head 53166; headroom before 66, after 83; sentence occurs 1x
+#98 head 63f8cf28: runner at head 52839 B; merged with piece 52822 B (delta -17); ceiling at that head 53122; headroom before 283, after 300; sentence occurs 1x
+#96 head b4af3293: runner at head 52839 B; merged with piece 52822 B (delta -17); ceiling at that head 53122; headroom before 283, after 300; sentence occurs 1x
