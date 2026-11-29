@@ -1,12 +1,12 @@
-# PR #96: the corrected description (DRAFT, not posted)
+# PR #96: the corrected description (drafted S459, POSTED S460)
 
-**Status: DRAFT. Nothing here has been posted, pushed or sent to `KJ5HST/methodology`.** Editing the description of #96 is outward and needs his go-ahead, with this text shown first.
+**Status: POSTED at S460 (2026-11-29T00:04:56Z UTC), at his Yes to this exact text, shown inline first; read back exact (5,839 B, equal to `pr96-description-posted-v2-body.md`).** The text between the markers below is what GitHub serves now. Nothing else was sent to `KJ5HST/methodology`.
 
 **What he asked, 2026-11-26 20:19 UTC** (the #96 comment): "One small fix: the description still says 68 tests, and the suite at the head runs 89." The whole body was read against the head `b4af3293` and every figure re-measured (`measure-pr96-figures.sh`, `figures-output.txt`); the 68 was one of several stale figures, listed in `README.md` of this folder.
 
 **Title:** unchanged (`pr96-description-posted-title.txt`).
 
-**Body:** between the two markers below. The posted body, byte for byte as the API served it today, is `pr96-description-posted-body.md`; do not edit that file.
+**Body:** between the two markers below. The body the API served before the S460 post, byte for byte, is `pr96-description-posted-body.md` (superseded); do not edit that file.
 
 <!-- BEGIN PR TEXT -->
 ## What this adds

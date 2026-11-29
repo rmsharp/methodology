@@ -1,6 +1,6 @@
-# PR #96: the corrected description (BL-79; drafted S459, not posted)
+# PR #96: the corrected description (BL-79; drafted S459, POSTED S460)
 
-**Status: DRAFT. Nothing has been posted, pushed or sent to `KJ5HST/methodology`.** Editing #96's description is outward: his go-ahead, this text shown first.
+**Status: POSTED at S460, 2026-11-29T00:04:56Z (UTC; the evening of 2026-11-28 here), at his Yes to the exact text shown inline.** The body was sent by `gh api -X PATCH` (not `gh pr edit`) and read back exact: 5,839 B, equal to `pr96-description-posted-v2-body.md`; the title and the head `b4af3293` did not change. Before the PATCH the live body was still the S459 copy (`pr96-description-posted-body.md`, equal apart from one trailing newline) and `updated_at` was still his comment's. **`pr96-description-posted-v2-body.md` is the live body now; `pr96-description-posted-body.md` is the SUPERSEDED one (what GitHub served until S460).** The draft below is what was posted, unchanged.
 
 ## What he asked, and what the audit found
 
@@ -37,8 +37,8 @@ gh api -X PATCH repos/KJ5HST/methodology/pulls/96 -F body=@/tmp/pr96-body.md --j
 gh api repos/KJ5HST/methodology/pulls/96 --jq .body | cmp - /tmp/pr96-body.md                       # read back; mind a trailing newline
 gh api repos/KJ5HST/methodology/pulls/96 --jq .head.sha                                              # still b4af3293
 ```
-The title does not change. Before posting, re-read the live body (`gh api repos/KJ5HST/methodology/pulls/96 --jq .body`) and compare it with `pr96-description-posted-body.md`: if he edited it since 2026-11-28, merge his edit, do not overwrite it.
+The title does not change. **Done at S460** (the recipe above, with the scratchpad for `/tmp`): the pre-flight re-read the live body and compared it with `pr96-description-posted-body.md` (equal after stripping the trailing newline that `--jq .body` appends), the PATCH followed, the read-back was compared in Python on the parsed JSON (exact equality; `cmp` on `--jq` output is off by that newline). For any later edit, compare the live body with `pr96-description-posted-v2-body.md`, and if he edited it since 2026-11-29, merge his edit, do not overwrite it.
 
 ## Files
 
-`pr96-description-draft.md` (the text between its markers); `pr96-description-posted-body.md` and `pr96-description-posted-title.txt` (what GitHub served on 2026-11-28; do not edit); `measure-pr96-figures.sh` (every figure, from git objects and three serial `--no-local` clones); `figures-output.txt` (its verbatim output, ANSI colour codes stripped from the one quoted ratchet section; the ratchet itself was run once in a separate clean clone and quoted). The head of the PR when measured: `b4af3293448c9ba3fb4cc0f92650fb8607ce3c29`, upstream `main` `d50ce290`.
+`pr96-description-draft.md` (the text between its markers); `pr96-description-posted-body.md` and `pr96-description-posted-title.txt` (what GitHub served on 2026-11-28, the body since superseded; do not edit); `pr96-description-posted-v2-body.md` (the body read back after the S460 post, the live one; do not edit); `measure-pr96-figures.sh` (every figure, from git objects and three serial `--no-local` clones); `figures-output.txt` (its verbatim output, ANSI colour codes stripped from the one quoted ratchet section; the ratchet itself was run once in a separate clean clone and quoted). The head of the PR when measured: `b4af3293448c9ba3fb4cc0f92650fb8607ce3c29`, upstream `main` `d50ce290`.
