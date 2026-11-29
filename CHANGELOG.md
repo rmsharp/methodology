@@ -301,6 +301,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-29 · [BL-130] S465 evidence for piece 7 (1 of 2) -- `plan-evidence.py` re-run at the current heads, and `piece7-newheads.py`: the nine Batch B regions against seven heads; nothing sent to KJ5HST/methodology
+
+`piece7-plan-evidence-output.txt` is `plan-evidence.py`'s output at `PR98` `63f8cf28` and `PR96` `b4af3293` (it differs from the saved `plan-evidence-output.txt` in four lines: three ref hashes and one span in the fork's `bin/sync`; no `[overlap-*]` line). `piece7-newheads.py` (read-only; the evidence folder) reads seven heads (#99, #98, #96, #103, #102 and the local pieces 11 and 3) and prints each Batch B region against each by span arithmetic AND by a `git merge-tree` of the widest edit of the region (an unreachable commit): 63 cells, the two methods agree in every one; #99 hits five regions, #96 two, nothing else hits any. It also prints `bin/tests.sh`'s changed spans per head and the runner's and `SAFEGUARDS.md`'s size and ceiling at every ref, merged in the order #102, #99, piece 11, piece 3 (runner 53,044 B: headroom 78 B and 122 B). Output saved as `piece7-newheads-output.txt`.
+
 ### 2026-11-29 · [BL-130] S465 expectations for piece 7 written into the issue-100 plan's register BEFORE any measurement (checkpoint); nothing sent to KJ5HST/methodology
 
 One register row in `docs/planning/issue100-fixes-plan.md` §6 ('piece 7 (expectations, written before any measurement ...)', E1 to E8), committed before `plan-evidence.py` or any merge trial was run this session, so the commit order shows the expectations came first (pieces 11 and 3 each recorded that they wrote none). The row's outcome cell says 'Nothing yet'; the measurement recomposes it.

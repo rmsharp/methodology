@@ -1,0 +1,64 @@
+# heads: the refs this script reads, and which Batch B files each changes (git diff --name-only upstream/main...ref)
+[head-MAIN] upstream/main = d50ce290
+[head-PR99] origin/feat/methodology-directory = 47637be2; 47 files; Batch B files it changes: bin/status, bin/sync, starter-kit/BOOTSTRAP.md, starter-kit/CLAUDE_TEMPLATE.md, starter-kit/SAFEGUARDS.md, starter-kit/SESSION_RUNNER.md
+[head-PR98] origin/feat/trim-session-notes-ledger-issue93 = 63f8cf28; 5 files; Batch B files it changes: none
+[head-PR96] origin/feat/close-out-report-tool = b4af3293; 9 files; Batch B files it changes: starter-kit/BOOTSTRAP.md, starter-kit/SAFEGUARDS.md
+[head-P103] origin/fix/seed-context-budget-issue95 = 30cfc3d5; 7 files; Batch B files it changes: starter-kit/CLAUDE_TEMPLATE.md, starter-kit/context-budget.json
+[head-P102] origin/issue100-batch-a = c93f1feb; 8 files; Batch B files it changes: bin/status, starter-kit/SESSION_RUNNER.md
+[head-PC11] issue100-piece11 = f9af858f; 2 files; Batch B files it changes: starter-kit/SESSION_RUNNER.md
+[head-PC3] issue100-piece3 = 2ff995d0; 1 files; Batch B files it changes: starter-kit/SESSION_RUNNER.md
+
+# b-overlap: does each head change lines in or beside each Batch B region on upstream/main (margin of one line, as plan-evidence.py)
+[b-overlap-f3-template-comment] (piece 8) starter-kit/CLAUDE_TEMPLATE.md region MAIN 81-83: PR99 YES 82-83; PR98 no; PR96 no; P103 no; P102 no; PC11 no; PC3 no
+[b-overlap-f3-bootstrap-step5] (piece 8) starter-kit/BOOTSTRAP.md region MAIN 200-228: PR99 YES 200-200,202-202,204-204; PR98 no; PR96 no; P103 no; P102 no; PC11 no; PC3 no
+[b-overlap-f3-bootstrap-table] (piece 8) starter-kit/BOOTSTRAP.md region MAIN 421-421: PR99 no; PR98 no; PR96 no; P103 no; P102 no; PC11 no; PC3 no
+[b-overlap-f3-seed-name] (piece 8) starter-kit/context-budget.json region MAIN 53-53: PR99 no; PR98 no; PR96 no; P103 no; P102 no; PC11 no; PC3 no
+[b-overlap-f3-runner-3c] (piece 8) starter-kit/SESSION_RUNNER.md region MAIN 222-222: PR99 no; PR98 no; PR96 no; P103 no; P102 no; PC11 no; PC3 no
+[b-overlap-f6-status-seed] (piece 9) bin/status region MAIN 221-242: PR99 YES 221-223,229-229,231-232,237-237,239-240; PR98 no; PR96 no; P103 no; P102 no; PC11 no; PC3 no
+[b-overlap-f6-sync-ignore] (piece 9) bin/sync region MAIN 223-240: PR99 YES 223-223,227-227,241-241; PR98 no; PR96 no; P103 no; P102 no; PC11 no; PC3 no
+[b-overlap-f2-bootstrap-step10] (piece 10 (a)) starter-kit/BOOTSTRAP.md region MAIN 315-358: PR99 YES 327-327; PR98 no; PR96 YES 344-345; P103 no; P102 no; PC11 no; PC3 no
+[b-overlap-f5-safeguards-hook] (piece 10 (b)) starter-kit/SAFEGUARDS.md region MAIN 175-183: PR99 no; PR98 no; PR96 YES 179-180; P103 no; P102 no; PC11 no; PC3 no
+
+# b-trial: the same question asked of git itself. For each region, a throwaway commit on upstream/main that changes
+# EVERY line of it, merged with each head by `git merge-tree` (attributes off); the cell is the conflict regions
+# the file has. The b-overlap cell and this one should agree: YES gives 1 or more, no gives 0.
+[b-trial-f3-template-comment] (piece 8) starter-kit/CLAUDE_TEMPLATE.md lines 81-83 all changed: PR99 1; PR98 0; PR96 0; P103 0; P102 0; PC11 0; PC3 0
+[b-trial-f3-bootstrap-step5] (piece 8) starter-kit/BOOTSTRAP.md lines 200-228 all changed: PR99 1; PR98 0; PR96 0; P103 0; P102 0; PC11 0; PC3 0
+[b-trial-f3-bootstrap-table] (piece 8) starter-kit/BOOTSTRAP.md lines 421-421 all changed: PR99 0; PR98 0; PR96 0; P103 0; P102 0; PC11 0; PC3 0
+[b-trial-f3-seed-name] (piece 8) starter-kit/context-budget.json lines 53-53 all changed: PR99 0; PR98 0; PR96 0; P103 0; P102 0; PC11 0; PC3 0
+[b-trial-f3-runner-3c] (piece 8) starter-kit/SESSION_RUNNER.md lines 222-222 all changed: PR99 0; PR98 0; PR96 0; P103 0; P102 0; PC11 0; PC3 0
+[b-trial-f6-status-seed] (piece 9) bin/status lines 221-242 all changed: PR99 1; PR98 0; PR96 0; P103 0; P102 0; PC11 0; PC3 0
+[b-trial-f6-sync-ignore] (piece 9) bin/sync lines 223-240 all changed: PR99 1; PR98 0; PR96 0; P103 0; P102 0; PC11 0; PC3 0
+[b-trial-f2-bootstrap-step10] (piece 10 (a)) starter-kit/BOOTSTRAP.md lines 315-358 all changed: PR99 1; PR98 0; PR96 1; P103 0; P102 0; PC11 0; PC3 0
+[b-trial-f5-safeguards-hook] (piece 10 (b)) starter-kit/SAFEGUARDS.md lines 175-183 all changed: PR99 0; PR98 0; PR96 1; P103 0; P102 0; PC11 0; PC3 0
+
+# b-tests-sh: the spans each head changes in bin/tests.sh on upstream/main's side (piece 9's fixture tests go in this file)
+[b-tests-sh-MAIN] 1423 lines
+[b-tests-sh-PR99] 11-12,14-15,29-29,128-128,137-138,208-208,212-212,222-222,264-265,281-282,291-292,309-309,313-313,336-336,344-344,921-921,923-923,1422-1422
+[b-tests-sh-PR98] no change
+[b-tests-sh-PR96] 264-265
+[b-tests-sh-P103] 758-759
+[b-tests-sh-P102] 9-10
+[b-tests-sh-PC11] no change
+[b-tests-sh-PC3] no change
+
+# b-size: the runner and SAFEGUARDS.md at every ref, against the ceiling THAT ref's .context-budget.json gives it
+[b-size-MAIN] SESSION_RUNNER.md: 52839 B of 53122 B (18900 tok @ 2.8107), headroom 283 B; SAFEGUARDS.md: 16965 B of 17115 B (6100 tok @ 2.8058), headroom 150 B
+[b-size-PR99] SESSION_RUNNER.md: 53100 B of 53166 B (18900 tok @ 2.813), headroom 66 B; SAFEGUARDS.md: 16948 B of 17115 B (6100 tok @ 2.8058), headroom 167 B
+[b-size-PR98] SESSION_RUNNER.md: 52839 B of 53122 B (18900 tok @ 2.8107), headroom 283 B; SAFEGUARDS.md: 16965 B of 17115 B (6100 tok @ 2.8058), headroom 150 B
+[b-size-PR96] SESSION_RUNNER.md: 52839 B of 53122 B (18900 tok @ 2.8107), headroom 283 B; SAFEGUARDS.md: 17509 B of 17115 B (6100 tok @ 2.8058), headroom -394 B
+[b-size-P103] SESSION_RUNNER.md: 52839 B of 53122 B (18900 tok @ 2.8107), headroom 283 B; SAFEGUARDS.md: 16965 B of 17115 B (6100 tok @ 2.8058), headroom 150 B
+[b-size-P102] SESSION_RUNNER.md: 52828 B of 53122 B (18900 tok @ 2.8107), headroom 294 B; SAFEGUARDS.md: 16965 B of 17115 B (6100 tok @ 2.8058), headroom 150 B
+[b-size-PC11] SESSION_RUNNER.md: 52822 B of 53122 B (18900 tok @ 2.8107), headroom 300 B; SAFEGUARDS.md: 16965 B of 17115 B (6100 tok @ 2.8058), headroom 150 B
+[b-size-PC3] SESSION_RUNNER.md: 52811 B of 53122 B (18900 tok @ 2.8107), headroom 311 B; SAFEGUARDS.md: 16965 B of 17115 B (6100 tok @ 2.8058), headroom 150 B
+
+# b-merged: the two files three-way merged onto upstream/main in the order the plan composes them
+[b-merged-runner] from 52839 B: +#102 conflicts=0 size 52828; +#99 conflicts=0 size 53089; +piece 11 conflicts=0 size 53072; +piece 3 conflicts=0 size 53044
+[b-merged-runner-headroom] final 53044 B; ceiling at d50ce290 53122 B: headroom 78 B
+[b-merged-runner-headroom] final 53044 B; ceiling at 47637be2 53166 B: headroom 122 B
+[b-merged-safeguards] from 16965 B: +#102 conflicts=0 size 16965; +#99 conflicts=0 size 16948; +piece 11 conflicts=0 size 16948; +piece 3 conflicts=0 size 16948
+[b-merged-safeguards-headroom] final 16948 B; ceiling at d50ce290 17115 B: headroom 167 B
+[b-merged-safeguards-headroom] final 16948 B; ceiling at 47637be2 17115 B: headroom 167 B
+[b-merged-safeguards-with-96] +#102 conflicts=0 size 16965; +#99 conflicts=0 size 16948; +piece 11 conflicts=0 size 16948; +piece 3 conflicts=0 size 16948; +#96 conflicts=0 size 17492
+[b-merged-safeguards-with-96-headroom] final 17492 B; ceiling at d50ce290 17115 B: headroom -377 B
+[b-merged-safeguards-with-96-headroom] final 17492 B; ceiling at 47637be2 17115 B: headroom -377 B
