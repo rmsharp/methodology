@@ -59,6 +59,13 @@ trim-and-fold no longer grows this front matter. The fold rule is in the index.
      trim commit the shipped .verify.sh fails L2 (fork Learning #58). -->
 
 ```handoff
+session: S465
+date: 2026-11-29
+status: pending
+active_task: **Piece 7 of `docs/planning/issue100-fixes-plan.md`: re-measure (IN PROGRESS).** Re-run `plan-evidence.py`; record what the open pull requests #99, #98 and #96 did since the plan's measurements (nothing since 2026-11-26 on the live read at Phase 0); confirm or change decision D1; re-derive every Batch B region and the runner's byte headroom. A short session; no change to any file but the plan and its register (§6), plus the ledgers. NOT outward: nothing is pushed, posted, opened or commented, and nothing is sent to `KJ5HST/methodology`. The operator's words: 'go' (no task), then the picker answer 'Piece 7: re-measure (Recommended)'. The trim ran before this claim (`e0c4a402`, fold `42636269`).
+```
+
+```handoff
 session: S464
 date: 2026-11-29
 status: complete

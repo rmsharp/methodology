@@ -301,6 +301,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-29 · [BL-130] S465 claim (in progress) -- piece 7 of the issue-100 plan, re-measure; nothing sent to KJ5HST/methodology
+
+Claimed after 'go', a prose Phase 0 report and one picker ('Piece 7: re-measure (Recommended)'; the other three options were: settle routes for the texts of pieces 3 and 11, push local `main` to the fork, and buy a cold read of a text). Phase 0: 0 undocumented commits, 0 merges, no pending receipt, `check-handoff` and `check-ledger` exit 0, dashboard 72/100 and 0 high risks (the snapshot rides this claim); upstream read live today and equal to S464's baseline: `upstream/main` `d50ce290`, the only comment since 2026-11-26 20:19:22Z is KJ5HST's on #96 (already known), #103 `30cfc3d5`, #102 `c93f1feb`, #99 `47637be2` and #98 `63f8cf28` CLEAN at 0 comments and 0 reviews, #96 `b4af3293` DIRTY at 2, the saved read-back script 0 failed. `HANDOFFS.md` held four receipts, so the trim ran before this claim (`e0c4a402`, fold `42636269`). The deliverable is the re-measurement recorded in the plan and its register; no file but those and the ledgers changes. Phase 3F records the rest.
+
 ### 2026-11-29 · [ad hoc] S465 fold -- the trim's pointer block leaves `HANDOFFS.md` and one row joins `docs/HANDOFFS_ARCHIVE_INDEX.md`
 
 The block (3 lines and the blank after it) became the row `| 1 | 2026-11-28 → 2026-11-28 | HANDOFFS-through-2026-11-28-4.md | v1.8.1 |`, inserted under the index table's last row (the `HANDOFFS-through-2026-11-28-3.md` row). Own commit, as the index's rule says (fork Learning #58). It follows the trim `e0c4a402` (four records to three: the shard holds S461 alone, read from its `session:` line, and the live file keeps S464, S463 and S462; 54,639 B to 43,070 B before the fold). The trim was the written retention rule, `--cut 3 --force`, run before the claim because a fifth receipt of the usual 12 KB does not fit under the 65,536 B ceiling; the shard's `.verify.sh` read OK before the trim commit. Local to the fork; nothing sent to `KJ5HST/methodology`.
