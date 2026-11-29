@@ -301,6 +301,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-29 · [BL-130] S465 expectations for piece 7 written into the issue-100 plan's register BEFORE any measurement (checkpoint); nothing sent to KJ5HST/methodology
+
+One register row in `docs/planning/issue100-fixes-plan.md` §6 ('piece 7 (expectations, written before any measurement ...)', E1 to E8), committed before `plan-evidence.py` or any merge trial was run this session, so the commit order shows the expectations came first (pieces 11 and 3 each recorded that they wrote none). The row's outcome cell says 'Nothing yet'; the measurement recomposes it.
+
 ### 2026-11-29 · [BL-130] S465 claim (in progress) -- piece 7 of the issue-100 plan, re-measure; nothing sent to KJ5HST/methodology
 
 Claimed after 'go', a prose Phase 0 report and one picker ('Piece 7: re-measure (Recommended)'; the other three options were: settle routes for the texts of pieces 3 and 11, push local `main` to the fork, and buy a cold read of a text). Phase 0: 0 undocumented commits, 0 merges, no pending receipt, `check-handoff` and `check-ledger` exit 0, dashboard 72/100 and 0 high risks (the snapshot rides this claim); upstream read live today and equal to S464's baseline: `upstream/main` `d50ce290`, the only comment since 2026-11-26 20:19:22Z is KJ5HST's on #96 (already known), #103 `30cfc3d5`, #102 `c93f1feb`, #99 `47637be2` and #98 `63f8cf28` CLEAN at 0 comments and 0 reviews, #96 `b4af3293` DIRTY at 2, the saved read-back script 0 failed. `HANDOFFS.md` held four receipts, so the trim ran before this claim (`e0c4a402`, fold `42636269`). The deliverable is the re-measurement recorded in the plan and its register; no file but those and the ledgers changes. Phase 3F records the rest.
