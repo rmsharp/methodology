@@ -301,6 +301,16 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-29 · [ad hoc] Ledger trim: `HANDOFFS.md` → `docs/archive/HANDOFFS-through-2026-11-28-5.md` (1 record(s), 54,842 B → 43,129 B)
+
+**Written by:** `methodology_trim.py` v1.8.1 — a tool action, not a session's judgment.
+Moved the oldest **1** record(s) (2026-11-28 → 2026-11-28) out of [`HANDOFFS.md`](HANDOFFS.md) into
+[`docs/archive/HANDOFFS-through-2026-11-28-5.md`](docs/archive/HANDOFFS-through-2026-11-28-5.md). Losslessness is asserted by L1 (records-zone concatenation), L2 (zone
+pinning) and L3 (record partition), and is **re-derivable** — run [`docs/archive/HANDOFFS-through-2026-11-28-5.md.verify.sh`](docs/archive/HANDOFFS-through-2026-11-28-5.md.verify.sh)
+rather than trusting a digest printed here. Live file 54,842 B → 43,129 B (−21.4%).
+
+**Session note (S466):** the one archived record is S462's receipt (read from the shard's `session:` line); `HANDOFFS.md` keeps S465, S464 and S463. Run by the retention policy in that file's front matter (keep three, trim above four; its room was 10,694 B, under the 12,288 B a receipt needs) as `--cut 3 --force`: the force is the policy's own, `SRF_RED` refuses every on-schedule retention trim. The shard proof reads OK on the working tree before this commit. The pointer block the tool left in `HANDOFFS.md` is folded in its own commit next (fork Learning #58). Nothing was sent to `KJ5HST/methodology`.
+
 ### 2026-11-29 · [BL-130] S465 close-out -- piece 7 of the issue-100 plan, the re-measure, is DONE and recorded in the plan (ee9065fc); D1 (Y) stands; SAFEGUARDS.md goes 394 B over once #96 merges; nothing pushed or sent
 
 Receipt complete in `HANDOFFS.md` (self 8, predecessor 9; 12,227 B of its 12,288 B record budget). The fork's 26 gates read 26/26 pass, 0 fail, 0 unmeasured on a `--no-local` clone of `ee9065fc9534` (results `b6b527e3fe0a`, manifest `597970e9ef98`; 46 min 7 s, load up to about 190); `check-links`, `check-ledger` and `check-handoff` exit 0. No row appended to the fork's learnings (both lessons are mechanical and held by `piece7-newheads.py` and `piece7-budget-at-heads.sh`; rows considered #18, #43, #55, #76, #94; nothing retired, so the retirement rule is not triggered). Carried to the operator, nothing asked or sent: the two texts' routes and edits, the two choices that change `2ff995d0`, a cold read, the push of local `main` to the fork, and two new questions: whether to tell the maintainer on #96 that merging it makes his own budget tool read `SAFEGUARDS.md` OVER, and whether to set a trigger or a date for stacking Batch B on #99's head. Local to the fork; nothing sent to `KJ5HST/methodology`.
