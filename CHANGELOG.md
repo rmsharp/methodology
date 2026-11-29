@@ -301,6 +301,14 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-28 · [ad hoc] Ledger trim: `HANDOFFS.md` → `docs/archive/HANDOFFS-through-2026-11-28-2.md` (2 record(s), 61,210 B → 38,910 B)
+
+**Written by:** `methodology_trim.py` v1.8.1 — a tool action, not a session's judgment.
+Moved the oldest **2** record(s) (2026-11-28 → 2026-11-28) out of [`HANDOFFS.md`](HANDOFFS.md) into
+[`docs/archive/HANDOFFS-through-2026-11-28-2.md`](docs/archive/HANDOFFS-through-2026-11-28-2.md). Losslessness is asserted by L1 (records-zone concatenation), L2 (zone
+pinning) and L3 (record partition), and is **re-derivable** — run [`docs/archive/HANDOFFS-through-2026-11-28-2.md.verify.sh`](docs/archive/HANDOFFS-through-2026-11-28-2.md.verify.sh)
+rather than trusting a digest printed here. Live file 61,210 B → 38,910 B (−36.4%).
+
 ### 2026-11-28 · [BL-130] S461 close-out -- piece 11 of the issue-100 plan is BUILT locally (f9af858f on upstream/main, 0 regions added against the five open heads); nothing pushed or sent
 
 Deliverable: piece 11 (finding 4 of #100, his answer (a) of 2026-11-26): runner step 3D replaces the previous session's section and the seed's last line agrees; two files, runner 52,839 B to 52,822 B; local branch `issue100-piece11`, not pushed. Self-assessment 8/10; predecessor (S460) scored 8/10: its baseline, ledger counts and piece-11 trigger were exact, and it said nothing of how piece 11 is built or where. Evidence: upstream's 12 gates 12/12 on `f9af858f`; the fork's 26 gates 26/26 on `e82c3ce8` (results `b6b527e3fe0a`, manifest `597970e9ef98`; 32 min 17 s under a load of up to 153). `HANDOFFS.md` now holds five receipts: S462 trims before its claim. No row appended to the fork's learnings (considered #94, #97, #54, #18, #81; the lesson is held by the merge trial and recorded in the plan's §6). Nothing was pushed, posted, opened or commented; local `main` is 15 commits ahead of the fork's `origin` after this commit.
