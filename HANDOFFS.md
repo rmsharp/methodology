@@ -59,6 +59,13 @@ trim-and-fold no longer grows this front matter. The fold rule is in the index.
      trim commit the shipped .verify.sh fails L2 (fork Learning #58). -->
 
 ```handoff
+session: S462
+date: 2026-11-28
+status: pending
+active_task: **Draft the pull-request text for piece 11 of `docs/planning/issue100-fixes-plan.md` locally (IN PROGRESS):** finding 4 of upstream issue #100, built last session as `f9af858f` on `upstream/main` `d50ce290` (branch `issue100-piece11`, local only, 0 conflict regions against the five open heads). The deliverable is a title and body in `docs/planning/`, modelled on `issue100-batch-a-pr-draft.md`, scanned with `fork-word-scan.sh` and shown inline; how piece 11 reaches the maintainer (its own pull request, a later batch, or wait) is asked after he has read it. Nothing is pushed, posted, opened or commented; any outward act is his go-ahead with the exact text shown first.
+```
+
+```handoff
 session: S461
 date: 2026-11-28
 status: complete
