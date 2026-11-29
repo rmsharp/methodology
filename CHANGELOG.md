@@ -301,6 +301,14 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-29 · [ad hoc] Ledger trim: `HANDOFFS.md` → `docs/archive/HANDOFFS-through-2026-11-28-3.md` (2 record(s), 62,651 B → 42,809 B)
+
+**Written by:** `methodology_trim.py` v1.8.1 — a tool action, not a session's judgment.
+Moved the oldest **2** record(s) (2026-11-28 → 2026-11-28) out of [`HANDOFFS.md`](HANDOFFS.md) into
+[`docs/archive/HANDOFFS-through-2026-11-28-3.md`](docs/archive/HANDOFFS-through-2026-11-28-3.md). Losslessness is asserted by L1 (records-zone concatenation), L2 (zone
+pinning) and L3 (record partition), and is **re-derivable** — run [`docs/archive/HANDOFFS-through-2026-11-28-3.md.verify.sh`](docs/archive/HANDOFFS-through-2026-11-28-3.md.verify.sh)
+rather than trusting a digest printed here. Live file 62,651 B → 42,809 B (−31.7%).
+
 ### 2026-11-28 · [BL-130] S463 close-out -- piece 3 of the issue-100 plan is BUILT locally (2ff995d0 on issue100-piece3, runner -28 B); nothing pushed or sent
 
 The session's one deliverable (the picker's 'Build piece 3 locally (Recommended)') is done and recorded in the entries below: one commit on `upstream/main` `d50ce290`, on the local branch `issue100-piece3`, `starter-kit/SESSION_RUNNER.md` only (Phase 0 step 5 runs `python3 context_budget.py --status` and reports its headline; a 3F bullet; the failure mode #28 Degradation row names the tool), 52,839 B to 52,811 B, 0 conflict regions added against the five open heads or piece 11, upstream's 12 gates 12/12, the step run in seven scratch projects. The fork's 26 gates read 26/26 on `beeb9fd8` (results `b6b527e3fe0a`, the same hash as S462's run; 29 min 52 s). Receipt complete (self 8, predecessor's 9). `HANDOFFS.md` now holds five receipts, so S464 trims before its claim. **No row appended to the fork's learnings:** the lesson (a grep of a sentence's words finds copies, not citations of the place it sits in) is an instance of distributed Learning #7, whose 3F bullet is what caught it; considered fork #29, #68 and #83, none retired. **Not sent, not asked:** its pull request text and its route (it reads `OVER` on a fresh sync until #103 merges); nothing pushed, posted, opened or commented; nothing sent to `KJ5HST/methodology`.
