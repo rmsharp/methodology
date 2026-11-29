@@ -301,6 +301,16 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-29 · [ad hoc] Ledger trim: `HANDOFFS.md` → `docs/archive/HANDOFFS-through-2026-11-28-6.md` (1 record(s), 54,232 B → 42,660 B)
+
+**Written by:** `methodology_trim.py` v1.8.1 — a tool action, not a session's judgment.
+Moved the oldest **1** record(s) (2026-11-28 → 2026-11-28) out of [`HANDOFFS.md`](HANDOFFS.md) into
+[`docs/archive/HANDOFFS-through-2026-11-28-6.md`](docs/archive/HANDOFFS-through-2026-11-28-6.md). Losslessness is asserted by L1 (records-zone concatenation), L2 (zone
+pinning) and L3 (record partition), and is **re-derivable** — run [`docs/archive/HANDOFFS-through-2026-11-28-6.md.verify.sh`](docs/archive/HANDOFFS-through-2026-11-28-6.md.verify.sh)
+rather than trusting a digest printed here. Live file 54,232 B → 42,660 B (−21.3%).
+
+**Session note (S467):** the one archived record is S463's receipt (read from the shard's `session:` line); `HANDOFFS.md` keeps S466, S465 and S464. Run by the retention policy in that file's front matter (keep three, trim above four; its room was 11,304 B, under the 12,288 B a receipt needs) as `--cut 3 --force`: the force is the policy's own, `SRF_RED` refuses every on-schedule retention trim. The shard proof reads OK on the working tree before this commit. The pointer block the tool left in `HANDOFFS.md` is folded in its own commit next (fork Learning #58). Nothing was sent to `KJ5HST/methodology`.
+
 ### 2026-11-29 · [BL-130] S466 correction (2) -- the size figures in the close-out entry below and in the receipt were measured before the receipt's own last edit
 
 The close-out entry below says `HANDOFFS.md` is 53,993 B of 65,536 B; the file read 54,105 B (11,431 B left) once the receipt's `next_steps` was corrected, so the figure was stale on arrival (a figure written into the file it measures is a fixed point). The receipt now says 'about 54 KB' and 'about 11.4 KB' and points at `bin/check-handoff` for the exact room. The decision is unchanged: a fifth receipt does not fit, S467 trims before its claim.
