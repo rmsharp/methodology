@@ -253,6 +253,7 @@ and `methodology_dashboard.py` all find shards by that glob, so an index there w
 | 2 | 2026-11-15 → 2026-11-15 | [`HANDOFFS-through-2026-11-15.md`](archive/HANDOFFS-through-2026-11-15.md) | v1.8.1 |
 | 2 | 2026-11-15 → 2026-11-27 | [`HANDOFFS-through-2026-11-27.md`](archive/HANDOFFS-through-2026-11-27.md) | v1.8.1 |
 | 2 | 2026-11-27 → 2026-11-28 | [`HANDOFFS-through-2026-11-28.md`](archive/HANDOFFS-through-2026-11-28.md) | v1.8.1 |
+| 2 | 2026-11-28 → 2026-11-28 | [`HANDOFFS-through-2026-11-28-2.md`](archive/HANDOFFS-through-2026-11-28-2.md) | v1.8.1 |
 
 **Adding a row — the fold.** A trim writes a pointer block (three lines and a blank) into `HANDOFFS.md`'s
 front matter — before its last standalone `---` line if it has one, at its end otherwise, which is where it
