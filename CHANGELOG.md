@@ -301,6 +301,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-29 · [BL-130] S466 claim (in progress) -- Batch B timing: the trigger or date for stacking Batch B on #99, one decision row in the issue-100 plan; nothing sent to KJ5HST/methodology
+
+Claimed after 'go', a prose Phase 0 report and one picker ('Batch B timing (Recommended)'; the other three options were: push local `main` and the two piece branches to the fork, a cold read of the texts of pieces 3 and 11, and BL-94's third paid run). Phase 0: 0 undocumented commits, 0 merges, no pending receipt, `check-handoff` and `check-ledger` exit 0, dashboard 72/100 and 0 high risks (the snapshot rides this claim); upstream read live and equal to S465's baseline: `upstream/main` `d50ce290`, the only comment since 2026-11-26 20:19:22Z is KJ5HST's on #96 (already known), #103 `30cfc3d5`, #102 `c93f1feb`, #99 `47637be2` and #98 `63f8cf28` CLEAN at 0 comments and 0 reviews, #96 `b4af3293` DIRTY at 2; the saved read-back and both saved piece-7 measurements re-ran with no difference. No adopter could take BL-101 P18 (the five legacy-layout projects are each live or dirty). `HANDOFFS.md` held four receipts with 10,694 B left, so the trim ran before this claim (`8121216e`, fold `39719e40`). The deliverable is one decision row in the plan's §4, after one question to the operator; Phase 3 close-out follows. `CHANGELOG: pending` until then.
+
 ### 2026-11-29 · [ad hoc] S466 fold -- the trim's pointer block leaves `HANDOFFS.md` and one row joins `docs/HANDOFFS_ARCHIVE_INDEX.md`
 
 The block (3 lines and the blank after it) became the row `| 1 | 2026-11-28 → 2026-11-28 | HANDOFFS-through-2026-11-28-5.md | v1.8.1 |`, inserted under the index table's last row (the `-4` row). Own commit, as the index's rule says (fork Learning #58). It follows the trim `8121216e` (four records to three: the shard holds S462 alone and the live file keeps S465, S464 and S463; 54,842 B to 43,129 B before the fold). Nothing was sent to `KJ5HST/methodology`.

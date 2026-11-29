@@ -59,6 +59,13 @@ trim-and-fold no longer grows this front matter. The fold rule is in the index.
      trim commit the shipped .verify.sh fails L2 (fork Learning #58). -->
 
 ```handoff
+session: S466
+date: 2026-11-29
+status: pending
+active_task: **Batch B timing: the trigger or date for stacking Batch B (the issue-#100 fixes that edit lines #99 or #96 also edit) on #99, as one decision row in `docs/planning/issue100-fixes-plan.md` §4 (IN PROGRESS).** A decision session: facts first (what #99 and #96 have done since 2026-10-30, what each Batch B piece costs to stack versus to wait), then ONE question to the operator, then the row. NOT outward: nothing is pushed, posted, opened or commented, and nothing is sent to `KJ5HST/methodology`. The operator's words: 'go' (no task), then the picker answer 'Batch B timing (Recommended)'. The trim ran before this claim (`8121216e`, fold `39719e40`).
+```
+
+```handoff
 session: S465
 date: 2026-11-29
 status: complete
