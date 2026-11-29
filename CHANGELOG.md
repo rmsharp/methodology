@@ -301,6 +301,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-29 · [BL-130] S467 claim (in progress) -- pieces 3 and 11 of the issue-100 plan: show both PR drafts to the operator, take his edits, record each text's route; nothing sent to KJ5HST/methodology
+
+Claimed after 'go', a prose Phase 0 report and one picker ('Show pieces 3 and 11 (Recommended)'; the other three options were: push local `main` to the fork, a cold read of one text, and BL-94's third paid run). Phase 0: 0 undocumented commits, 0 merges, no pending receipt, `check-handoff` and `check-ledger` exit 0, dashboard 72/100 and 0 high risks (the snapshot rides this claim); the newest receipt's citation (26/26 at `dbef443a`) matches `.quality-gates-results.json` and only docs have changed since; upstream read live and equal to S466's baseline: `upstream/main` `d50ce290`, the only comment since 2026-11-26 20:19:22Z is KJ5HST's on #96 (already known), #103 `30cfc3d5`, #102 `c93f1feb`, #99 `47637be2` and #98 `63f8cf28` CLEAN at 0 comments and 0 reviews, #96 `b4af3293` DIRTY at 2; the saved read-back reads 0 failed. D9's trigger has not fired, so Batch B stays unstarted. BL-101 P18 was not re-measured (S466 found the six legacy-layout projects each live or dirty). `HANDOFFS.md` held four receipts with 11,304 B left, so the trim ran before this claim (`a4176f12`, fold `52935969`). The deliverable is the two drafts shown in full, his edits applied, and one route recorded per text; Phase 3 close-out follows. `CHANGELOG: pending` until then.
+
 ### 2026-11-29 · [ad hoc] S467 fold -- the trim's pointer block leaves `HANDOFFS.md` and one row joins `docs/HANDOFFS_ARCHIVE_INDEX.md`
 
 The block (3 lines and the blank after it) became the row `| 1 | 2026-11-28 → 2026-11-28 | HANDOFFS-through-2026-11-28-6.md | v1.8.1 |`, inserted under the index table's last row (the `-5` row). Own commit, as the index's rule says (fork Learning #58). It follows the trim `a4176f12` (four records to three: the shard holds S463 alone and the live file keeps S466, S465 and S464; 54,232 B to 42,660 B before the fold). Nothing was sent to `KJ5HST/methodology`.
