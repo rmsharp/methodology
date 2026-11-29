@@ -1,0 +1,38 @@
+== upstream/main d50ce290
+  context budget  OK   resident 51,487 B ≈ 17,572 tok
+  starter-kit/SESSION_RUNNER.md         52,839 B           —  ok
+  starter-kit/SAFEGUARDS.md             16,965 B           —  ok
+== origin/feat/methodology-directory 47637be2
+  context budget  OK   resident 51,487 B ≈ 17,572 tok
+  starter-kit/SESSION_RUNNER.md         53,100 B           —  ok
+  starter-kit/SAFEGUARDS.md             16,948 B           —  ok
+== origin/feat/trim-session-notes-ledger-issue93 63f8cf28
+  context budget  OK   resident 51,487 B ≈ 17,572 tok
+  starter-kit/SESSION_RUNNER.md         52,839 B           —  ok
+  starter-kit/SAFEGUARDS.md             16,965 B           —  ok
+== origin/feat/close-out-report-tool b4af3293
+  context budget  OVER   resident 50,158 B ≈ 17,119 tok
+  starter-kit/SESSION_RUNNER.md         52,839 B           —  ok
+  starter-kit/SAFEGUARDS.md           ≈6,240 tok   6,100 tok  over
+  starter-kit/SAFEGUARDS.md — ≈6,240 tokens exceeds the 6,100-token ceiling by 140 — at 2.8058 B/token (measured)
+== origin/fix/seed-context-budget-issue95 30cfc3d5
+  context budget  OK   resident 51,487 B ≈ 17,572 tok
+  starter-kit/SESSION_RUNNER.md         52,839 B           —  ok
+  starter-kit/SAFEGUARDS.md             16,965 B           —  ok
+== origin/issue100-batch-a c93f1feb
+  context budget  OK   resident 51,487 B ≈ 17,572 tok
+  starter-kit/SESSION_RUNNER.md         52,828 B           —  ok
+  starter-kit/SAFEGUARDS.md             16,965 B           —  ok
+== issue100-piece11 f9af858f
+  context budget  OK   resident 51,487 B ≈ 17,572 tok
+  starter-kit/SESSION_RUNNER.md         52,822 B           —  ok
+  starter-kit/SAFEGUARDS.md             16,965 B           —  ok
+== issue100-piece3 2ff995d0
+  context budget  OK   resident 51,487 B ≈ 17,572 tok
+  starter-kit/SESSION_RUNNER.md         52,811 B           —  ok
+  starter-kit/SAFEGUARDS.md             16,965 B           —  ok
+== upstream/main merged with origin/feat/close-out-report-tool (tree 5d076045)
+  context budget  OVER   resident 51,923 B ≈ 17,721 tok
+  starter-kit/SESSION_RUNNER.md         52,839 B           —  ok
+  starter-kit/SAFEGUARDS.md           ≈6,240 tok   6,100 tok  over
+  starter-kit/SAFEGUARDS.md — ≈6,240 tokens exceeds the 6,100-token ceiling by 140 — at 2.8058 B/token (measured)

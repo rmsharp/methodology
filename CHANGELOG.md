@@ -301,6 +301,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-29 · [BL-130] S465 evidence for piece 7 (2 of 2) -- `piece7-budget-at-heads.sh`: upstream's own budget tool at every head reads `SAFEGUARDS.md` OVER once #96 merges; nothing sent to KJ5HST/methodology
+
+`piece7-budget-at-heads.sh` (read-only; the evidence folder) exports each head with `git archive` and runs that tree's own `starter-kit/context_budget.py --status`: `upstream/main`, #99, #98, #103, #102 and the local pieces 11 and 3 read `OK`; **#96's head reads `OVER`** (`SAFEGUARDS.md` about 6,240 tokens against its 6,100-token ceiling, 17,509 B against 17,115 B) and so does the merged tree of `upstream/main` and #96 (tree `5d076045`). A fact the plan never stated; nothing upstream gates on it and adopters never size-check that file (the seed lists it as `synced`, drift-checked only). Output saved as `piece7-budget-at-heads-output.txt`.
+
 ### 2026-11-29 · [BL-130] S465 evidence for piece 7 (1 of 2) -- `plan-evidence.py` re-run at the current heads, and `piece7-newheads.py`: the nine Batch B regions against seven heads; nothing sent to KJ5HST/methodology
 
 `piece7-plan-evidence-output.txt` is `plan-evidence.py`'s output at `PR98` `63f8cf28` and `PR96` `b4af3293` (it differs from the saved `plan-evidence-output.txt` in four lines: three ref hashes and one span in the fork's `bin/sync`; no `[overlap-*]` line). `piece7-newheads.py` (read-only; the evidence folder) reads seven heads (#99, #98, #96, #103, #102 and the local pieces 11 and 3) and prints each Batch B region against each by span arithmetic AND by a `git merge-tree` of the widest edit of the region (an unreachable commit): 63 cells, the two methods agree in every one; #99 hits five regions, #96 two, nothing else hits any. It also prints `bin/tests.sh`'s changed spans per head and the runner's and `SAFEGUARDS.md`'s size and ceiling at every ref, merged in the order #102, #99, piece 11, piece 3 (runner 53,044 B: headroom 78 B and 122 B). Output saved as `piece7-newheads-output.txt`.
