@@ -59,6 +59,13 @@ trim-and-fold no longer grows this front matter. The fold rule is in the index.
      trim commit the shipped .verify.sh fails L2 (fork Learning #58). -->
 
 ```handoff
+session: S461
+date: 2026-11-28
+status: pending
+active_task: **Build piece 11 of `docs/planning/issue100-fixes-plan.md` locally (IN PROGRESS):** finding 4 of upstream issue #100, the session-notes 'replace, not accumulate' wording (the seed's last line, Phase 3D, and the other 'transient/overwritten' statements checked by grep), on a local branch off `upstream/main` `d50ce290`, measured against the plan's per-piece criteria. His 2026-11-26 answer on #100 is the trigger; the session first re-reads it and the plan's piece-11 text (which covers answer (a) only). Nothing is pushed, posted or opened; any pull request is a later go-ahead of his, the exact text shown first.
+```
+
+```handoff
 session: S460
 date: 2026-11-28
 status: complete
