@@ -59,6 +59,13 @@ trim-and-fold no longer grows this front matter. The fold rule is in the index.
      trim commit the shipped .verify.sh fails L2 (fork Learning #58). -->
 
 ```handoff
+session: S463
+date: 2026-11-28
+status: pending
+active_task: **Build piece 3 of `docs/planning/issue100-fixes-plan.md` locally (IN PROGRESS):** finding F2 of upstream issue #100, a session runs the budget tool: the runner's Phase 0 step 5 gains a clause that runs `python3 context_budget.py --status` and reports it, 3F gains one bullet, the FM #28 Degradation row names the tool; net bytes zero, paid for by a cut in the same commit. Decision D8 held it until the maintainer replied on #95 (he did, 2026-11-26); the plan stacks it on #103 (`30cfc3d5`). One local commit on a local branch, merge-trialed against the five open heads, the new step run in four scratch projects. Nothing is pushed, posted, opened or commented; any outward act is his go-ahead with the exact text shown first.
+```
+
+```handoff
 session: S462
 date: 2026-11-28
 status: complete
