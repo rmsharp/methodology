@@ -59,6 +59,13 @@ trim-and-fold no longer grows this front matter. The fold rule is in the index.
      trim commit the shipped .verify.sh fails L2 (fork Learning #58). -->
 
 ```handoff
+session: S468
+date: 2026-11-30
+status: pending
+active_task: **Piece 11's pull request (D10 of `docs/planning/issue100-fixes-plan.md` §4): its own pull request on `KJ5HST/methodology`, alone, from the fork branch `issue100-piece11` (`f9af858f`, one commit on `upstream/main` `d50ce290`) (IN PROGRESS).** Two outward acts, each its own go-ahead from the operator with the exact text SHOWN again first: (1) push `issue100-piece11` to the fork's `origin`; (2) open the pull request with the text between the markers of `docs/planning/issue100-piece11-pr-draft.md`, then read it back. Nothing is pushed, posted, opened or commented until each is asked and answered; nothing is sent to `KJ5HST/methodology` by this claim.
+```
+
+```handoff
 session: S467
 date: 2026-11-29
 status: complete
