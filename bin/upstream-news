@@ -1,0 +1,398 @@
+#!/usr/bin/env python3
+"""upstream-news -- what is NEW on the upstream repository, listed by date, author and time.
+
+BL-135 part (1). A Phase 0 once compared comment COUNTS with a stored baseline and missed four maintainer
+replies for about 23 hours (S455; the replies were dated 2026-11-26 20:19:17Z to 20:19:22Z). A count that
+differs says "something changed"; it never says who, when or what. This tool reads the repository and
+prints the events themselves, so that "new" is READ and never compared.
+
+    python3 bin/upstream-news                  # window: the newest receipt's date minus one day
+    python3 bin/upstream-news --since 2026-11-26
+    python3 bin/upstream-news --since 2026-11-26T20:19:22Z --repo KJ5HST/methodology
+
+What it reads (GitHub REST, plus one GraphQL call for description edits; nothing is written, posted,
+edited or pushed):
+
+  threads    issues?state=all&since=    every issue and pull request updated since (open or closed)
+  comments   issues/comments?since=     conversation comments created OR edited since
+  inline     pulls/comments?since=      inline review comments created or edited since
+  timeline   issues/N/timeline          per thread: reviews, closes, merges, force-pushes, renames, labels,
+                                        cross-references, commits
+  edits      GraphQL userContentEdits   per thread: who edited the description, and when
+
+What it prints: every event at or after `since` (inclusive, as GitHub's own `since` is) by anyone OTHER
+than the operator, in time order, with author, association and a link, each marked ***; the operator's
+own events as counts per thread (they are known); and any thread updated in the window that no dated
+event explains. The `read:` line gives what was read, so an empty list is a measured zero. A read that
+fails exits 3 and prints no verdict at all: a partial read is never turned into an all-clear.
+
+Which events are yours: the login `gh` is authenticated as (or --me) and `git config user.name`
+(commit events carry a name, not a login).
+
+Exit: 0 the read completed (news or none) · 2 usage, or no --since and no receipt to derive one from ·
+3 a read failed or returned something unexpected.
+
+Canonical-only (not in bin/_manifest.py), like the other bin/check-* tools. Tests: tools/test_upstream_news.py.
+"""
+import argparse
+import datetime
+import json
+import re
+import subprocess
+import sys
+
+sys.dont_write_bytecode = True
+
+DEFAULT_REPO = "KJ5HST/methodology"
+RECEIPTS = "HANDOFFS.md"  # layout: ok -- this repository's own receipts file, read only for a date; never a project's
+# Timeline events that say nothing a reader needs: a comment is read from its own endpoint (which also
+# sees edits), and subscribed / mentioned change nothing on the thread.
+SKIPPED = {"commented", "line-commented", "subscribed", "unsubscribed", "mentioned"}
+NEAR_SECONDS = 10  # an event this close to a thread's update (or creation) accounts for it
+PREVIEW = 100
+FMT = "%Y-%m-%dT%H:%M:%SZ"
+UTC = datetime.timezone.utc
+
+
+class ReadError(Exception):
+    """A read of GitHub failed, or returned a shape this tool does not understand."""
+
+
+# ---------------------------------------------------------------- time
+
+def _utc(text):
+    """A GitHub timestamp as 'YYYY-MM-DDTHH:MM:SSZ' (offsets converted); None and junk pass through."""
+    if not text:
+        return text
+    try:
+        dt = datetime.datetime.fromisoformat(text.replace("Z", "+00:00"))
+    except ValueError:
+        return text
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=UTC)
+    return dt.astimezone(UTC).strftime(FMT)
+
+
+def _secs(text):
+    return datetime.datetime.strptime(text, FMT).replace(tzinfo=UTC).timestamp()
+
+
+def parse_since(text):
+    """'2026-11-26' -> start of that day UTC; a full 'YYYY-MM-DDTHH:MM:SSZ' passes; anything else raises."""
+    s = (text or "").strip()
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", s):
+        s += "T00:00:00Z"
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z", s):
+        raise ValueError("--since wants YYYY-MM-DD or YYYY-MM-DDTHH:MM:SSZ (UTC), got %r" % (text,))
+    datetime.datetime.strptime(s, FMT)  # rejects month 13, hour 25
+    return s
+
+
+def newest_receipt_date(text):
+    """The `date:` of the first (newest) ```handoff block in the receipts file, or None."""
+    m = re.search(r"(?ms)^```handoff\n(.*?)^```$", text or "")
+    if not m:
+        return None
+    d = re.search(r"(?m)^date: (\d{4}-\d{2}-\d{2})\s*$", m.group(1))
+    if not d:
+        return None
+    try:
+        datetime.date.fromisoformat(d.group(1))
+    except ValueError:
+        return None
+    return d.group(1)
+
+
+def default_since(text):
+    """The newest receipt's date minus one day, at 00:00:00Z: a window that cannot start after the
+    previous session's read (a session can span midnight), at the price of showing a few known events."""
+    day = newest_receipt_date(text)
+    if day is None:
+        return None
+    return (datetime.date.fromisoformat(day) - datetime.timedelta(days=1)).isoformat() + "T00:00:00Z"
+
+
+# ---------------------------------------------------------------- the pure core
+
+def _one_line(text, limit=PREVIEW):
+    s = " ".join((text or "").split())
+    return s if len(s) <= limit else s[: limit - 3].rstrip() + "..."
+
+
+def _number(url):
+    return int(str(url).rstrip("/").rsplit("/", 1)[1])
+
+
+def collect(*, since, me, threads, comments, review_comments, timelines, edits):
+    """Turn the five reads into {"others": [...], "mine": {number: [...]}, "touched": [...]}.
+
+    `me` is the set of names that are the operator's. An event is a dict: time, number, kind, event,
+    actor, assoc, detail, url, mine. Only events at or after `since` are kept (a string compare: every
+    time here is normalised to 'YYYY-MM-DDTHH:MM:SSZ')."""
+    info = {t["number"]: t for t in threads}
+
+    def kind(n):
+        t = info.get(n)
+        return "thread" if t is None else ("pull request" if "pull_request" in t else "issue")
+
+    events, seen = [], set()
+
+    def add(time, n, event, actor, assoc="", detail="", url=""):
+        time = _utc(time)
+        if not time or time < since:
+            return
+        actor = actor or "(unknown)"
+        key = (time, n, event, actor, url)
+        if key in seen:
+            return
+        seen.add(key)
+        events.append({"time": time, "number": n, "kind": kind(n), "event": event, "actor": actor,
+                       "assoc": assoc or "", "detail": _one_line(detail), "url": url or "",
+                       "mine": actor in me})
+
+    for t in threads:  # a thread opened in the window is an event
+        add(t["created_at"], t["number"], "opened", (t.get("user") or {}).get("login"),
+            t.get("author_association"), t.get("title"), t.get("html_url"))
+
+    # A comment is an event when created in the window, and an "edited" event when it is older but was
+    # edited in the window (GitHub's `since` on these endpoints matches either).
+    for group, made, edited, url_key in ((comments, "commented", "comment edited", "issue_url"),
+                                         (review_comments, "review comment", "review comment edited",
+                                          "pull_request_url")):
+        for c in group:
+            n = _number(c[url_key])
+            created, updated = _utc(c["created_at"]), _utc(c.get("updated_at") or c["created_at"])
+            who = (c.get("user") or {}).get("login")
+            if created >= since:
+                add(created, n, made, who, c.get("author_association"), c.get("body"), c.get("html_url"))
+            elif updated >= since:
+                add(updated, n, edited, who, c.get("author_association"), c.get("body"), c.get("html_url"))
+
+    for n, items in timelines.items():
+        for e in items:
+            ev = e.get("event")
+            if ev in SKIPPED:
+                continue
+            time = e.get("created_at") or e.get("submitted_at") or \
+                (e.get("author") or {}).get("date") or (e.get("committer") or {}).get("date")
+            who = (e.get("actor") or e.get("user") or {}).get("login") or \
+                (e.get("author") or {}).get("name") or (e.get("committer") or {}).get("name")
+            detail, label = "", ev
+            if ev == "reviewed":
+                label = "reviewed (%s)" % (e.get("state") or "?").lower()
+                detail = e.get("body")
+            elif ev in ("labeled", "unlabeled"):
+                detail = (e.get("label") or {}).get("name")
+            elif ev == "renamed":
+                r = e.get("rename") or {}
+                detail = "%s -> %s" % (r.get("from"), r.get("to"))
+            elif ev == "committed":
+                detail = e.get("message")
+            elif ev == "cross-referenced":
+                s = (e.get("source") or {}).get("issue") or {}
+                detail = ("from #%s %s" % (s.get("number"), s.get("title"))) if s else ""
+            elif ev in ("referenced", "merged", "closed") and e.get("commit_id"):
+                detail = "commit " + e["commit_id"][:8]
+            # a timeline event has no page of its own unless it is a review or a commit: link the thread
+            add(time, n, label, who, e.get("author_association"), detail,
+                e.get("html_url") or (info.get(n) or {}).get("html_url"))
+
+    for n, recs in edits.items():
+        created = _utc((info.get(n) or {}).get("created_at"))
+        for r in recs:
+            t = _utc(r["time"])
+            # GitHub records a body's first revision at creation; 'opened' already says that.
+            if created and t and abs(_secs(t) - _secs(created)) <= NEAR_SECONDS:
+                continue
+            add(t, n, "description edited", r.get("actor"), "", "",
+                (info.get(n) or {}).get("html_url"))
+
+    others = sorted((e for e in events if not e["mine"]), key=lambda e: (e["time"], e["number"], e["event"]))
+    mine = {}
+    for e in sorted((e for e in events if e["mine"]), key=lambda e: (e["time"], e["number"], e["event"])):
+        mine.setdefault(e["number"], []).append(e)
+
+    touched = []
+    for t in threads:
+        updated = _utc(t["updated_at"])
+        if updated < since:
+            continue
+        explained = any(e["number"] == t["number"] and abs(_secs(e["time"]) - _secs(updated)) <= NEAR_SECONDS
+                        for e in events)
+        if not explained:
+            touched.append({"number": t["number"], "kind": kind(t["number"]), "time": updated,
+                            "title": _one_line(t.get("title"), 60), "url": t.get("html_url") or ""})
+    touched.sort(key=lambda x: (x["time"], x["number"]))
+    return {"others": others, "mine": mine, "touched": touched}
+
+
+def render(rep, *, repo, since, since_note, me_label, counts, read_at):
+    out = ["upstream news: %s, events at or after %s" % (repo, since),
+           "  window: " + since_note,
+           "  you: " + me_label,
+           "  read: %d threads, %d comments, %d review comments, %d timelines, %d description edit records;"
+           " read at %s" % (counts["threads"], counts["comments"], counts["review_comments"],
+                            counts["timelines"], counts["edits"], read_at),
+           ""]
+    others = rep["others"]
+    out.append("BY SOMEONE OTHER THAN YOU: %d event(s)%s" % (len(others), "  (read every line)" if others else ""))
+    if others:
+        for e in others:
+            who = "%s (%s)" % (e["actor"], e["assoc"]) if e["assoc"] else e["actor"]
+            line = "  %s  #%-4d %-12s %-22s %s  ***" % (e["time"], e["number"], e["kind"], e["event"], who)
+            if e["detail"]:
+                line += '  "%s"' % e["detail"]
+            if e["url"]:
+                line += "  " + e["url"]
+            out.append(line)
+    else:
+        out.append("  nothing by anyone but you among the dated events"
+                   + ("; the threads in the last section changed with no dated event: read them" if rep["touched"] else ""))
+    out.append("")
+    mine = rep["mine"]
+    total = sum(len(v) for v in mine.values())
+    out.append("BY YOU (counted, not listed): %d event(s) on %d thread(s)" % (total, len(mine)))
+    for n in sorted(mine):
+        evs = mine[n]
+        names = {}
+        for e in evs:
+            names[e["event"]] = names.get(e["event"], 0) + 1
+        out.append("  #%-4d %-12s %d: %s; last %s" % (
+            n, evs[0]["kind"], len(evs), ", ".join("%s x%d" % kv for kv in sorted(names.items())),
+            max(e["time"] for e in evs)))
+    if rep["touched"]:
+        out += ["", "CHANGED WITH NO DATED EVENT BESIDE IT (a lock, a reaction, a deleted comment: read each thread):"]
+        for t in rep["touched"]:
+            out.append("  %s  #%-4d %-12s %s  %s" % (t["time"], t["number"], t["kind"], t["url"], t["title"]))
+    out += ["", "A zero above is a measured zero only beside the read: line. A failed read exits 3 and prints no verdict."]
+    return "\n".join(out) + "\n"
+
+
+# ---------------------------------------------------------------- the reads (gh)
+
+def _gh(args, what):
+    try:
+        r = subprocess.run(["gh"] + args, capture_output=True, text=True, timeout=180)
+    except FileNotFoundError:
+        raise ReadError("gh is not installed or not on PATH")
+    except subprocess.TimeoutExpired:
+        raise ReadError("gh api %s: timed out after 180 s" % what)
+    if r.returncode != 0:
+        raise ReadError("gh api %s: exit %d: %s" % (what, r.returncode, (r.stderr or r.stdout).strip()[:300]))
+    try:
+        return json.loads(r.stdout)
+    except ValueError as e:
+        raise ReadError("gh api %s: not JSON (%s)" % (what, e))
+
+
+def gh_fetch(endpoint, paged=True):
+    """A GET through gh. A paged endpoint returns every page, flattened; `paged=False` returns the object."""
+    if not paged:
+        return _gh(["api", endpoint], endpoint)
+    pages = _gh(["api", endpoint, "--paginate", "--slurp"], endpoint)
+    flat = []
+    for page in pages:
+        flat.extend(page if isinstance(page, list) else [page])
+    return flat
+
+
+def gh_edits(repo, numbers):
+    """{number: [{"time", "actor"}]}: who edited each thread's description, and when (GraphQL)."""
+    owner, name = repo.split("/", 1)
+    fields = "lastEditedAt editor{login} userContentEdits(first:30){nodes{createdAt editor{login}}}"
+    body = "\n".join("t%d: issueOrPullRequest(number:%d) { ... on Comment { %s } }" % (n, n, fields)
+                     for n in numbers)
+    query = "query($o:String!,$r:String!){ repository(owner:$o,name:$r){ %s } }" % body
+    data = _gh(["api", "graphql", "-f", "query=" + query, "-f", "o=" + owner, "-f", "r=" + name], "graphql")
+    if data.get("errors"):
+        raise ReadError("gh api graphql: %s" % _one_line(json.dumps(data["errors"]), 300))
+    repo_data = data["data"]["repository"]
+    result = {}
+    for n in numbers:
+        node = repo_data.get("t%d" % n) or {}
+        recs = []
+        for e in (node.get("userContentEdits") or {}).get("nodes") or []:
+            recs.append({"time": _utc(e["createdAt"]), "actor": (e.get("editor") or {}).get("login")})
+        if not recs and node.get("lastEditedAt"):
+            recs.append({"time": _utc(node["lastEditedAt"]), "actor": (node.get("editor") or {}).get("login")})
+        result[n] = recs
+    return result
+
+
+def _git_name():
+    try:
+        r = subprocess.run(["git", "config", "user.name"], capture_output=True, text=True, timeout=30)
+    except (FileNotFoundError, subprocess.TimeoutExpired):
+        return ""
+    return r.stdout.strip()
+
+
+# ---------------------------------------------------------------- main
+
+def main(argv=None, fetch=None, edits=None, git_name=None, receipts_text=None, now=None, stdout=None):
+    out = stdout if stdout is not None else sys.stdout
+    ap = argparse.ArgumentParser(
+        prog="upstream-news",
+        description="List what is NEW on the upstream repository by date, author and time (BL-135 part 1). "
+                    "Read-only. See the module docstring.")
+    ap.add_argument("--since", help="UTC start of the window, YYYY-MM-DD or YYYY-MM-DDTHH:MM:SSZ (inclusive); "
+                                    "default: the newest receipt's date minus one day")
+    ap.add_argument("--me", help="the operator's GitHub login (default: the login gh is authenticated as)")
+    ap.add_argument("--repo", default=DEFAULT_REPO, help="owner/name (default: %(default)s)")
+    try:
+        args = ap.parse_args(argv)
+    except SystemExit as e:
+        return e.code if isinstance(e.code, int) else 2
+
+    if args.since is not None:
+        try:
+            since, note = parse_since(args.since), "given as --since"
+        except ValueError as e:
+            print("upstream-news: %s" % e, file=sys.stderr)
+            return 2
+    else:
+        text = receipts_text
+        if text is None:
+            try:
+                with open(RECEIPTS, encoding="utf-8") as f:
+                    text = f.read()
+            except OSError:
+                text = ""
+        since = default_since(text)
+        if since is None:
+            print("upstream-news: no --since given and no receipt with a date to derive one from; pass --since",
+                  file=sys.stderr)
+            return 2
+        note = "newest receipt date %s minus one day (%s)" % (newest_receipt_date(text), RECEIPTS)
+
+    fetch = fetch or gh_fetch
+    edits = edits or gh_edits
+    read_at = now or datetime.datetime.now(UTC).strftime(FMT)
+    try:
+        login = args.me or (fetch("user", paged=False) or {})["login"]
+        names = {x for x in (login, git_name if git_name is not None else _git_name()) if x}
+        base = "repos/%s" % args.repo
+        threads = fetch("%s/issues?state=all&since=%s&per_page=100" % (base, since))
+        comments = fetch("%s/issues/comments?since=%s&per_page=100" % (base, since))
+        review_comments = fetch("%s/pulls/comments?since=%s&per_page=100" % (base, since))
+        numbers = sorted(t["number"] for t in threads)
+        timelines = {n: fetch("%s/issues/%d/timeline?per_page=100" % (base, n)) for n in numbers}
+        edit_records = edits(args.repo, numbers) if numbers else {}
+        rep = collect(since=since, me=names, threads=threads, comments=comments,
+                      review_comments=review_comments, timelines=timelines, edits=edit_records)
+        counts = {"threads": len(threads), "comments": len(comments), "review_comments": len(review_comments),
+                  "timelines": len(timelines), "edits": sum(len(v) for v in edit_records.values())}
+        text_out = render(rep, repo=args.repo, since=since, since_note=note,
+                          me_label="%s%s" % (login, " (git name %s)" % (names - {login}).pop()
+                                             if names - {login} else ""),
+                          counts=counts, read_at=read_at)
+    except (ReadError, KeyError, TypeError, ValueError, IndexError, AttributeError) as e:
+        print("READ FAILED: %s: %s" % (type(e).__name__, e), file=out)
+        print("No verdict: nothing was concluded from a partial read. Exit 3.", file=out)
+        return 3
+    out.write(text_out)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
