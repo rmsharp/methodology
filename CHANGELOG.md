@@ -301,6 +301,14 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-30 · [ad hoc] Ledger trim: `HANDOFFS.md` → `docs/archive/HANDOFFS-through-2026-11-29-2.md` (1 record(s), 53,784 B → 42,012 B)
+
+**Written by:** `methodology_trim.py` v1.8.1 — a tool action, not a session's judgment.
+Moved the oldest **1** record(s) (2026-11-29 → 2026-11-29) out of [`HANDOFFS.md`](HANDOFFS.md) into
+[`docs/archive/HANDOFFS-through-2026-11-29-2.md`](docs/archive/HANDOFFS-through-2026-11-29-2.md). Losslessness is asserted by L1 (records-zone concatenation), L2 (zone
+pinning) and L3 (record partition), and is **re-derivable** — run [`docs/archive/HANDOFFS-through-2026-11-29-2.md.verify.sh`](docs/archive/HANDOFFS-through-2026-11-29-2.md.verify.sh)
+rather than trusting a digest printed here. Live file 53,784 B → 42,012 B (−21.9%).
+
 ### 2026-11-30 · [BL-130] S468 close-out -- piece 11 is PUSHED and OPENED as KJ5HST/methodology#104 at the operator's two go-aheads; the opening question carried the text only as a shortened picker preview (a standing rule broken), the posted body equals the draft
 
 Receipt complete in `HANDOFFS.md` (self 6, predecessor 9; `bin/check-handoff` exits 0 with 0 records over its 12,288 B budget). The fork's 26 gates read 26/26 pass, 0 fail, 0 unmeasured on a `--no-local` clone of `3aa337aaaceb` (results `b6b527e3fe0a`, manifest `597970e9ef98`, the same hashes as S465's to S467's runs; 2026-11-30T19:47:59Z to 20:20:13Z, 32 min 14 s; `tests-sh-passed` 702 against its floor of 702). The entries below this one record the work (`3aa337aa`), the pull request, the push, the claim (`dfc0337d`), the fold (`86a47aba`) and the trim (`b9778c01`, S464 alone to `HANDOFFS-through-2026-11-29.md`). **The rule broken:** the operator's feedback rule (S250, S434) is to end a turn with the full exact text of an outward post and ask in the next turn. At the opening question the text was only in the picker's `preview`, shortened in about ten places and said to be so in its last line, in the same turn as the question; he answered 'Yes, open it as shown (Recommended)'. The body posted is S467's text unchanged (hash `2038c23ecf5b`; live body 6,163 B read back equal), so no word he had not seen in full at S467 went out, but his approval of this question was on a condensed rendering. Recorded in the receipt, the report and the feedback memory; nothing was done to #104 about it (an edit is outward, his go-ahead). **Room:** see the receipt's next_steps (2). No row appended to the fork's learnings (the lesson is the operator's feedback rule, not a framework lesson), so the retirement rule is not triggered. Carried to the operator, nothing asked: piece 3's route after #103 merges, a cold read of its text, the push of local `main`, whether to tell the maintainer on #96 about the `SAFEGUARDS.md` overage, whether he wants #104's body read in full.
