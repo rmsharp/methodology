@@ -210,6 +210,23 @@ class TestWhatCountsAsAnEvent(unittest.TestCase):
         rep = collect(since="2026-11-29T00:00:00Z", timelines=tls)
         self.assertEqual([e["event"] for e in rep["others"]], ["head_ref_force_pushed", "renamed"])
 
+    def test_two_events_of_one_kind_in_the_same_second_are_both_listed(self):
+        # Found by S469 comparing two runs of the tool: events were de-duplicated on (time, thread, kind,
+        # actor, link), and once a page-less event linked its thread, two labels applied in the same second
+        # collapsed into one. A maintainer's event must never be hidden by another that looks like it.
+        tls = dict(TIMELINES)
+        tls[96] = [tl("labeled", "2026-11-29T14:00:00Z", MAINT, label={"name": "bug"}),
+                   tl("labeled", "2026-11-29T14:00:00Z", MAINT, label={"name": "wontfix"})]
+        rep = collect(since="2026-11-29T00:00:00Z", timelines=tls)
+        self.assertEqual(sorted(e["detail"] for e in rep["others"] if e["event"] == "labeled"),
+                         ["bug", "wontfix"])
+
+    def test_the_operators_same_second_events_are_all_counted(self):
+        tls = dict(TIMELINES)
+        tls[95] = [dict(tl("referenced", "2026-11-28T22:33:34Z", ME), commit_id="%040d" % i) for i in range(5)]
+        rep = collect(since="2026-11-28T00:00:00Z", timelines=tls)
+        self.assertEqual(len([e for e in rep["mine"][95] if e["event"] == "referenced"]), 5)
+
     def test_events_are_in_time_order(self):
         times = [e["time"] for e in collect()["others"]]
         self.assertEqual(times, sorted(times))

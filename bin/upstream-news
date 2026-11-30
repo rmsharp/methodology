@@ -135,17 +135,16 @@ def collect(*, since, me, threads, comments, review_comments, timelines, edits):
         t = info.get(n)
         return "thread" if t is None else ("pull request" if "pull_request" in t else "issue")
 
-    events, seen = [], set()
+    events = []
 
     def add(time, n, event, actor, assoc="", detail="", url=""):
+        # No de-duplication here: two events of one kind by one actor in one second are two events (two
+        # labels, five commit references), and hiding one of the maintainer's is the defect this tool
+        # exists to end. GitHub's one duplicating source, the edit history, is de-duplicated where it is read.
         time = _utc(time)
         if not time or time < since:
             return
         actor = actor or "(unknown)"
-        key = (time, n, event, actor, url)
-        if key in seen:
-            return
-        seen.add(key)
         events.append({"time": time, "number": n, "kind": kind(n), "event": event, "actor": actor,
                        "assoc": assoc or "", "detail": _one_line(detail), "url": url or "",
                        "mine": actor in me})
@@ -199,8 +198,12 @@ def collect(*, since, me, threads, comments, review_comments, timelines, edits):
 
     for n, recs in edits.items():
         created = _utc((info.get(n) or {}).get("created_at"))
+        done = set()  # the edit history lists one edit as two records
         for r in recs:
             t = _utc(r["time"])
+            if (t, r.get("actor")) in done:
+                continue
+            done.add((t, r.get("actor")))
             # GitHub records a body's first revision at creation; 'opened' already says that.
             if created and t and abs(_secs(t) - _secs(created)) <= NEAR_SECONDS:
                 continue
