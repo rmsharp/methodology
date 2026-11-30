@@ -297,6 +297,13 @@ if python3 "$METHODOLOGY/tools/test_close_out_report.py" >/dev/null 2>&1; then
 else
     fail "close-out report generator unit tests failed"
 fi
+# The dated read-back of the upstream repository (BL-135 part 1). Canonical-only, like the checkers. It reads
+# GitHub, so the suite replays the REST and GraphQL shapes from fixtures and never touches the network.
+if python3 "$METHODOLOGY/tools/test_upstream_news.py" >/dev/null 2>&1; then
+    pass "upstream read-back (bin/upstream-news) unit tests green"
+else
+    fail "upstream read-back (bin/upstream-news) unit tests failed"
+fi
 # The methodology/ directory move (BL-101 P1): the layout resolver, the fixture trees in both layouts and the
 # literal scanner's own behaviour, on scratch trees. Canonical-only. It tests the scanner; it does NOT run the
 # scanner over this repository (tools/test_sync_layouts.py does, and the gate layout-literals measures it).

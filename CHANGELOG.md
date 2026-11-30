@@ -301,6 +301,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-30 · [BL-135] S469 wiring -- `bin/tests.sh` runs `tools/test_upstream_news.py` (one more `pass` line); `.quality-gates.json` gains the gate `upstream-news-unit-tests` (45) and `tests-sh-passed` goes 702 -> 703; 26 -> 27 gates
+
+Both changes tighten (a gate added, a floor raised), so `quality_ratchet.py --precommit` accepts them (read: '1 gate(s) added: upstream-news-unit-tests', exit 0). The new gate's `extract` is the siblings' (`Ran (\d+) tests`) and reads 45 from the real command. The 703 is DERIVED from the one added `pass` line; the close-out's whole-suite run in a scratch clone is what measures it, and a run that reads otherwise is corrected before the receipt cites it. The note `_s469_tightening_bl135` in the gates file records the reason, as the earlier tightenings do.
+
 ### 2026-11-30 · [BL-135] S469 evidence -- `docs/planning/bl135-evidence/`: the live replay of 2026-11-26 and the mutation round for `bin/upstream-news`
 
 `replay-since-2026-11-26-output.txt` is `python3 bin/upstream-news --since 2026-11-26` run against the live repository at 2026-11-30 (exit 0): it lists his four replies (#100 20:19:17Z, #93 20:19:18Z, #95 20:19:21Z, #96 20:19:22Z, each by KJ5HST, OWNER, with the comment's link), his close of #93 at 20:19:19Z, and the cross-references he made, and counts the operator's 40 own events on 7 threads without listing them: the day S454's count comparison read as 'equal'. `mutate-upstream-news.py` plants nine bugs one at a time into the tool, runs the 45 tests and requires each to turn them red, restoring the tool in a `finally`; `mutate-output.txt` is its run: 9 mutants, 0 survived, restored exactly (exit 0).
