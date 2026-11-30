@@ -301,6 +301,18 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-30 · [BL-130] S468 plan and draft record the sent state -- the issue-100 plan (status line, §3 piece 11, D10's row) and `docs/planning/issue100-piece11-pr-draft.md` (status paragraph, last paragraph) now say piece 11 was pushed and opened as #104
+
+Three edits to the plan and three to the draft, each replacing a sentence that said the branch was 'not pushed or opened' or that the push and the opening 'still wait' for the operator. The draft's `PR TEXT` block is untouched (its hash is `2038c23ecf5b`, the same as at `457a6ed4`). Piece 3's rows are unchanged: it waits for #103. Nothing was sent to `KJ5HST/methodology` by this commit.
+
+### 2026-11-30 · [BL-130] S468 pull request opened -- piece 11 is [KJ5HST/methodology#104](https://github.com/KJ5HST/methodology/pull/104), from `rmsharp:issue100-piece11` (`f9af858f`) to `main` (`d50ce290`)
+
+At the operator's explicit go-ahead ('Yes, open it as shown (Recommended)'), after the heads were read again (#103 `30cfc3d5`, #102 `c93f1feb`, #99 `47637be2`, #98 `63f8cf28`, #96 `b4af3293`, all as at Phase 0). One `POST /repos/KJ5HST/methodology/pulls` with the title and body taken from the text between the `PR TEXT` markers (its hash `2038c23ecf5b` equal to `457a6ed4`'s; `fork-word-scan.sh` 0 hits in the text, the added lines and the commit message). **Read back:** state open, `mergeable_state` clean, 1 commit, 2 files, +3 −3, 0 comments; the live title (112 B) and body (6,163 B) equal the files exactly. The other five pull requests are unchanged. No comment was posted anywhere.
+
+### 2026-11-30 · [BL-130] S468 branch pushed -- `issue100-piece11` (`f9af858f`) is on the fork `rmsharp/methodology` (public)
+
+At the operator's explicit go-ahead ('Yes, push it (Recommended)'), asked with the commit's three changed lines shown and the fork's public visibility stated. `git push origin issue100-piece11:refs/heads/issue100-piece11` created the branch (it did not exist; `git ls-remote` read 0 before); read back: `git ls-remote`, the GitHub branches API and `git rev-parse` all read `f9af858fce4c3f7e10cdebe464fcf90296760421`. Nothing was sent to `KJ5HST/methodology` by the push.
+
 ### 2026-11-30 · [BL-130] S468 claim (in progress) -- piece 11's pull request (D10): push the fork branch `issue100-piece11`, then open its own pull request on `KJ5HST/methodology`, each step only on the operator's separate go-ahead with the text shown again; nothing sent yet
 
 Claimed after 'go', a prose Phase 0 report and one picker ('Piece 11: push branch, open PR (Recommended)'; the other three options were: a cold read of piece 11's text first, push local `main` to the fork, and BL-135's read-back). Phase 0: 0 undocumented commits, 0 merges, no pending receipt, `check-handoff` and `check-ledger` exit 0, dashboard 72/100 and 0 high risks (the snapshot rides this claim); the newest receipt's citation (26/26 at `457a6ed4`, results `b6b527e3fe0a`) matches `.quality-gates-results.json`; upstream read live and equal to S467's baseline: `upstream/main` `d50ce290`, the only comment since 2026-11-26 20:19:22Z is KJ5HST's on #96 (already known), #103 `30cfc3d5`, #102 `c93f1feb`, #99 `47637be2` and #98 `63f8cf28` CLEAN at 0 comments and 0 reviews, #96 `b4af3293` DIRTY at 2; the saved read-back reads 0 failed. No head moved, so the text's merge claims (the S462 heads) still hold as written. D9's trigger has not fired, so Batch B stays unstarted. BL-101 P18 was not re-measured. `HANDOFFS.md` held four receipts with 11,553 B left, so the trim ran before this claim (`b9778c01`, fold `86a47aba`). `CHANGELOG: pending` until close-out.
