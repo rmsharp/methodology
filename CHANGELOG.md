@@ -301,6 +301,16 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-30 · [ad hoc] Ledger trim: `HANDOFFS.md` → `docs/archive/HANDOFFS-through-2026-11-29.md` (1 record(s), 53,983 B → 42,145 B)
+
+**Written by:** `methodology_trim.py` v1.8.1 — a tool action, not a session's judgment.
+Moved the oldest **1** record(s) (2026-11-29 → 2026-11-29) out of [`HANDOFFS.md`](HANDOFFS.md) into
+[`docs/archive/HANDOFFS-through-2026-11-29.md`](docs/archive/HANDOFFS-through-2026-11-29.md). Losslessness is asserted by L1 (records-zone concatenation), L2 (zone
+pinning) and L3 (record partition), and is **re-derivable** — run [`docs/archive/HANDOFFS-through-2026-11-29.md.verify.sh`](docs/archive/HANDOFFS-through-2026-11-29.md.verify.sh)
+rather than trusting a digest printed here. Live file 53,983 B → 42,145 B (−21.9%).
+
+**Session note (S468):** the one archived record is S464's receipt (read from the shard's `session:` line); `HANDOFFS.md` keeps S467, S466 and S465. Run by the retention policy in that file's front matter (keep three, trim above four; its room was 11,553 B, under the 12,288 B a receipt needs) as `--cut 3 --force`: the force is the policy's own, `SRF_RED` refuses every on-schedule retention trim. The shard proof reads OK on the working tree before this commit. The pointer block the tool left in `HANDOFFS.md` is folded in its own commit next (fork Learning #58). Nothing was sent to `KJ5HST/methodology`.
+
 ### 2026-11-29 · [BL-130] S467 close-out -- D10 decided and recorded (piece 11 alone now as its own pull request from the fork branch `issue100-piece11`, piece 3 after #103 merges); nothing pushed or sent
 
 Receipt complete in `HANDOFFS.md` (self 8, predecessor 9; `bin/check-handoff` exits 0 with 0 records over its 12,288 B budget). The fork's 26 gates read 26/26 pass, 0 fail, 0 unmeasured on a `--no-local` clone of `457a6ed44257` (results `b6b527e3fe0a`, manifest `597970e9ef98`, the same hashes as S465's and S466's runs; 2026-11-30T00:21:20Z to 01:02:17Z, 40 min 57 s; `tests-sh-passed` 702 against its floor of 702). The entries below this one record the trim (`a4176f12`, S463 alone to `HANDOFFS-through-2026-11-28-6.md`), the fold (`52935969`), the claim (`28036a26`) and the deliverable (`457a6ed44257`). **Room:** `HANDOFFS.md` closes at four receipts (S467 to S464) with about 11.6 KB left under a 12,288 B record, so a fifth does not fit and S468 trims before its claim. No row appended to the fork's learnings, so the retirement rule is not triggered. Carried to the operator, nothing asked or sent: the push of `issue100-piece11` and the opening of its pull request (each his go-ahead, the text shown again, the five heads read first), piece 3's route and its two hash-changing choices once #103 merges, a cold read of either text, the push of local `main` to the fork (49 ahead before this commit), whether to tell the maintainer on #96 about the `SAFEGUARDS.md` budget, and BL-94's third paid run. Local to the fork; nothing sent to `KJ5HST/methodology`.
