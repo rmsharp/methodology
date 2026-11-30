@@ -59,6 +59,13 @@ trim-and-fold no longer grows this front matter. The fold rule is in the index.
      trim commit the shipped .verify.sh fails L2 (fork Learning #58). -->
 
 ```handoff
+session: S469
+date: 2026-11-30
+status: pending
+active_task: **BL-135 part (1) (`docs/planning/BACKLOG-DETAIL.md`, the item's heading): a read-back of the upstream repository that lists, for each open issue and pull request of `KJ5HST/methodology`, the comments and reviews newer than a given date, with author and time, so that "new" is read and never compared with a stored count; it sits beside `docs/planning/pr-composition-evidence/pr5-step2-readback.sh` (IN PROGRESS).** Local only: it reads GitHub and sends nothing. Part (2) of the row (an issue about two `bin/tests.sh` assertions) is the maintainer's file and the operator's call and is NOT this session's. The operator's words: 'go' (no task), then the picker answer 'BL-135 part 1: dated read-back (Recommended)' and 'No, not this session' to pushing local `main` to the fork.
+```
+
+```handoff
 session: S468
 date: 2026-11-30
 status: complete

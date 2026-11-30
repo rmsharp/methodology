@@ -301,6 +301,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-30 · [BL-135] S469 claim (in progress) -- build part (1) of BL-135: the dated read-back of the upstream repository, a script that lists the comments and reviews newer than a date with author and time; nothing sent to `KJ5HST/methodology`
+
+Claimed after 'go', a prose Phase 0 report and one picker ('BL-135 part 1: dated read-back (Recommended)'; the other options were a cold read of piece 3's text, no deliverable, and something else; the second question, whether to push local `main` to the fork, was answered 'No, not this session'). Phase 0: 0 undocumented commits, 0 merges, no pending receipt, `check-handoff` and `check-ledger` exit 0, dashboard 72/100 and 0 high risks (the snapshot rides this claim); the newest receipt's citation (26/26 at `3aa337aa`, results `b6b527e3fe0a`) matches `.quality-gates-results.json`; upstream read live and equal to S468's baseline: `upstream/main` `d50ce290`, the only comment since 2026-11-26 20:19:22Z is KJ5HST's on #96 (already known), #104 `f9af858f`, #103 `30cfc3d5`, #102 `c93f1feb`, #99 `47637be2` and #98 `63f8cf28` CLEAN at 0 comments and 0 reviews, #96 `b4af3293` DIRTY at 2; the saved read-back reads 0 failed. D9's trigger has not fired. BL-101 P18 was not re-measured. `HANDOFFS.md` held four receipts with 11,752 B left, so the trim ran before this claim (`c11469f6`, fold `0c8ceb66`). `CHANGELOG: pending` until close-out.
+
 ### 2026-11-30 · [ad hoc] S469 fold -- the trim's pointer block leaves `HANDOFFS.md` and one row joins `docs/HANDOFFS_ARCHIVE_INDEX.md`
 
 The block (3 lines and the blank after it) became the row `| 1 | 2026-11-29 → 2026-11-29 | HANDOFFS-through-2026-11-29-2.md | v1.8.1 |`, inserted under the index table's last row (the `-2026-11-29` row). Own commit, as the index's rule says (fork Learning #58). It follows the trim `c11469f6` (four records to three: the shard holds S465 alone, read from its `session:` line, and the live file keeps S468, S467 and S466; 53,784 B to 42,012 B before the fold, 41,556 B after). Nothing was sent to `KJ5HST/methodology`.
