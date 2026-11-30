@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mutation round for bin/upstream-news (BL-135 part 1, S469): plant one bug at a time, run
+"""Mutation round for bin/upstream-news (BL-135 part 1, S469; 11 mutants after the S469 dedupe fix): plant one bug at a time, run
 tools/test_upstream_news.py, and require every mutant to turn the suite red. Run from the repository root:
 
     python3 docs/planning/bl135-evidence/mutate-upstream-news.py
@@ -24,6 +24,13 @@ MUTANTS = [
     ("an unexplained update is never reported", 'if not explained:', 'if False:'),
     ("the default window is not one day wider", ' - datetime.timedelta(days=1)', ' - datetime.timedelta(days=0)'),
     ("an edited comment is ignored", 'elif updated >= since:', 'elif False:'),
+    ("two events of one kind in one second collapse into one",
+     '        actor = actor or "(unknown)"\n        events.append(',
+     '        actor = actor or "(unknown)"\n'
+     '        if any(e["time"] == time and e["number"] == n and e["event"] == event and e["actor"] == actor\n'
+     '               for e in events):\n            return\n        events.append('),
+    ("a duplicated edit record counts twice",
+     'if (t, r.get("actor")) in done:\n                continue', 'if False:\n                continue'),
     ("events are not in time order",
      'key=lambda e: (e["time"], e["number"], e["event"]))\n    mine = {}',
      'key=lambda e: (e["number"], e["event"]))\n    mine = {}'),

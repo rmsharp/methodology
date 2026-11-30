@@ -1,10 +1,12 @@
 exclusive boundary                                   FAILED (failures=1)
-the operator's events leak into the others list      FAILED (failures=11, errors=4)
+the operator's events leak into the others list      FAILED (failures=11, errors=5)
 subscribed and mentioned are not skipped             FAILED (failures=7)
 a failed read exits 0                                FAILED (failures=2)
 the creation revision counts as an edit              FAILED (failures=1)
 an unexplained update is never reported              FAILED (failures=2)
 the default window is not one day wider              FAILED (failures=3)
 an edited comment is ignored                         FAILED (failures=1)
+two events of one kind in one second collapse into one FAILED (failures=2)
+a duplicated edit record counts twice                FAILED (failures=1)
 events are not in time order                         FAILED (failures=3)
-9 mutants, 0 survived; restored exactly: True
+11 mutants, 0 survived; restored exactly: True
