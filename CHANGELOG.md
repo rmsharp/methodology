@@ -301,6 +301,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+### 2026-11-30 · [BL-135] S469 backlog -- the BL-135 index row records part (1) BUILT (`bin/upstream-news`); the row stays open for part (2), which is the maintainer's file and the operator's call
+
+`docs/planning/BACKLOG.md` 53,903 B to 53,955 B of 54,000 B (45 B left: a new row needs a cut first); `bin/check-backlog-anchors` and the two backlog proofs read exit 0. Only the index row changed: `BACKLOG-DETAIL.md` stays as it is (its routing block is pinned by a proof, and part (2) is still open). No item closed, so no row moved to `BACKLOG-COMPLETED.md`.
+
 ### 2026-11-30 · [BL-135] S469 wiring -- `bin/tests.sh` runs `tools/test_upstream_news.py` (one more `pass` line); `.quality-gates.json` gains the gate `upstream-news-unit-tests` (45) and `tests-sh-passed` goes 702 -> 703; 26 -> 27 gates
 
 Both changes tighten (a gate added, a floor raised), so `quality_ratchet.py --precommit` accepts them (read: '1 gate(s) added: upstream-news-unit-tests', exit 0). The new gate's `extract` is the siblings' (`Ran (\d+) tests`) and reads 45 from the real command. The 703 is DERIVED from the one added `pass` line; the close-out's whole-suite run in a scratch clone is what measures it, and a run that reads otherwise is corrected before the receipt cites it. The note `_s469_tightening_bl135` in the gates file records the reason, as the earlier tightenings do.
