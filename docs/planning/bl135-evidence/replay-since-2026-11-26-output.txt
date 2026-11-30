@@ -1,0 +1,25 @@
+upstream news: KJ5HST/methodology, events at or after 2026-11-26T00:00:00Z
+  window: given as --since
+  you: rmsharp (git name R. Mark Sharp)
+  read: 7 threads, 4 comments, 0 review comments, 7 timelines, 6 description edit records; read at 2026-11-30T22:19:56Z
+
+BY SOMEONE OTHER THAN YOU: 8 event(s)  (read every line)
+  2026-11-26T20:19:17Z  #100  issue        commented              KJ5HST (OWNER)  ***  "(a), transient. Step 3D replaces the previous session's section, keeping the ACTIVE TASK and the..."  https://github.com/KJ5HST/methodology/issues/100#issuecomment-7202532420
+  2026-11-26T20:19:18Z  #93   issue        commented              KJ5HST (OWNER)  ***  "Closing, with #100 answered (a). #94 (trimmer 1.8.2) fixed all three causes for `CHANGELOG.md` an..."  https://github.com/KJ5HST/methodology/issues/93#issuecomment-7202532780
+  2026-11-26T20:19:19Z  #93   issue        closed                 KJ5HST  ***  https://github.com/KJ5HST/methodology/issues/93
+  2026-11-26T20:19:19Z  #98   pull request cross-referenced       KJ5HST  ***  "from #93 Generated `.verify.sh` reports FAIL on lossless trims: 10 of 54 proofs in one adopter re..."  https://github.com/KJ5HST/methodology/pull/98
+  2026-11-26T20:19:19Z  #100  issue        cross-referenced       KJ5HST  ***  "from #93 Generated `.verify.sh` reports FAIL on lossless trims: 10 of 54 proofs in one adopter re..."  https://github.com/KJ5HST/methodology/issues/100
+  2026-11-26T20:19:21Z  #95   issue        commented              KJ5HST (OWNER)  ***  "Yes, please open it. Design call: `warn`. The row is measured and the exit is 1 either way; `unme..."  https://github.com/KJ5HST/methodology/issues/95#issuecomment-7202533701
+  2026-11-26T20:19:22Z  #96   pull request commented              KJ5HST (OWNER)  ***  "Thanks. The conflict GitHub shows is in `CHANGELOG.md` only: merged locally into `main` (`d50ce29..."  https://github.com/KJ5HST/methodology/pull/96#issuecomment-7202534268
+  2026-11-26T20:19:22Z  #100  issue        cross-referenced       KJ5HST  ***  "from #95 Fresh sync fails its own context budget: seed SESSION_NOTES.md and CLAUDE_TEMPLATE.md br..."  https://github.com/KJ5HST/methodology/issues/100
+
+BY YOU (counted, not listed): 26 event(s) on 7 thread(s)
+  #93   issue        1: referenced x1; last 2026-11-28T22:30:38Z
+  #95   issue        4: cross-referenced x2, referenced x2; last 2026-11-30T19:46:02Z
+  #96   pull request 3: cross-referenced x2, description edited x1; last 2026-11-30T19:46:02Z
+  #98   pull request 6: cross-referenced x2, description edited x1, head_ref_force_pushed x1, referenced x1, renamed x1; last 2026-11-30T19:46:02Z
+  #100  issue        4: cross-referenced x3, referenced x1; last 2026-11-30T19:46:02Z
+  #103  pull request 6: committed x3, cross-referenced x1, opened x1, referenced x1; last 2026-11-30T19:46:02Z
+  #104  pull request 2: committed x1, opened x1; last 2026-11-30T19:46:01Z
+
+A zero above is a measured zero only beside the read: line. A failed read exits 3 and prints no verdict.
