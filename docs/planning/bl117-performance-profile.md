@@ -20,7 +20,10 @@ clone; the real run at the previous session read 1,914 s). In order of size:
    17.7 ms with 779 commits reachable, 42.4 ms with 3,378 (the floor, starting any git process, is 6.8 ms).
 3. **A commit-graph file in the clone halves a walk** (43.8 ms to 20.0 ms) and **cuts the whole run from 1,868 s (the mean of
    the three passes) to 1,450 s, 418 s or 22.4%**, with every count and exit code unchanged (one pass with it, so the saving
-   is one measurement, but it is eight times the 52 s spread of the passes without it).
+   is one measurement, but it is eight times the 52 s spread of the passes without it). **The real `quality_ratchet.py --run`
+   on a clone of that kind read 1,616 s (26.9 min), 298 s or 15.6% below the previous session's real 1,914 s** (another day and
+   load): the harness read 11% below the real run here, against 1 to 4% on clones without a graph, and I did not find why. Take
+   15.6% to 22.4% as the saving and 1,616 to 1,450 s as the run.
 4. **18.8% of the run (351 s) is the second run of nine suites that already ran in the same run:** Test 18 of `bin/tests.sh`
    runs them, and each is also a gate of its own.
 5. **One suite runs the same eight-second command five times:** `quality_ratchet.py --selftest`, 39.6 s of that suite's 96.5 s.
@@ -94,7 +97,8 @@ after `git commit-graph write --reachable`, and 23.5 ms in the main repository (
 same clone with that one file added: 1,449.7 s (24.2 min). Gate by gate: the migration suite 777 to 514 s (-34%), the sync-layer
 suite 97 to 65 s (-34%), `bin/tests.sh` 731 to 609 s (-17%); the suites that start few walks did not move (ratchet 97 s,
 trimmer 48 s). The verdicts are unchanged: `bin/tests.sh` still reads 703 passed, 0 failed, 0 skipped, the ten suites still count
-397, 174, 222, 103, 47, 207, 75, 18, 101 and 280 tests, and every gate command exited 0.
+397, 174, 222, 103, 47, 207, 75, 18, 101 and 280 tests, and every gate command exited 0. The real ratchet on a clone with the graph then read 27/27 pass, 0 fail, 0 unmeasured in
+1,616 s (`real-run-output.txt`): the same verdicts, a smaller saving than the harness's.
 
 ## 4. Targets, by the most each could save
 
@@ -103,7 +107,7 @@ verdict or count is a defect, and a suite made faster by running less is not a s
 
 | # | target | the most it could save | what it changes | what it must preserve |
 |---|---|---|---|---|
-| 1 | Write a commit-graph in the clone before the gate run (`git commit-graph write --reachable`) | 418 s (22.4%), measured end to end in one pass | nothing in the repository: one command in the clone recipe a session uses | every count (pass 4 reads the same 703, the same ten suite counts, exit 0 for all) |
+| 1 | Write a commit-graph in the clone before the gate run (`git commit-graph write --reachable`) | 418 s (22.4%) in the harness, 298 s (15.6%) in one real run against the previous real run | nothing in the repository: one command in the clone recipe a session uses | every count (pass 4 reads the same 703, the same ten suite counts, exit 0 for all) |
 | 2 | One batched history walk in `bin/status` and `bin/sync` (a probe: 31 walks 1,307 ms, one walk over the same 31 paths 58 ms, 22 times less) | the 568 s of walks on git's clock; about 780 s as callers see them; less after #1 | two distributed tools: an upstream pull request, his go-ahead | each file's commit list **including merges** (`bin/status:134-138` says the 'full' walk exists for them): prove the batched output gives the same per-file lists for all 31 sources over the whole history, then the fixture trees and the adopters' `bin/status` verdicts |
 | 3 | One `--selftest` run per suite instead of five | 31.7 s per suite run, 63 s per gate run (3.4%) | a canonical-only test file | the 207 tests and the five assertions |
 | 4 | Stop running the nine suites twice | 351 s (18.8%) | `bin/tests.sh`, and `tests-sh-passed` falls by the lines dropped | the floor of 703 is a declared threshold: lowering it is a loosening, which needs plan-mode approval (`starter-kit/SAFEGUARDS.md`); a design that keeps the ten `pass` lines by reading a recorded result avoids it and is not designed here |
