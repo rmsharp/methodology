@@ -49,6 +49,8 @@
          92.7 s  n=   33  mean   2.810  max  3.04  python migrate-layout
          25.4 s  n=    3  mean   8.453  max  8.51  python migrate-layout --apply
          12.3 s  n=    5  mean   2.453  max  3.24  python migrate-layout --skip-checks
+      slowest test: 11.2 s  test_the_checks_run_before_and_after_and_agree
+      all bin/sync runs: 1 runs, 1.3 s
       classes: TestTheChecks 92 s (12 tests); TestATopUpOnAMigratedTree 91 s (14 tests); TestAPatternThatStopsMatchingIsListed 61 s (18 tests)
 
    sync_layouts: 101 tests, 96.0 s; 205 direct subprocesses = 94.3 s (98% of the suite); per-test median 0.20 s, max 5.4 s; 55 tests under 0.5 s
@@ -56,6 +58,8 @@
          17.4 s  n=   14  mean   1.240  max  1.35  python sync
          14.0 s  n=   19  mean   0.736  max  1.34  python sync --layout
          10.6 s  n=    8  mean   1.325  max  1.35  python sync --dry-run
+      slowest test: 5.4 s  test_a_dry_run_writes_nothing_in_either_layout
+      all bin/sync runs: 60 runs, 56.1 s
       classes: TestStatusNamesAndReadsTheLayout 22 s (8 tests); TestSyncChoosesTheLayout 16 s (9 tests); TestSyncSeedsTheConfigsWithTheNewLayoutsPaths 14 s (12 tests)
 
    quality_ratchet: 207 tests, 96.5 s; 1264 direct subprocesses = 93.6 s (97% of the suite); per-test median 0.10 s, max 8.1 s; 176 tests under 0.5 s
@@ -63,6 +67,7 @@
          17.8 s  n=  180  mean   0.099  max  1.54  shell: "/opt/homebrew/opt/python@3.12/bin/python3.12" -c 
          10.1 s  n=    4  mean   2.517  max  5.00  shell: sleep 600 & echo $! > /var/folders/dg/yk5mzc3n7jj8
           5.0 s  n=    1  mean   5.005  max  5.00  shell: trap '' TERM; sleep 600 & echo $! > /var/folders/d
+      slowest test: 8.1 s  test_selftest_observes_the_unmeasured_gates_being_named
       classes: TestToolInvariants 32 s (13 tests); TestATimedOutCommandIsStopped 23 s (8 tests); TestTheUnmeasuredGatesAreNamed 10 s (17 tests)
 
    methodology_dashboard: 397 tests, 71.2 s; 4472 direct subprocesses = 64.0 s (90% of the suite); per-test median 0.01 s, max 12.0 s; 370 tests under 0.5 s
@@ -70,6 +75,7 @@
          10.7 s  n=  502  mean   0.021  max  0.03  git commit
           8.0 s  n=  829  mean   0.010  max  0.04  git log
           6.1 s  n=  623  mean   0.010  max  0.04  git rev-list
+      slowest test: 12.0 s  test_read_verdict_agrees_with_a_real_check_run
       classes: TestS38TrimTriggerRow 28 s (39 tests); TestFrameworkInstalledExclusion 9 s (43 tests); TestBL101P5Walk 7 s (9 tests)
 
    methodology_trim: 222 tests, 46.5 s; 1585 direct subprocesses = 44.4 s (96% of the suite); per-test median 0.15 s, max 4.9 s; 207 tests under 0.5 s
@@ -77,6 +83,7 @@
           7.2 s  n=  329  mean   0.022  max  0.03  git commit
           4.7 s  n=   56  mean   0.083  max  0.16  python methodology_trim.py --reverify
           3.7 s  n=  299  mean   0.012  max  0.02  git add
+      slowest test: 4.9 s  test_a_grammar_line_not_in_the_form_the_template_writes_is_refused
       classes: TestReverify 15 s (27 tests); TestEndToEnd 7 s (21 tests); TestALedgerUnderMethodology 4 s (10 tests)
 
 == 6. EVERY git PROCESS OF PASS 3 (git's own trace, all nesting levels)

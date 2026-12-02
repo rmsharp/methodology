@@ -86,6 +86,11 @@ for name in ("migrate_layout", "sync_layouts", "quality_ratchet", "methodology_d
           f"per-test median {statistics.median(w):.2f} s, max {w[-1]:.1f} s; {sum(1 for x in w if x < 0.5)} tests under 0.5 s")
     for s, v in sorted(d["signatures"].items(), key=lambda kv: -kv[1]["total_s"])[:4]:
         print(f"      {v['total_s']:7.1f} s  n={v['n']:5d}  mean {v['mean_s']:7.3f}  max {v['max_s']:5.2f}  {s}")
+    slow = max(tests.items(), key=lambda kv: kv[1]["wall"])
+    print(f"      slowest test: {slow[1]['wall']:.1f} s  {slow[0].split('.')[-1]}")
+    syncs = [v for s, v in d["signatures"].items() if s.startswith("python sync")]
+    if syncs:
+        print(f"      all bin/sync runs: {sum(v['n'] for v in syncs)} runs, {sum(v['total_s'] for v in syncs):.1f} s")
     cl = sorted(d["classes"].items(), key=lambda kv: -kv[1]["wall"])[:3]
     print("      classes: " + "; ".join(f"{k.split('.')[-1]} {v['wall']:.0f} s ({v['tests']} tests)" for k, v in cl))
 
