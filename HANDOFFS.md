@@ -59,6 +59,13 @@ trim-and-fold no longer grows this front matter. The fold rule is in the index.
      trim commit the shipped .verify.sh fails L2 (fork Learning #58). -->
 
 ```handoff
+session: S471
+date: 2026-12-02
+status: pending
+active_task: **Post one reply comment on upstream pull request `KJ5HST/methodology#96`, exactly as the text shown to the operator in this session, read it back and record it.** The maintainer's comment of 2026-11-26 had been answered by a description edit only. The operator's words: 'go' (no task); a four-question picker they declined to answer; then 'I do not see any rational for why option 1 is of interest. Also, looking at upstream PR #96 KJ5HST provided a comment and request but I do not see where we have responded yet.'; then 'post as written ; this is the deliverable for this session. Next session will be to see if another PR needs attention.'
+```
+
+```handoff
 session: S470
 date: 2026-12-02
 status: complete
