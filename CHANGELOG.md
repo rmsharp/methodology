@@ -303,6 +303,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-02 · [BL-117] S470 claim (in progress) -- one measured performance profile of the fork's own tooling (the 27-gate run, the trimmer's suite, the migration tool's suite), each timed on a clean clone, nothing changed; nothing sent to `KJ5HST/methodology`
+
+Claimed after 'go', a prose Phase 0 report and one picker ('Performance baseline (Recommended)'; the other options were a draft of the maintainer issue (BL-135 part 2), runner wording for large receipts (BL-115) and backlog headroom). Phase 0: 0 undocumented commits, 0 merges, no pending receipt, `check-handoff` and `check-ledger` exit 0, dashboard 72/100 and 0 high risks (the snapshot rides this claim); the newest receipt's citation (27/27 at `6f6f9b2e`, results `bc050ed7df03`) matches `.quality-gates-results.json`; upstream read live with `bin/upstream-news` and equal to S469's baseline: `upstream/main` `d50ce290`, 0 events by anyone but the operator since 2026-11-29, #104 #103 #102 #99 #98 OPEN/CLEAN at 0 comments and 0 reviews, #96 DIRTY at 2 comments. The trim (`641bb260`, S466 alone to `HANDOFFS-through-2026-11-29-3.md`, proof OK) and the fold (`445bd591`) came first by the written rule. The receipt stays `status: pending` until Phase 3D.
+
 ### 2026-12-02 · [ad hoc] S470 fold -- the trim's pointer block leaves `HANDOFFS.md` and one row joins `docs/HANDOFFS_ARCHIVE_INDEX.md`
 
 The block (3 lines and the blank after it) became the row `| 1 | 2026-11-29 → 2026-11-29 | HANDOFFS-through-2026-11-29-3.md | v1.8.1 |`, inserted under the index table's last row (the `-2026-11-29-2` row). Own commit, as the index's rule says (fork Learning #58). It follows the trim `641bb260` (four records to three: the shard holds S466 alone, read from its `session:` line, and the live file keeps S469, S468 and S467; 53,835 B to 42,732 B before the fold). The shard's `.verify.sh` read OK before and after. Nothing was sent to `KJ5HST/methodology`.

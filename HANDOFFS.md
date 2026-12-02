@@ -59,6 +59,13 @@ trim-and-fold no longer grows this front matter. The fold rule is in the index.
      trim commit the shipped .verify.sh fails L2 (fork Learning #58). -->
 
 ```handoff
+session: S470
+date: 2026-12-02
+status: pending
+active_task: **BL-117 (`docs/planning/BACKLOG-DETAIL.md#bl-117`): one MEASURED performance profile of the fork's own tooling, with baselines: where the time goes in the fork's 27-gate run (31 min 54 s at S469), in the trimmer's suite (199 tests, 37.5 s at S335) and in the migration tool's suite (about 6 minutes), each gate and suite timed on a clean `--no-local` clone, serially, with the load average named; nothing in the tooling is changed (the row's own rule: measure first; a speed-up that changes a verdict or a count is a defect, and a suite made faster by running less is not a speed-up). Fork only, nothing is sent to `KJ5HST/methodology`.** The operator's words: 'go' (no task), then the picker answer 'Performance baseline (Recommended)'.
+```
+
+```handoff
 session: S469
 date: 2026-11-30
 status: complete
