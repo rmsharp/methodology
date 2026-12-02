@@ -1,0 +1,55 @@
+# merge matrix, run 2026-12-02T23:55:29Z; mirror of KJ5HST/methodology fetched from GitHub; old98 = 65990cda (the head before the 2026-11-28 force-push)
+main         d50ce290
+#96          b4af3293
+#98          63f8cf28
+#99          47637be2
+#102         c93f1feb
+#103         30cfc3d5
+#104         f9af858f
+old98        65990cda
+
+-- control, main + #96, attributes off (GitHub's view): CONFLICT 1 file(s): CHANGELOG.md 1
+-- control, main + #96, the bare repository's own attributes: CONFLICT 1 file(s): CHANGELOG.md 1
+
+-- every pair, attributes off
+#96      + #98          CONFLICT 1 file(s): CHANGELOG.md 1
+#96      + #99          CONFLICT 3 file(s): .quality-gates.json 2, CHANGELOG.md 1, bin/tests.sh 1
+#96      + #102         CONFLICT 1 file(s): CHANGELOG.md 1
+#96      + #103         CONFLICT 1 file(s): CHANGELOG.md 1
+#96      + #104         CONFLICT 1 file(s): CHANGELOG.md 1
+#96      + old98        CONFLICT 1 file(s): CHANGELOG.md 1
+#98      + #99          CONFLICT 3 file(s): .quality-gates.json 1, starter-kit/methodology_trim.py 3, tools/test_methodology_trim.py 1
+#98      + #102         clean
+#98      + #103         clean
+#98      + #104         clean
+#98      + old98        CONFLICT 5 file(s): .quality-gates.json 1, CHANGELOG.md 3, FRAMEWORK_APPARATUS.md 1, starter-kit/methodology_trim.py 5, tools/test_methodology_trim.py 4
+#99      + #102         clean
+#99      + #103         clean
+#99      + #104         clean
+#99      + old98        CONFLICT 3 file(s): .quality-gates.json 1, starter-kit/methodology_trim.py 3, tools/test_methodology_trim.py 1
+#102     + #103         clean
+#102     + #104         clean
+#102     + old98        clean
+#103     + #104         clean
+#103     + old98        clean
+#104     + old98        clean
+main     + #96          CONFLICT 1 file(s): CHANGELOG.md 1
+main     + #98          clean
+main     + #99          clean
+main     + #102         clean
+main     + #103         clean
+main     + #104         clean
+main     + old98        clean
+
+# controls with and without the merge=union driver; old96 = ad5c980f
+main + #96, main's attributes (union driver)
+  exit 0
+#99 + #96, union driver
+  exit 1
+    .quality-gates.json 2
+    bin/tests.sh 1
+#99 + old96, attributes off
+  exit 1
+    .quality-gates.json 2
+    CHANGELOG.md 1
+    bin/tests.sh 1

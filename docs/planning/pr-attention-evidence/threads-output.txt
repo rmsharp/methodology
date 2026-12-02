@@ -1,0 +1,13 @@
+# who spoke last, read 2026-12-02T23:55:33Z (read only)
+PR #104 head f9af858f CLEAN comments=0 reviews=0 last=- 
+PR #103 head 30cfc3d5 CLEAN comments=0 reviews=0 last=- 
+PR #102 head c93f1feb CLEAN comments=0 reviews=0 last=- 
+PR #99 head 47637be2 CLEAN comments=0 reviews=0 last=- 
+PR #98 head 63f8cf28 CLEAN comments=0 reviews=0 last=- 
+PR #96 head b4af3293 DIRTY comments=3 reviews=0 last=rmsharp 2026-12-02T22:28:54Z
+issue #101 OPEN comments=0 last=- 
+issue #100 OPEN comments=2 last=KJ5HST 2026-11-26T20:19:17Z
+issue #97 OPEN comments=0 last=- 
+issue #95 OPEN comments=2 last=KJ5HST 2026-11-26T20:19:21Z
+issue #93 CLOSED comments=2 last=KJ5HST 2026-11-26T20:19:18Z
+d50ce290d9218dc91d9a36069b4d936868964298	refs/heads/main
