@@ -42,3 +42,16 @@ The title does not change. **Done at S460** (the recipe above, with the scratchp
 ## Files
 
 `pr96-description-draft.md` (the text between its markers); `pr96-description-posted-body.md` and `pr96-description-posted-title.txt` (what GitHub served on 2026-11-28, the body since superseded; do not edit); `pr96-description-posted-v2-body.md` (the body read back after the S460 post, the live one; do not edit); `measure-pr96-figures.sh` (every figure, from git objects and three serial `--no-local` clones); `figures-output.txt` (its verbatim output, ANSI colour codes stripped from the one quoted ratchet section; the ratchet itself was run once in a separate clean clone and quoted). The head of the PR when measured: `b4af3293448c9ba3fb4cc0f92650fb8607ce3c29`, upstream `main` `d50ce290`.
+
+## The reply comment (POSTED S471, 2026-12-02T22:28:54Z UTC)
+
+The maintainer's 2026-11-26 comment had been answered by the S460 description edit only: no comment said so, and #96's timeline shows no entry for that edit. The operator saw the gap, read the drafted reply and said 'post as written'. Sent by `gh api repos/KJ5HST/methodology/issues/96/comments -F body=@<file>`: <https://github.com/KJ5HST/methodology/pull/96#issuecomment-7360751751>. Read back identical to `pr96-reply-posted-body.md` (795 B, sha256 `af07b82b609d`). After it: #96 open, DIRTY, head `b4af3293`, 3 comments, 0 reviews. Nothing was pushed.
+
+What each claim in it rests on (measured 2026-12-02, `upstream/main` `d50ce290`):
+
+- **89 tests, gate floor 89:** the live description, equal to `pr96-description-posted-v2-body.md` apart from one trailing newline.
+- **`OVER` at the head and on a merge, `OK` on `main`:** `bash docs/planning/issue100-plan-evidence/piece7-budget-at-heads.sh`: `main` reads `OK`; `b4af3293` and the merged tree `5d076045` read `OVER`, `SAFEGUARDS.md` about 6,240 tokens against 6,100.
+- **544 B, room about 150 B:** the one line `git diff upstream/main origin/feat/close-out-report-tool -- starter-kit/SAFEGUARDS.md` adds; 16,965 B to 17,509 B; the room is 6,100 tokens at 2.8058 B/token (17,115 B) less 16,965 B.
+- **No gate fails on it:** upstream's `.quality-gates.json` names the budget tool only in its unit-test gate, its `.githooks/pre-commit` has no budget line, and `bin/tests.sh:803` runs `--status` in a scratch project. The 13/13 gate run at `b4af3293` is the 2026-11-09 comment's; it was not re-run.
+
+**Waiting on the maintainer:** one more commit that cuts the bullet to fit, or settle it at merge. Building or pushing that commit is the operator's go-ahead.
