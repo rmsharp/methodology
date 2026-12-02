@@ -303,6 +303,14 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-02 · [ad hoc] Ledger trim: `HANDOFFS.md` → `docs/archive/HANDOFFS-through-2026-11-29-4.md` (1 record(s), 53,812 B → 42,489 B)
+
+**Written by:** `methodology_trim.py` v1.8.1 — a tool action, not a session's judgment.
+Moved the oldest **1** record(s) (2026-11-29 → 2026-11-29) out of [`HANDOFFS.md`](HANDOFFS.md) into
+[`docs/archive/HANDOFFS-through-2026-11-29-4.md`](docs/archive/HANDOFFS-through-2026-11-29-4.md). Losslessness is asserted by L1 (records-zone concatenation), L2 (zone
+pinning) and L3 (record partition), and is **re-derivable** — run [`docs/archive/HANDOFFS-through-2026-11-29-4.md.verify.sh`](docs/archive/HANDOFFS-through-2026-11-29-4.md.verify.sh)
+rather than trusting a digest printed here. Live file 53,812 B → 42,489 B (−21.0%).
+
 ### 2026-12-02 · [BL-117] S470 close-out -- the performance profile of the fork's 27-gate run is written (two gates are 81%, git history walks 31%, a commit-graph file cut 15.6% to 22.4%); nothing changed in the tooling; nothing sent to KJ5HST/methodology
 
 The real `quality_ratchet.py --run` on a `--no-local` clone of `af048735a445` with a commit-graph file added read 27/27 pass, 0 fail, 0 unmeasured (results `41b82f486609`, manifest `8d13a856c1c6`; 20:52:48Z to 21:19:44Z, 26 min 56 s, so 1,616 s: 298 s or 15.6% under last session's real 1,914 s, against the harness's 22.4%, a gap of 11% between harness and real run that is not explained; `tests-sh-passed` 703 against its floor of 703, `backlog-size` 53,845 of 54,000). This commit adds the receipt (self 8, predecessor 9), this entry, the report's real-run caveat in three places and `docs/planning/bl117-evidence/real-run-output.txt` (the ratchet's own table, colour removed). **`CHANGELOG.md` is now over the trimmer's trigger** (197,011 B before this entry, 196,608 B; `--check` exits 1): the next session's Phase 0 reports it and trims before its claim; `HANDOFFS.md` holds four receipts with room for no fifth, so the same session trims it first. Pushed nowhere: local `main` stays unpushed; no comment, edit, push or pull request on `KJ5HST/methodology`. No row appended to the fork's learnings, so the retirement rule is not triggered. The actions of the session, in order: trim `641bb260`, fold `445bd591`, claim `557531be`, evidence `ac94d067`, `499bc51f`, `e41f01db`, `a30e6deb`, the profile `af048735`.
