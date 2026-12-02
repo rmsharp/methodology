@@ -303,6 +303,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-02 · [BL-117] S470 evidence 2 of 4 -- the analysis scripts and the manifest source list; nothing sent to `KJ5HST/methodology`
+
+`analysis.py` prints every table the profile report cites from the saved measurements (and a figure the report states that it does not print is one to distrust); `summarize_trace.py` condenses a git trace2 event file (`GIT_TRACE2_EVENT`, 212 MB for one run, not kept) into per-signature counts and git's own seconds, marking the subcommands that start other processes as inclusive (`upload-pack` was added after the first summary double-counted its `pack-objects`); `add_counts.py` adds the `counts` block (the `bin/tests.sh` summary line and each suite's test count) to a pass file from that pass's own captured output; `manifest-sources.txt` is the 31 distributed sources `probe_walks.py` walks. Checkpoint commit 2 of 4.
+
 ### 2026-12-02 · [BL-117] S470 evidence 1 of 4 -- the four measuring scripts, `docs/planning/bl117-evidence/`; nothing sent to `KJ5HST/methodology`
 
 `profile_gates.py` times each gate command of a project's `.quality-gates.json` the way `quality_ratchet.py` runs one (shell, project root, pipes, own process group, the ratchet's memo) without the kill at the budget, and stamps each `== Test` header of `bin/tests.sh`; `profile_suite.py` runs one unittest file unchanged and records each test's time and every subprocess it starts (a `Popen.__init__`/`wait` hook that reads the clock only); `profile_cmd.py` does the same for one command; `probe_walks.py` times one history walk against the history it walks, and one batched walk against one per source. Scratch-measured first: a smoke run of each on fast gates and suites read the expected counts. Checkpoint commit 1 of 4 (five files each, the cap) before the data files that were measured with them.
