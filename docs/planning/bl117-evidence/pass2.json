@@ -1,0 +1,692 @@
+{
+ "env": {
+  "tag": "pass2",
+  "started": "2026-12-02T12:42:26-0600",
+  "head": "557531bea700",
+  "python": "3.12.15",
+  "cpu": "Apple M2 Max",
+  "cores": 12,
+  "os": "27.2",
+  "load_at_start": [
+   12.498046875,
+   8.6328125,
+   8.96142578125
+  ],
+  "finished": "2026-12-02T13:13:29-0600",
+  "load_at_end": [
+   11.2734375,
+   10.59326171875,
+   10.57861328125
+  ]
+ },
+ "rows": [
+  {
+   "n": 1,
+   "gate": "tests-sh-passed",
+   "command": "bash bin/tests.sh",
+   "budget_s": 3600,
+   "ran": true,
+   "rc": 0,
+   "wall_s": 730.154,
+   "load_before": 12.5,
+   "load_after": 16.59,
+   "clock_start": "12:42:26",
+   "over_budget": false,
+   "budget_used_pct": 20.3,
+   "sections": [
+    [
+     0.023,
+     "== Test 1: commit mode + local source (baseline) =="
+    ],
+    [
+     1.433,
+     "== Test 2: dry-run doesn't modify =="
+    ],
+    [
+     2.824,
+     "== Test 3: ignore mode adds .gitignore + warns on tracked files =="
+    ],
+    [
+     7.069,
+     "== Test 4: auto-detect mode from .gitignore =="
+    ],
+    [
+     8.426,
+     "== Test 5: auto-detect source prefers local sibling =="
+    ],
+    [
+     9.819,
+     "== Test 6: status reports current / modified / N-behind / missing =="
+    ],
+    [
+     20.922,
+     "== Test 7: sync refuses to overwrite locally-modified files without --force =="
+    ],
+    [
+     25.026,
+     "== Test 8: sync upgrades N-versions-behind without --force =="
+    ],
+    [
+     27.831,
+     "== Test 9: github source (needs the network; skipped if the repository is unreachable) =="
+    ],
+    [
+     30.9,
+     "== Test 10: distributed-file links resolve in the simulated adopter tree =="
+    ],
+    [
+     31.029,
+     "== Test 11: sync produces the full manifest tree (faithful, per-file) =="
+    ],
+    [
+     32.503,
+     "== Test 12: seed files created once, never clobbered (even --force) =="
+    ],
+    [
+     36.542,
+     "== Test 13: adopter-owned instances are never sync targets =="
+    ],
+    [
+     37.926,
+     "== Test 14: check-links validates the sync-produced tree without mutating it (issue #36) =="
+    ],
+    [
+     39.358,
+     "== Test 15: status emits per-file rows with a disposition column (Phase 4) =="
+    ],
+    [
+     43.196,
+     "== Test 16: an absent seed file is reported, never flagged as drift (Phase 4 DONE) =="
+    ],
+    [
+     47.058,
+     "== Test 17: a partially-stale tree flags only the stale file (Phase 4) =="
+    ],
+    [
+     50.85,
+     "== Test 18: dashboard scoring unit tests (BL-5 doc-only reshape) =="
+    ],
+    [
+     403.752,
+     "== Test 19: dashboard twins byte-identical + same DASHBOARD_VERSION =="
+    ],
+    [
+     403.764,
+     "== Test 20: a seed whose format predates canonical is flagged advisory-only (BL-6 item 2) =="
+    ],
+    [
+     439.721,
+     "== Test 21: check-handoff \u2014 well-formed receipt passes; field/value defects are caught =="
+    ],
+    [
+     440.331,
+     "== Test 22: check-handoff \u2014 anti-pattern lints, modes (--allow-pending), fresh-seed, block isolation =="
+    ],
+    [
+     441.992,
+     "== Test 23: model-report \u2014 three sources stay visually/structurally separate (RED-first, Learning #12) =="
+    ],
+    [
+     442.316,
+     "== Test 24: check-handoff \u2014 a Phase 1B stub validates against the stub schema (RED-first, Learning #12) =="
+    ],
+    [
+     443.886,
+     "== Test 25: check-handoff \u2014 the `commit:` answer-slot rule (BL-14, RED-first per Learning #12) =="
+    ],
+    [
+     445.183,
+     "== Test 26: check-handoff \u2014 the `changelog_ref` locator-form rule (BL-15, RED-first) =="
+    ],
+    [
+     446.528,
+     "== Test 28: BOOTSTRAP's never-overwrite list is pinned to the manifest (RED-first, Learning #12) =="
+    ],
+    [
+     446.671,
+     "== Test 29: CHANGELOG.md Reconcile-on-read entries stay inside the compact norm (RED-first, S46) =="
+    ],
+    [
+     446.801,
+     "== Test 30: model-report \u2014 Source 1 parses BOTH `**Model:**` dialects (BL-20, RED-first, Learning #12) =="
+    ],
+    [
+     447.093,
+     "== Test 31: model-report -- Source 1 parses a multi-tag `### ` header and reports (not folds) any header it still can't parse (BL-33, RED-first, Learning #12) =="
+    ],
+    [
+     447.453,
+     "== Test 32: check-learnings \u2014 Learnings table shape (issue #65 Evidence A) =="
+    ],
+    [
+     448.562,
+     "== Test 33: check-learnings \u2014 citations into the distributed corpus resolve =="
+    ],
+    [
+     448.774,
+     "== Test 34: check-handoff --all \u2014 whole-ledger invariants (issue #65 Evidence B) =="
+    ],
+    [
+     449.681,
+     "== Test 35: context_budget.py \u2014 install-hook, sync distribution, selftest gates =="
+    ],
+    [
+     455.734,
+     "== Test 36: the plan-time surface requirement stays coupled to slice gate (d) (issue #75, RED-first) =="
+    ],
+    [
+     456.092,
+     "== Test 37: check-learnings \u2014 the per-row byte budget, over EVERY row =="
+    ],
+    [
+     457.398,
+     "== Test 38: check-handoff \u2014 the per-RECORD byte budget, scoped to the record being written =="
+    ],
+    [
+     459.77,
+     "== Test 39: check-handoff \u2014 the header reserve and the fit assertion (S109, Phase 2) =="
+    ],
+    [
+     460.128,
+     "== Test 40: model-report \u2014 the population is the WHOLE ledger, live + archived (RED-first, S133) =="
+    ],
+    [
+     469.413,
+     "== Test: quality_ratchet.py =="
+    ],
+    [
+     485.657,
+     "== Test 41: status and sync recognise a version a merge hid from the default walk (RED-first) =="
+    ],
+    [
+     495.763,
+     "== Test 42: no producer that reads the real repo is piped into an early-exiting consumer (BL-43, RED-first) =="
+    ],
+    [
+     495.912,
+     "== Test 43: the ledger hook's own selftest, and the marker list it gates on (BL-76, RED-first) =="
+    ],
+    [
+     515.2,
+     "== Test 44: check-overhead \u2014 one line, both units, write-free (BL-91 P1, shape A, RED-first) =="
+    ],
+    [
+     516.857,
+     "== Test 45: no early-exiting consumer decides a fail arm and none reads an echo or printf, so a flake cannot misread a pipeline (BL-97, BL-133, RED-first) =="
+    ],
+    [
+     517.201,
+     "== Test 46: --source=github clones its source, so it recognises every version Test 41 does (RED-first) =="
+    ],
+    [
+     530.687,
+     "== Test 47: --source=github names every distributed file its source lacks, before writing anything (RED-first) =="
+    ],
+    [
+     532.613,
+     "== Test 48: a source without its history is named as the cause, not the project's files (RED-first) =="
+    ],
+    [
+     540.453,
+     "== Test 49: the .gitattributes seed merges CHANGELOG.md by union and keeps HANDOFFS.md visible (RED-first) =="
+    ],
+    [
+     544.818,
+     "== Test 50: check-ledger reads what a union merge leaves behind (RED-first against fixtures) =="
+    ],
+    [
+     545.52,
+     "== Test 51: --source=github installs the SOURCE's manifest, so a checkout ahead of it is not refused (RED-first) =="
+    ],
+    [
+     548.428,
+     "== Test 52: check-handoff accepts one live pending receipt per line of sessions, and only one (RED-first) =="
+    ],
+    [
+     548.768,
+     "== Test 53: --source=github reads the source's manifest as data, and refuses rows it cannot install safely (RED-first) =="
+    ],
+    [
+     556.944,
+     "== Test 54: the ledger hook and the ratchet chain follow the files under methodology/ (BL-101 P2, X2, RED-first) =="
+    ],
+    [
+     631.06,
+     "== Test 55: check-backlog-anchors \u2014 every link into BACKLOG-DETAIL.md lands on its own item (BL-55, RED-first against fixtures) =="
+    ],
+    [
+     631.938,
+     "== Test 56: check-handoff's everyday run reads the ledger's structure, not only the newest receipt (BL-89, BL-73, BL-16, RED-first) =="
+    ],
+    [
+     633.322,
+     "== Test 57: check-handoff refuses a bare ledger line number in the NEWEST receipt's key_files, and only there (BL-18, RED-first) =="
+    ],
+    [
+     652.183,
+     "== Test 58: check-handoff refuses an all-decimal commit: slot in the NEWEST receipt, the one shape that passes at close-out and is red at the next claim (BL-127, RED-first) =="
+    ],
+    [
+     670.704,
+     "== Test 59: check-handoff --all reads every older receipt's commit: answer slot, in the everyday run's words (BL-128, RED-first) =="
+    ],
+    [
+     699.988,
+     "== Test 60: check-handoff refuses a ledger over its 65,536 B ceiling, in the everyday run close-out makes after writing the receipt (BL-126, RED-first) =="
+    ],
+    [
+     721.066,
+     "== Test 61: status says when its source has no history, instead of reading a file that is only behind as locally modified (BL-122, RED-first) =="
+    ],
+    [
+     729.977,
+     "== Test 62: check-handoff's answer-slot note quotes the spec's own words and asserts no promise the spec deleted (RED-first) =="
+    ],
+    [
+     730.131,
+     "== Test 63: the spec's 'Size, and when to archive' section promises nothing the spec deleted and names no rule only this repository's checker has (RED-first) =="
+    ],
+    [
+     730.154,
+     "== Summary: 703 passed, 0 failed, 0 skipped =="
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "gate": "tests-sh-failed",
+   "command": "bash bin/tests.sh",
+   "budget_s": 3600,
+   "shared_with": "tests-sh-passed",
+   "wall_s": 0.0,
+   "ran": false
+  },
+  {
+   "n": 3,
+   "gate": "dashboard-unit-tests",
+   "command": "python3 tools/test_methodology_dashboard.py",
+   "budget_s": 600,
+   "ran": true,
+   "rc": 0,
+   "wall_s": 74.976,
+   "load_before": 16.59,
+   "load_after": 11.61,
+   "clock_start": "12:54:37",
+   "over_budget": false,
+   "budget_used_pct": 12.5,
+   "unittest_n": 397,
+   "unittest_s": 74.861
+  },
+  {
+   "n": 4,
+   "gate": "context-budget-unit-tests",
+   "command": "python3 tools/test_context_budget.py",
+   "budget_s": 600,
+   "ran": true,
+   "rc": 0,
+   "wall_s": 9.845,
+   "load_before": 11.61,
+   "load_after": 11.13,
+   "clock_start": "12:55:52",
+   "over_budget": false,
+   "budget_used_pct": 1.6,
+   "unittest_n": 174,
+   "unittest_s": 9.732
+  },
+  {
+   "n": 5,
+   "gate": "trimmer-unit-tests",
+   "command": "python3 tools/test_methodology_trim.py",
+   "budget_s": 600,
+   "ran": true,
+   "rc": 0,
+   "wall_s": 47.478,
+   "load_before": 11.13,
+   "load_after": 10.18,
+   "clock_start": "12:56:01",
+   "over_budget": false,
+   "budget_used_pct": 7.9,
+   "unittest_n": 222,
+   "unittest_s": 47.369
+  },
+  {
+   "n": 6,
+   "gate": "close-out-report-unit-tests",
+   "command": "python3 tools/test_close_out_report.py",
+   "budget_s": 600,
+   "ran": true,
+   "rc": 0,
+   "wall_s": 20.345,
+   "load_before": 10.18,
+   "load_after": 9.95,
+   "clock_start": "12:56:49",
+   "over_budget": false,
+   "budget_used_pct": 3.4,
+   "unittest_n": 103,
+   "unittest_s": 20.266
+  },
+  {
+   "n": 7,
+   "gate": "upstream-news-unit-tests",
+   "command": "python3 tools/test_upstream_news.py",
+   "budget_s": 600,
+   "ran": true,
+   "rc": 0,
+   "wall_s": 0.124,
+   "load_before": 9.95,
+   "load_after": 9.95,
+   "clock_start": "12:57:09",
+   "over_budget": false,
+   "budget_used_pct": 0.0,
+   "unittest_n": 47,
+   "unittest_s": 0.055
+  },
+  {
+   "n": 8,
+   "gate": "ratchet-unit-tests",
+   "command": "python3 tools/test_quality_ratchet.py",
+   "budget_s": 600,
+   "ran": true,
+   "rc": 0,
+   "wall_s": 97.175,
+   "load_before": 9.95,
+   "load_after": 8.64,
+   "clock_start": "12:57:09",
+   "over_budget": false,
+   "budget_used_pct": 16.2,
+   "unittest_n": 207,
+   "unittest_s": 97.06
+  },
+  {
+   "n": 9,
+   "gate": "layout-unit-tests",
+   "command": "python3 tools/test_layout_resolver.py",
+   "budget_s": 600,
+   "ran": true,
+   "rc": 0,
+   "wall_s": 2.424,
+   "load_before": 8.64,
+   "load_after": 8.59,
+   "clock_start": "12:58:47",
+   "over_budget": false,
+   "budget_used_pct": 0.4,
+   "unittest_n": 75,
+   "unittest_s": 2.354
+  },
+  {
+   "n": 10,
+   "gate": "checker-layout-unit-tests",
+   "command": "python3 tools/test_checker_layouts.py",
+   "budget_s": 600,
+   "ran": true,
+   "rc": 0,
+   "wall_s": 3.546,
+   "load_before": 8.59,
+   "load_after": 8.46,
+   "clock_start": "12:58:49",
+   "over_budget": false,
+   "budget_used_pct": 0.6,
+   "unittest_n": 18,
+   "unittest_s": 3.485
+  },
+  {
+   "n": 11,
+   "gate": "sync-layout-unit-tests",
+   "command": "python3 tools/test_sync_layouts.py",
+   "budget_s": 600,
+   "ran": true,
+   "rc": 0,
+   "wall_s": 97.367,
+   "load_before": 8.46,
+   "load_after": 10.87,
+   "clock_start": "12:58:53",
+   "over_budget": false,
+   "budget_used_pct": 16.2,
+   "unittest_n": 101,
+   "unittest_s": 97.284
+  },
+  {
+   "n": 12,
+   "gate": "migrate-layout-unit-tests",
+   "command": "python3 tools/test_migrate_layout.py",
+   "budget_s": 3600,
+   "ran": true,
+   "rc": 0,
+   "wall_s": 770.509,
+   "load_before": 10.87,
+   "load_after": 11.41,
+   "clock_start": "13:00:30",
+   "over_budget": false,
+   "budget_used_pct": 21.4,
+   "unittest_n": 280,
+   "unittest_s": 770.41
+  },
+  {
+   "n": 13,
+   "gate": "migrate-layout-unit-tests-failed",
+   "command": "python3 tools/test_migrate_layout.py",
+   "budget_s": 3600,
+   "shared_with": "migrate-layout-unit-tests",
+   "wall_s": 0.0,
+   "ran": false
+  },
+  {
+   "n": 14,
+   "gate": "layout-literals",
+   "command": "bin/check-layout-literals",
+   "budget_s": 600,
+   "ran": true,
+   "rc": 0,
+   "wall_s": 0.365,
+   "load_before": 11.41,
+   "load_after": 11.41,
+   "clock_start": "13:13:20",
+   "over_budget": false,
+   "budget_used_pct": 0.1
+  },
+  {
+   "n": 15,
+   "gate": "check-links",
+   "command": "bin/check-links",
+   "budget_s": 600,
+   "ran": true,
+   "rc": 0,
+   "wall_s": 0.063,
+   "load_before": 11.41,
+   "load_after": 11.41,
+   "clock_start": "13:13:21",
+   "over_budget": false,
+   "budget_used_pct": 0.0
+  },
+  {
+   "n": 16,
+   "gate": "check-learnings",
+   "command": "bin/check-learnings",
+   "budget_s": 600,
+   "ran": true,
+   "rc": 0,
+   "wall_s": 0.069,
+   "load_before": 11.41,
+   "load_after": 11.41,
+   "clock_start": "13:13:21",
+   "over_budget": false,
+   "budget_used_pct": 0.0
+  },
+  {
+   "n": 17,
+   "gate": "check-handoff-all",
+   "command": "bin/check-handoff --all --allow-pending",
+   "budget_s": 600,
+   "ran": true,
+   "rc": 0,
+   "wall_s": 0.062,
+   "load_before": 11.41,
+   "load_after": 11.41,
+   "clock_start": "13:13:21",
+   "over_budget": false,
+   "budget_used_pct": 0.0
+  },
+  {
+   "n": 18,
+   "gate": "check-ledger",
+   "command": "bin/check-ledger",
+   "budget_s": 600,
+   "ran": true,
+   "rc": 0,
+   "wall_s": 0.055,
+   "load_before": 11.41,
+   "load_after": 11.41,
+   "clock_start": "13:13:21",
+   "over_budget": false,
+   "budget_used_pct": 0.0
+  },
+  {
+   "n": 19,
+   "gate": "commit-msg-selftest",
+   "command": ".githooks/commit-msg --selftest",
+   "budget_s": 600,
+   "ran": true,
+   "rc": 0,
+   "wall_s": 0.165,
+   "load_before": 11.41,
+   "load_after": 11.41,
+   "clock_start": "13:13:21",
+   "over_budget": false,
+   "budget_used_pct": 0.0
+  },
+  {
+   "n": 20,
+   "gate": "pre-commit-selftest",
+   "command": ".githooks/pre-commit --selftest",
+   "budget_s": 600,
+   "ran": true,
+   "rc": 0,
+   "wall_s": 7.489,
+   "load_before": 11.41,
+   "load_after": 11.27,
+   "clock_start": "13:13:21",
+   "over_budget": false,
+   "budget_used_pct": 1.2
+  },
+  {
+   "n": 21,
+   "gate": "backlog-completed-proof",
+   "command": "bash docs/planning/BACKLOG-COMPLETED.md.verify.sh",
+   "budget_s": 600,
+   "ran": true,
+   "rc": 0,
+   "wall_s": 0.083,
+   "load_before": 11.27,
+   "load_after": 11.27,
+   "clock_start": "13:13:29",
+   "over_budget": false,
+   "budget_used_pct": 0.0
+  },
+  {
+   "n": 22,
+   "gate": "backlog-detail-proof",
+   "command": "bash docs/planning/BACKLOG-DETAIL.md.verify.sh",
+   "budget_s": 600,
+   "ran": true,
+   "rc": 0,
+   "wall_s": 0.077,
+   "load_before": 11.27,
+   "load_after": 11.27,
+   "clock_start": "13:13:29",
+   "over_budget": false,
+   "budget_used_pct": 0.0
+  },
+  {
+   "n": 23,
+   "gate": "backlog-anchors",
+   "command": "bin/check-backlog-anchors",
+   "budget_s": 600,
+   "ran": true,
+   "rc": 0,
+   "wall_s": 0.039,
+   "load_before": 11.27,
+   "load_after": 11.27,
+   "clock_start": "13:13:29",
+   "over_budget": false,
+   "budget_used_pct": 0.0
+  },
+  {
+   "n": 24,
+   "gate": "plan-size-directory-move",
+   "command": "wc -c < docs/planning/methodology-subdirectory-plan.md",
+   "budget_s": 600,
+   "ran": true,
+   "rc": 0,
+   "wall_s": 0.013,
+   "load_before": 11.27,
+   "load_after": 11.27,
+   "clock_start": "13:13:29",
+   "over_budget": false,
+   "budget_used_pct": 0.0
+  },
+  {
+   "n": 25,
+   "gate": "plan-size-pr-composition",
+   "command": "wc -c < docs/planning/upstream-pr-composition-plan.md",
+   "budget_s": 600,
+   "ran": true,
+   "rc": 0,
+   "wall_s": 0.011,
+   "load_before": 11.27,
+   "load_after": 11.27,
+   "clock_start": "13:13:29",
+   "over_budget": false,
+   "budget_used_pct": 0.0
+  },
+  {
+   "n": 26,
+   "gate": "backlog-size",
+   "command": "wc -c < docs/planning/BACKLOG.md",
+   "budget_s": 600,
+   "ran": true,
+   "rc": 0,
+   "wall_s": 0.011,
+   "load_before": 11.27,
+   "load_after": 11.27,
+   "clock_start": "13:13:29",
+   "over_budget": false,
+   "budget_used_pct": 0.0
+  },
+  {
+   "n": 27,
+   "gate": "seed-handoffs-size",
+   "command": "wc -c < starter-kit/HANDOFFS.md",
+   "budget_s": 600,
+   "ran": true,
+   "rc": 0,
+   "wall_s": 0.011,
+   "load_before": 11.27,
+   "load_after": 11.27,
+   "clock_start": "13:13:29",
+   "over_budget": false,
+   "budget_used_pct": 0.0
+  }
+ ],
+ "counts": {
+  "tests_sh_summary": [
+   [
+    703,
+    0,
+    0
+   ]
+  ],
+  "unittest_n": {
+   "dashboard-unit-tests": 397,
+   "context-budget-unit-tests": 174,
+   "trimmer-unit-tests": 222,
+   "close-out-report-unit-tests": 103,
+   "upstream-news-unit-tests": 47,
+   "ratchet-unit-tests": 207,
+   "layout-unit-tests": 75,
+   "checker-layout-unit-tests": 18,
+   "sync-layout-unit-tests": 101,
+   "migrate-layout-unit-tests": 280
+  },
+  "note": "derived after the run from the pass's own captured output (profile_gates.py writes no counts)"
+ }
+}
