@@ -307,6 +307,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-02 · [BL-130] S472 checkpoint -- the proposed descriptions of #99 and #102 (not sent)
+
+The two proposed descriptions, derived from the live ones saved in the previous commit by `build-description-edits.py`. Not sent.
+
 ### 2026-12-02 · [BL-130] S472 checkpoint -- drafts for #98, #99 and #102 (not sent)
 
 DRAFTS, not sent: a comment for #98 (the rework the maintainer asked for on #100 is done; one decision of theirs is open) and proposed descriptions for #99 (three passages: it still cites the head of #98 from before the 2026-11-28 force-push and three commits there) and #102 (two passages: one says finding 4 waits on a question the maintainer has answered), each beside the live text it was derived from. Each is outward and needs the operator's go-ahead.
