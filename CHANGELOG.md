@@ -303,6 +303,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-02 · [BL-117] S470 evidence 4 of 4 -- the suite profiles, the git trace summary, the probe outputs and the analysis output; nothing sent to `KJ5HST/methodology`
+
+`suiteprof.json` (five suites, per test and per subprocess: the migration suite is 99% subprocesses and 241 of them are `bin/migrate-layout` runs of 3.1 s each), `trace3-git-summary.json` (83,972 git processes of pass 3; 19,593 per-file history walks, 568 s on git's own clock), `probe-outputs.txt` (a walk costs 17.7 ms at 779 commits and 42.4 ms at 3,378; 31 walks 1,307 ms against one batched walk 58 ms; a commit-graph file 43.8 ms to 20.0 ms; one `bin/migrate-layout`, `bin/status` and `bin/sync` broken into their subprocesses) and `analysis-output.txt` (`python3 docs/planning/bl117-evidence/analysis.py`, exit 0). The 212 MB raw trace is not kept. Checkpoint commit 4 of 4.
+
 ### 2026-12-02 · [BL-117] S470 evidence 3 of 4 -- the four whole-run passes, each the 27 gates timed serially on a `--no-local` clone of `557531bea700`; nothing sent to `KJ5HST/methodology`
 
 `pass1.json` 1,896.2 s (the first run in a fresh clone), `pass2.json` 1,862.5 s, `pass3-trace2.json` 1,844.7 s (git's own trace on), `pass4-commit-graph.json` 1,449.7 s (a copy of the same clone with one file added by `git commit-graph write --reachable`). Every pass reads `bin/tests.sh` 703 passed, 0 failed, 0 skipped, the ten suites at 397, 174, 222, 103, 47, 207, 75, 18, 101 and 280 tests, and every gate command exits 0. The load average read 5 to 19 and one process that is not mine (`node (vitest 1)`) held one core at 100% throughout; it was left running. Checkpoint commit 3 of 4.

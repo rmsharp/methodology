@@ -1,0 +1,68 @@
+# BL-117 probes and single-command breakdowns (all on a clean clone of 557531bea700, 3,378 commits; scripts: probe_walks.py, profile_cmd.py)
+
+## probe_walks.py: cost of one history walk against the history it walks, and one batched walk
+probe 1: ms per `git log --full-history --format=%H <rev> -- starter-kit/SESSION_RUNNER.md`, median of 10
+  commits reachable  3378: median  42.4 ms (min 41.7, max 44.2)
+  commits reachable  2578: median  35.4 ms (min 34.4, max 37.2)
+  commits reachable  1676: median  27.2 ms (min 26.6, max 28.3)
+  commits reachable   779: median  17.7 ms (min 17.3, max 18.3)
+  (a `git --version` costs 6.8 ms here: process start is the floor)
+
+probe 2: 31 distributed sources (bin/_manifest.py DISTRIBUTION), median of 5
+  31 walks, one process each:   1307.0 ms
+  one batched walk, same paths:     58.0 ms   (1289 output lines)
+
+# does a commit-graph file change the walk's cost? same probe, same history, a copy of the clean clone (scratch only)
+## the clone as cloned (no commit-graph file)
+  commits reachable  3378: median  43.8 ms (min 41.6, max 47.4)
+  commits reachable  2578: median  35.3 ms (min 34.4, max 37.3)
+  commits reachable  1676: median  26.9 ms (min 26.5, max 27.3)
+  commits reachable   779: median  18.0 ms (min 17.7, max 18.8)
+## the same clone after: git commit-graph write --reachable
+  commits reachable  3378: median  20.0 ms (min 19.7, max 26.4)
+  commits reachable  2578: median  17.5 ms (min 17.3, max 18.9)
+  commits reachable  1676: median  14.2 ms (min 13.9, max 14.4)
+  commits reachable   779: median  11.2 ms (min 11.0, max 11.5)
+## the main working repository (it has a commit-graph file: see above)
+  commits reachable  3378: median  23.5 ms (min 23.2, max 24.4)
+  commits reachable  2578: median  17.9 ms (min 17.3, max 18.8)
+  commits reachable  1676: median  15.0 ms (min 14.2, max 16.2)
+  commits reachable   779: median  11.7 ms (min 11.2, max 15.6)
+## bin/status once, on the migration suite's base project: clone without / with a commit-graph
+-- clone
+WALL 2.41s, exit 0, 97 direct subprocesses, 2.38s in them
+    1.92s  n=  48  mean  0.040  max  0.05  git log
+-- clone-cg
+WALL 1.38s, exit 0, 97 direct subprocesses, 1.33s in them
+    0.90s  n=  48  mean  0.019  max  0.02  git log
+
+# one invocation of each hot tool, broken down by the subprocesses it starts directly (profile_cmd.py)
+# project: the migration suite's own base project (tools/test_migrate_layout.py base_project()), a copy; source: a clean clone of 557531bea700, 3378 commits
+
+## python3 -B profile_cmd.py bin/migrate-layout ADOPTER1 --json
+
+WALL 2.92s, exit 0, 22 direct subprocesses, 2.86s in them
+    2.38s  n=   1  mean  2.384  max  2.38  python3.12 -B status
+    0.16s  n=   1  mean  0.159  max  0.16  git clone
+    0.14s  n=   2  mean  0.068  max  0.12  git status
+    0.05s  n=   4  mean  0.012  max  0.01  git mv
+    0.03s  n=   4  mean  0.009  max  0.01  git rev-parse
+    0.03s  n=   4  mean  0.008  max  0.01  git ls-files
+    0.03s  n=   1  mean  0.030  max  0.03  git commit
+    0.02s  n=   2  mean  0.008  max  0.01  bash CHANGELOG-through-2026-08-01.md.verify.sh
+    0.01s  n=   2  mean  0.007  max  0.01  bash HANDOFFS-through-2026-08-02.md.verify.sh
+    0.01s  n=   1  mean  0.013  max  0.01  git grep
+
+## python3 -B profile_cmd.py bin/status ADOPTER1
+
+WALL 2.35s, exit 0, 97 direct subprocesses, 2.31s in them
+    1.87s  n=  48  mean  0.039  max  0.04  git log
+    0.43s  n=  48  mean  0.009  max  0.01  git cat-file
+    0.01s  n=   1  mean  0.007  max  0.01  git rev-parse
+
+## python3 -B profile_cmd.py bin/sync ADOPTER2
+
+WALL 1.29s, exit 0, 49 direct subprocesses, 1.25s in them
+    1.00s  n=  24  mean  0.041  max  0.04  git log
+    0.23s  n=  24  mean  0.010  max  0.01  git cat-file
+    0.03s  n=   1  mean  0.031  max  0.03  git describe

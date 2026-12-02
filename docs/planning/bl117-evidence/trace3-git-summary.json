@@ -1,0 +1,583 @@
+{
+ "git_processes": 83972,
+ "leaf_seconds": 751.3,
+ "by_subcommand": {
+  "log": {
+   "n": 22607,
+   "total_s": 582.29,
+   "inclusive": false
+  },
+  "commit": {
+   "n": 3600,
+   "total_s": 76.55,
+   "inclusive": true
+  },
+  "cat-file": {
+   "n": 21915,
+   "total_s": 42.07,
+   "inclusive": false
+  },
+  "clone": {
+   "n": 261,
+   "total_s": 39.76,
+   "inclusive": true
+  },
+  "upload-pack": {
+   "n": 262,
+   "total_s": 26.97,
+   "inclusive": true
+  },
+  "index-pack": {
+   "n": 258,
+   "total_s": 25.85,
+   "inclusive": false
+  },
+  "pack-objects": {
+   "n": 259,
+   "total_s": 24.07,
+   "inclusive": false
+  },
+  "add": {
+   "n": 3952,
+   "total_s": 19.73,
+   "inclusive": false
+  },
+  "init": {
+   "n": 2306,
+   "total_s": 14.1,
+   "inclusive": false
+  },
+  "show": {
+   "n": 4505,
+   "total_s": 8.16,
+   "inclusive": false
+  },
+  "mv": {
+   "n": 3713,
+   "total_s": 7.95,
+   "inclusive": false
+  },
+  "maintenance": {
+   "n": 3540,
+   "total_s": 7.57,
+   "inclusive": true
+  },
+  "rev-list": {
+   "n": 2325,
+   "total_s": 4.41,
+   "inclusive": false
+  },
+  "rev-parse": {
+   "n": 6641,
+   "total_s": 3.73,
+   "inclusive": false
+  },
+  "status": {
+   "n": 904,
+   "total_s": 3.57,
+   "inclusive": false
+  },
+  "describe": {
+   "n": 170,
+   "total_s": 3.09,
+   "inclusive": false
+  },
+  "config": {
+   "n": 2581,
+   "total_s": 2.13,
+   "inclusive": false
+  },
+  "_run_dashed_": {
+   "n": 2,
+   "total_s": 1.94,
+   "inclusive": false
+  },
+  "remote-curl": {
+   "n": 2,
+   "total_s": 1.88,
+   "inclusive": false
+  },
+  "diff": {
+   "n": 643,
+   "total_s": 1.26,
+   "inclusive": false
+  },
+  "ls-files": {
+   "n": 1694,
+   "total_s": 1.14,
+   "inclusive": false
+  },
+  "shortlog": {
+   "n": 372,
+   "total_s": 1.1,
+   "inclusive": false
+  },
+  "grep": {
+   "n": 200,
+   "total_s": 0.97,
+   "inclusive": false
+  },
+  "merge": {
+   "n": 31,
+   "total_s": 0.72,
+   "inclusive": true
+  },
+  "branch": {
+   "n": 374,
+   "total_s": 0.58,
+   "inclusive": false
+  },
+  "ls-remote": {
+   "n": 1,
+   "total_s": 0.55,
+   "inclusive": false
+  },
+  "checkout": {
+   "n": 81,
+   "total_s": 0.34,
+   "inclusive": true
+  },
+  "remote": {
+   "n": 364,
+   "total_s": 0.23,
+   "inclusive": false
+  },
+  "rm": {
+   "n": 61,
+   "total_s": 0.14,
+   "inclusive": false
+  },
+  "reset": {
+   "n": 22,
+   "total_s": 0.14,
+   "inclusive": false
+  },
+  "fetch": {
+   "n": 2,
+   "total_s": 0.1,
+   "inclusive": true
+  },
+  "worktree": {
+   "n": 4,
+   "total_s": 0.09,
+   "inclusive": true
+  },
+  "stash": {
+   "n": 47,
+   "total_s": 0.08,
+   "inclusive": false
+  },
+  "?": {
+   "n": 211,
+   "total_s": 0.06,
+   "inclusive": false
+  },
+  "for-each-ref": {
+   "n": 16,
+   "total_s": 0.02,
+   "inclusive": false
+  },
+  "archive": {
+   "n": 2,
+   "total_s": 0.02,
+   "inclusive": false
+  },
+  "check-ignore": {
+   "n": 18,
+   "total_s": 0.01,
+   "inclusive": false
+  },
+  "merge-ours": {
+   "n": 7,
+   "total_s": 0.01,
+   "inclusive": false
+  },
+  "unpack-objects": {
+   "n": 2,
+   "total_s": 0.01,
+   "inclusive": false
+  },
+  "hash-object": {
+   "n": 8,
+   "total_s": 0.01,
+   "inclusive": false
+  },
+  "tag": {
+   "n": 2,
+   "total_s": 0.0,
+   "inclusive": false
+  },
+  "symbolic-ref": {
+   "n": 6,
+   "total_s": 0.0,
+   "inclusive": false
+  },
+  "merge-file": {
+   "n": 1,
+   "total_s": 0.0,
+   "inclusive": false
+  }
+ },
+ "signatures": {
+  "git log --format --full-history": {
+   "n": 11376,
+   "total_s": 345.75,
+   "mean_s": 0.0304,
+   "max_s": 0.052
+  },
+  "git log --first-parent --format": {
+   "n": 7837,
+   "total_s": 221.56,
+   "mean_s": 0.0283,
+   "max_s": 0.048
+  },
+  "git commit -m -q": {
+   "n": 1507,
+   "total_s": 43.66,
+   "mean_s": 0.029,
+   "max_s": 0.464
+  },
+  "git cat-file --batch-check": {
+   "n": 18708,
+   "total_s": 37.5,
+   "mean_s": 0.002,
+   "max_s": 0.006
+  },
+  "git upload-pack": {
+   "n": 262,
+   "total_s": 26.97,
+   "mean_s": 0.1029,
+   "max_s": 0.128
+  },
+  "git clone --no-local -q": {
+   "n": 181,
+   "total_s": 26.89,
+   "mean_s": 0.1486,
+   "max_s": 0.176
+  },
+  "git index-pack --check-self-contained-and-connected --fix-thin --keep --stdin": {
+   "n": 247,
+   "total_s": 25.37,
+   "mean_s": 0.1027,
+   "max_s": 0.869
+  },
+  "git pack-objects --delta-base-offset --quiet --revs --stdout --thin": {
+   "n": 246,
+   "total_s": 23.62,
+   "mean_s": 0.096,
+   "max_s": 0.115
+  },
+  "git add -A": {
+   "n": 2532,
+   "total_s": 15.94,
+   "mean_s": 0.0063,
+   "max_s": 0.106
+  },
+  "git commit -qm": {
+   "n": 1040,
+   "total_s": 15.35,
+   "mean_s": 0.0148,
+   "max_s": 0.022
+  },
+  "git clone --quiet": {
+   "n": 66,
+   "total_s": 11.61,
+   "mean_s": 0.176,
+   "max_s": 1.649
+  },
+  "git init -q": {
+   "n": 1679,
+   "total_s": 11.13,
+   "mean_s": 0.0066,
+   "max_s": 0.016
+  },
+  "git log --diff-filter --format -1": {
+   "n": 1156,
+   "total_s": 10.3,
+   "mean_s": 0.0089,
+   "max_s": 0.036
+  },
+  "git show": {
+   "n": 4505,
+   "total_s": 8.16,
+   "mean_s": 0.0018,
+   "max_s": 0.005
+  },
+  "git mv": {
+   "n": 3713,
+   "total_s": 7.95,
+   "mean_s": 0.0021,
+   "max_s": 0.007
+  },
+  "git maintenance --auto --detach --quiet": {
+   "n": 3450,
+   "total_s": 7.37,
+   "mean_s": 0.0021,
+   "max_s": 0.004
+  },
+  "git commit --allow-empty -m -q": {
+   "n": 486,
+   "total_s": 6.62,
+   "mean_s": 0.0136,
+   "max_s": 0.019
+  },
+  "git commit --no-verify -m -q": {
+   "n": 285,
+   "total_s": 5.33,
+   "mean_s": 0.0187,
+   "max_s": 0.028
+  },
+  "git add": {
+   "n": 1420,
+   "total_s": 3.79,
+   "mean_s": 0.0027,
+   "max_s": 0.007
+  },
+  "git describe --always --tags": {
+   "n": 170,
+   "total_s": 3.09,
+   "mean_s": 0.0182,
+   "max_s": 0.033
+  },
+  "git cat-file -e": {
+   "n": 1580,
+   "total_s": 2.36,
+   "mean_s": 0.0015,
+   "max_s": 0.004
+  },
+  "git commit -F -q": {
+   "n": 83,
+   "total_s": 2.36,
+   "mean_s": 0.0284,
+   "max_s": 0.228
+  },
+  "git config": {
+   "n": 2546,
+   "total_s": 2.11,
+   "mean_s": 0.0008,
+   "max_s": 0.005
+  },
+  "git _run_dashed_": {
+   "n": 2,
+   "total_s": 1.94,
+   "mean_s": 0.9683,
+   "max_s": 1.4
+  },
+  "git remote-curl": {
+   "n": 2,
+   "total_s": 1.88,
+   "mean_s": 0.9404,
+   "max_s": 1.392
+  },
+  "git cat-file -p": {
+   "n": 1327,
+   "total_s": 1.79,
+   "mean_s": 0.0013,
+   "max_s": 0.002
+  },
+  "git init --template -b -q": {
+   "n": 430,
+   "total_s": 1.65,
+   "mean_s": 0.0038,
+   "max_s": 0.006
+  },
+  "git rev-parse --show-toplevel": {
+   "n": 3158,
+   "total_s": 1.57,
+   "mean_s": 0.0005,
+   "max_s": 0.001
+  },
+  "git log --format -1": {
+   "n": 884,
+   "total_s": 1.46,
+   "mean_s": 0.0017,
+   "max_s": 0.003
+  },
+  "git rev-list --count --since": {
+   "n": 740,
+   "total_s": 1.39,
+   "mean_s": 0.0019,
+   "max_s": 0.004
+  },
+  "git init -b -q": {
+   "n": 197,
+   "total_s": 1.31,
+   "mean_s": 0.0067,
+   "max_s": 0.008
+  },
+  "git status --porcelain --untracked-files": {
+   "n": 262,
+   "total_s": 1.3,
+   "mean_s": 0.005,
+   "max_s": 0.016
+  },
+  "git commit -m": {
+   "n": 86,
+   "total_s": 1.21,
+   "mean_s": 0.0141,
+   "max_s": 0.021
+  },
+  "git rev-list --count": {
+   "n": 494,
+   "total_s": 1.19,
+   "mean_s": 0.0024,
+   "max_s": 0.03
+  },
+  "git commit -qam": {
+   "n": 57,
+   "total_s": 1.13,
+   "mean_s": 0.0198,
+   "max_s": 0.029
+  },
+  "git status --porcelain --untracked-files -z": {
+   "n": 240,
+   "total_s": 1.11,
+   "mean_s": 0.0046,
+   "max_s": 0.016
+  },
+  "git shortlog -sn": {
+   "n": 372,
+   "total_s": 1.1,
+   "mean_s": 0.003,
+   "max_s": 0.027
+  },
+  "git log --format --max-parents": {
+   "n": 370,
+   "total_s": 1.06,
+   "mean_s": 0.0029,
+   "max_s": 0.025
+  },
+  "git diff --cached --name-only": {
+   "n": 551,
+   "total_s": 0.98,
+   "mean_s": 0.0018,
+   "max_s": 0.004
+  },
+  "git status --porcelain": {
+   "n": 337,
+   "total_s": 0.98,
+   "mean_s": 0.0029,
+   "max_s": 0.008
+  },
+  "git clone --depth -q": {
+   "n": 10,
+   "total_s": 0.93,
+   "mean_s": 0.0933,
+   "max_s": 0.161
+  },
+  "git grep -F -I -e.context-budget-history.jsonl -e.context-budget.json -e.gitattributes": {
+   "n": 176,
+   "total_s": 0.88,
+   "mean_s": 0.005,
+   "max_s": 0.008
+  },
+  "git commit --amend -m -qa": {
+   "n": 52,
+   "total_s": 0.84,
+   "mean_s": 0.0161,
+   "max_s": 0.019
+  },
+  "git rev-parse --short": {
+   "n": 957,
+   "total_s": 0.83,
+   "mean_s": 0.0009,
+   "max_s": 0.002
+  },
+  "git rev-list --count --no-merges": {
+   "n": 493,
+   "total_s": 0.77,
+   "mean_s": 0.0016,
+   "max_s": 0.003
+  },
+  "git rev-list --topo-order": {
+   "n": 336,
+   "total_s": 0.65,
+   "mean_s": 0.0019,
+   "max_s": 0.028
+  },
+  "git log --format -20": {
+   "n": 370,
+   "total_s": 0.58,
+   "mean_s": 0.0016,
+   "max_s": 0.002
+  },
+  "git ls-files --error-unmatch": {
+   "n": 852,
+   "total_s": 0.58,
+   "mean_s": 0.0007,
+   "max_s": 0.003
+  },
+  "git branch -a": {
+   "n": 370,
+   "total_s": 0.58,
+   "mean_s": 0.0016,
+   "max_s": 0.002
+  },
+  "git ls-files -z": {
+   "n": 838,
+   "total_s": 0.56,
+   "mean_s": 0.0007,
+   "max_s": 0.001
+  },
+  "git ls-remote --exit-code -h": {
+   "n": 1,
+   "total_s": 0.55,
+   "mean_s": 0.5459,
+   "max_s": 0.546
+  },
+  "git log --date --first-parent --format --max-count": {
+   "n": 146,
+   "total_s": 0.54,
+   "mean_s": 0.0037,
+   "max_s": 0.015
+  },
+  "git index-pack --fix-thin --keep --shallow-file --stdin": {
+   "n": 10,
+   "total_s": 0.47,
+   "mean_s": 0.0474,
+   "max_s": 0.109
+  },
+  "git pack-objects --delta-base-offset --include-tag --quiet --revs --shallow": {
+   "n": 10,
+   "total_s": 0.44,
+   "mean_s": 0.0442,
+   "max_s": 0.105
+  },
+  "git cat-file -s": {
+   "n": 300,
+   "total_s": 0.42,
+   "mean_s": 0.0014,
+   "max_s": 0.002
+  },
+  "git rev-list --all --alternate-refs --not --objects --quiet": {
+   "n": 258,
+   "total_s": 0.39,
+   "mean_s": 0.0015,
+   "max_s": 0.002
+  },
+  "git log --first-parent --format --max-count": {
+   "n": 234,
+   "total_s": 0.38,
+   "mean_s": 0.0016,
+   "max_s": 0.003
+  },
+  "git rev-parse --verify -q": {
+   "n": 662,
+   "total_s": 0.37,
+   "mean_s": 0.0006,
+   "max_s": 0.002
+  },
+  "git log --format --max-count": {
+   "n": 185,
+   "total_s": 0.33,
+   "mean_s": 0.0018,
+   "max_s": 0.003
+  },
+  "git rev-parse": {
+   "n": 505,
+   "total_s": 0.31,
+   "mean_s": 0.0006,
+   "max_s": 0.001
+  }
+ }
+}
