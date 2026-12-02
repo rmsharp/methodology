@@ -59,6 +59,13 @@ trim-and-fold no longer grows this front matter. The fold rule is in the index.
      trim commit the shipped .verify.sh fails L2 (fork Learning #58). -->
 
 ```handoff
+session: S472
+date: 2026-12-02
+status: pending
+active_task: **IN PROGRESS: one check of the six open pull requests on `KJ5HST/methodology` (#104, #103, #102, #99, #98, #96): each description against its head, merge state, upstream's budget tool at each head, who spoke last, and a draft of any reply owed (#98 first).** The operator's words: 'go', then the picker answers 'Check all six PRs (Recommended)' and, to the changelog question, 'Yes, trim now (Recommended)'. Nothing is posted without their separate yes. Trim before this claim: `a75d6f03` (`CHANGELOG.md`).
+```
+
+```handoff
 session: S471
 date: 2026-12-02
 status: complete

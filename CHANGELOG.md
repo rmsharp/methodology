@@ -307,6 +307,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-02 · [ad hoc] S472 claim (in progress) -- check the six open upstream pull requests for anything that needs attention; draft any reply owed; nothing sent to `KJ5HST/methodology`
+
+Claimed after 'go', a Phase 0 report and two single-question pickers: the deliverable ('Check all six PRs') and the forced `CHANGELOG.md` trim ('Yes, trim now', done first as `a75d6f03`, 203,981 B to 98,368 B, shard proof OK). Phase 0: 0 undocumented commits, 0 merges, no pending receipt, `check-handoff` and `check-ledger` exit 0, the newest receipt's citation (27/27 at `8012e040`, results `6a2d1f12f76e`) matches the results file, dashboard 72/100 and 0 high risks (the snapshot rides this claim), the budget tool OVER as before. Upstream read live at 23:24Z: `upstream/main` `d50ce290`; #104, #103, #102, #99, #98 OPEN/CLEAN at 0 comments and 0 reviews; #96 DIRTY at 3 comments, the last the operator's.
+
 ### 2026-12-02 · [ad hoc] Ledger trim: `CHANGELOG.md` → `docs/archive/CHANGELOG-through-2026-11-28.md` (90 record(s), 203,981 B → 98,368 B)
 
 **Written by:** `methodology_trim.py` v1.8.1 — a tool action, not a session's judgment.
