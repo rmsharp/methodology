@@ -301,6 +301,16 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-11
 
+## 2026-12
+
+### 2026-12-02 · [ad hoc] Ledger trim: `HANDOFFS.md` → `docs/archive/HANDOFFS-through-2026-11-29-3.md` (1 record(s), 53,835 B → 42,732 B)
+
+**Written by:** `methodology_trim.py` v1.8.1 — a tool action, not a session's judgment.
+Moved the oldest **1** record(s) (2026-11-29 → 2026-11-29) out of [`HANDOFFS.md`](HANDOFFS.md) into
+[`docs/archive/HANDOFFS-through-2026-11-29-3.md`](docs/archive/HANDOFFS-through-2026-11-29-3.md). Losslessness is asserted by L1 (records-zone concatenation), L2 (zone
+pinning) and L3 (record partition), and is **re-derivable** — run [`docs/archive/HANDOFFS-through-2026-11-29-3.md.verify.sh`](docs/archive/HANDOFFS-through-2026-11-29-3.md.verify.sh)
+rather than trusting a digest printed here. Live file 53,835 B → 42,732 B (−20.6%).
+
 ### 2026-11-30 · [BL-135] S469 close-out -- bin/upstream-news, the dated read-back of the upstream repository, is built, tested (47), wired (gate upstream-news-unit-tests) and run live on 2026-11-26; nothing sent to KJ5HST/methodology
 
 BL-135 part (1) is built; part (2) (an issue about two assertions in the maintainer's `bin/tests.sh`) is not, and is his call, so the row stays open. The fork's 27 gates read 27/27 pass, 0 unmeasured on a `--no-local` clone of `6f6f9b2ed97c` (results `bc050ed7df03`, manifest `8d13a856c1c6`; 22:24:28Z to 22:56:22Z, 31 min 54 s; `tests-sh-passed` measured exactly 703, the floor derived from the one added `pass` line; `upstream-news-unit-tests` 47). A first run on `56e15336` was stopped about five minutes in, when the de-duplication defect (entry below) showed. The receipt scores the predecessor (S468) 9 and this session 8: the tool shipped past its first 45 tests with a defect that hid same-second events, found by comparing two of its own runs; and one committed ledger sentence ('found by the first run') is false and was corrected in a later entry, not amended. Pushed nowhere: local `main` stays unpushed (his answer 'No, not this session'); no comment, edit, push or pull request on `KJ5HST/methodology`. No row appended to the fork's learnings, so the retirement rule is not triggered. The actions of the session, in order: trim `c11469f6`, fold `0c8ceb66`, claim `ceba15c8`, build `d5bafbe9`, evidence `e4a3e939`, wiring `9e28d2bb`, backlog `56e15336`, fix `8c80fd6d`, evidence regenerated and gate 45 to 47 `6f6f9b2e`.
