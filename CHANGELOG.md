@@ -307,6 +307,14 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-03 · [ad hoc] Ledger trim: `HANDOFFS.md` → `docs/archive/HANDOFFS-through-2026-12-02.md` (2 record(s), 54,536 B → 32,991 B)
+
+**Written by:** `methodology_trim.py` v1.8.1 — a tool action, not a session's judgment.
+Moved the oldest **2** record(s) (2026-12-02 → 2026-12-02) out of [`HANDOFFS.md`](HANDOFFS.md) into
+[`docs/archive/HANDOFFS-through-2026-12-02.md`](docs/archive/HANDOFFS-through-2026-12-02.md). Losslessness is asserted by L1 (records-zone concatenation), L2 (zone
+pinning) and L3 (record partition), and is **re-derivable** — run [`docs/archive/HANDOFFS-through-2026-12-02.md.verify.sh`](docs/archive/HANDOFFS-through-2026-12-02.md.verify.sh)
+rather than trusting a digest printed here. Live file 54,536 B → 32,991 B (−39.5%).
+
 ### 2026-12-03 · [ad hoc] S475 push record -- the fork's `origin/main` fast-forwarded from `74ecd886` to `493d0f1a` at the operator's go-ahead (15 commits), read back equal; this record stays local
 
 Pushed at the Phase 0 picker's answer 'Yes, push (Recommended)', before any claim: the same picker's task question was answered with a question about the ranking, so no task is claimed yet. `git push origin 493d0f1a987ae4df87a39b24fc9e96dce003b613:refs/heads/main`, a fast-forward, read back with `git ls-remote` as that sha; `origin/main..main` then read 0. Checked first: none of the 15 messages carries a hash-number, a `GH-` form or an upstream issue or pull-request link. Nothing else was sent anywhere. The record is held back from `origin` because the tree also holds today's unstaged `dashboard_history.jsonl` line.
