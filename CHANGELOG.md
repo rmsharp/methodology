@@ -307,6 +307,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-03 · [ad hoc] S475 push record -- the fork's `origin/main` fast-forwarded from `74ecd886` to `493d0f1a` at the operator's go-ahead (15 commits), read back equal; this record stays local
+
+Pushed at the Phase 0 picker's answer 'Yes, push (Recommended)', before any claim: the same picker's task question was answered with a question about the ranking, so no task is claimed yet. `git push origin 493d0f1a987ae4df87a39b24fc9e96dce003b613:refs/heads/main`, a fast-forward, read back with `git ls-remote` as that sha; `origin/main..main` then read 0. Checked first: none of the 15 messages carries a hash-number, a `GH-` form or an upstream issue or pull-request link. Nothing else was sent anywhere. The record is held back from `origin` because the tree also holds today's unstaged `dashboard_history.jsonl` line.
+
 ### 2026-12-03 · [BL-117] S474 close-out -- one batched walk gives the tools' own answer; BL-136 raised; the 27 gates read 27/27 on 92e8dd48
 
 Deliverable: `docs/planning/bl117-target2-equivalence.md`. Yes: with the flags it names, one `git log` walk per form gives `bin/status` and `bin/sync` the per-file walks' histories, and the three gates where the walks cost the most take 691 s instead of 1,173 s with a scratch-clone prototype. New item BL-136 (`log.follow=true` makes `bin/sync` refuse unedited past versions; not fixed). Neither tool changed; nothing sent to `KJ5HST/methodology`; read at 21:03Z, nothing there by anyone else. Receipt completed in `HANDOFFS.md`, which now holds five: the next session trims.
