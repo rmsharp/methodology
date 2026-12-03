@@ -307,6 +307,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-03 · [BL-117] S474 learning -- fork Learning 110: compare under the user's git settings one at a time, and watch the old answer too
+
+Appended to `docs/FORK_LEARNINGS.md`. No row retired: none qualifies under the retirement rule (rows 52, 53 and 109 considered: no gate or test enforces their lessons, no later row states them as generally, and their artifacts still exist).
+
 ### 2026-12-03 · [BL-117] S474 -- the BL-117 body records the suite results
 
 ### 2026-12-03 · [BL-117] S474 results -- with the batched walk the three gates that call the tools pass and take 691 s instead of 1,173 s
