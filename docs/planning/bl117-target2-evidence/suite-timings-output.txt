@@ -1,0 +1,19 @@
+Three gates that call bin/status and bin/sync, each run once per clone by docs/planning/bl117-evidence/profile_gates.py,
+serially, a commit-graph file in both clones. orig = dc7232b2ce7e; proto = that commit plus the scratch patch.
+
+sync-layout-unit-tests     orig                   64.6 s  exit 0  load 11.1 to 7.5  Ran 101 tests in 64.551s | OK
+sync-layout-unit-tests     proto, first build     17.8 s  exit 0  load 7.5 to 7.4  Ran 101 tests in 17.677s | OK
+sync-layout-unit-tests     proto, rebuilt         17.7 s  exit 0  load 5.3 to 6.4  Ran 101 tests in 17.625s | OK
+
+migrate-layout-unit-tests  orig                  509.6 s  exit 0  load 7.4 to 8.4  Ran 280 tests in 509.479s | OK
+migrate-layout-unit-tests  proto, first build    175.1 s  exit 0  load 8.4 to 7.5  Ran 280 tests in 175.001s | OK
+migrate-layout-unit-tests  proto, rebuilt        176.8 s  exit 0  load 6.4 to 7.5  Ran 280 tests in 176.678s | OK
+
+tests-sh-passed            orig                  599.1 s  exit 0  load 7.5 to 6.5  == Summary: 703 passed, 0 failed, 0 skipped ==
+tests-sh-passed            proto, first build    482.9 s  exit 1  load 6.5 to 9.0  == Summary: 664 passed, 39 failed, 0 skipped ==  [19 tracebacks: the new file is missing]
+tests-sh-passed            proto, rebuilt        496.4 s  exit 0  load 7.5 to 8.3  == Summary: 703 passed, 0 failed, 0 skipped ==
+
+the three together, orig                 1173.3 s
+the three together, proto, first build    675.8 s
+the three together, proto, rebuilt        690.9 s
+saved, orig less rebuilt proto: 482.5 s

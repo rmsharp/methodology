@@ -68,21 +68,29 @@ def replace_body(path, signature, next_def, body):
     text = text[:start] + function[:doc_end] + "\n" + body + "\n\n\n" + text[end:]
     marker = "from _manifest_reader import ManifestError, read_manifest, read_new_layout  # noqa: E402"
     assert text.count(marker) == 1, f"{path}: import line not found once"
-    text = text.replace(marker, marker + "\nimport _batched_walk  # noqa: E402")
-    path.write_text(text)
+    # Inside the tool, not in a new file: tests copy bin/status and bin/sync, with the helpers they know of, into
+    # throwaway checkouts, and the first build of this prototype failed 39 of tests.sh's assertions that way.
+    embedded = ("import types as _types  # noqa: E402\n"
+                '_batched_walk = _types.ModuleType("_batched_walk")\n'
+                f'exec(compile({module_text()!r}, "_batched_walk", "exec"), _batched_walk.__dict__)')
+    path.write_text(text.replace(marker, marker + "\n" + embedded))
 
 
 def build(scratch):
+    """Clone orig and proto at one commit (an existing orig is kept, and proto is set to its commit), patch proto."""
     scratch.mkdir(parents=True, exist_ok=True)
     for name in ("orig", "proto"):
-        subprocess.run(["git", "clone", "--quiet", "--no-local", str(W.REPO), str(scratch / name)], check=True)
+        if name == "proto" or not (scratch / name).exists():
+            subprocess.run(["git", "clone", "--quiet", "--no-local", str(W.REPO), str(scratch / name)], check=True)
     proto = scratch / "proto"
-    (proto / "bin" / "_batched_walk.py").write_text(module_text())
+    base = subprocess.run(["git", "-C", str(scratch / "orig"), "rev-parse", "HEAD"], capture_output=True,
+                          text=True, check=True).stdout.strip()
+    subprocess.run(["git", "-C", str(proto), "reset", "--quiet", "--hard", base], check=True)
     replace_body(proto / "bin" / "status", "def local_history(", "def versions_behind(",
                  f"    return _batched_walk.status(methodology_root, src, {TRACKED_NOW})")
     replace_body(proto / "bin" / "sync", "def local_history_blobs(", "def source_url(",
                  f"    return _batched_walk.sync(methodology_root, src, {TRACKED_NOW})")
-    for args in (["add", "bin/status", "bin/sync", "bin/_batched_walk.py"],
+    for args in (["add", "bin/status", "bin/sync"],
                  ["-c", "core.hooksPath=/dev/null", "commit", "--quiet", "-m", "scratch: batched walk prototype"]):
         subprocess.run(["git", "-C", str(proto), *args], check=True)
     subprocess.run(["git", "-C", str(scratch / "orig"), "config", "core.hooksPath", ".githooks"], check=True)

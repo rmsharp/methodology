@@ -8,7 +8,8 @@ profile asked for first. The scripts and their saved outputs are in [`bl117-targ
 
 ## 1. The answer
 
-**Yes, if the batched walk carries flags that the per-file walks do not need.** One `git log` per walk form over all
+**Yes, if the batched walk carries flags that the per-file walks do not need, and it saves about 8 minutes of a gate
+run.** One `git log` per walk form over all
 the tracked paths gave the same per-file histories as the tools' own functions: the same commits, the same file
 version (blob) at each, in the same order.
 
@@ -56,19 +57,32 @@ from `bin/sync`. "Same" means the two ordered lists of (commit, blob) are equal 
 
 ## 3. What it saves
 
-**One run of each tool**, against an empty project, median of 7 runs alternated between a clone of this fork and the
-same clone with the prototype (load falling from 22 to 14; `timing-output.txt`):
+**One run of each tool**, against an empty project; each figure is the median of 7 runs alternated between a clone of
+this fork and the same clone with the prototype. Three such passes, two of them on the rebuilt prototype (section 5,
+point 3); the range is over the passes (`timing-output.txt`):
 
 | | per-file walks | batched walk |
 |---|---|---|
-| `bin/status` | 2.480 s | 0.134 s |
-| `bin/sync --dry-run` | 1.375 s | 0.108 s |
-| `bin/status`, with a commit-graph file | 1.462 s | 0.135 s |
-| `bin/sync --dry-run`, with a commit-graph file | 0.775 s | 0.108 s |
+| `bin/status` | 2.44 to 2.48 s | 0.13 to 0.18 s |
+| `bin/sync --dry-run` | 1.34 to 1.38 s | 0.11 to 0.15 s |
+| `bin/status`, with a commit-graph file | 1.40 to 1.46 s | 0.13 to 0.14 s |
+| `bin/sync --dry-run`, with a commit-graph file | 0.76 to 0.78 s | 0.10 to 0.11 s |
 
-The commit-graph file speeds the per-file walks and not the batched one, so the two savings overlap and do not add.
+A commit-graph file roughly halves the per-file walks and changes the batched walk far less, so the two savings
+overlap and do not add up.
 
-**The three test suites that call the tools** have not been timed with the prototype yet.
+**The three gates that call the tools**, one run per clone, a commit-graph file in both (`suite-timings-output.txt`):
+
+| gate | per-file walks | batched walk | passes both ways |
+|---|---|---|---|
+| the sync layout suite | 64.6 s | 17.7 s | 101 tests |
+| the migration suite | 509.6 s | 176.7 s | 280 tests |
+| `bash bin/tests.sh` | 599.1 s | 496.4 s | 703 assertions, 0 failed |
+| together | 1,173 s | 691 s | |
+
+**That saves 482 s, about 8 minutes, on top of the commit-graph step.** By arithmetic, not measured: a gate run with
+that step takes about 27 minutes, so with the batched walk it would take about 19, if the other gates do not move.
+One pass each, with the load between 5 and 11, so read the seconds to about the nearest tenth.
 
 ## 4. A defect found on the way: `log.follow=true` makes `bin/sync` refuse unedited files
 
@@ -93,27 +107,31 @@ for the setting on any adopter's machine other than this one, where it is not se
 
 1. Carry the flags in section 1, and `-c log.follow=false` on any walk of the files.
 2. Keep only entries whose mode is a file or symlink at exactly the asked path (`parse` in `walks.py`).
-3. **Say so when the walk fails.** Both tools now swallow a failed `git` call and return an empty history for one
+3. **Put the code where the test fixtures will carry it.** `bin/tests.sh` builds throwaway checkouts by copying
+   `bin/status` and `bin/sync` with a known set of helpers. The first build of the prototype put the walk in a new
+   file, and 39 assertions failed with `ModuleNotFoundError`; the rebuilt one keeps it inside the two tools.
+4. **Say so when the walk fails.** Both tools now swallow a failed `git` call and return an empty history for one
    file. A batched walk that fails empties every file's history at once, and every outdated file would then read as
    locally modified.
-4. **Mind the git version.** `--diff-merges` is announced in git's
+5. **Mind the git version.** `--diff-merges` is announced in git's
    [2.31.0 release notes](https://raw.githubusercontent.com/git/git/master/Documentation/RelNotes/2.31.0.adoc);
    today's per-file walks need nothing that new. Nothing older than 2.54.0 was run here, so an older git should be
    assumed to refuse the flag until someone shows otherwise.
-5. Build the list of paths from the manifest actually in use: `bin/status` replaces its list with the source
+6. Build the list of paths from the manifest actually in use: `bin/status` replaces its list with the source
    checkout's own.
 
 ## 6. Limits
 
 - This is measured agreement on the histories listed, not a proof for every possible history. Not generated: merges
   of more than three parents, replace refs, grafts, SHA-256 repositories.
-- Two gits (Homebrew 2.56.0, Apple 2.54.0), both on one macOS machine.
+- Two gits (Homebrew 2.56.0, Apple 2.54.0), both on one macOS machine. Not run: a source checkout nested inside
+  another repository.
 - The prototype answers the question; it is not a design. It keeps each function's signature and has the silent
-  failure of point 3.
+  failure of point 4.
 
 ## 7. Recommendation
 
-The equivalence holds, so a change to the two tools is worth planning. Two separate things follow from this session,
+The equivalence holds and the saving is large, so a change to the two tools is worth planning. Two separate things follow from this session,
 and each is the operator's decision:
 
 - **the `log.follow` defect** is small, affects users of upstream today, and can be fixed alone (one `-c` on each

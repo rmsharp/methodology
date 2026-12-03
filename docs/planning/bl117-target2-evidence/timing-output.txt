@@ -1,3 +1,4 @@
+== first build of the prototype (its code in a new file bin/_batched_walk.py)
 load average at start: 21.5; median of 7 runs, seconds (min to max)
   without a commit-graph file:
     bin/status orig    2.480  (2.462 to 2.542)  exit 0
@@ -14,3 +15,39 @@ load average at start: 21.5; median of 7 runs, seconds (min to max)
     bin/sync   proto   0.108  (0.103 to 0.112)  exit 0
     bin/sync   saved   0.668 s a run
 load average at end: 13.8
+
+== rebuilt prototype (the code inside bin/status and bin/sync), run 1
+load average at start: 5.3; median of 7 runs, seconds (min to max)
+  without a commit-graph file:
+    bin/status orig    2.478  (2.389 to 2.565)  exit 0
+    bin/status proto   0.178  (0.173 to 0.186)  exit 0
+    bin/status saved   2.300 s a run
+    bin/sync   orig    1.343  (1.307 to 1.499)  exit 0
+    bin/sync   proto   0.147  (0.146 to 0.153)  exit 0
+    bin/sync   saved   1.196 s a run
+  with a commit-graph file:
+    bin/status orig    1.417  (1.385 to 1.468)  exit 0
+    bin/status proto   0.132  (0.130 to 0.139)  exit 0
+    bin/status saved   1.285 s a run
+    bin/sync   orig    0.757  (0.741 to 0.808)  exit 0
+    bin/sync   proto   0.108  (0.102 to 0.114)  exit 0
+    bin/sync   saved   0.649 s a run
+load average at end: 4.8
+
+== rebuilt prototype, run 2
+load average at start: 4.6; median of 7 runs, seconds (min to max)
+  without a commit-graph file:
+    bin/status orig    2.444  (2.416 to 2.581)  exit 0
+    bin/status proto   0.177  (0.174 to 0.180)  exit 0
+    bin/status saved   2.267 s a run
+    bin/sync   orig    1.381  (1.359 to 1.402)  exit 0
+    bin/sync   proto   0.153  (0.146 to 0.160)  exit 0
+    bin/sync   saved   1.228 s a run
+  with a commit-graph file:
+    bin/status orig    1.399  (1.354 to 1.409)  exit 0
+    bin/status proto   0.132  (0.129 to 0.141)  exit 0
+    bin/status saved   1.267 s a run
+    bin/sync   orig    0.764  (0.728 to 0.778)  exit 0
+    bin/sync   proto   0.102  (0.101 to 0.110)  exit 0
+    bin/sync   saved   0.662 s a run
+load average at end: 4.7
