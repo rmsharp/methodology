@@ -1,0 +1,16 @@
+load average at start: 21.5; median of 7 runs, seconds (min to max)
+  without a commit-graph file:
+    bin/status orig    2.480  (2.462 to 2.542)  exit 0
+    bin/status proto   0.134  (0.133 to 0.152)  exit 0
+    bin/status saved   2.346 s a run
+    bin/sync   orig    1.375  (1.364 to 1.560)  exit 0
+    bin/sync   proto   0.108  (0.106 to 0.121)  exit 0
+    bin/sync   saved   1.267 s a run
+  with a commit-graph file:
+    bin/status orig    1.462  (1.415 to 1.490)  exit 0
+    bin/status proto   0.135  (0.129 to 0.138)  exit 0
+    bin/status saved   1.327 s a run
+    bin/sync   orig    0.775  (0.769 to 0.808)  exit 0
+    bin/sync   proto   0.108  (0.103 to 0.112)  exit 0
+    bin/sync   saved   0.668 s a run
+load average at end: 13.8

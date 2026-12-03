@@ -307,6 +307,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-03 · [BL-117] S474 results -- Apple's git agrees on the real history, and one run of each tool is 7 to 18 times shorter with the batched walk
+
+Saved outputs: `history-output-git-2.54.0.txt` (git 2.54.0, all sections but the all-paths one: the same figures as 2.56.0 from section 4 on) and `timing-output.txt` (medians of 7 alternated runs against an empty project: `bin/status` 2.480 s to 0.134 s, `bin/sync --dry-run` 1.375 s to 0.108 s; with a commit-graph file 1.462 to 0.135 and 0.775 to 0.108; load 22 falling to 14). `prototype.py`'s timing now alternates the two clones.
+
 ### 2026-12-03 · [BL-117] S474 results -- the batched walk is not moved by `log.follow=true` even when given one file
 
 `settings_controls.py` gains that case (SESSION_RUNNER.md alone: 104 full-walk commits with the setting off and on) and its saved output is regenerated.

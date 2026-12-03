@@ -144,14 +144,17 @@ def timing(scratch, runs=7):
         print(f"  {'with' if graph else 'without'} a commit-graph file:")
         for tool, args in (("status", [str(empty), "--source=local"]),
                            ("sync", [str(empty), "--dry-run", "--source=local"])):
+            results = {orig: [], proto: []}
+            for _ in range(runs):                       # alternated, so a swing in load falls on both
+                for clone in (orig, proto):
+                    results[clone].append(run(clone, tool, *args))
             medians = []
             for clone in (orig, proto):
-                results = [run(clone, tool, *args) for _ in range(runs)]
-                assert len({(r[0], r[1]) for r in results}) == 1
-                seconds = [r[2] for r in results]
+                assert len({(r[0], r[1]) for r in results[clone]}) == 1
+                seconds = [r[2] for r in results[clone]]
                 medians.append(statistics.median(seconds))
                 print(f"    bin/{tool:<7}{clone.name:<6} {medians[-1]:6.3f}  ({min(seconds):.3f} to "
-                      f"{max(seconds):.3f})  exit {results[0][0]}")
+                      f"{max(seconds):.3f})  exit {results[clone][0][0]}")
             print(f"    bin/{tool:<7}saved  {medians[0] - medians[1]:6.3f} s a run")
     print(f"load average at end: {os.getloadavg()[0]:.1f}")
 
