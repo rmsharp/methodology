@@ -1,0 +1,45 @@
+Merge of upstream/main d50ce290 into fork main: verification runs, 2026-12-03 (S475).
+Both in `git clone --no-local` clones with core.hooksPath set and a commit-graph written.
+
+bin/tests.sh before the merge, at 5c5bef63: == Summary: 703 passed, 0 failed, 0 skipped ==  (2026-12-03T22:15:03Z to 2026-12-03T22:25:32Z)
+bin/tests.sh after, at 7be85399:           == Summary: 703 passed, 0 failed, 0 skipped ==  (2026-12-03T22:31:41Z to 2026-12-03T22:42:42Z)
+Sorted assertion lines differ only in data: one more archive shard, a smaller live HANDOFFS.md (4 receipts to 3),
+and the ids of commits the tests make themselves.
+
+python3 starter-kit/quality_ratchet.py --run at 7be85399, 2026-12-03T22:42:42Z to 2026-12-03T23:17:05Z,
+serial, on a loaded machine (another project's test runs; load average up to 98 seen); tree clean afterwards.
+
+
+──────────────────────────────────────────────────────────────────────────
+  quality gates — run  27/27 pass · 0 fail · 0 unmeasured · results 8e4acdb4134a · manifest bc6737c51b1f
+──────────────────────────────────────────────────────────────────────────
+  gate                                    rule    measured  status
+  tests-sh-passed                       >= 703         703  pass
+  tests-sh-failed                         <= 0           0  pass
+  dashboard-unit-tests                  >= 397         397  pass
+  context-budget-unit-tests             >= 174         174  pass
+  trimmer-unit-tests                    >= 265         265  pass
+  close-out-report-unit-tests           >= 103         103  pass
+  upstream-news-unit-tests               >= 55          55  pass
+  ratchet-unit-tests                    >= 207         207  pass
+  layout-unit-tests                      >= 75          75  pass
+  checker-layout-unit-tests              >= 18          18  pass
+  sync-layout-unit-tests                >= 101         101  pass
+  migrate-layout-unit-tests             >= 280         280  pass
+  migrate-layout-unit-tests-fail          <= 0           0  pass
+  layout-literals                         <= 0           0  pass
+  check-links                             <= 0           0  pass
+  check-learnings                         <= 0           0  pass
+  check-handoff-all                       <= 0           0  pass
+  check-ledger                            <= 0           0  pass
+  commit-msg-selftest                     <= 0           0  pass
+  pre-commit-selftest                     <= 0           0  pass
+  backlog-completed-proof                 <= 0           0  pass
+  backlog-detail-proof                    <= 0           0  pass
+  backlog-anchors                         <= 0           0  pass
+  plan-size-directory-move            <= 60000       59977  pass
+  plan-size-pr-composition            <= 30000       29996  pass
+  backlog-size                        <= 54000       53980  pass
+  seed-handoffs-size                  <= 16384       13723  pass
+──────────────────────────────────────────────────────────────────────────
+  cite in the receipt: quality_ratchet: 27/27 pass · 0 fail · 0 unmeasured · results 8e4acdb4134a · manifest bc6737c51b1f

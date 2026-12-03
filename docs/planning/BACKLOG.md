@@ -120,7 +120,7 @@ grep -nE '^\*\*BL-[0-9]+ —' docs/planning/BACKLOG-DETAIL.md
 
 | Item | What it is | Full text |
 |------|------------|-----------|
-| **BL-11** | Unreachable non-`Learning` referents across the distributed corpus. **Also (S343, from BL-57’s close):** fork-only codes in the distributed tools, the class BL-57’s plan §8 lists as four comments whose line numbers have drifted; re-derive with `grep -cE '\bBL-[0-9]+'`, which reads 25 in `starter-kit/methodology_trim.py` on fork `main` (19 on `upstream/main`), 1 in `context_budget.py`, 5 in `quality_ratchet.py` | [detail](BACKLOG-DETAIL.md#bl-11) |
+| **BL-11** | Unreachable non-`Learning` referents across the distributed corpus. **Also (S343, from BL-57’s close):** fork-only codes in the distributed tools, the class BL-57’s plan §8 lists as four comments whose line numbers have drifted; re-derive with `grep -cE '\bBL-[0-9]+'`, which reads 22 in `starter-kit/methodology_trim.py` on fork `main` (22 on `upstream/main`), 1 in `context_budget.py`, 6 in `quality_ratchet.py` | [detail](BACKLOG-DETAIL.md#bl-11) |
 | **BL-12** | Two verified corpus defects found during BL-10's sweep, out of its declared scope | [detail](BACKLOG-DETAIL.md#bl-12) |
 | **BL-19** | The framework's context cost — adopter heuristics and the design deficiencies behind them | [detail](BACKLOG-DETAIL.md#bl-19) |
 | **BL-32** | `methodology_trim.py`'s `LEDGERS` covers only the framework's own two ledgers; an adopter's third has no path | [detail](BACKLOG-DETAIL.md#bl-32) |
