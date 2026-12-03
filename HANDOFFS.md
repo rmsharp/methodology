@@ -59,6 +59,13 @@ trim-and-fold no longer grows this front matter. The fold rule is in the index.
      trim commit the shipped .verify.sh fails L2 (fork Learning #58). -->
 
 ```handoff
+session: S473
+date: 2026-12-03
+status: pending
+active_task: **IN PROGRESS: one fix in `bin/upstream-news` (backlog item BL-135, part 1, `docs/planning/BACKLOG.md`): GitHub's `issues?since=` list omitted three updated threads, so the tool read none of their timelines or description edits and still reported no events by others; the tool must not depend on that list alone, with tests.** The operator's words: 'go', then the picker answers 'Fix upstream-news (Recommended)', 'Yes, trim now (Recommended)' and, optional, 'Push main to my fork' and 'Show #104's live text'. Nothing is sent to `KJ5HST/methodology`. Before this claim: the push (`98133230`, record `2f8d0e87`), the live text of #104 shown, the trim `6dde743f` and fold `4a7bcae1`.
+```
+
+```handoff
 session: S472
 date: 2026-12-02
 status: complete

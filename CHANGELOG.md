@@ -307,6 +307,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-03 · [BL-135] S473 claim (in progress) -- fix `bin/upstream-news`: it must not report from an incomplete thread list; nothing sent to `KJ5HST/methodology`
+
+Claimed after 'go', a Phase 0 report and one picker of three questions: the deliverable ('Fix upstream-news'), the forced `HANDOFFS.md` trim ('Yes, trim now', done as `6dde743f` and `4a7bcae1`) and two optional acts, both ticked (the push to the fork, record `2f8d0e87`; the live text of pull request #104 printed, title and body equal to the committed draft). Phase 0: 0 undocumented commits, 0 merges, no pending receipt, `check-handoff` and `check-ledger` exit 0, the newest receipt's citation (27/27 at `97468e9d`, results `6a2d1f12f76e`) matches the results file, dashboard 72/100 and 0 high risks (the snapshot rides this claim), `context_budget.py --status` exit 2. Upstream: `upstream/main` `d50ce290`; no event by anyone but the operator since 2026-12-03T00:00Z, read from each thread's timeline and the description-edit records. The finding that makes the task: `bin/upstream-news --since 2026-12-03T00:00:00Z` read 0 threads at 08:12:41Z although #98, #99 and #102 each showed an `updated_at` of about 03:50Z.
+
 ### 2026-12-03 · [ad hoc] S473 fold -- the trim's pointer block leaves `HANDOFFS.md` and one row joins `docs/HANDOFFS_ARCHIVE_INDEX.md`
 
 The block (3 lines and the blank after it) became the row `| 2 | 2026-11-30 → 2026-11-30 | HANDOFFS-through-2026-11-30.md | v1.8.1 |`, inserted under the index table's last row. Own commit, as the index's rule says (fork Learning #58). It follows the trim `6dde743f` (five records to three: the shard holds S469 and S468, read from their `session:` lines, and the live file keeps S472, S471 and S470; 62,028 B to 38,110 B before the fold). The shard's `.verify.sh` read OK before and after the trim commit. Run at the operator's picker answer 'Yes, trim now'. Nothing was sent to `KJ5HST/methodology`.
