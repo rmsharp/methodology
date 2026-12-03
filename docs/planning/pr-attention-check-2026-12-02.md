@@ -1,7 +1,8 @@
 # Attention check of the open pull requests on KJ5HST/methodology (2026-12-02)
 
-Fork only; not distributed. Written for the question "does another pull request need attention?". Everything toward
-`KJ5HST/methodology` in this check was a read. **Nothing was posted or edited there.** `upstream/main` is `d50ce290`.
+Fork only; not distributed. Written for the question "does another pull request need attention?". The check itself only
+read `KJ5HST/methodology`. **After it, on the operator's word "all", the three drafts of section 7 were sent and read
+back identical.** `upstream/main` is `d50ce290`. Sections 1 to 6 describe the state before the sending.
 
 ## 1. Answer
 
@@ -112,14 +113,26 @@ All seven runs exited 0 with 0 failed, 0 unmeasured and a clean tree afterwards 
 
 `bash bin/tests.sh` was run once more at #99's head for the skip count: 302 passed, 0 failed, 0 skipped.
 
-## 7. Drafts (not sent; each is outward and needs the operator's go-ahead)
+## 7. The drafts, and what was sent
+
+Sent on 2026-12-03 UTC after the operator read the texts and answered "all". Each was read back through the REST API
+and compared with the committed draft:
+
+| Draft | Done | Read back |
+|---|---|---|
+| A, #99 description | edited 03:50:12Z | equal; 22,000 B, sha256 `44a4a1bb2a0f`; title, head `47637be2` and state unchanged |
+| B, #102 description | edited 03:50:23Z | equal; 12,025 B, sha256 `c42a6c29ec1b`; title, head `c93f1feb` and state unchanged |
+| C, comment on #98 | posted 03:50:34Z, <https://github.com/KJ5HST/methodology/pull/98#issuecomment-7366993934> | equal; 816 B, sha256 `f80ca1202b5e` (`pr-attention-evidence/pr98-comment-posted.md`) |
+
+Before the first edit, read at 03:49:57Z: 0 events by anyone since 00:00Z, both live descriptions still equal to the
+copies the drafts were derived from, no comment on #98. After the comment, read at 03:50:37Z: one event, the comment.
 
 - **A, #99 description:** `pr-attention-evidence/pr99-body-proposed.md` (22,000 B; live 21,751 B), derived by
   `build-description-edits.py`, three passages.
 - **B, #102 description:** `pr-attention-evidence/pr102-body-proposed.md` (12,025 B; live 11,995 B), two passages.
 - **C, a comment on #98:** `pr-attention-evidence/pr98-comment-draft.md`, the block between its two markers.
 
-Order if all are approved: A, read back; B, read back; C. No comment is drafted for #99 or #102: nothing was asked there.
+Sent in that order, each read back before the next. No comment was drafted for #99 or #102: nothing was asked there.
 
 ## 8. Not checked
 

@@ -307,6 +307,18 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-02 · [ad hoc] S472 -- comment POSTED on upstream pull request #98, read back identical
+
+One outward action, the third of three on the operator's word 'all' after the exact texts were shown at the end of a turn: <https://github.com/KJ5HST/methodology/pull/98#issuecomment-7366993934> (2026-12-03T03:50:34Z, 816 B, sha256 `f80ca1202b5e`; saved as `docs/planning/pr-attention-evidence/pr98-comment-posted.md`). It tells the maintainer the rework they asked for on issue #100 is done (head `63f8cf2`), asks the one decision (their first follow-up on #94: should `--reverify` report a file outside the ledger table and carry on, or refuse with exit 3) and states the conflict with #99. Before it: #98 open at `63f8cf28` with no comment. After it: 1 comment, head unchanged.
+
+### 2026-12-02 · [ad hoc] S472 -- description of upstream pull request #102 EDITED, read back identical
+
+One outward action: `gh api -X PATCH` of the body only (2026-12-03T03:50:23Z, 12,025 B, sha256 `c42a6c29ec1b`, equal to `docs/planning/pr-attention-evidence/pr102-body-proposed.md`). Two passages: #103 is named as open for issue #95, and the sentence saying finding 4 of #100 waits on a question to the maintainer now says they answered it and #104 carries the change. The live body equalled the copy the draft was derived from immediately before; title and head `c93f1feb` unchanged.
+
+### 2026-12-02 · [ad hoc] S472 -- description of upstream pull request #99 EDITED, read back identical
+
+One outward action: `gh api -X PATCH` of the body only (2026-12-03T03:50:12Z, 22,000 B, sha256 `44a4a1bb2a0f`, equal to `docs/planning/pr-attention-evidence/pr99-body-proposed.md`). Three passages: the other open pull requests are named (#96, #98, #102, #103, #104), #98's head is `63f8cf2` in both places, and decision 3 describes #98's two commits and the withdrawn one, adds that GitHub also shows `CHANGELOG.md` conflicting with #96, and that #102, #103 and #104 merge cleanly. The live body equalled the copy the draft was derived from immediately before; title and head `47637be2` unchanged.
+
 ### 2026-12-02 · [ad hoc] S472 -- the check of the six open upstream pull requests is written: #98, #99 and #102 need attention; drafts not sent
 
 The check is written up in `docs/planning/pr-attention-check-2026-12-02.md`. Three pull requests need attention: #98 (the rework the maintainer asked for on issue #100 is done and no comment says so; its description holds one decision for them), #99 (its description still cites the head of #98 from before the force-push, three commits there and two other open pull requests) and #102 (one sentence says finding 4 of #100 waits on a question the maintainer has answered). #96, #103 and #104 need nothing. Upstream's own gates, run serially at `main` and all six heads in fresh clones of a mirror fetched from GitHub: 12/12 at `main`, #104, #103, #102 and #98, 13/13 at #96, 18/18 at #99, no failure, none unmeasured; every gate result and test count a description states for its head matches; #99's shell suite re-run reads 302 passed, 0 failed, 0 skipped. The comment draft for #98 gained one clause about #96. Nothing was posted or edited on `KJ5HST/methodology`.
