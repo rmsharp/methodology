@@ -307,6 +307,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-03 · [BL-135] S473 close-out -- `bin/upstream-news` chooses its own threads; the 27 gates read 27/27 on 2755366d
+
+The fork's 27 gates read 27/27 pass, 0 fail, 0 unmeasured on a `--no-local` clone of `2755366dc36b` (results `60308d9afb25`, manifest `d25d33533e5f`; 2026-12-03T08:26:00Z to 08:55:40Z, 29 min 40 s; `tests-sh-passed` 703 against its floor of 703; `upstream-news-unit-tests` 55). At 08:56Z the fixed tool listed no event by anyone but the operator, from 00:00Z and also since 2026-11-26T20:19:23Z (10 threads of 104 read). The receipt scores the predecessor (S472) 8 and this session 7: the push question said nothing would be sent upstream, which was wrong, and the first correction undercounted. No row was appended to the fork's learnings. Not done and not asked: pushing local `main` again. Nothing was sent to `KJ5HST/methodology` by this session other than the reference entries the push created, recorded in the two correction entries below.
+
 ### 2026-12-03 · [ad hoc] S473 second correction -- the push added 48 `referenced` entries on seven upstream threads, not 38 on six: ten more are on pull request 58
 
 The count in this session's first correction read only #93 and #95 to #104. Reading the numbers the pushed commit messages name found one more: ten commits cite the fork's learning row as 'Learning #' + '58', and GitHub linked each to upstream pull request 58 (closed, the operator's own). Full count: 48 entries, 37 distinct commits, on #58 (10), #96 (14), #98 (4), #99 (9), #102 (5), #103 (4) and #104 (2); the rows are added to `docs/planning/bl135-evidence/push-reference-entries-2026-12-03.tsv`. #58 carries entries from earlier days too. So a number written for a fork document still links upstream; a commit message that is not meant to mark an upstream thread should not write '#' before it. This session's fold commit `4a7bcae1`, not yet pushed, names that row the same way and will add one more entry when pushed.
