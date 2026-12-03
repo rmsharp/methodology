@@ -9,9 +9,9 @@ profile asked for first. The scripts and their saved outputs are in [`bl117-targ
 ## 1. The answer
 
 **Yes, if the batched walk carries flags that the per-file walks do not need, and it saves about 8 minutes of a gate
-run.** One `git log` per walk form over all
-the tracked paths gave the same per-file histories as the tools' own functions: the same commits, the same file
-version (blob) at each, in the same order.
+run** (measured on the three gates where the walks cost the most, with a prototype patched into a scratch clone). One
+`git log` per walk form over all the tracked paths gave the same per-file histories as the tools' own functions: the
+same commits, the same file version (blob) at each, in the same order.
 
 ```
 git log <walk> --root --no-renames --no-show-signature --raw --no-abbrev -z --format=%x01%H -- <all the paths>
@@ -68,10 +68,10 @@ point 3); the range is over the passes (`timing-output.txt`):
 | `bin/status`, with a commit-graph file | 1.40 to 1.46 s | 0.13 to 0.14 s |
 | `bin/sync --dry-run`, with a commit-graph file | 0.76 to 0.78 s | 0.10 to 0.11 s |
 
-A commit-graph file roughly halves the per-file walks and changes the batched walk far less, so the two savings
-overlap and do not add up.
+A commit-graph file takes about 40% off the per-file runs and at most 0.05 s off the batched ones, so the two
+savings overlap and do not add up.
 
-**The three gates that call the tools**, one run per clone, a commit-graph file in both (`suite-timings-output.txt`):
+**The three gates where the walks cost the most**, one run per clone, a commit-graph file in both (`suite-timings-output.txt`):
 
 | gate | per-file walks | batched walk | passes both ways |
 |---|---|---|---|
@@ -80,9 +80,10 @@ overlap and do not add up.
 | `bash bin/tests.sh` | 599.1 s | 496.4 s | 703 assertions, 0 failed |
 | together | 1,173 s | 691 s | |
 
-**That saves 482 s, about 8 minutes, on top of the commit-graph step.** By arithmetic, not measured: a gate run with
-that step takes about 27 minutes, so with the batched walk it would take about 19, if the other gates do not move.
-One pass each, with the load between 5 and 11, so read the seconds to about the nearest tenth.
+**That saves 482 s, about 8 minutes, on top of the commit-graph step.** This session's full gate run with that step,
+the tools unchanged, passed 27 of 27 in 24 min 49 s (`gate-run-output.txt`). By arithmetic, not measured: with the
+batched walk it would take about 17 minutes, if the other gates do not move. One pass of each suite per side, with
+the load between 5 and 11, so read each time as good to about a tenth.
 
 ## 4. A defect found on the way: `log.follow=true` makes `bin/sync` refuse unedited files
 
@@ -96,8 +97,8 @@ version that exists only as the result of a merge then counts as nobody's:
 | this fork's tools | 34, in 7 files | `bin/status`: "3 versions behind"; `bin/sync`: refused as a local modification, exit 2 |
 | upstream `main` `d50ce290`, its own tools | 10, in 6 files | `bin/status`: "locally modified"; `bin/sync`: refused as a local modification, exit 2 |
 
-With the setting off, `bin/sync` would update the same file. `git -c log.follow=false` on the walk gives the clean
-commit list on `bin/sync`'s walk for every source (24 of 24 here, 23 of 23 upstream). The batched walk of section 1
+With the setting off, `bin/sync` would update the same file. With `git -c log.follow=false` on it, `bin/sync`'s walk
+gives the clean commit list for every source (24 of 24 here, 23 of 23 upstream). The batched walk of section 1
 gave the same answer with the setting on as off, over all the files and over `SESSION_RUNNER.md` alone (104 commits
 both ways; `settings-controls-output.txt`); carrying the same `-c` keeps that from resting on git's behaviour.
 Reproduction: `follow_setting.py`, `follow-setting-output.txt`. **Not fixed** (backlog item BL-136). I did not look
@@ -131,8 +132,8 @@ for the setting on any adopter's machine other than this one, where it is not se
 
 ## 7. Recommendation
 
-The equivalence holds and the saving is large, so a change to the two tools is worth planning. Two separate things follow from this session,
-and each is the operator's decision:
+The equivalence holds and the saving is large, so a change to the two tools is worth planning. Two separate things
+follow from this session, and each is the operator's decision:
 
 - **the `log.follow` defect** is small, affects users of upstream today, and can be fixed alone (one `-c` on each
   walk) or inside the batched-walk change, which rewrites the same lines;

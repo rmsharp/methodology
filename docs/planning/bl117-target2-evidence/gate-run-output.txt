@@ -1,0 +1,44 @@
+python3 starter-kit/quality_ratchet.py --run on a git clone --no-local of 92e8dd4871e7, core.hooksPath set,
+git commit-graph write --reachable run in the clone first; the tools unchanged (not the prototype).
+start 2026-12-03T20:38:35Z
+ load average at that moment: 6.85, 8.23, 9.26
+end 2026-12-03T21:03:24Z
+ load average at that moment: 13.48, 11.11, 9.67
+dirty after: 0
+wall: 24 min 49 s
+
+
+──────────────────────────────────────────────────────────────────────────
+  quality gates — run  27/27 pass · 0 fail · 0 unmeasured · results d706bf2d1218 · manifest d25d33533e5f
+──────────────────────────────────────────────────────────────────────────
+  gate                                    rule    measured  status
+  tests-sh-passed                       >= 703         703  pass
+  tests-sh-failed                         <= 0           0  pass
+  dashboard-unit-tests                  >= 397         397  pass
+  context-budget-unit-tests             >= 174         174  pass
+  trimmer-unit-tests                    >= 222         222  pass
+  close-out-report-unit-tests           >= 103         103  pass
+  upstream-news-unit-tests               >= 55          55  pass
+  ratchet-unit-tests                    >= 207         207  pass
+  layout-unit-tests                      >= 75          75  pass
+  checker-layout-unit-tests              >= 18          18  pass
+  sync-layout-unit-tests                >= 101         101  pass
+  migrate-layout-unit-tests             >= 280         280  pass
+  migrate-layout-unit-tests-fail          <= 0           0  pass
+  layout-literals                         <= 0           0  pass
+  check-links                             <= 0           0  pass
+  check-learnings                         <= 0           0  pass
+  check-handoff-all                       <= 0           0  pass
+  check-ledger                            <= 0           0  pass
+  commit-msg-selftest                     <= 0           0  pass
+  pre-commit-selftest                     <= 0           0  pass
+  backlog-completed-proof                 <= 0           0  pass
+  backlog-detail-proof                    <= 0           0  pass
+  backlog-anchors                         <= 0           0  pass
+  plan-size-directory-move            <= 60000       59977  pass
+  plan-size-pr-composition            <= 30000       29996  pass
+  backlog-size                        <= 54000       53980  pass
+  seed-handoffs-size                  <= 16384       13723  pass
+──────────────────────────────────────────────────────────────────────────
+  cite in the receipt: quality_ratchet: 27/27 pass · 0 fail · 0 unmeasured · results d706bf2d1218 · manifest d25d33533e5f
+

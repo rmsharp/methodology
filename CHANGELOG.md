@@ -307,6 +307,14 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-03 · [BL-117] S474 report -- final accuracy pass on four sentences
+
+Which gates were timed ("where the walks cost the most", not "that call the tools"), what a commit-graph file takes off each form (about 40% of the per-file runs, at most 0.05 s of the batched ones), and two wordings.
+
+### 2026-12-03 · [BL-117] S474 gate run -- 27/27 on a clean clone of `92e8dd4871e7` with the commit-graph step, 24 min 49 s
+
+`quality_ratchet: 27/27 pass · 0 fail · 0 unmeasured · results d706bf2d1218 · manifest d25d33533e5f`; saved as `docs/planning/bl117-target2-evidence/gate-run-output.txt`. The previous session's run without the step read 29 min 40 s. The report's estimate for a run with the batched walk becomes about 17 minutes (arithmetic, not measured).
+
 ### 2026-12-03 · [BL-117] S474 learning -- fork Learning 110: compare under the user's git settings one at a time, and watch the old answer too
 
 Appended to `docs/FORK_LEARNINGS.md`. No row retired: none qualifies under the retirement rule (rows 52, 53 and 109 considered: no gate or test enforces their lessons, no later row states them as generally, and their artifacts still exist).
