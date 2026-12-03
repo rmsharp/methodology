@@ -54,7 +54,59 @@ import sys
 import tempfile
 from pathlib import Path
 
-TRIM_VERSION = "1.8.1"   # 1.8.1: issue #93, the abort code -- a proof that could not read an
+TRIM_VERSION = "1.9.0"   # 1.9.0: a ledger
+                         # may sit under methodology/. Where a shard goes and how a link is rebased now come
+                         # from the DIRECTORY of the ledger being trimmed (`layout_for`): a root ledger keeps
+                         # docs/archive/ and the two-level prefix, exactly as before and byte for byte; a
+                         # ledger under methodology/ writes methodology/archive/ and climbs one
+                         # level, and a link target that already starts with ../ is ordinary there (the
+                         # ledger is one level down and a project file is exactly such a link), so the
+                         # rebase stays invertible. The action ledger is found by the embedded layout
+                         # resolver, whose framework-anchor tie rule needs no request, and a half-migrated tree is refused
+                         # by name (LAYOUT_HALF_MIGRATED). The trigger reads the shards of BOTH archive
+                         # directories, since the archive moves last, and a shard name is never reused
+                         # across them. `--reverify` needs no new lift: the layout comes from the lifted
+                         # LIVE path. Minor, not patch: a new finding code and a second output location.
+                         # What a trim in the legacy layout WRITES is unchanged.
+                         #
+                         # 1.8.2: issue #93, the maintainer's review of the pull request -- correctness
+                         # fixes to what the tool writes and reads, patch not minor, no new finding code.
+                         # (1) Exit 3 is for a ref or an object the clone CANNOT READ. A path that is
+                         # absent from a commit (or a working tree) it CAN read is a FAIL at exit 1, as
+                         # in 1.5.0: a trim commit that also deleted the live ledger had read 3, "the proof
+                         # did not finish", which called a total loss "no verdict".
+                         # (2) The proof's Python runs isolated (`python3 -I -`): with `python3 -` the
+                         # working directory is first on the import path, so a module planted at the
+                         # repository root (`difflib.py`, `subprocess.py`) ran inside the proof and the
+                         # verdict was still exit 0; `--reverify` runs a proof on a tree someone else
+                         # handed you. Frozen proofs keep `python3 -`; `--reverify` renders today's.
+                         # (3) HANDOFFS.md's stub marker is scoped to the receipt's own fence: a complete
+                         # receipt with a `status: pending` line elsewhere in its record (commentary, a
+                         # second fenced block) was read as a stub, so a real loss from it was labelled a
+                         # recognised stub finalize at exit 4. A proof frozen before this carries the old
+                         # marker, and `--reverify` lifts what the proof carries.
+                         # (4) `--reverify` refuses a frozen proof whose PREFIX is not the template's
+                         # `../../` (exit 3, by name). It lifted every grammar line but that one, so a
+                         # proof written for another depth, passing as written, read exit 1 here.
+                         # (5) `--reverify` refuses a CR or a NUL in the lifted RECORD_START: a CR made
+                         # the spliced proof a SyntaxError that bash reported as exit 1, the FAIL code,
+                         # and a NUL crashed `--reverify` itself with a traceback.
+                         # (6) The frontier note and the record-0 diff are printed only when every other
+                         # record is byte-identical and in order (`others_intact`, the condition the stub
+                         # label already needed); an edit to record 0 beside a reorder printed both and
+                         # said nothing of the reorder. Otherwise a note says the others moved.
+                         # (7) The timing rule is the one the proof enforces, no stronger: give the trim
+                         # a commit of its own, never in the same commit that edits record 0. 1.6.0 to
+                         # 1.8.1 said to trim only while record 0 is complete (before the claim or after
+                         # the finalize), and FRONTIER_PENDING_STUB advised against a trim committed on
+                         # its own while record 0 is a stub, which passes. Wording only: no verdict moves.
+                         # (8) Found while testing (1), not in the review: the walk that finds the trim
+                         # commit (`git log --diff-filter=A`) had its failure ignored, so a walk that
+                         # FAILED read as "the shard is not in history yet" and a committed trim was
+                         # proved against a working tree equal to HEAD, printing OK having compared
+                         # nothing (present since 1.5.0). A failed walk is now exit 3.
+                         #
+                         # 1.8.1: issue #93, the abort code -- a proof that could not read an
                          # artifact from git ended in `sys.exit("verify: cannot read ...")`, which
                          # prints the text and exits 1, the FAIL code, so a proof that had compared
                          # nothing read as a trim that lost something (seen once in a 54-shard
@@ -68,20 +120,11 @@ TRIM_VERSION = "1.8.1"   # 1.8.1: issue #93, the abort code -- a proof that coul
                          # `--reverify` renders today's template, so it reads 3 where a frozen
                          # script read 1.
                          #
-                         # 1.8.0: BL-101 P3 (the methodology/ directory plan, section 7.2, coupling C7) -- a ledger
-                         # may sit under methodology/. Where a shard goes and how a link is rebased now come
-                         # from the DIRECTORY of the ledger being trimmed (`layout_for`): a root ledger keeps
-                         # docs/archive/ and the two-level prefix, exactly as before and byte for byte; a
-                         # ledger under methodology/ writes methodology/archive/ (decision D5) and climbs one
-                         # level, and a link target that already starts with ../ is ordinary there (the
-                         # ledger is one level down and a project file is exactly such a link), so the
-                         # rebase stays invertible. The action ledger is found by the embedded layout
-                         # resolver, whose framework-anchor tie rule needs no request, and a half-migrated tree is refused
-                         # by name (LAYOUT_HALF_MIGRATED). The trigger reads the shards of BOTH archive
-                         # directories, since D5 moves the archive last, and a shard name is never reused
-                         # across them. `--reverify` needs no new lift: the layout comes from the lifted
-                         # LIVE path. Minor, not patch: a new finding code and a second output location.
-                         # What a trim in the legacy layout WRITES is unchanged.
+                         # 1.8.0: issue #93, the proof prints the record-0 diff -- whenever the
+                         # frontier was edited in the trim commit (exit 4 or exit 1) the generated proof, and so
+                         # `--reverify`, prints a unified diff of record 0 against the record that
+                         # replaced it, so a reader can judge in seconds what the proof cannot. Minor,
+                         # not patch: new proof output. No verdict and no exit status changes.
                          #
                          # 1.7.0: issue #93, cause 3 — a proof is a FROZEN artifact, so a fix to the
                          # template (1.5.1's whole-line `leaked`, 1.6.0's stub label) never reaches a
@@ -292,16 +335,16 @@ BYTE_STOP_FRACTION = 0.5       # hysteresis — stops a trim re-firing on the ne
 SRF_RED = 1.00                 # plan §3.3 H3: at or above this, a reset is the wrong move
 ARCHIVE_DIR = "docs/archive"   # layout: ok -- the legacy half of the shard-directory table (LEGACY below)
 REBASE_PREFIX = "../../"       # docs/archive/<shard>.md -> repo root is exactly two levels
-NEW_DIR = "methodology"        # layout: ok -- the directory a migrated project keeps its framework files in (plan 4.1)
-NEW_ARCHIVE_DIR = NEW_DIR + "/archive"   # decision D5: the archive moves with the ledgers
+NEW_DIR = "methodology"        # layout: ok -- the directory a migrated project keeps its framework files in
+NEW_ARCHIVE_DIR = NEW_DIR + "/archive"   # the archive moves with the ledgers
 TOOL = "methodology_trim.py"   # layout: ok -- this tool's own file name, printed in messages and written into proofs
 LEDGER_NAME = "CHANGELOG.md"   # layout: ok -- the action ledger's own file name: the resolver's anchor
 RUNNER = "SESSION_RUNNER.md"   # layout: ok -- the framework anchor the resolver reads, named in a refusal
-APPARATUS = "FRAMEWORK_APPARATUS.md"   # layout: ok -- a document cited by bare name inside the proof (names are relative to the runner's directory, plan 4.4)
+APPARATUS = "FRAMEWORK_APPARATUS.md"   # layout: ok -- a document cited by bare name inside the proof (names are relative to the runner's directory)
 SHARD_SUFFIX_MAX = 99          # BL-41 — bound on collision disambiguation; past it, refuse
 
 # === LAYOUT ===
-# A ledger sits at its project's root (legacy) or under methodology/ (new): the plan's section 4.3. The
+# A ledger sits at its project's root (legacy) or under methodology/ (new). The
 # block is the resolver, embedded byte for byte; the canonical suite asserts that. The trimmer uses it
 # for ONE question, where the action ledger is, because a trim of any file writes its entry there.
 
@@ -504,12 +547,19 @@ LEDGERS = {
         # Phase 1B commits this ledger's record 0 as `status: pending` and Phase 3D overwrites it to
         # `status: complete` IN PLACE, so a pending record 0 is a stub by the runner's own design.
         # One whole line (`status:` is a single-line key), so a receipt that merely QUOTES the
-        # marker mid-line in a long field is not one. CHANGELOG.md declares none, deliberately: its
+        # marker mid-line in a long field is not one -- and that line must sit INSIDE the receipt's
+        # own fence, the ```handoff block that opens the record: a complete receipt with the same
+        # line in its commentary, or in a second fenced block, is not a stub. (The first version
+        # searched the whole record, so a real loss from such a receipt was labelled a recognised
+        # stub finalize at exit 4.) The opening run of backticks or tildes is captured, and a line
+        # that starts with it closes the fence; a lazy line-by-line scan, linear in the record.
+        # CHANGELOG.md declares none, deliberately: its
         # lifecycle is "a committed entry is never edited" and a claim's `(in progress)` entry
         # stays as written when close-out adds its own (FRAMEWORK_APPARATUS.md, The Action
         # Ledger), so such an entry is a FINAL record: every claim in this repo's own ledger still
         # reads (in progress).
-        stub_marker=re.compile(r"^status: pending\s*$", re.M),
+        stub_marker=re.compile(
+            r"\A(`{3,}|~{3,})handoff[^\n]*\n(?:(?!\1)[^\n]*\n)*?status: pending[ \t\r]*$", re.M),
     ),
 }
 
@@ -692,7 +742,7 @@ def shard_name_taken(shard_path):
 
 def shard_name_taken_anywhere(repo, name):
     """True if a shard of this NAME exists in any archive directory. A project that moved its ledger
-    still holds the shards its legacy trims wrote under docs/archive/ (D5 moves the archive last), and
+    still holds the shards its legacy trims wrote under docs/archive/ (the archive moves last), and
     "-through-<date>" is a span label, so a name is never reused across the two."""
     return any(shard_name_taken(repo / d / name) for d in ARCHIVE_DIRS)
 
@@ -1080,7 +1130,7 @@ def archive_events(repo, spec, layout=LEGACY):
     Derived by GLOB over the archive directory, never from hardcoded literal paths: `bin/tests.sh`
     wires exactly one shard by literal path in two places, so a second shard would never be checked
     and the suite would still pass (design §8.2). A ledger under methodology/ reads BOTH directories:
-    the shards its legacy trims wrote are its history, since the archive moves last (D5).
+    the shards its legacy trims wrote are its history, since the archive moves last.
     """
     stem = spec.basename[:-3] if spec.basename.endswith(".md") else spec.basename
     dirs = [layout.archive_dir] + [d for d in ARCHIVE_DIRS if d != layout.archive_dir and layout == NEW]
@@ -1133,7 +1183,7 @@ def is_root_class_a(repo, path, spec):
     same constant. Returns False on anything it cannot resolve, which routes the caller to the
     tighter arm.
 
-    BL-101 P3: a ledger a project moved under methodology/ is the same ledger at its new address, the
+    A ledger a project moved under methodology/ is the same ledger at its new address, the
     one the protocol reads, so it earns the same arm. `starter-kit/CHANGELOG.md` and a ledger nested
     anywhere else still do not."""
     try:
@@ -1422,10 +1472,20 @@ set -u
 cd "$(git rev-parse --show-toplevel)" || exit 3
 LIVE=@@LIVE@@
 SHARD=@@SHARD@@
-TRIM_SHA="$(git log --diff-filter=A -1 --format=%H -- "$SHARD" 2>/dev/null)"
+# The walk that finds the trim commit. An EMPTY answer means the shard is not in history yet (an
+# uncommitted trim, which the script below proves against HEAD). A walk that FAILS is a different
+# thing: with stderr discarded and the failure ignored it read as "empty", and a committed trim was
+# "proved" against a working tree that equals HEAD and printed OK having compared nothing.
+TRIM_SHA="$(git log --diff-filter=A -1 --format=%H -- "$SHARD" 2>/dev/null)" || {
+    echo "verify: cannot walk the history for $SHARD -- the proof did not finish; this is not a verdict (exit 3)" >&2
+    exit 3
+}
 export LIVE SHARD TRIM_SHA
-python3 - <<'PYEOF_VERIFY'
-import os, re, subprocess, sys
+# -I (isolated): no working directory on sys.path and no PYTHON* environment. This script reads the
+# tree it checks, and a plain `python3 -` would import a difflib.py or subprocess.py planted at
+# the repository root and still end at exit 0. Standard library only, so nothing needs the path.
+python3 -I - <<'PYEOF_VERIFY'
+import difflib, os, re, subprocess, sys
 from collections import Counter
 
 RECORD_KIND = "@@KIND@@"
@@ -1564,14 +1624,39 @@ def unfinished(why):
     # An abort BEFORE the checks is not a verdict. `sys.exit("<text>")` prints the text and exits
     # 1, which is this script's FAIL code, so a proof that had compared nothing read as a trim that
     # lost something. Exit 3 is "the proof did not finish": the code the shell head above uses when
-    # it cannot reach the repository root, and the code `--reverify`'s legend gives this case.
+    # it cannot reach the repository root, and the code `--reverify`'s legend gives this case. It
+    # is for a ref or an object this clone CANNOT READ, and for nothing else -- see `absent`.
     sys.stderr.write("verify: %s -- the proof did not finish; this is not a verdict (exit 3)\n"
                      % why)
     sys.exit(3)
 
 
+def absent(why):
+    # The opposite mistake, and the worse one: a path that is not in a commit (or a working tree)
+    # the proof CAN read is a finding about the trim, not a failure to run. A trim commit that also
+    # deletes the live ledger leaves exactly this, and "did not finish" would call a total loss
+    # "no verdict". The FAIL code, with the reason as a FAIL line (1.5.0 exited 1 here too).
+    print("FAIL: %s" % why)
+    sys.exit(1)
+
+
 def show(ref, path):
-    p = subprocess.run(["git", "show", "%s:%s" % (ref, path)], stdout=subprocess.PIPE)
+    # Three questions, in this order, because they have three different answers. Can the commit
+    # be read at all (a shallow clone lacks the trim commit's parent)? Can its tree be read, and
+    # does the path appear in it? Can the blob be read (a partial clone fetches it on demand)?
+    # Only the first and the third are "did not finish"; a path missing from a readable tree is a FAIL.
+    if subprocess.run(["git", "rev-parse", "--verify", "-q", ref + "^{commit}"],
+                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode:
+        unfinished("cannot read %s:%s" % (ref, path))
+    tree = subprocess.run(["git", "ls-tree", "--name-only", ref, "--", path], stdout=subprocess.PIPE,
+                          stderr=subprocess.DEVNULL)
+    if tree.returncode:
+        unfinished("cannot read the tree of %s (for %s)" % (ref, path))
+    if not tree.stdout.strip():
+        absent("%s is absent from %s, a commit this clone can read: there is nothing to account "
+               "for the records against" % (path, ref))
+    p = subprocess.run(["git", "show", "%s:%s" % (ref, path)], stdout=subprocess.PIPE,
+                       stderr=subprocess.DEVNULL)
     if p.returncode:
         unfinished("cannot read %s:%s" % (ref, path))
     return p.stdout.decode("utf-8")
@@ -1581,6 +1666,8 @@ def readf(path):
     try:
         with open(path, "r", encoding="utf-8", newline="") as fh:
             return fh.read()
+    except FileNotFoundError:
+        absent("%s does not exist in the working tree" % path)
     except OSError as e:
         unfinished("cannot read %s (%s)" % (path, e.strerror or e))
 
@@ -1776,15 +1863,21 @@ frontier_edit = (len(absent_records) == 1 and br and absent_records[0] == br[0]
 # one missing and the edit keeps the generic note and exit 1, which is what BL-27 protected: a
 # record 0 that was COMPLETE before the trim and differs after it is a real-loss shape.
 stub_finalized = False
+successor = (next(a for a in added_records if anchor(a) == anchor(absent_records[0]))
+             if frontier_edit else None)
+# Everything but record 0 is byte-identical and in order across the move. The stub label needs it
+# (e), and so does everything below that speaks about record 0 ALONE: the frontier note and the
+# diff. Without it an edit to record 0 that also reordered or changed other records printed the
+# reassuring note and a diff of record 0 and said nothing of the rest.
+others_intact = (rebuilt == br[1:])
 if fails and frontier_edit and STUB is not None and STUB.search(absent_records[0]):
-    successor = next(a for a in added_records if anchor(a) == anchor(absent_records[0]))
     other_fails = [f for f in fails if not (f.startswith("L1 ") or f.startswith("L3 "))]
-    stub_finalized = (not STUB.search(successor) and not other_fails and rebuilt == br[1:])
+    stub_finalized = (not STUB.search(successor) and not other_fails and others_intact)
 
 if stub_finalized:
     # The generic L1/L3 pair is this edit's own symptom (record 0's pre-trim bytes are the stub, and
     # they exist nowhere afterwards), and (d) and (e) established nothing else is wrong, so the label
-    # REPLACES the pair instead of sitting beside it. Still a FAIL: exit 4, never 0 (the plan's D2).
+    # REPLACES the pair instead of sitting beside it. Still a FAIL: exit 4, never 0 -- labelled, not excused.
     fails[:] = [f for f in fails if not (f.startswith("L1 ") or f.startswith("L3 "))]
     fails.append("record 0 was a pending stub (%d B) and was finalized in the trim commit; the "
                  "other %d record(s) are byte-identical across the move, in order, and L2 holds"
@@ -1793,16 +1886,21 @@ if stub_finalized:
         "exit 4, not 1: a recognised stub finalize is NAMED, but it is still a FAIL, because a "
         "real loss can have this exact shape too. The proof certifies that nothing but record 0 "
         "changed and that record 0 was a stub; it cannot certify that the finalized text is right. "
-        "To avoid it, trim while record 0 is complete -- before the claim, or after the finalize "
-        "is committed -- never in the same commit.")
+        "To avoid it, give the trim a commit of its own, never in the same commit that edits record 0.")
+elif fails and frontier_edit and not others_intact:
+    notes.append(
+        "record 0 was edited AND the other record(s) are not byte-identical and in order across the "
+        "move (they were reordered, edited or dropped as well), so this is not the shape a bundled "
+        "finalize leaves and no diff of record 0 is shown: it would hide the rest. Compare the "
+        "shard's records against the parent's by hand.")
 elif fails and frontier_edit:
     notes.append(
         "the only missing record is the frontier one (position 0, newest), and an added record "
         "carries the same anchor -- the shape (BL-27) a bundled finalize leaves: record 0 was "
         "edited in the same commit as the archive write, so it differs between this commit's "
-        "parent and itself. That bundling is not this framework's practice: trim while record 0 "
-        "is complete -- before the claim, or after the finalize is committed -- never in the "
-        "same commit. This does NOT confirm losslessness -- a real loss can have this exact "
+        "parent and itself. That bundling is not this framework's practice: give the trim a commit "
+        "of its own, never in the same commit that edits record 0. This does NOT confirm "
+        "losslessness -- a real loss can have this exact "
         "shape -- so diff record 0 by hand to be sure it is a finalize and not data loss."
         + ("" if STUB is not None else
            " This ledger declares no stub marker, so a pending-stub finalize cannot be told from "
@@ -1820,6 +1918,22 @@ for f in fails:
     print("FAIL:", f)
 for n in notes:
     print("NOTE:", n)
+if frontier_edit and others_intact:
+    # Issue #93's first suggestion. The proof cannot judge an edit to record 0 -- a stub finalize and
+    # a real loss have the same shape -- but a reader shown the edit can, in seconds. Printed for both
+    # shapes the frontier note covers (the recognised stub finalize, exit 4, and the generic edit,
+    # exit 1) and for nothing else: a record other than the frontier that differs is a plain loss,
+    # and a diff would dress it up -- so is a frontier edit with other records moved as well, where
+    # a diff of record 0 alone would hide the rest. Output only; it changes no verdict and no exit
+    # status.
+    diff = list(difflib.unified_diff(absent_records[0].splitlines(keepends=True),
+                                     successor.splitlines(keepends=True),
+                                     fromfile="record 0 before the trim commit (its parent)",
+                                     tofile="record 0 in the trim commit"))
+    print("DIFF: record 0, before the trim commit (-) against the record that replaced it (+), "
+          "%d line(s):" % len(diff))
+    for ln in diff:
+        sys.stdout.write(ln if ln.endswith("\n") else ln + "\n")
 if fails:
     sys.exit(4 if stub_finalized else 1)
 # State what actually ran, never a blanket claim: on a ledger with no footer the footer clause is
@@ -1895,7 +2009,11 @@ _LIFT_REQUIRED = (
     ("LIVE", "live", r"LIVE=(%s)" % _PATH_TEXT),
     ("SHARD", "shard", r"SHARD=(%s)" % _PATH_TEXT),
     ("RECORD_KIND", "kind", r'RECORD_KIND = "(heading|fence)"'),
-    ("RECORD_START", "start", r'RECORD_START = r"([^"\n]*)"'),
+    # No quote, and no CR, LF or NUL: the value is spliced into a raw string literal that Python
+    # reads from a heredoc. A CR ends the literal (the tokenizer reads it as a newline), so the
+    # proof dies with a SyntaxError that bash reports as the FAIL code; a NUL cannot be passed to
+    # bash at all. Refused at the lift, they are exit 3 by name.
+    ("RECORD_START", "start", r'RECORD_START = r"([^"\r\n\x00]*)"'),
     ("FENCE_INFO", "info", r'FENCE_INFO = "([A-Za-z0-9_-]*)"'),
     ("FOOTER_MODE", "footer", r'FOOTER_MODE = "(separator|none)"'),
 )
@@ -1916,8 +2034,8 @@ def _lift_pattern(key, value):
     """A pattern text that will be spliced into the template: it must compile and must not collide
     with the template's own placeholders (the filler substitutes them one after another, so a
     placeholder inside a value would be rewritten by a later pass). Two things need no check of
-    their own: a newline (START's form excludes it; REGEN and STUB go through repr(), which escapes
-    it) and a trailing unpaired backslash, which would end START's raw string early but does not
+    their own: a newline, a CR or a NUL (START's form excludes them; REGEN and STUB go through
+    repr(), which escapes them) and a trailing unpaired backslash, which would end START's raw string early but does not
     compile either."""
     if "@@" in value:
         raise ReverifyRefusal("REVERIFY_NOT_LIFTABLE", "%s carries a template placeholder" % key)
@@ -1951,6 +2069,29 @@ def lift_grammar(text):
             raise ReverifyRefusal("REVERIFY_NOT_LIFTABLE",
                                   "%s is not a path inside the repository: %s" % (key, out[field]))
     _lift_pattern("RECORD_START", out["start"])
+    # PREFIX follows the ledger's layout (`layout_for`, from the lifted LIVE path): a root ledger's
+    # shard sits two directories below the root and climbs "../../", a ledger under methodology/
+    # writes its shard one directory below it and climbs "../". A proof written for another depth
+    # passes as written and cannot be re-derived here; reading it as a FAIL would be a verdict about
+    # neither, so it is refused, by name.
+    prefix_line = _lift_line(text, "PREFIX")
+    if prefix_line is None:
+        raise ReverifyRefusal("REVERIFY_NOT_LIFTABLE",
+                              "PREFIX is not in the frozen proof: it predates the link prefix this tool "
+                              "re-derives with, or it is not a proof")
+    pm = re.fullmatch(r'PREFIX = "([^"\r\n]*)"', prefix_line)
+    if pm is None:
+        raise ReverifyRefusal("REVERIFY_NOT_LIFTABLE",
+                              "PREFIX is not in the form %s writes it: %s" % (TOOL, prefix_line[:70]))
+    layout = layout_for(out["live"])
+    if pm.group(1) != layout.rebase_prefix:
+        raise ReverifyRefusal("REVERIFY_NOT_LIFTABLE",
+                              'PREFIX is "%s" in the frozen proof; this tool\'s template writes "%s" (a shard %s): '
+                              "the shard's links were rebased for a different "
+                              "depth, so re-deriving it here would be a verdict about neither"
+                              % (pm.group(1), layout.rebase_prefix,
+                                 "two directories below the root" if layout is LEGACY
+                                 else "one directory below its ledger"))
     for key, field in (("REGEN_PATTERNS", "regen"), ("STUB_PATTERN", "stub")):
         line = _lift_line(text, key)
         if line is None:
@@ -2167,9 +2308,13 @@ def check_P1a(ledger_path, spec_for_ledger, expected_after_partition, result):
 # =============================================================================================
 
 # The same words as the proof's notes (VERIFY_TEMPLATE) and FRAMEWORK_APPARATUS.md, pinned together
-# by a test: this rule used to live only in the repo's habits, and its verifier contradicted it.
-TRIM_TIMING_RULE = ("trim while record 0 is complete -- before the claim, or after the finalize is "
-                    "committed -- never in the same commit")
+# by a test: this rule used to live only in the repo's habits, and its verifier contradicted it. It is
+# the rule the proof ENFORCES, no stronger: what ends red is a trim that lands in the commit that
+# edits record 0 (the finalize that replaces a pending stub). A trim committed on its own while
+# record 0 is a stub passes, because record 0 is untouched in that commit; 1.6.0 to 1.8.1 said
+# "trim while record 0 is complete -- before the claim, or after the finalize is committed", which
+# advised against a safe order.
+TRIM_TIMING_RULE = "give the trim a commit of its own, never in the same commit that edits record 0"
 
 
 def check_stub_frontier(repo, path, spec, records, result):
@@ -2181,10 +2326,10 @@ def check_stub_frontier(repo, path, spec, records, result):
         result.add(
             "FRONTIER_PENDING_STUB",
             "record 0 of %s is a pending stub (it matches this ledger's stub marker): a session has "
-            "claimed it and not finalized it. A trim that lands in the same commit as that finalize "
-            "makes the generated .verify.sh read record 0 as EDITED, and the proof ends red (exit 4: "
-            "named, because nothing else went missing, but still a FAIL). %s: either finalize "
-            "record 0 and commit that first, then trim in its own commit, or trim before the claim. "
+            "claimed it and not finalized it. A trim is safe while it stays a stub, provided the trim "
+            "goes in a commit of its own: record 0 is then untouched. What ends red is the finalize "
+            "landing in the same commit as the trim, which makes the generated .verify.sh read record "
+            "0 as EDITED (exit 4: named, because nothing else went missing, but still a FAIL). %s. "
             "Advisory: nothing is refused." % (live_rel, TRIM_TIMING_RULE.capitalize()))
         return
     head = git_bytes(repo, "show", "HEAD:%s" % live_rel)
@@ -2202,8 +2347,8 @@ def check_stub_frontier(repo, path, spec, records, result):
             "HEAD's record 0 of %s is a pending stub and the working tree no longer holds it: it "
             "was finalized or replaced and the change is uncommitted. If that edit and this trim "
             "land in one commit, the generated .verify.sh reads record 0 as EDITED and ends red "
-            "(exit 4: named, but still a FAIL). %s: commit the finalize first, then trim in its "
-            "own commit. Advisory: nothing is refused." % (live_rel, TRIM_TIMING_RULE.capitalize()))
+            "(exit 4: named, but still a FAIL). %s: commit the finalize first, then trim. "
+            "Advisory: nothing is refused." % (live_rel, TRIM_TIMING_RULE.capitalize()))
 
 
 # =============================================================================================
@@ -2323,7 +2468,7 @@ def evaluate(path, opts, result):
         result.add("NOT_A_REPO", "%s is not inside a git work tree" % path, exit_code=3)
         return result
 
-    # BL-101 P3. Every trim writes an entry into the ACTION ledger, wherever the trimmed file sits, so
+    # Every trim writes an entry into the ACTION ledger, wherever the trimmed file sits, so
     # where that ledger is must be settled before anything else reads the tree. A tree that holds it
     # in both places and that the framework anchor does not decide is half-migrated: never guessed.
     ledger_rel, ledger_found = _ledger_resolution(repo)
@@ -2661,8 +2806,8 @@ def evaluate(path, opts, result):
 
 def _ledger_resolution(repo):
     """(repository-relative path of the action ledger, the copies found). The path is None for a tree the
-    resolver calls half-migrated. The framework anchor decides a tie without being asked (decided
-    2026-10-06 and 2026-10-07, plan 7.2a and 7.2b): a project's own product changelog may sit at the root beside the ledger. A tree with no
+    resolver calls half-migrated. The framework anchor decides a tie without being asked:
+    a project's own product changelog may sit at the root beside the ledger. A tree with no
     ledger yet gets the legacy default, as it always did."""
     kind, _directory, found = resolve_layout(repo, LEDGER_NAME)
     if kind == "half":

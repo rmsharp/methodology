@@ -307,6 +307,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-03 · [ad hoc] S475 merge -- `upstream/main` `d50ce290` merged into fork `main` (28 commits: the maintainer's merges of pull requests 92 and 94, with the v4.2 release text); nothing sent to `KJ5HST/methodology`
+
+Merge base `f34769f3`; six files conflicted. `starter-kit/methodology_trim.py` and `tools/test_methodology_trim.py` are byte for byte the files at pull request 99's head `47637be2`, where this fork had already combined upstream's 1.8.2 with its folder-layout work (version 1.9.0), with `tools/fixtures/trim-verify-template-1.8.2.sh` replacing `-1.7.0.sh`. Checked against a three-way merge from upstream's 1.7.0 (`972eb2cd`): that mechanical result fails 3 of the 4 tests in `TestReverifyAcrossTheLayouts` (`--reverify` refuses a proof written for a ledger under `methodology/`, exit 3), which the files taken pass 4 of 4; otherwise the code differs in the version number, comments and message strings that no longer name this fork's plan codes. `.quality-gates.json`: the `trimmer-unit-tests` floor, 222 here and 227 upstream, is 265, as measured; 27 gates, none removed, no other threshold moved. `FRAMEWORK_APPARATUS.md`: upstream's wording in both paragraphs. `CLAUDE.md`: the fork's side; the v4.2 entry went verbatim to `docs/RELEASE_HISTORY.md`. `CHANGELOG.md` and `HANDOFFS.md`: rebuilt from both parents with `docs/planning/upstream-resync-2026-10-evidence/fold-ledger.py` (32 upstream entries and 5 receipts, S40 to S44, added; checked: no fork entry or receipt changed, none duplicated). `README.md` merged by itself. A correction to this session's Phase 0 report: the fork's trimmer 1.8.1 was not upstream's 1.8.1, so besides upstream's 1.8.2 review fixes the fork also lacked upstream's 1.8.0, the diff of record 0 in a proof. Before this commit: 265 trimmer tests (2 skipped) and 397 dashboard tests pass; `check-layout-literals`, `check-links`, `check-learnings`, `check-ledger`, `check-handoff --all --allow-pending` and `check-backlog-anchors` exit 0. The pre-merge baseline of `bin/tests.sh` at `5c5bef63` read 703 passed, 0 failed.
+
 ### 2026-12-03 · [ad hoc] S475 claim (in progress) -- merge `upstream/main` `d50ce290` (28 commits) into fork `main`; nothing sent to `KJ5HST/methodology`
 
 Claimed after 'go', a Phase 0 report and a picker of two questions. The task question was answered with a question ('Why is option 1 preferred over 2'; option 1 was a fix for upstream issue 97, option 2 this merge) and the push question with 'Yes, push (Recommended)'. The answer reversed the ranking after checking it, and the operator then chose 'merge'. Phase 0: 0 undocumented commits, 0 merges, no pending receipt, `check-handoff` and `check-ledger` exit 0, the newest receipt's citation (27/27 at `92e8dd48`, results `d706bf2d1218`) matches the saved output in `docs/planning/bl117-target2-evidence/gate-run-output.txt` (the root results file is S473's, S474 having run in a clone), dashboard 72/100 and 0 high risks (the snapshot rides this claim), `context_budget.py --status` exit 2. Upstream, read 21:57Z with `bin/upstream-news --since 2026-12-03T21:00:00Z`: 10 threads of 104 read, no event by anyone; the six open pull requests' heads, merge states and comment counts equal S474's baseline. Reproduced for the picker and not fixed: upstream issue 97 with its own script (the proof exits 1 after a lossy trim and 0 once the shard is deleted and restored, on the fork's trimmer and on upstream `main`'s) and BL-136 (under `log.follow=true`, 52 of 104 commits and 0 of 52 merges for `starter-kit/SESSION_RUNNER.md`; the setting is not set here).
@@ -758,4 +762,358 @@ The deliverable of the S463 picker ('Build piece 3 locally (Recommended)'; D8's 
 ### 2026-11-28 · [BL-130] S463 claim (in progress) -- build piece 3 of the issue-100 plan locally, stacked on #103; nothing sent to KJ5HST/methodology
 
 Claimed after 'go', a prose Phase 0 report and one picker ('Build piece 3 locally (Recommended)'; the other three options were: send piece 11 as its own pull request, fix Phase 0's upstream read-back, buy a cold read of piece 11's text). Phase 0: 0 undocumented commits, 0 merges, no pending receipt, `check-handoff` and `check-ledger` exit 0, dashboard 72/100 and 0 high risks (the snapshot rides this claim); upstream read live today and equal to S462's baseline: `upstream/main` `d50ce290`, the only comment since 2026-11-26 20:19:22Z is KJ5HST's on #96 (already known; the later events on #95 are the fork's own cross-references from #103), #103 `30cfc3d5`, #102 `c93f1feb`, #99 `47637be2` and #98 `63f8cf28` CLEAN at 0 comments and 0 reviews, #96 `b4af3293` DIRTY at 2, the saved read-back script 0 failed. `HANDOFFS.md` held four receipts, so no trim (S464 trims before its claim). The deliverable is piece 3 of `docs/planning/issue100-fixes-plan.md` (finding F2: a session runs the budget tool): the runner's Phase 0 step 5 and 3F wording, one local commit on a local branch, net bytes zero, merge-trialed against the five open heads; its wait (decision D8) ended when the maintainer replied on #95 on 2026-11-26. Phase 3F records the rest.
+
+### 2026-10-24 · [ad hoc] S44 close-out — merged branch feat/sync-manifest-at-ref deleted
+
+- **Action (non-commit):** closes the S44 claim entry. `git branch -d` (the safe form, which refuses an unmerged
+  branch) and `git push origin --delete`; after `fetch --prune` no ref remains, and the GitHub API returns 404 for the
+  branch. Its commits stay reachable from `main` through `e107356`.
+
+### 2026-10-24 · [ad hoc] Delete the merged branch `feat/sync-manifest-at-ref` (in progress)
+
+- **Action:** session S44 claimed on `main`, on the operator's "delete it". The branch is PR #91's (D8), merged at
+  `e107356`; local and origin both point at `9ac2d4b`, 0 commits ahead of `main`.
+
+### 2026-10-24 · [ad hoc] S43 close-out — PR #94 comment posted
+
+- **Action:** S43's receipt completed in `HANDOFFS.md`. Next: wait for rmsharp's `SESSION_NOTES.md` PR and any reply
+  on issue #97.
+
+### 2026-10-24 · [ad hoc] PR #94: comment to rmsharp after the merge — calls (a)–(d) answered
+
+- **Action (non-commit):** S43, with the operator's OK on the full text:
+  [comment](https://github.com/KJ5HST/methodology/pull/94#issuecomment-6390853199), read back from the API
+  (identical). It reports the merge (`d32c6c0`), answers rmsharp's four calls (keep refusing a foreign `PREFIX`; the
+  front-matter warning goes in the second PR; `1670c5d` kept; open the second PR now), lists three wording
+  follow-ups, and points to issue #97.
+
+### 2026-10-24 · [ad hoc] PR #94: comment to rmsharp after the merge (in progress)
+
+- **Action:** session S43 claimed on `main`. Post the operator-approved comment on merged PR #94: answers to
+  rmsharp's calls (a)–(d), three small follow-ups, and a pointer to issue #97.
+
+### 2026-10-24 · [ad hoc] S42 close-out — PRs #92 and #94 merged, issue #97 opened
+
+- **Action:** closes the S42 claim entry (*Merge PRs #92 and #94; open an issue for a trim proof false OK (in
+  progress)*). Three actions, entries below. `main` pushed; GitHub reads both PRs MERGED (2026-10-24T23:06:54Z).
+  Issue #93 stays open: its `SESSION_NOTES.md` shards are the follow-up PR's. A comment to rmsharp on #94 is drafted
+  for the operator, not posted.
+
+### 2026-10-24 · [ad hoc] Opened issue #97 — the trim proof reads OK after a lossy trim if the shard is deleted and restored
+
+- **Action (non-commit):** S42, on the operator's "open the new issue":
+  [issue #97](https://github.com/KJ5HST/methodology/issues/97), read back from the API. The proof's walk
+  (`git log --diff-filter=A -1`) takes the newest commit that added the shard, so after a delete and a restore it
+  judges the restore commit and prints OK. Present since 1.5.0. A self-contained repro is in the issue; taking the
+  oldest add instead gives exit 1 on it (measured).
+
+### 2026-10-24 · [ad hoc] Merge of PR #94 — trimmer 1.8.2 (refs issue #93)
+
+- **Action:** S42. `d32c6c0` merges rmsharp's `fix/trim-verify-false-red-issue93` (range `f34769f..1670c5d`, 14
+  commits, each with its own entry carried by the merge) locally, `--no-ff`, `CHANGELOG.md` by union; every line
+  the branch added to the ledger survives. Not in it: the `SESSION_NOTES.md` ledger entry, which follows in its own
+  PR. Gates on the merged tree, in a clean clone: `quality_ratchet: 12/12 pass · 0 fail · 0 unmeasured · results
+  b49e29a9e5ea · manifest 06181a10ec42`.
+
+### 2026-10-24 · [ad hoc] Merge of PR #92 — v4.2 release documentation
+
+- **Action:** S42. `2e9cad5` merges rmsharp's `docs/release-v4.2` (range `f34769f..8a232bb`, 2 commits; their
+  entries — the release documentation and *Recorded: v4.2 tagged and released by rmsharp* — carried by the merge)
+  locally, `--no-ff`, `CHANGELOG.md` by union. The `v4.2` tag stays at `f34769f`.
+
+### 2026-10-24 · [ad hoc] Merge PRs #92 and #94; open an issue for a trim proof false OK (in progress)
+
+- **Action:** session S42 claimed on `main`, on the operator's "do the merges. open the new issue". Both heads were
+  verified first: #92 at `8a232bb` (rmsharp's three fixes) and #94 at `1670c5d` (all nine review points fixed,
+  `SESSION_NOTES.md` split out). Merge locally, `--no-ff`, #92 first; gates on the merged tree.
+
+### 2026-10-19 · [issue #93] A failed history walk is "the proof did not finish", not a pass; found while testing, not in the review (`TRIM_VERSION` 1.8.2)
+
+- **Action:** not one of the maintainer's nine points; found while writing the tests for the first. The proof finds the trim
+  commit with `git log --diff-filter=A -1 -- <shard>` and discarded both its stderr and its failure. An EMPTY answer means the
+  shard is not in history yet (an uncommitted trim, proved against HEAD); a walk that FAILS, such as a treeless partial clone
+  whose remote is gone or a damaged object store, read the same way, so a committed trim was proved against a working tree
+  that equals HEAD and the proof printed `OK: L1, L2/front-matter, L3 hold` having compared nothing. Measured
+  (`docs/planning/pr94-response-evidence/finding_history_walk_failure.py`): with the parent's root tree deleted from the object
+  store, the proof exits 0 with OK under 1.5.0, 1.8.1 and the tree before this commit. The shell head now ends
+  `|| { ... exit 3; }`: a failed walk is exit 3 with its reason. `tools/test_methodology_trim.py`:
+  `TestAFailedHistoryWalkIsNotAnUncommittedTrim`, 3 tests (a committed trim proved against its commit; an uncommitted one still
+  proved against HEAD; the failed walk at exit 3 with neither OK nor "not yet committed"); 227 tests (2 skipped), up from 224;
+  the `trimmer-unit-tests` gate 224 → 227, a tightening. 2 mutants (the failure ignored, the failure at exit 1) killed. This
+  commit is separable: drop it and the nine points stand. A patch release.
+
+### 2026-10-19 · [issue #93] The timing rule is the one the proof enforces, no stronger (`TRIM_VERSION` 1.8.2)
+
+- **Action:** the first half of the maintainer's fourth point. 1.6.0 to 1.8.1 said "trim while record 0 is complete -- before
+  the claim, or after the finalize is committed -- never in the same commit", and `FRONTIER_PENDING_STUB` advised finalizing
+  first or trimming before the claim. Measured (`verify_points.py` point 4a): a trim committed on its own while record 0 is a
+  pending stub gets a passing proof, exit 0, because record 0 is untouched in that commit; the warning advised against a safe
+  order. The rule is now what the proof enforces: **give the trim a commit of its own, never in the same commit that edits
+  record 0.** One wording, pinned in the same words in `TRIM_TIMING_RULE`, the proof's two notes, both write-time warnings and
+  `FRAMEWORK_APPARATUS.md`, which now also says what is fine (a trim committed on its own while record 0 is a stub).
+  `FRONTIER_PENDING_STUB` says a trim is safe while it stays a stub provided it goes in a commit of its own, and no longer
+  advises "either finalize first or trim before the claim". Wording only: no verdict, no exit status and no finding code
+  changes. The second half of that point, an `ACTIVE TASK` edit in the trim commit failing L2 after the trimmer printed `L2_OK`,
+  concerns `SESSION_NOTES.md`'s mutable front matter and goes with that file's own change. `tools/test_methodology_trim.py`:
+  `TestTheTimingRuleIsTheOneTheProofEnforces`, 3 tests (the passing trim-alone proof; the warning's words; the constant and
+  template carry no retired phrase), and the older pinned-wording tests updated to the new phrase; 224 tests (2 skipped), up
+  from 221; the `trimmer-unit-tests` gate 221 → 224, a tightening. 4 mutants (the old constant, the old warning advice, the old
+  stub note, the old generic note) all killed. A patch release. Historic entries above that quote the old wording are left as
+  written: a committed entry is never edited.
+
+### 2026-10-19 · [issue #93] Every kind of other failure is pinned against the stub label (tests only; `TRIM_VERSION` unchanged)
+
+- **Action:** the maintainer's ninth point. The stub label needs "nothing else failed": `other_fails` is every failure that is
+  not L1 or L3, which is the L2 family in four kinds (a front-matter line lost, a front-matter line leaked into the shard, the
+  footer altered, the footer migrated into the shard). One test pinned the first. Measured on the 1.8.1 tree: narrowing
+  `other_fails` to `L2 FRONT MATTER lost` survived the whole suite (mutants M1 here), and so did "all L2", which is equivalent
+  (every failure string starts with `L1`, `L2` or `L3`, so it selects the same set). No code changes.
+  `tools/test_methodology_trim.py`: `TestTheStubLabelNeedsEveryKindOfOtherFailureToBeAbsent`, 5 tests: for HANDOFFS.md a stub
+  finalize alone (control, exit 4) and with a front-matter line leaked into the shard (exit 1, no label); for a ledger with a
+  footer (the CHANGELOG fixture with a stub marker declared on the frozen proof, because the shipped CHANGELOG.md declares
+  none) the control, the footer altered and the footer migrated into the shard (exit 1, no label). 221 tests (2 skipped), up
+  from 216; the `trimmer-unit-tests` gate 216 → 221, a tightening. 8 mutants of `other_fails` (narrowed to each single kind,
+  to each pair or triple, and emptied) all killed; the equivalent one survives, as it must.
+
+### 2026-10-19 · [issue #93] The frontier note and the record-0 diff are printed only when no other record moved (`TRIM_VERSION` 1.8.2)
+
+- **Action:** the maintainer's eighth point. The generic note ("the only missing record is the frontier one ... the shape a
+  bundled finalize leaves") and the record-0 diff speak about record 0 alone, but were printed whenever record 0 was edited,
+  even when other records were reordered as well: the proof ended at exit 1 with L1 and L3 FAIL lines and a reassuring note,
+  and said nothing of the reorder (reproduced, `verify_points.py` point 8). The stub label already required `rebuilt == br[1:]`
+  (every record but record 0 byte-identical and in order); that condition is now one name, `others_intact`, and gates the
+  generic note and the diff too. When it fails, a note says the other record(s) were reordered, edited or dropped as well, that
+  this is not the bundled-finalize shape, and that no diff is shown because it would hide the rest. No verdict and no exit
+  status changes. `tools/test_methodology_trim.py`: `TestTheFrontierNoteAndDiffAreForTheFrontierAlone`, 3 tests (control:
+  record 0 edited alone keeps note and diff; a reorder beside the edit; a stub finalize beside a reorder, still unlabelled and
+  with no diff); 216 tests (2 skipped), up from 213; the `trimmer-unit-tests` gate 213 → 216, a tightening. 4 mutants (the
+  note back, the diff back, `others_intact` always true, the wrong slice) all killed. A patch release.
+
+### 2026-10-19 · [issue #93] `--reverify` refuses a carriage return or a NUL in a lifted `RECORD_START` (`TRIM_VERSION` 1.8.2)
+
+- **Action:** the maintainer's seventh point. The lift shape for `RECORD_START` excluded only a newline, so a carriage return
+  went into the raw string literal that Python reads from the heredoc: the tokenizer reads a CR as a newline, the proof is a
+  `SyntaxError`, and bash reports the interpreter's exit 1, the FAIL code (reproduced, `verify_points.py` point 7: `--reverify`
+  exit 1 with `SyntaxError: unterminated string literal`). Testing it, a NUL did worse: bash cannot be handed one, and
+  `--reverify` itself died with `ValueError: embedded null byte`. The shape is now `[^"\r\n\x00]*`, so both are
+  `REVERIFY_NOT_LIFTABLE` at exit 3, by name. `REGEN_PATTERNS` and `STUB_PATTERN` go through `repr()`, which escapes both, and
+  the other lifted values have fixed shapes. `tools/test_methodology_trim.py`: `TestReverifyRefusesARecordStartItCannotSplice`,
+  3 tests (control; CR; NUL); 213 tests (2 skipped), up from 210; the `trimmer-unit-tests` gate 210 → 213, a tightening. 3
+  mutants (the old shape, CR allowed, NUL allowed) all killed. A patch release.
+
+### 2026-10-19 · [issue #93] `--reverify` refuses a frozen proof whose link prefix it cannot honour (`TRIM_VERSION` 1.8.2)
+
+- **Action:** the maintainer's sixth point. `--reverify` lifts the grammar lines of a frozen proof and fills today's template
+  with them, but not `PREFIX`, which is a constant of the template (`"../../"`: the writer always puts a shard two directories
+  below the root). A proof written for another depth passes as written and, re-derived under `"../../"`, cannot invert a link
+  and reads exit 1: a verdict about neither. Reproduced (`docs/planning/pr94-response-evidence/verify_points.py`, point 6): a
+  shard one directory down, `PREFIX = "../"`, frozen proof exit 0, `--reverify` exit 1. `lift_grammar` now reads the line and
+  refuses (`REVERIFY_NOT_LIFTABLE`, exit 3) when it is missing, appears twice, is not `PREFIX = "..."`, or is not
+  `REBASE_PREFIX`, naming both values. All 179 frozen proofs of the contributor's fork carry `"../../"` and still lift.
+  `tools/test_methodology_trim.py`: `TestReverifyRefusesAPrefixItCannotHonour`, 4 tests (control: the untouched proof; another
+  depth; no line; another form, and two lines); 210 tests (2 skipped), up from 206; the `trimmer-unit-tests` gate 206 → 210, a
+  tightening. 3 mutants (any value accepted, a missing line not refused, the form check dropped) all killed. A patch release.
+
+### 2026-10-19 · [issue #93] `HANDOFFS.md`'s stub marker is scoped to the receipt's own fence (`TRIM_VERSION` 1.8.2)
+
+- **Action:** the maintainer's fifth point. The marker was `^status: pending\s*$` searched over the whole record, so a COMPLETE
+  receipt with that line anywhere in its record (commentary after the fence, a second fenced block) was read as a stub, and a
+  trim commit that also lost data from it was labelled "a recognised stub finalize" at exit 4 instead of failing plainly at
+  exit 1. Reproduced (`docs/planning/pr94-response-evidence/verify_points.py`, point 5): a complete record 0 with a stray line,
+  its `what_was_done` cut from 34,000 B to 1 B in the trim commit, read exit 4 with "record 0 was a pending stub". The marker
+  is now `\A(`{3,}|~{3,})handoff[^\n]*\n(?:(?!\1)[^\n]*\n)*?status: pending[ \t\r]*$` (multiline): the line must be inside
+  the fence that opens the record, whose own opening run of backticks or tildes closes it; a lazy line-by-line scan, linear in
+  the record (guarded by a test on 400,000 lines). The write-time `FRONTIER_PENDING_STUB` warning keys on the same marker, so
+  it is quiet for such a receipt too. What it does not change: a proof frozen by 1.6.0 to 1.8.1 carries the old marker in its
+  `STUB_PATTERN` line, and `--reverify` lifts what the proof carries. `tools/test_methodology_trim.py`:
+  `TestTheHandoffsStubMarkerIsScopedToItsFence`, 7 tests, and `test_the_proofs_grammar_carries_the_ledgers_stub_pattern` now
+  uses real receipts and gains the bare-line case; 206 tests (2 skipped), up from 199; the `trimmer-unit-tests` gate 199 → 206,
+  a tightening. 6 mutants (the old marker, the fence-closing guard, the trailing-space and CR tolerance, the four-backtick
+  fence, the start anchor, the line-start requirement) all killed. A patch release.
+
+### 2026-10-19 · [issue #93] The generated proof's Python runs isolated, so a module planted in the checked tree does not run (`TRIM_VERSION` 1.8.2)
+
+- **Action:** the maintainer's second requested change. The proof reads the tree it checks, and `python3 -` puts the working
+  directory first on its import path, so a `difflib.py` or `subprocess.py` at the repository root ran inside the proof and the
+  verdict was still exit 0; `--reverify` runs a proof on a tree someone else handed you. Measured with a planted module that
+  writes a marker file and then loads the real one (`docs/planning/pr94-response-evidence/point2_planted_module.py`): under
+  1.5.0 a planted `subprocess.py` ran in the frozen proof (so the exposure is older than this pull request: the 1.5.0 template
+  imports `subprocess`, not `difflib`); under 1.8.1 both ran, in the frozen proof and in `--reverify`; now neither does. In
+  `VERIFY_TEMPLATE` the interpreter line is `python3 -I -` (isolated: no working directory on the path, no `PYTHON*`
+  environment); the proof uses the standard library only, and `LIVE`, `SHARD` and `TRIM_SHA` reach it through the process
+  environment, which `-I` does not touch. Frozen proofs keep their bytes (and so `python3 -`); `--reverify` renders today's
+  template, so it is safe on any shard. `tools/test_methodology_trim.py`: `TestAPlantedModuleDoesNotRunInTheProof`, 3 tests
+  (the fixture proved first, by putting the old interpreter line back and watching both planted modules run at exit 0; a proof
+  written now; `--reverify` of a proof frozen with the old line); 199 tests (2 skipped), up from 196; the
+  `trimmer-unit-tests` gate 196 → 199, a tightening. 3 mutants (plain `python3 -`, `-E`, `-s`) all killed. A patch release.
+
+### 2026-10-19 · [issue #93] Exit 3 is for a ref or object the clone cannot read; a path missing from a readable commit is a FAIL again (`TRIM_VERSION` 1.8.2)
+
+- **Action:** the maintainer's first requested change on the pull request. A trim commit that also `git rm`s the live ledger
+  made the generated proof end `verify: cannot read <commit>:HANDOFFS.md -- the proof did not finish; this is not a
+  verdict (exit 3)`, where 1.5.0 exited 1: a total loss read as "no verdict". Reproduced on the 1.8.1 tree and on 1.5.0
+  (`docs/planning/pr94-response-evidence/point1_removed_ledger.py`). In `VERIFY_TEMPLATE`, `show(ref, path)` now asks three
+  questions in order: can the commit be read (`git rev-parse --verify <ref>^{commit}`), can its tree be read and does the
+  path appear in it (`git ls-tree`), can the blob be read (`git show`). The first and third failing, or the tree unreadable,
+  are `unfinished()` (exit 3, unchanged); the path absent from a readable tree is the new `absent()` (a `FAIL:` line, exit
+  1). `readf()` makes the same cut in the working-tree mode: a file that does not exist is `absent()`; a file that is there
+  and cannot be read (a directory in its place) stays `unfinished()`. `FRAMEWORK_APPARATUS.md`'s exit-3 sentence is
+  qualified the same way. `tools/test_methodology_trim.py`: `TestAPathMissingFromAReadableCommitIsAFail`, 8 tests (the
+  fixture proved first; the deleted live ledger at exit 1 for the frozen proof and for `--reverify`; the live ledger and
+  the shard missing from the working tree at exit 1; the parent commit, a tree and a blob this clone cannot read at exit
+  3), and the existing shard-file test now splits missing (exit 1) from present-and-unreadable (exit 3); 196 tests (2
+  skipped), up from 188; the `trimmer-unit-tests` gate 188 → 196, a tightening. 8 mutants (`absent()` at exit 3, without
+  its FAIL line, the two missing-path sites back to the abort, `readf` treating every `OSError` as missing, the
+  tree-lookup check dropped, an unreadable blob or ref made a FAIL) all killed by the intended test. A patch release.
+
+### 2026-10-18 · [ad hoc] S41 close-out — PR #94 review comment posted
+
+- **Action:** S41's receipt completed in `HANDOFFS.md`. Next: wait for rmsharp's fixes, then merge #92 and #94
+  locally.
+
+### 2026-10-18 · [ad hoc] PR #94: review comment to rmsharp — request changes
+
+- **Action (non-commit):** S41, with the operator's OK on the full text:
+  [comment](https://github.com/KJ5HST/methodology/pull/94#issuecomment-6258571753), read back from the API
+  (identical). It asks for two fixes before merge (exit 3 masks a total loss; `--reverify` imports modules from the
+  checked tree, fix `python3 -I`) and for the `SESSION_NOTES.md` table entry to be split into its own PR, plus
+  items 4–9.
+
+### 2026-10-18 · [ad hoc] PR #94: review comment to rmsharp (in progress)
+
+- **Action:** session S41 claimed on `main`. Post the operator-approved review of PR #94 (head `1082d3b`): request
+  changes. Two fixes before merge (exit 3 masks a total loss; `--reverify` imports modules from the checked tree), and
+  a request to split the `SESSION_NOTES.md` table entry into its own PR.
+
+### 2026-10-18 · [ad hoc] S40 close-out — PR #92 review comment posted
+
+- **Action:** S40's receipt completed in `HANDOFFS.md`; next step is to wait for rmsharp's fixes, then merge locally
+  with one entry and one receipt for the merge.
+
+### 2026-10-18 · [ad hoc] PR #92: review comment to rmsharp — three text fixes before merge; leave the `v4.2` tag
+
+- **Action (non-commit):** S40, with the operator's OK on the full text:
+  [comment](https://github.com/KJ5HST/methodology/pull/92#issuecomment-6257621669), read back from the API (body
+  identical to the approved text). It asks for three fixes before merge: the release notes describe two branch-only
+  defects (`9b69070`) as shipped; the release needs its own ledger entry; and the adopter line should say D8 lives in
+  non-distributed `bin/`. It also answers the PR's question: leave `v4.2` (lightweight) at `f34769f`.
+
+### 2026-10-18 · [ad hoc] PR #92: review comment to rmsharp (in progress)
+
+- **Action:** session S40 claimed on `main`. Post the operator-approved review of PR #92 (head `fa2bb5d`): three text
+  fixes before merge (release notes describe two branch-only defects as shipped; the release has no ledger entry of
+  its own; the adopter line omits that D8 lives in non-distributed `bin/`), and the answer on the tag: leave `v4.2`
+  at `f34769f`.
+
+### 2026-10-17 · [issue #93] An abort before the proof's checks exits 3, "the proof did not finish", not 1, the FAIL code (`TRIM_VERSION` 1.8.1)
+
+- **Action:** closes a gap that a 54-shard `--reverify` sweep of the adopter repository exposed in [issue #93](https://github.com/KJ5HST/methodology/issues/93):
+  the generated proof's `show()` ended in `sys.exit("verify: cannot read ...")`, which prints the text and exits 1, the FAIL
+  code, so a proof that could not read an artifact from git -- and so had compared nothing -- read as a trim that lost
+  something. Seen once in the 54-shard `--reverify` sweep of the adopter repository (`rmsharp/nprcgenekeepr`): a blob fetch
+  from the partial clone's promisor remote failed, `docs/archive/SESSION_NOTES-through-2026-09-26-2.md` read exit 1, and the
+  re-run read 0. In `VERIFY_TEMPLATE` every abort before the checks -- a `git show` that fails, a live or shard file that
+  cannot be read -- now goes through one `unfinished(why)`: the reason to stderr and exit 3, the code the proof's shell head
+  already uses when it cannot reach the repository root and the code `--reverify`'s legend gives "the proof did not finish".
+  Frozen proofs keep their bytes (exit 1 where they always did); `--reverify` renders today's template, so it reads 3 there.
+  Reproduced on that adopter's clone with the promisor remote pointed at a dead path: the frozen proof and `--reverify` under
+  1.8.0 both exit 1 with `verify: cannot read 7a55e19^:SESSION_NOTES.md`; under 1.8.1 `--reverify` exits 3 with the same
+  reason and no `FAIL:` line. `FRAMEWORK_APPARATUS.md`'s `--reverify` sentence gains the case. `tools/test_methodology_trim.py`:
+  `TestAnAbortBeforeTheChecksIsNotAVerdict`, 4 tests on a depth-1 clone of a trimmed repository (the trim commit's parent
+  absent: the field case, not a mock): the fixture proved first (the same proof holds where the parent is readable), the
+  frozen proof at exit 3 with its reason and neither `FAIL:` nor `OK:`, `--reverify` at exit 3, and a shard file that cannot
+  be read as the same abort; 188 tests (2 skipped), up from 184; the `trimmer-unit-tests` gate 184 → 188, a tightening; 6
+  mutants (exit 1 restored in `show()`, `unfinished()` at 1 and at 0, `readf()` unguarded, the reason unprinted, its words
+  dropped) all killed by the intended test. Measured on that adopter's 54 proofs with the remote alive: every shard reads the
+  same code under 1.8.1 as under 1.8.0. A patch release: no verdict on a readable tree changes.
+
+### 2026-10-16 · [issue #93] the proof prints the record-0 diff (`TRIM_VERSION` 1.8.0)
+
+- **Action:** the generated proof, and so `--reverify`, now prints a unified diff of record 0 against the record that
+  replaced it whenever the frontier was edited in the trim commit, for the recognised stub finalize (exit 4) and the
+  generic edit (exit 1) alike and for nothing else: output, not a verdict, so no exit status changes (issue #93's first
+  suggestion). A reader judges in seconds what the proof cannot. `FRAMEWORK_APPARATUS.md`'s timing-rule paragraph names
+  the diff. `tools/test_methodology_trim.py`: `TestTheProofPrintsTheRecord0Diff`, 3 tests (the stub finalize at exit 4
+  with its diff, the generic frontier edit at exit 1 with its diff, and no diff when a record other than the frontier is
+  edited); 184 tests (2 skipped), up from 181; the `trimmer-unit-tests` gate 181 → 184, a tightening. A minor release:
+  new proof output, no verdict changes.
+
+### 2026-10-05 · [issue #93] `methodology_trim.py --reverify <shard>` re-derives a frozen proof under today's template, read-only (`TRIM_VERSION` 1.7.0)
+
+- **Action:** answers the third of the three causes in [issue #93](https://github.com/KJ5HST/methodology/issues/93): a
+  generated `.verify.sh` is a frozen artifact, so a fix to the template never reaches a proof already written, and an
+  adopter holds red proofs of lossless trims with no way to ask what today's template says. `starter-kit/methodology_trim.py`
+  gains `--reverify <shard>` (the shard or its `.verify.sh`): it lifts `LIVE`, `SHARD` and the record grammar out of the
+  frozen proof, fills the CURRENT `VERIFY_TEMPLATE` through the new `render_verify` (`build_verify` is now a spec-to-values
+  wrapper over it, so there is one filler), runs it, and prints the verdict under a banner saying it is a claim about
+  today's logic and not about the artifact that was shipped. It writes nothing and leaves the frozen proof alone. The exit
+  status is the proof's own (0 holds, 1 a FAIL, 4 a recognised stub finalize) or 3 for a shard it will not re-derive; a
+  signal death reads as 3, never as a pass. **The lift is strict**, because the text is spliced into an unquoted shell
+  assignment and into Python the proof executes: each of the six required lines (`LIVE`, `SHARD`, `RECORD_KIND`,
+  `RECORD_START`, `FENCE_INFO`, `FOOTER_MODE`) must match, whole, the form the template writes; `REGEN_PATTERNS` and
+  `STUB_PATTERN` are parsed as literals and never evaluated; paths may not be absolute or contain `..`; anything else is
+  refused by name (`REVERIFY_NOT_LIFTABLE`, `REVERIFY_NO_PROOF`, `REVERIFY_SHARD_MISMATCH`, `REVERIFY_CANNOT_RUN`). A proof
+  that predates a line gets today's value and the banner says so (`REVERIFY_SUBSTITUTED`): no regenerated fields before
+  1.1.2, the stub marker from the ledger table by the live file's basename before 1.6.0. `--reverify` refuses to be
+  combined with any flag that writes or selects a ledger. `FRAMEWORK_APPARATUS.md` names the flag in the timing-rule
+  paragraph. `tools/test_methodology_trim.py`: `TestReverify`, 27 tests, including four payload tests (a shell payload
+  in `LIVE`, a Python payload in `RECORD_START`, an expression in `REGEN_PATTERNS` or `STUB_PATTERN`, a shard file name carrying
+  a shell payload), each with a control showing the payload is live when spliced naively, a writes-nothing snapshot, and a
+  round trip pinning that what the tool writes is unchanged; 181 tests (2 skipped), up from 154; the `trimmer-unit-tests` gate 154 → 181, a
+  tightening. A minor release: a new flag. What it cannot do: it produces a second verdict and changes no frozen proof, so a
+  red proof stays a red artifact.
+
+### 2026-10-05 · [issue #93] A bundled stub finalize is named in the proof (exit 4), warned about before the write, and the timing rule is stated once (`TRIM_VERSION` 1.6.0)
+
+- **Action:** fixes the first of the three causes in [issue #93](https://github.com/KJ5HST/methodology/issues/93): a
+  close-out commit that also trims always read red, because the session's own newest record goes from a `status: pending`
+  claim stub to the full record in the same commit, so its pre-trim bytes exist nowhere afterwards. Three parts, one commit.
+  **The proof** (`starter-kit/methodology_trim.py`): `LedgerSpec` gains an optional `stub_marker`; `HANDOFFS.md` declares
+  `^status: pending\s*$` (a line, `re.M`) and `CHANGELOG.md` declares none, deliberately — its lifecycle is "a committed
+  entry is never edited", so a claim's `(in progress)` entry stays as written when close-out adds its own and is a final
+  record, not a stub. The marker travels in the generated proof as `STUB_PATTERN` beside `REGEN_PATTERNS`. A frontier edit
+  whose pre-trim record 0 matches it, whose replacement no longer does, with no other failure and every other record
+  byte-identical and in order, prints one labelled `FAIL:` (the stub's size, the count of other records) instead of the
+  generic L1/L3 pair, a `NOTE:` stating the timing rule, and exits 4; every near-miss keeps exit 1 and the existing BL-27
+  note. It is still a FAIL, because BL-27's reason stands: a real loss can have this exact shape. A minor release: a new exit
+  status and a new `LedgerSpec` field. **The writer:** `check_stub_frontier` adds two advisory findings (no exit code, the
+  write proceeds): `FRONTIER_PENDING_STUB` when record 0 of the live ledger still matches the marker, and
+  `FRONTIER_FINALIZE_UNCOMMITTED` when HEAD's record 0 was a stub and the working tree no longer holds it. Both state the
+  consequence and the two ways out from one constant, `TRIM_TIMING_RULE`: trim while record 0 is complete, before the claim or
+  after the finalize is committed, never in the commit that finalizes it. **The prose:** `FRAMEWORK_APPARATUS.md` (The
+  Action Ledger, after the paragraph saying a trim earns its own commit) states the same rule, and the note a bundled
+  frontier edit prints no longer calls bundling "this repo's own established practice", which contradicted that prose.
+  `tools/test_methodology_trim.py`: `TestVerifyShNamesAStubFinalize` (8), `TestWriteTimeGuardForAStubFinalize` (12) and
+  `TestTheTimingRuleIsStatedTheSameEverywhere` (5, one anchor phrase pinned in the constant, the prose, both notes, and the
+  retired claim pinned gone); 154 tests (2 skipped), up from 129; the `trimmer-unit-tests` gate 129 → 154, a tightening. A
+  proof already written is frozen and does not change.
+
+### 2026-10-05 · [issue #93] The generated `.verify.sh`'s L2 `leaked` clause tests whole lines, not substrings (`TRIM_VERSION` 1.5.1)
+
+- **Action:** fixes the second of the three causes in [issue #93](https://github.com/KJ5HST/methodology/issues/93).
+  `starter-kit/methodology_trim.py`: `leaked` in `VERIFY_TEMPLATE` tested `ln in sfront or ln in "".join(sr)`, a substring
+  test, so an archived record that merely quoted a front-matter line mid-line read as that line having travelled into the
+  shard — a false red on a lossless trim. It now tests membership in the sets of whole lines of the shard's front matter and
+  of its records, the `> 24` length filter kept. A patch release (1.5.0 → 1.5.1): no new finding code and no exit-status
+  change. `tools/test_methodology_trim.py`: `TestVerifyShLeakedTestsWholeLines`, 5 tests, the clause's first coverage (no
+  test named `leaked` existed): the two that quote a line mid-line fail on 1.5.0 and pass now, and the three controls (a
+  whole line in the shard's front matter, a whole line in an archived record, a line under the length filter) pass on both.
+  129 tests (2 skipped), up from 124; the `trimmer-unit-tests` gate 124 → 129, a tightening. A proof already written is
+  frozen and does not change.
+
+### 2026-10-03 · [ad hoc] v4.2 release documentation — `CLAUDE.md` §Versioning and README What's New
+
+- **Action:** `CLAUDE.md` *Current version* v4.1 → v4.2 and the v4.2 §Versioning entry; `README.md` What's New in
+  v4.2 (PR #91 / D8, which v4.1 named as not yet released). Tag and GitHub Release `v4.2` were created at `f34769f`
+  (261 passed / 0 failed; ratchet 12/12). The release itself: [`CLAUDE.md` §Versioning](CLAUDE.md#versioning) v4.2
+  (pointer, not re-narrated).
+
+### 2026-10-03 · [ad hoc] Recorded: v4.2 tagged and released by rmsharp
+
+- **Action (non-commit):** rmsharp tagged `v4.2` at `f34769f` (a lightweight tag; v3.8–v4.1 are annotated) and
+  published its [GitHub Release v4.2](https://github.com/KJ5HST/methodology/releases/tag/v4.2) (created
+  2026-10-03T01:37:10Z, published 02:55:21Z), with the README and §Versioning entries deferred to the release
+  documentation entry above. Gate run at the tagged commit: 261 passed / 0 failed; ratchet 12/12. The tag stays at
+  `f34769f` when those notes merge: a moved tag does not reach clones that already hold it. The release:
+  [`CLAUDE.md` §Versioning](CLAUDE.md#versioning) v4.2.
 

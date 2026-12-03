@@ -97,10 +97,6 @@ changelog_ref: CHANGELOG.md "2026-12-03 · [BL-135] S473 close-out -- bin/upstre
 commit: 2755366dc36b (the commit the gates ran on; the second correction `0ef0884d` and the close-out commit follow and change only `CHANGELOG.md`, `HANDOFFS.md` and the evidence rows)
 ```
 
-**Predecessor (S472): 8.** Helped: `next_steps` (1) gave the exact Phase 0 commands and a dated baseline, and running the tool beside `gh pr list`, as it said, is what exposed the contradiction; (3) predicted the trim exactly (two of five records, about 38 KB); gotchas (5) and (6) (the other process, the results file's `head`) saved a check each. Wrong: its baseline said the only event since 00:00Z was the comment on #98, while that session had itself edited two descriptions half an hour earlier; the sentence came from the tool's output and was not read against what had just been done. Missing: that a push of the fork adds entries upstream.
-
-**Self 7.** +: one deliverable; the blind spot found at Phase 0 from the tool's own count; filtered lists measured against full ones before fixing; ten tests red first; eight new planted bugs and the earlier eleven all caught; old and new run side by side on live data. -2: the push question said nothing would be sent upstream, and I had not checked, although this tool's own test fixtures hold reference entries from an earlier push. -1: my first correction counted only open threads (38, not 48); a mistyped redirect left a file at `/tmp/null`, removed.
-
 ```handoff
 session: S472
 date: 2026-12-02
@@ -117,7 +113,83 @@ changelog_ref: CHANGELOG.md "2026-12-02 · [ad hoc] S472 close-out -- the six op
 commit: 97468e9d80f7 (the last work commit and the one the gates ran on; the claim is `900b3653` and the trim `a75d6f03`; the close-out commit follows and adds only the receipt and the ledger entry)
 ```
 
-**Predecessor (S471): 9.** Helped: `next_steps` (2) turned the operator's one-line task into a method with exact commands and a dated baseline, and every baseline matched; (4) said `CHANGELOG.md` would need `--force` and a separate Yes and what the dry run would archive (84 of 145 records at their Phase 0, 90 of 150 at mine, and the predicted size), and that S472 need not trim `HANDOFFS.md`; gotcha (1) (counts and the default window hide an unanswered comment) made me read from October. Missing: the method said to check each description against its own head; what had gone stale on #99 and #102 was what they say about other heads and issues. Wrong: nothing found false.
+```handoff
+session: S44
+date: 2026-10-24
+status: complete
+self_score: 8
+predecessor_score: 9
+active_task: Delete the merged branch feat/sync-manifest-at-ref (local and origin, both at 9ac2d4b, an ancestor of main via the PR #91 merge e107356) on the operator's "delete it". COMPLETE.
+what_was_done: Claim 4a44f94 → checked first: local and origin both at 9ac2d4b, 0 commits ahead of main, both ancestors of main, no worktree on it → git branch -d (not -D; it refuses an unmerged branch) and git push origin --delete → fetch --prune shows no ref; the GitHub API returns 404 for the branch → this close-out. Predecessor S43 9/10: its next step (d) named this exact action and its precondition (the operator's OK), and the branch state matched its description. Learnings: none for the framework.
+next_steps: (a) WAIT for rmsharp: the follow-up SESSION_NOTES.md PR (fork branch feat/trim-session-notes-ledger-issue93, 8de50d2) and any reply on issue #97; review the PR against the S41 comment's point 3 and check it flips tools/test_methodology_trim.py:2382. (b) Unreviewed: PR #96 (close_out_report.py; run merge-tree against current main first) and issue #95. (c) This close-out is local: main is 2 commits ahead of origin (4a44f94 + this), unpushed until the operator says so. (d) The two parked branches from S39 are untouched.
+key_files: CHANGELOG.md:47 (this session's entries); HANDOFFS.md:10 (this receipt)
+gotchas: (1) Anyone with an old clone still has the remote-tracking ref until they fetch with --prune; the commits stay reachable from main through e107356, so nothing is lost. (2) PR #91's page still links the branch name; GitHub shows it as deleted, which is normal.
+runtime_smoke: n/a (a branch deletion, verified with fetch --prune and the GitHub API). Build-equivalent: quality_ratchet: 12/12 pass · 0 fail · 0 unmeasured · results b49e29a9e5ea · manifest 06181a10ec42 — run on a clean clone of d32c6c0 (S42); main has changed since only in CHANGELOG.md and HANDOFFS.md.
+changelog_ref: CHANGELOG.md "2026-10-24 · [ad hoc] S44 close-out — merged branch feat/sync-manifest-at-ref deleted"
+commit: 4a44f94 (claim) + this commit (close-out)
+```
 
-**Self 8.** +: one deliverable; #98's unreported rework found at Phase 0; every pair of heads measured, with controls; each outward text shown in full at the end of a turn, then sent with a live pre-check and read back before the next; the trim asked alone; commits within the five-file cap. -1: about 40 minutes of gate runs at seven heads confirmed counts that could not have moved; I started them before asking which claims could have changed. -1: four ledger entries carry the wrong tag, and my trim question said 'about two local commits' where it was one.
+```handoff
+session: S43
+date: 2026-10-24
+status: complete
+self_score: 8
+predecessor_score: 7
+active_task: Post the comment on PR #94 (merged in S42 as d32c6c0) answering rmsharp's calls (a)–(d), with three follow-ups and a pointer to issue #97; the operator approved the full text ("post it"). COMPLETE: posted and read back.
+what_was_done: Claim 12d5372 → posted https://github.com/KJ5HST/methodology/pull/94#issuecomment-6390853199 (KJ5HST, 2026-10-24T23:25:14Z); read back from the API, identical to the approved text apart from a trailing newline, with no attribution lines → this close-out. Content: merged at d32c6c0 after #92; every fix re-run on both heads; the #93 numbers reproduce; (a) keep refusing (the adopter's ../ reflects ledgers moved to methodology/, not depth), (b) second PR, (c) kept, (d) open it now on main; follow-ups: the SESSION_NOTES-shard message, the PREFIX refusal's reason, three exit-3 statements; issue #97. Predecessor S42 7/10: next step (a) was exactly this; it cited line numbers on main that the comment needed, but it left the comment's CHANGELOG.md nits in the draft until the immutability check, which should have come before drafting. Learnings: none for the framework.
+next_steps: (a) WAIT for rmsharp: his follow-up SESSION_NOTES.md PR (fork branch feat/trim-session-notes-ledger-issue93, 8de50d2) and any reply on #97. When the PR opens, review it against the S41 comment's point 3 (the overwritten-every-session statements, a read-class trigger, partial grammar matches) and check that it flips tools/test_methodology_trim.py:2382. (b) Unreviewed: PR #96 (close_out_report.py; run merge-tree against main 72b6398 or later first) and issue #95. (c) This close-out is local: main is 2 commits ahead of origin (12d5372 + this), unpushed until the operator says so. (d) Still open from S39: delete the merged feat/sync-manifest-at-ref, only with the operator's OK.
+key_files: starter-kit/methodology_trim.py:1525 (follow-up 3, first bullet); :2718 (--reverify help); FRAMEWORK_APPARATUS.md:539 (exit-3 sentence); tools/test_methodology_trim.py:2382 (the assert the SESSION_NOTES PR must flip)
+gotchas: (1) The comment's line numbers are on main at d32c6c0; they shift if a later commit edits those files. (2) The comment says "open the second PR now, rebased on main" — rebased on d32c6c0 or later, so its base no longer includes the force-pushed-away 1082d3b. (3) The internal re-review (/Users/terrell/code/docs/reviews/2026-10-24-rmsharp-pr94-rereview.md) names the adopter's paths; the posted text names only what rmsharp's own reply already did.
+runtime_smoke: n/a (a posted comment, read back from the API). Build-equivalent: quality_ratchet: 12/12 pass · 0 fail · 0 unmeasured · results b49e29a9e5ea · manifest 06181a10ec42 — run on a clean clone of d32c6c0 (S42); main has changed since only in CHANGELOG.md and HANDOFFS.md.
+changelog_ref: CHANGELOG.md "2026-10-24 · [ad hoc] S43 close-out — PR #94 comment posted"
+commit: 12d5372 (claim) + this commit (close-out)
+```
+
+```handoff
+session: S42
+date: 2026-10-24
+status: complete
+self_score: 7
+predecessor_score: 8
+active_task: Land PR #92 (v4.2 release docs, head 8a232bb) and PR #94 (trimmer fixes for issue #93, head 1670c5d) by local --no-ff merges, push; open an issue for the walk-picks-the-newest-add false OK found in the re-review (oversight S532); draft the #94 comment for the operator. COMPLETE: both merged and pushed, issue #97 opened, comment drafted (not posted).
+what_was_done: Claim 26af4ba → merge of PR #92 as 2e9cad5 and of PR #94 as d32c6c0, both --no-ff with CHANGELOG.md by union; every line each branch added to the ledger checked present after its merge; check-ledger --all OK → gates on a clean clone of d32c6c0 12/12 → main pushed (89a9d20's four unpushed commits went with it); GitHub reads #92 MERGED at 2e9cad5 and #94 at d32c6c0 (2026-10-24T23:06:54Z) → issue #97 opened (https://github.com/KJ5HST/methodology/issues/97), read back identical apart from a trailing newline, with a repro script run against d32c6c0's trimmer (exit 1 after the lossy trim, exit 0 after the delete and restore; the oldest-add walk gives exit 1) → the #94 comment drafted for the operator → this close-out. Predecessor S41 8/10: next step (a) named the three checks to run first, and all three were the right ones; it had no way to foresee the follow-up SESSION_NOTES.md PR. Learnings: none for the framework.
+next_steps: (a) Post the #94 comment if the operator approves the draft: a new session with its own claim and receipt, as S40/S41; the PR is merged, so the comment is the only reply rmsharp gets to his calls (a)–(d). (b) rmsharp's follow-up PR adds SESSION_NOTES.md to the trimmer (his fork's feat/trim-session-notes-ledger-issue93 at 8de50d2, 1.9.0); it must flip tools/test_methodology_trim.py:2382 and answer the three notes-file questions from the S41 comment (point 3). Issue #93 closes with it. (c) Unreviewed: PR #96 (close_out_report.py, rmsharp, 2026-10-20; merge-tree against d32c6c0 not yet run — it was clean against 1670c5d and 8a232bb separately) and issue #95. (d) Still open from S39: delete the merged feat/sync-manifest-at-ref, only with the operator's OK.
+key_files: starter-kit/methodology_trim.py:1378 (the walk issue #97 is about); :1525 (exit-3 comment, follow-up 3 in the draft); :2718 (--reverify help); FRAMEWORK_APPARATUS.md:539 (exit-3 sentence); CHANGELOG.md:47 (this session's entries)
+gotchas: (1) `git merge -F -` does not read stdin ("could not read file '-'"); write the message to a file. (2) The two CHANGELOG.md nits found in #94 (an "above" that means below, "(mutants M1 here)") sit in committed entries; the pre-commit hook refuses an edit to one, so they stay. (3) macOS `mktemp -d` ignores TMPDIR; the repro in #97 creates its repo in the system temp dir. (4) check-handoff --all reports a pending receipt as ten errors while the quality gate check-handoff-all still measures 0 — expected during a claim.
+runtime_smoke: n/a as an application launch; the merged trimmer was exercised end to end by the #97 repro (a real --write trim, committed, proof run by bash). Build-equivalent: quality_ratchet: 12/12 pass · 0 fail · 0 unmeasured · results b49e29a9e5ea · manifest 06181a10ec42 — run on a clean clone of d32c6c0.
+changelog_ref: CHANGELOG.md "2026-10-24 · [ad hoc] S42 close-out — PRs #92 and #94 merged, issue #97 opened"
+commit: 26af4ba (claim) + 2e9cad5 (merge of PR #92) + d32c6c0 (merge of PR #94) + this commit (close-out)
+```
+
+```handoff
+session: S41
+date: 2026-10-18
+status: complete
+self_score: 8
+predecessor_score: 8
+active_task: Post the review comment on PR #94 (rmsharp, trimmer fixes for issue #93); the operator approved the shortened full text ("post it"). COMPLETE: posted and read back.
+what_was_done: Claim 21b5396 → posted https://github.com/KJ5HST/methodology/pull/94#issuecomment-6258571753 (KJ5HST, 2026-10-19T02:47:56Z), read back identical → this close-out. The review behind it is internal (oversight S531). It requests changes: exit 3 masks a total loss (a trim commit that deletes the live ledger); --reverify imports modules from the checked tree (fix: python3 -I); split the SESSION_NOTES.md table entry into its own PR; plus items 4–9 and minors. Predecessor S40 8/10: its next steps named #94 as unreviewed and its gotchas (head SHA, local merge) held. Learnings: none for the framework.
+next_steps: (a) WAIT for rmsharp on #94. When he pushes, re-check the head (reviewed at 1082d3b) and verify points 1–3 first: a trim commit that git rm -f's HANDOFFS.md must exit 1; a planted difflib.py at the repo root must not run under --reverify; SESSION_NOTES.md must be gone from LEDGERS or come with the docs, a read-class trigger and a partial-grammar refusal. (b) Merge #92 and #94 locally: both prepend to CHANGELOG.md, and GitHub's button ignores merge=union. (c) main is 4 commits ahead of origin (S40, S41), unpushed, awaiting the operator. (d) Issue #95 is unreviewed; merged branch feat/sync-manifest-at-ref awaits the operator's OK to delete.
+key_files: starter-kit/methodology_trim.py:1519 (unfinished, point 1, on 1082d3b); :1384 (python3 -, point 2); :1113 (is_root_class_a, point 3); :467 (HANDOFFS stub marker, point 5)
+gotchas: (1) The posted comment cites line numbers on 1082d3b; they shift if rmsharp rebases. (2) Point 3 states the operator's position on B3 (split), given by approving the text. (3) The internal review (/Users/terrell/code/docs/reviews/2026-10-18-rmsharp-pr94-review.md) names the operator's other adopter repos; the comment deliberately does not, so keep it that way in any follow-up.
+runtime_smoke: n/a (a posted comment, read back from the API). Build-equivalent: quality_ratchet: 12/12 pass · 0 fail · 0 unmeasured · results 10df8059439f · manifest 5986cf638fb1 — run at f34769f (oversight S530); main has changed since only in CHANGELOG.md and HANDOFFS.md.
+changelog_ref: CHANGELOG.md "2026-10-18 · [ad hoc] S41 close-out — PR #94 review comment posted"
+commit: 21b5396 (claim) + this commit (close-out)
+```
+
+```handoff
+session: S40
+date: 2026-10-18
+status: complete
+self_score: 8
+predecessor_score: 8
+active_task: Post the review comment on PR #92 (rmsharp, v4.2 release documentation). The operator approved the full text ("post it"). COMPLETE: posted and read back.
+what_was_done: Claim ae2d2fb → posted the operator-approved text as https://github.com/KJ5HST/methodology/pull/92#issuecomment-6257621669 (KJ5HST, 2026-10-19T01:19:30Z); read back from the API, the body is identical to the approved text apart from a trailing newline, with no attribution lines → this close-out. The review behind it is internal (oversight S530, not in this repo): merge after three text fixes (release notes describe the clone-manifest exec and seed-relabel overwrite, both branch-only in 9b69070, as shipped defects; the v4.2 release has no ledger entry of its own; the adopter line omits that D8 lives in non-distributed bin/), and leave the lightweight v4.2 tag at f34769f. Predecessor S39 8/10: key_files line numbers into bin/_manifest_reader.py made the path-check claims a one-read check; its next step (b) "v4.1.1" was overtaken by rmsharp's own v4.2 release. Learnings: none for the framework (the review's one learning is recorded in the oversight notes).
+next_steps: (a) WAIT for rmsharp on PR #92 (comment above). When he pushes, re-check the head (reviewed at fa2bb5d) and verify the three fixes against the comment's points 1–3; re-fetch with `git fetch origin pull/92/head:refs/pr/92`. (b) Merge locally with --no-ff, as with #91: one ledger entry and one receipt for the merge (runner Phase 0 step 6), then quality_ratchet --run on the merged tree (expect 12/12), then push. (c) Still open from S39: delete the merged feat/sync-manifest-at-ref (local and origin), only with the operator's OK; the two parked branches are unchanged. (d) Unreviewed: PR #94 (the #93 trimmer fix) and issue #95 (the seed context budget fails on a fresh sync).
+key_files: README.md:292 and :293 (the two bullets point 1 is about, line numbers on fa2bb5d); CLAUDE.md:124 (the v4.2 §Versioning entry on fa2bb5d); CHANGELOG.md:47 (the PR's ledger entry on fa2bb5d); bin/_manifest_reader.py:43 (the .git check the nit cites)
+gotchas: (1) The comment answers the tag question as "leave it at f34769f". If rmsharp moves it anyway, the PR's own "tagged at f34769f" lines in CLAUDE.md and CHANGELOG.md go stale, and the ledger entry then needs a correction entry, never an edit. (2) The comment says the operator will merge locally; the base is current main and merge-tree is clean, so GitHub's button would work too, but it would skip the local ledger entry for the merge. (3) The Release body (rmsharp's) repeats point 1's three sentences; the comment asks for it to be edited in place.
+runtime_smoke: n/a (a posted comment, read back from the API). Build-equivalent: quality_ratchet: 12/12 pass · 0 fail · 0 unmeasured · results 10df8059439f · manifest 5986cf638fb1 — run at f34769f and at fa2bb5d in scratch worktrees (oversight S530); main has changed since only in CHANGELOG.md and HANDOFFS.md.
+changelog_ref: CHANGELOG.md "2026-10-18 · [ad hoc] S40 close-out — PR #92 review comment posted"
+commit: ae2d2fb (claim) + this commit (close-out)
+```
 

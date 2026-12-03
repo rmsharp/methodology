@@ -1275,7 +1275,7 @@ class TestVerifyShAppendTamperEvadesSubstringCheck(unittest.TestCase):
 # THE CONTROLS ARE AS LOAD-BEARING AS THE FIX. Every one is built INSIDE the trim commit: the proof
 # reads the shard as the commit that ADDED it wrote it (`TRIM_SHA` is
 # `git log --diff-filter=A -1 -- $SHARD`), so a tamper committed afterwards is invisible to it by
-# design and a control built that way passes for the wrong reason (fork Learning #58).
+# design and a control built that way passes for the wrong reason: it can never fail.
 # =============================================================================================
 
 # > 24 characters, the length filter's threshold, so the clause is live for it.
@@ -1401,7 +1401,7 @@ class TestVerifyShLeakedTestsWholeLines(unittest.TestCase):
 # the adopter issue #93 reports, with nothing lost.
 #
 # BL-27 refused to excuse a bundled frontier edit ("a real loss can have this exact shape"), and
-# the plan's D2 keeps that: the verdict stays a FAIL. What changes is that the proof can now tell
+# this keeps that: the verdict stays a FAIL. What changes is that the proof can now tell
 # the stub shape from the loss shape, because the discriminator is not a guess -- the pre-trim
 # record 0 matches the ledger's own declared stub marker (`LedgerSpec.stub_marker`, carried in the
 # proof as `STUB_PATTERN`), the record that replaced it no longer does, nothing else is absent,
@@ -1412,8 +1412,8 @@ class TestVerifyShLeakedTestsWholeLines(unittest.TestCase):
 # edit "stub", so every near-miss below must stay exit 1 with no label -- a complete record 0
 # edited, a stub that is still a stub, a stub finalized beside another record's edit, a stub
 # finalized beside a front-matter edit, and a ledger that declares no marker at all. Every
-# tamper is made BEFORE the one commit: the proof reads the trim commit's own contents (fork
-# Learning #58).
+# tamper is made BEFORE the one commit: the proof reads the trim commit's own
+# contents.
 # =============================================================================================
 
 class TestVerifyShNamesAStubFinalize(unittest.TestCase):
@@ -1463,7 +1463,7 @@ class TestVerifyShNamesAStubFinalize(unittest.TestCase):
             self._commit(p, "trim + stub finalize, bundled")
             v = self._proof(p, shard)
             self.assertEqual(v.returncode, 4, v.stdout)
-            self.assertIn("FAIL:", v.stdout, "labelled, but still a FAIL (D2(i)): " + v.stdout)
+            self.assertIn("FAIL:", v.stdout, "labelled, but still a FAIL: " + v.stdout)
             self.assertIn("was a pending stub (%d B)" % self._stub_size(p), v.stdout, v.stdout)
             self.assertIn("was finalized in the trim commit", v.stdout, v.stdout)
             self.assertIn("the other 5 record(s) are byte-identical", v.stdout, v.stdout)
@@ -1472,7 +1472,7 @@ class TestVerifyShNamesAStubFinalize(unittest.TestCase):
             self.assertNotIn("MISSING from live+shard", v.stdout, v.stdout)
             self.assertNotIn("OK:", v.stdout, "a labelled stub finalize must never read as a pass")
             self.assertIn("NOTE: exit 4, not 1:", v.stdout, "the label explains its own exit status")
-            self.assertIn("never in the same commit", v.stdout, "...and states the timing rule")
+            self.assertIn(TIMING_RULE, v.stdout, "...and states the timing rule")
 
     def test_a_stub_that_is_still_pending_after_the_trim_is_not_called_finalized(self):
         """NARROWED control. The label says FINALIZED, so it must not stamp a stub that was merely
@@ -1568,14 +1568,18 @@ class TestVerifyShNamesAStubFinalize(unittest.TestCase):
             p = self._stub_repo(tmp)
             shard = self._trim(p)
             pat = pattern_of((shard.parent / (shard.name + ".verify.sh")).read_text(encoding="utf-8"))
-            self.assertTrue(re.search(pat, "x\nstatus: pending\ny\n", re.M),
+            def receipt(line):                      # the marker is scoped to the receipt's own fence
+                return "```handoff\nsession: S1\n%s\ny: z\n```\n" % line
+            self.assertTrue(re.search(pat, receipt("status: pending"), re.M),
                             "the HANDOFFS marker must match a pending line")
-            self.assertFalse(re.search(pat, "x\nstatus: complete\ny\n", re.M),
+            self.assertFalse(re.search(pat, receipt("status: complete"), re.M),
                              "...and must not match a complete one")
-            self.assertFalse(re.search(pat, "x\nnext_steps: grep `status: pending` here\n", re.M),
+            self.assertFalse(re.search(pat, receipt("next_steps: grep `status: pending` here"), re.M),
                              "...nor a line that merely quotes the marker")
-            self.assertFalse(re.search(pat, "x\nnext_steps: the stub reads status: pending\n", re.M),
+            self.assertFalse(re.search(pat, receipt("next_steps: the stub reads status: pending"), re.M),
                              "...nor one that ENDS with it, so the marker is anchored at the line's start")
+            self.assertFalse(re.search(pat, "x\nstatus: pending\ny\n", re.M),
+                             "...nor a bare line outside any receipt fence (TestTheHandoffsStubMarkerIsScopedToItsFence)")
         with tempfile.TemporaryDirectory() as tmp:
             p = make_repo(tmp)
             r = run_trim(p, "--file", "CHANGELOG.md", "--write", "--today", "2026-02-01")
@@ -1635,7 +1639,7 @@ class TestVerifyShNamesAStubFinalize(unittest.TestCase):
 # not this guard's).
 # =============================================================================================
 
-TIMING_RULE = "before the claim, or after the finalize is committed"
+TIMING_RULE = "a commit of its own, never in the same commit that edits record 0"
 
 
 class TestWriteTimeGuardForAStubFinalize(unittest.TestCase):
@@ -1665,16 +1669,14 @@ class TestWriteTimeGuardForAStubFinalize(unittest.TestCase):
         cl.write_text(t[:at] + "### 2026-01-31 · [ad hoc] a documented commit\n\nbody\n\n" + t[at:],
                       encoding="utf-8")
 
-    def test_a_pending_stub_at_record_0_fires_the_guard_and_names_both_ways_out(self):
+    def test_a_pending_stub_at_record_0_fires_the_guard_and_names_the_one_rule(self):
         with tempfile.TemporaryDirectory() as tmp:
             p = self._repo(tmp)
             r = run_trim(p, "--file", "HANDOFFS.md", "--cut", "2", "--today", "2026-02-01")
             self.assertIn("[FRONTIER_PENDING_STUB]", r.stdout, r.stdout)
             self.assertIn("[DRY_RUN]", r.stdout, "the guard is advisory: the dry run still completes")
             self.assertEqual(r.returncode, 0, "advisory, so exit 0: " + r.stdout)
-            self.assertIn(TIMING_RULE, r.stdout, "the message names the rule")
-            self.assertIn("finalize record 0 and commit that first", r.stdout, "way out 1")
-            self.assertIn("or trim before the claim", r.stdout, "way out 2")
+            self.assertIn(TIMING_RULE, " ".join(r.stdout.split()), "the message names the rule")
             self.assertEqual(sh(p, "git", "status", "--porcelain").stdout.strip(), "",
                              "a dry run writes nothing")
 
@@ -1703,7 +1705,7 @@ class TestWriteTimeGuardForAStubFinalize(unittest.TestCase):
             self.assertEqual(r.exit, 0, "advisory")
             msg = next(f.message for f in r.findings if f.code == "FRONTIER_FINALIZE_UNCOMMITTED")
             self.assertIn("commit the finalize first", msg, "the way out")
-            self.assertIn(TIMING_RULE, msg)
+            self.assertIn(TIMING_RULE, " ".join(msg.split()))
 
     def test_the_advised_order_gives_a_passing_proof(self):
         """The message's way out must WORK: finalize and commit, then trim in its own commit."""
@@ -1831,8 +1833,8 @@ class TestWriteTimeGuardForAStubFinalize(unittest.TestCase):
 
 # =============================================================================================
 # Issue #93, the third layer -- SAY THE SAME THING EVERYWHERE. The rule that makes a trim lossless-
-# and-green is a timing one (trim while record 0 is complete: before the claim, or after the
-# finalize is committed, never in the commit that finalizes it). It lived only in the repo's habits
+# and-green is a timing one (give the trim a commit of its own, never in the same commit that edits
+# record 0 -- the finalize that replaces a pending stub). It lived only in the repo's habits
 # while the proof's own note told the reader that bundling was "this repository's own established
 # practice": a file's instructions and its verifier disagreeing, where only the verifier is
 # mechanical. These tests pin the same words in every place a reader meets the rule -- the writer's
@@ -1848,7 +1850,8 @@ class TestTheTimingRuleIsStatedTheSameEverywhere(unittest.TestCase):
         prose = " ".join((REPO / "FRAMEWORK_APPARATUS.md").read_text(encoding="utf-8").split())
         self.assertIn(TIMING_RULE, prose,
                       "FRAMEWORK_APPARATUS.md, The Action Ledger, must state the timing rule in the same words")
-        self.assertIn("never in the commit that finalizes it", prose)
+        self.assertIn("committed on its own while record 0 is a stub", prose,
+                      "...and the prose must say what is fine, not only what is not")
 
     def test_the_proofs_generic_frontier_note_carries_the_rule_and_not_the_retired_claim(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -1882,7 +1885,7 @@ class TestTheTimingRuleIsStatedTheSameEverywhere(unittest.TestCase):
 
 # =============================================================================================
 # Issue #93, cause 3 -- `--reverify <shard>`. A proof is a FROZEN artifact, so a fix to the
-# template (P1's whole-line `leaked`, P2's stub label) never reaches a proof already written, and
+# template (the whole-line `leaked` test, the stub label) never reaches a proof already written, and
 # an adopter is left holding red proofs of lossless trims with no way to ask what today's template
 # says. The flag takes the shard, lifts LIVE, SHARD and the record grammar out of its frozen
 # `.verify.sh`, fills TODAY'S template with them, runs it, and prints the verdict under a banner
@@ -3424,11 +3427,820 @@ class TestPhaseC2ClassAThreshold(unittest.TestCase):
 
 
 # =============================================================================================
-# BL-101 P3 -- a ledger under methodology/ (plan sections 4.3, 4.8, 7.2 row P3; coupling C7).
+# Issue #93, the first of its suggestions: when the trim commit also edited record 0 (the
+# frontier), the generated proof cannot judge the edit -- a stub finalize and a real loss have the
+# same shape -- but a reader shown the edit can, in seconds. The proof prints a unified diff of
+# record 0 against the record that replaced it. Output only: no verdict and no exit status moves.
+# =============================================================================================
+
+class TestTheProofPrintsTheRecord0Diff(unittest.TestCase):
+
+    def test_a_stub_finalize_bundled_into_the_trim_commit_exits_4_and_shows_the_diff(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            helper = TestVerifyShNamesAStubFinalize()
+            p = helper._stub_repo(tmp)
+            shard = helper._trim(p)
+            helper._edit_live(p, "status: pending\n", "status: complete\n", "record 0 must be finalized")
+            helper._commit(p, "trim + stub finalize, bundled")
+            v = helper._proof(p, shard)
+            self.assertEqual(v.returncode, 4, v.stdout)
+            self.assertIn("DIFF: record 0", v.stdout, v.stdout)
+            self.assertIn("-status: pending\n", v.stdout)
+            self.assertIn("+status: complete\n", v.stdout)
+            self.assertIn("@@", v.stdout, "a unified diff carries hunk headers")
+            self.assertLess(v.stdout.index("NOTE: exit 4"), v.stdout.index("DIFF: record 0"),
+                            "the verdict and its note come first, the diff after")
+
+    def test_the_diff_also_prints_for_the_generic_frontier_edit(self):
+        """The diff is for the reader's eyes in BOTH cases the frontier note covers: a recognised
+        stub finalize (exit 4, above) and the generic record-0 edit (exit 1). It is not a judgement."""
+        with tempfile.TemporaryDirectory() as tmp:
+            helper = TestVerifyShNamesAStubFinalize()
+            p = make_handoff_repo(tmp)
+            shard = helper._trim(p)
+            helper._edit_live(p, "commentary about session 0.", "commentary about session 0 (amended).",
+                              "record 0, a complete receipt, must change")
+            helper._commit(p, "trim + a complete record 0 edited")
+            v = helper._proof(p, shard)
+            self.assertEqual(v.returncode, 1, v.stdout)
+            self.assertNotIn("pending stub", v.stdout)
+            self.assertIn("DIFF: record 0", v.stdout, v.stdout)
+            self.assertIn("-Self-score **8/10.** commentary about session 0.\n", v.stdout)
+            self.assertIn("+Self-score **8/10.** commentary about session 0 (amended).\n", v.stdout)
+
+    def test_no_diff_prints_when_a_record_other_than_the_frontier_is_edited(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            helper = TestVerifyShNamesAStubFinalize()
+            p = make_handoff_repo(tmp)
+            shard = helper._trim(p)
+            helper._edit_live(p, "commentary about session 1.", "commentary about session 1 (amended).",
+                              "record 1, retained and not the frontier, must change")
+            helper._commit(p, "trim + record 1 edited")
+            v = helper._proof(p, shard)
+            self.assertEqual(v.returncode, 1, v.stdout)
+            self.assertNotIn("DIFF", v.stdout, "the diff is for record 0 only; another record is a plain loss")
+
+
+# =============================================================================================
+# Issue #93, the abort code. An abort BEFORE the checks is not a verdict. The
+# proof's `show()` ended in `sys.exit("verify: cannot read ...")`, which prints the text and exits
+# 1 -- the FAIL code -- so a proof that had compared nothing read as a trim that lost something.
+# Seen once in a 54-shard `--reverify` sweep over a partial clone: one blob fetch failed, the shard
+# read FAIL, and the re-run read 0. The fixture plants the field case rather than mocking it: a
+# depth-1 clone of a trimmed repository holds the trim commit and not its parent, so
+# `git show <trim>^:<ledger>` cannot be answered there and can everywhere else.
+# =============================================================================================
+
+class TestAnAbortBeforeTheChecksIsNotAVerdict(unittest.TestCase):
+
+    def _trimmed_and_shallow(self, tmp):
+        """TestReverify's fixture (make_handoff_repo, trimmed at --cut 2, committed), plus a depth-1
+        clone of it in which the trim commit is the only commit. Returns (source repo, clone, shard
+        path relative to either root, as the proof names it)."""
+        src = make_handoff_repo(str(Path(tmp) / "src"))
+        r = run_trim(src, "--file", "HANDOFFS.md", "--cut", "2", "--write", "--today", "2026-02-01")
+        self.assertIn("[WROTE]", r.stdout, r.stdout)
+        sh(src, "git", "add", "-A")
+        sh(src, "git", "commit", "-qm", "trim")
+        shard = sorted((src / "docs" / "archive").glob("HANDOFFS-through-*.md"))[0]
+        shard = shard.relative_to(src).as_posix()
+        clone = Path(tmp) / "shallow"
+        c = sh(Path(tmp), "git", "clone", "-q", "--depth", "1", "file://" + str(src.resolve()),
+               str(clone))
+        self.assertEqual(c.returncode, 0, c.stdout)
+        return src, clone, shard
+
+    def test_control_the_fixture_is_the_field_case(self):
+        """Prove the fixture first: the clone holds exactly the trim commit, names it as the shard's
+        adding commit and cannot show its parent -- and the SAME proof holds in the full repository,
+        so the missing parent is the only difference the other tests see."""
+        with tempfile.TemporaryDirectory() as tmp:
+            src, clone, shard = self._trimmed_and_shallow(tmp)
+            self.assertEqual(sh(clone, "git", "rev-list", "--count", "HEAD").stdout.strip(), "1")
+            trim = sh(clone, "git", "log", "--diff-filter=A", "-1", "--format=%H", "--", shard)
+            self.assertEqual(trim.stdout.strip(), sh(clone, "git", "rev-parse", "HEAD").stdout.strip())
+            self.assertNotEqual(sh(clone, "git", "show", "HEAD^:HANDOFFS.md").returncode, 0,
+                                "the parent must be unreadable here, or the fixture proves nothing")
+            full = sh(src, "bash", shard + ".verify.sh")
+            self.assertEqual(full.returncode, 0, full.stdout)
+            self.assertIn("OK:", full.stdout)
+
+    def test_the_frozen_proof_exits_3_with_its_reason_and_no_verdict(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            _src, clone, shard = self._trimmed_and_shallow(tmp)
+            r = sh(clone, "bash", shard + ".verify.sh")
+            self.assertEqual(r.returncode, 3, r.stdout)
+            self.assertIn("verify: cannot read", r.stdout)
+            self.assertIn("did not finish", r.stdout)
+            self.assertNotIn("FAIL:", r.stdout, "a proof that compared nothing has no FAIL to report")
+            self.assertNotIn("OK:", r.stdout, "and no OK either: it is not a verdict")
+
+    def test_reverify_reports_the_abort_as_exit_3_not_as_a_fail(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            _src, clone, shard = self._trimmed_and_shallow(tmp)
+            r = run_trim(clone, "--reverify", shard)
+            self.assertEqual(r.returncode, 3, r.stdout)
+            self.assertIn("[REVERIFY_VERDICT]", r.stdout)
+            self.assertIn("exit 3 (0:", r.stdout, "the legend's own 3: the proof did not finish")
+            self.assertIn("verify: cannot read", r.stdout)
+            self.assertNotIn("FAIL:", r.stdout)
+
+    def test_a_shard_that_is_there_and_cannot_be_read_is_the_same_abort(self):
+        """The other read before the checks: with the trim uncommitted the proof reads the live file
+        and the shard from the working tree. A shard that is present and cannot be read (here, a
+        directory where the file should be) is an abort, not a FAIL: nothing is known about it."""
+        with tempfile.TemporaryDirectory() as tmp:
+            p = make_handoff_repo(tmp)
+            r = run_trim(p, "--file", "HANDOFFS.md", "--cut", "2", "--write", "--today", "2026-02-01")
+            self.assertIn("[WROTE]", r.stdout, r.stdout)
+            shard = sorted((p / "docs" / "archive").glob("HANDOFFS-through-*.md"))[0]
+            ok = sh(p, "bash", str(shard) + ".verify.sh")
+            self.assertEqual(ok.returncode, 0, "control: the uncommitted trim's proof holds\n" + ok.stdout)
+            proof = shard.with_name(shard.name + ".verify.sh")
+            keep = proof.read_text(encoding="utf-8")
+            shard.unlink()
+            shard.mkdir()                                   # present, and not a file anyone can read
+            proof.write_text(keep, encoding="utf-8")
+            r = sh(p, "bash", str(proof))
+            self.assertEqual(r.returncode, 3, r.stdout)
+            self.assertIn("verify: cannot read", r.stdout)
+            self.assertIn(shard.name, r.stdout)
+            self.assertNotIn("FAIL:", r.stdout)
+
+
+class TestAPathMissingFromAReadableCommitIsAFail(unittest.TestCase):
+    """Exit 3 means the proof could not read an artifact, so it compared nothing. It is the right
+    answer only when the ref or the object cannot be read. A path that is absent from a commit (or a
+    working tree) the proof CAN read is a finding about the trim: the thing the proof exists to
+    account for is gone, and calling that "did not finish" hides a total loss. 1.5.0 exited 1 here;
+    1.8.1 exited 3 (maintainer's point 1 on the pull request)."""
+
+    def _trimmed(self, tmp):
+        p = make_handoff_repo(tmp)
+        r = run_trim(p, "--file", "HANDOFFS.md", "--cut", "2", "--write", "--today", "2026-02-01")
+        self.assertIn("[WROTE]", r.stdout, r.stdout)
+        shard = sorted((p / "docs" / "archive").glob("HANDOFFS-through-*.md"))[0]
+        return p, shard.relative_to(p).as_posix()
+
+    def test_control_the_proof_holds_when_the_trim_commit_only_trims(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p, shard = self._trimmed(tmp)
+            sh(p, "git", "add", "-A")
+            sh(p, "git", "commit", "-qm", "trim")
+            v = sh(p, "bash", shard + ".verify.sh")
+            self.assertEqual(v.returncode, 0, v.stdout)
+
+    def test_a_trim_commit_that_also_deletes_the_live_ledger_is_a_fail_not_an_abort(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p, shard = self._trimmed(tmp)
+            sh(p, "git", "rm", "-q", "-f", "HANDOFFS.md")
+            sh(p, "git", "add", "-A")
+            sh(p, "git", "commit", "-qm", "trim, and delete the live ledger")
+            self.assertFalse((p / "HANDOFFS.md").exists(), "control: the ledger is gone")
+            v = sh(p, "bash", shard + ".verify.sh")
+            self.assertEqual(v.returncode, 1, v.stdout)
+            self.assertIn("FAIL:", v.stdout)
+            self.assertIn("HANDOFFS.md is absent from", v.stdout, "the FAIL names the path")
+            self.assertNotIn("did not finish", v.stdout, "it is a verdict, not an abort")
+            self.assertNotIn("OK:", v.stdout)
+
+    def test_reverify_reads_that_total_loss_as_a_fail_too(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p, shard = self._trimmed(tmp)
+            sh(p, "git", "rm", "-q", "-f", "HANDOFFS.md")
+            sh(p, "git", "add", "-A")
+            sh(p, "git", "commit", "-qm", "trim, and delete the live ledger")
+            r = run_trim(p, "--reverify", shard)
+            self.assertEqual(r.returncode, 1, r.stdout)
+            self.assertIn("exit 1 (", r.stdout)
+            self.assertIn("HANDOFFS.md is absent from", r.stdout)
+
+    def test_a_live_ledger_missing_from_the_working_tree_is_a_fail_with_the_trim_uncommitted(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p, shard = self._trimmed(tmp)
+            (p / "HANDOFFS.md").unlink()
+            v = sh(p, "bash", shard + ".verify.sh")
+            self.assertEqual(v.returncode, 1, v.stdout)
+            self.assertIn("HANDOFFS.md does not exist in the working tree", v.stdout)
+            self.assertNotIn("did not finish", v.stdout)
+
+    def test_a_shard_missing_from_the_working_tree_is_a_fail_with_the_trim_uncommitted(self):
+        """The archived records live only in the shard: if it is gone they are gone."""
+        with tempfile.TemporaryDirectory() as tmp:
+            p, shard = self._trimmed(tmp)
+            (p / shard).unlink()
+            v = sh(p, "bash", shard + ".verify.sh")
+            self.assertEqual(v.returncode, 1, v.stdout)
+            self.assertIn("does not exist in the working tree", v.stdout)
+            self.assertNotIn("did not finish", v.stdout)
+
+    def _lose_object(self, p, rev):
+        """Delete one loose object from the repository's store, as a partial clone that has not
+        fetched it (or a damaged one) would lack it. The fixture's objects are loose, so this works."""
+        sha = sh(p, "git", "rev-parse", rev).stdout.strip()
+        self.assertEqual(len(sha), 40, sha)
+        path = p / ".git" / "objects" / sha[:2] / sha[2:]
+        self.assertTrue(path.is_file(), "control: %s must be a loose object" % rev)
+        path.chmod(0o644)
+        path.unlink()
+        return sha
+
+    def test_a_tree_this_clone_cannot_read_is_the_abort(self):
+        """HEAD resolves to a commit, but its tree is not in the store (a treeless partial clone
+        that has not fetched it): the path cannot be looked up, so nothing is known -- exit 3. The
+        trim is uncommitted here, which is the mode that reads HEAD's copy of the live ledger."""
+        with tempfile.TemporaryDirectory() as tmp:
+            p, shard = self._trimmed(tmp)
+            self._lose_object(p, "HEAD^{tree}")
+            self.assertEqual(sh(p, "git", "rev-parse", "--verify", "-q", "HEAD^{commit}").returncode, 0,
+                             "control: the commit is still readable; its tree is not")
+            v = sh(p, "bash", shard + ".verify.sh")
+            self.assertEqual(v.returncode, 3, v.stdout)
+            self.assertIn("did not finish", v.stdout)
+            self.assertNotIn("FAIL:", v.stdout)
+            self.assertNotIn("OK:", v.stdout)
+
+    def test_a_blob_this_clone_cannot_read_is_the_abort(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p, shard = self._trimmed(tmp)
+            sh(p, "git", "add", "-A")
+            sh(p, "git", "commit", "-qm", "trim")
+            self._lose_object(p, "HEAD^:HANDOFFS.md")
+            v = sh(p, "bash", shard + ".verify.sh")
+            self.assertEqual(v.returncode, 3, v.stdout)
+            self.assertIn("did not finish", v.stdout)
+            self.assertNotIn("FAIL:", v.stdout)
+
+    def test_a_ref_this_clone_cannot_read_is_still_the_abort(self):
+        """The line between the two: the parent commit is not in a depth-1 clone, so nothing can be
+        said about the live ledger before the trim -- exit 3, with no verdict."""
+        with tempfile.TemporaryDirectory() as tmp:
+            p, shard = self._trimmed(tmp)
+            sh(p, "git", "add", "-A")
+            sh(p, "git", "commit", "-qm", "trim")
+            clone = Path(tmp) / "shallow"
+            c = sh(Path(tmp), "git", "clone", "-q", "--depth", "1", "file://" + str(p.resolve()), str(clone))
+            self.assertEqual(c.returncode, 0, c.stdout)
+            v = sh(clone, "bash", shard + ".verify.sh")
+            self.assertEqual(v.returncode, 3, v.stdout)
+            self.assertIn("did not finish", v.stdout)
+            self.assertNotIn("FAIL:", v.stdout)
+
+
+# =============================================================================================
+# The proof reads the tree it checks, and `python3 -` puts the working directory first on its import
+# path. A module planted at the repository root (`difflib.py`, `subprocess.py`) then runs inside the
+# proof, and the verdict is still exit 0. `--reverify` makes this reachable on a tree someone else
+# handed you, so it runs the proof's Python in isolated mode (`-I`): no working directory on the
+# path, no PYTHON* environment (maintainer's point 2 on the pull request).
+# =============================================================================================
+
+PLANTED_MODULE = (
+    "import importlib.util, os, sys, sysconfig\n"
+    "open('planted-ran-' + __name__ + '.txt', 'w').write('the planted module ran\\n')\n"
+    "_real = os.path.join(sysconfig.get_paths()['stdlib'], __name__ + '.py')\n"
+    "_spec = importlib.util.spec_from_file_location(__name__, _real)\n"
+    "_mod = importlib.util.module_from_spec(_spec)\n"
+    "sys.modules[__name__] = _mod\n"
+    "_spec.loader.exec_module(_mod)\n")
+
+
+class TestAPlantedModuleDoesNotRunInTheProof(unittest.TestCase):
+
+    MODULES = ("difflib", "subprocess")
+
+    def _committed(self, tmp):
+        p = make_handoff_repo(tmp)
+        r = run_trim(p, "--file", "HANDOFFS.md", "--cut", "2", "--write", "--today", "2026-02-01")
+        self.assertIn("[WROTE]", r.stdout, r.stdout)
+        sh(p, "git", "add", "-A")
+        sh(p, "git", "commit", "-qm", "trim")
+        shard = sorted((p / "docs" / "archive").glob("HANDOFFS-through-*.md"))[0].relative_to(p).as_posix()
+        return p, shard
+
+    def _plant(self, p):
+        for name in self.MODULES:
+            (p / (name + ".py")).write_text(PLANTED_MODULE, encoding="utf-8")
+
+    def _ran(self, p):
+        return sorted(f.name for f in p.glob("planted-ran-*.txt"))
+
+    def _clear(self, p):
+        for f in p.glob("planted-ran-*.txt"):
+            f.unlink()
+
+    def test_control_the_fixture_does_detect_a_planted_module_under_the_old_invocation(self):
+        """Fixture proved first: with the proof's interpreter line put back to `python3 -`, both
+        planted modules run and the verdict is still 0 -- the defect, reproduced."""
+        with tempfile.TemporaryDirectory() as tmp:
+            p, shard = self._committed(tmp)
+            proof = p / (shard + ".verify.sh")
+            text = proof.read_text(encoding="utf-8")
+            old = text.replace("python3 -I - <<'PYEOF_VERIFY'", "python3 - <<'PYEOF_VERIFY'")
+            self.assertNotEqual(old, text, "control: the proof must carry the isolated-mode line")
+            proof.write_text(old, encoding="utf-8")
+            self._plant(p)
+            v = sh(p, "bash", shard + ".verify.sh")
+            self.assertEqual(v.returncode, 0, v.stdout)
+            self.assertEqual(self._ran(p), ["planted-ran-difflib.txt", "planted-ran-subprocess.txt"])
+
+    def test_a_proof_written_now_runs_no_planted_module(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p, shard = self._committed(tmp)
+            self._plant(p)
+            v = sh(p, "bash", shard + ".verify.sh")
+            self.assertEqual(v.returncode, 0, v.stdout)
+            self.assertIn("OK:", v.stdout)
+            self.assertEqual(self._ran(p), [], "a module at the repository root must not run in the proof")
+
+    def test_reverify_runs_no_planted_module(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p, shard = self._committed(tmp)
+            # a proof frozen by an older trimmer carries the old interpreter line; --reverify
+            # re-renders today's template, so it must be safe regardless
+            proof = p / (shard + ".verify.sh")
+            proof.write_text(proof.read_text(encoding="utf-8").replace(
+                "python3 -I - <<'PYEOF_VERIFY'", "python3 - <<'PYEOF_VERIFY'"), encoding="utf-8")
+            self._plant(p)
+            r = run_trim(p, "--reverify", shard)
+            self.assertEqual(r.returncode, 0, r.stdout)
+            self.assertIn("exit 0 (", r.stdout)
+            self.assertEqual(self._ran(p), [], "--reverify must not execute a module from the tree it checks")
+
+
+# =============================================================================================
+# The HANDOFFS.md stub marker is `status: pending` -- inside the receipt's OWN fence. The 1.6.0
+# pattern was `^status: pending\s*$` searched over the whole record, so a COMPLETE receipt that has
+# that line anywhere (commentary after the fence, a second fenced block, a quoted example) was
+# read as a stub, and a trim commit that also lost data from it was labelled "a recognised stub
+# finalize" at exit 4 instead of failing plainly at exit 1 (maintainer's point 5).
+# =============================================================================================
+
+class TestTheHandoffsStubMarkerIsScopedToItsFence(unittest.TestCase):
+
+    RECEIPT = ("```handoff\nsession: S1\ndate: 2026-01-01\nstatus: %s\nactive_task: x\n```\n"
+               "Self-score **8/10.** commentary.\n%s\n")
+
+    def _marker(self):
+        return mod.LEDGERS["HANDOFFS.md"].stub_marker
+
+    def test_a_receipt_whose_own_fence_says_pending_is_a_stub(self):
+        self.assertTrue(self._marker().search(self.RECEIPT % ("pending", "")))
+
+    def test_a_trailing_space_or_a_crlf_ending_still_marks_it(self):
+        m = self._marker()
+        self.assertTrue(m.search((self.RECEIPT % ("pending ", "")).replace("\n", "\r\n")))
+        self.assertTrue(m.search("````handoff\nsession: S1\nstatus: pending\n````\n"),
+                        "a four-backtick fence is the same fence")
+
+    def test_a_complete_receipt_is_not_a_stub_whatever_follows_its_fence(self):
+        m = self._marker()
+        for after, why in (("status: pending", "a bare line in the commentary after the fence"),
+                           ("```\nstatus: pending\n```", "a second fenced block in the record"),
+                           ("```handoff\nstatus: pending\n```", "a quoted example receipt in a second handoff fence"),
+                           ("> status: pending", "a quoted line (it does not start the line)")):
+            self.assertIsNone(m.search(self.RECEIPT % ("complete", after)), why)
+
+    def test_a_line_that_merely_contains_the_words_is_not_the_marker(self):
+        m = self._marker()
+        self.assertIsNone(m.search((self.RECEIPT % ("complete", "")).replace(
+            "active_task: x", "active_task: set status: pending, then finish")))
+        self.assertIsNone(m.search(self.RECEIPT % ("pending-review", "")))
+
+    def test_it_does_not_run_away_on_a_large_record_with_no_marker(self):
+        """Guard for the new pattern: a lazy scan across lines must stay linear. 400,000 lines,
+        no marker, one search; a generous bound, so only a blow-up fails it."""
+        import time
+        body = ("x" * 40 + "\n") * 400000
+        rec = "```handoff\nsession: S1\nstatus: complete\n" + body + "```\n"
+        t0 = time.monotonic()
+        self.assertIsNone(self._marker().search(rec))
+        self.assertLess(time.monotonic() - t0, 5.0)
+
+    def test_a_complete_record_0_that_lost_data_is_a_plain_fail_even_with_a_stray_pending_line(self):
+        """Maintainer's case: the parent's record 0 is COMPLETE but carries a stray line, the trim
+        commit drops the line and 34,000 B of what_was_done. Exit 1, no stub label."""
+        with tempfile.TemporaryDirectory() as tmp:
+            helper = TestVerifyShNamesAStubFinalize()
+            p = make_handoff_repo(tmp)
+            helper._edit_live(p, "commentary about session 0.\n",
+                              "commentary about session 0.\nstatus: pending\n", "a stray line in record 0")
+            sh(p, "git", "commit", "-qa", "--amend", "-m", "seed")
+            shard = helper._trim(p)
+            live = p / "HANDOFFS.md"
+            text = live.read_text(encoding="utf-8")
+            text = text.replace("status: pending\n", "", 1)
+            text, n = re.subn(r"what_was_done: x{34000}", "what_was_done: x", text, count=1)
+            self.assertEqual(n, 1, "control: record 0 must lose its what_was_done")
+            live.write_text(text, encoding="utf-8")
+            helper._commit(p, "trim, and record 0 loses data")
+            v = helper._proof(p, shard)
+            self.assertEqual(v.returncode, 1, v.stdout)
+            self.assertNotIn("pending stub", v.stdout)
+            self.assertNotIn("exit 4", v.stdout)
+
+    def test_the_write_time_warning_is_silent_for_a_complete_record_0_with_a_stray_line(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            helper = TestVerifyShNamesAStubFinalize()
+            p = make_handoff_repo(tmp)
+            helper._edit_live(p, "commentary about session 0.\n",
+                              "commentary about session 0.\nstatus: pending\n", "a stray line in record 0")
+            sh(p, "git", "commit", "-qa", "--amend", "-m", "seed")
+            r = run_trim(p, "--file", "HANDOFFS.md", "--cut", "2", "--today", "2026-02-01")
+            self.assertNotIn("FRONTIER_PENDING_STUB", r.stdout, r.stdout)
+
+
+# =============================================================================================
+# `--reverify` fills TODAY's template with the grammar it lifts from a frozen proof. The template's
+# PREFIX (how a shard's relative links climb back to the repository root) is a constant, "../../",
+# because the writer always puts a shard two directories down. A frozen proof written for another
+# depth (the adopter's HEAD carries "../") passes as written, and re-derived under "../../" it
+# cannot invert a single link and reads exit 1: a verdict about neither. It has to be REFUSED, by
+# name, at exit 3 (maintainer's point 6 on the pull request).
+# =============================================================================================
+
+class TestReverifyRefusesAPrefixItCannotHonour(unittest.TestCase):
+
+    def _trimmed(self, tmp):
+        p = make_handoff_repo(tmp)
+        r = run_trim(p, "--file", "HANDOFFS.md", "--cut", "2", "--write", "--today", "2026-02-01")
+        self.assertIn("[WROTE]", r.stdout, r.stdout)
+        sh(p, "git", "add", "-A")
+        sh(p, "git", "commit", "-qm", "trim")
+        shard = sorted((p / "docs" / "archive").glob("HANDOFFS-through-*.md"))[0]
+        return p, shard.relative_to(p).as_posix()
+
+    def _rewrite(self, p, shard, fn):
+        proof = p / (shard + ".verify.sh")
+        text = proof.read_text(encoding="utf-8")
+        text2 = fn(text)
+        self.assertNotEqual(text2, text, "control: the proof must change")
+        proof.write_text(text2, encoding="utf-8")
+
+    def test_control_the_untouched_proof_lifts_and_holds(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p, shard = self._trimmed(tmp)
+            self.assertIn('PREFIX = "../../"', (p / (shard + ".verify.sh")).read_text(encoding="utf-8"))
+            r = run_trim(p, "--reverify", shard)
+            self.assertEqual(r.returncode, 0, r.stdout)
+
+    def test_a_prefix_of_another_depth_is_refused_by_name_not_read_as_a_fail(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p, shard = self._trimmed(tmp)
+            self._rewrite(p, shard, lambda t: t.replace('PREFIX = "../../"', 'PREFIX = "../"'))
+            r = run_trim(p, "--reverify", shard)
+            self.assertEqual(r.returncode, 3, r.stdout)
+            self.assertIn("[REVERIFY_NOT_LIFTABLE]", r.stdout)
+            self.assertIn('PREFIX is "../"', r.stdout, "the refusal names the value it found")
+            self.assertIn('"../../"', r.stdout, "...and the value this tool's template writes")
+            self.assertNotIn("[REVERIFY_VERDICT]", r.stdout, "a refusal is not a verdict")
+            self.assertNotIn("FAIL:", r.stdout)
+
+    def test_a_proof_with_no_prefix_line_is_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p, shard = self._trimmed(tmp)
+            self._rewrite(p, shard, lambda t: re.sub(r'(?m)^PREFIX = .*\n', "", t, count=1))
+            r = run_trim(p, "--reverify", shard)
+            self.assertEqual(r.returncode, 3, r.stdout)
+            self.assertIn("[REVERIFY_NOT_LIFTABLE]", r.stdout)
+            self.assertIn("PREFIX is not in the frozen proof", r.stdout)
+
+    def test_a_prefix_line_in_another_form_or_twice_is_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p, shard = self._trimmed(tmp)
+            self._rewrite(p, shard, lambda t: t.replace('PREFIX = "../../"', "PREFIX = '../../'"))
+            r = run_trim(p, "--reverify", shard)
+            self.assertEqual(r.returncode, 3, r.stdout)
+            self.assertIn("[REVERIFY_NOT_LIFTABLE]", r.stdout)
+        with tempfile.TemporaryDirectory() as tmp:
+            p, shard = self._trimmed(tmp)
+            self._rewrite(p, shard, lambda t: t.replace('PREFIX = "../../"', 'PREFIX = "../../"\nPREFIX = "../"'))
+            r = run_trim(p, "--reverify", shard)
+            self.assertEqual(r.returncode, 3, r.stdout)
+            self.assertIn("PREFIX appears 2 times", r.stdout)
+
+
+# =============================================================================================
+# The same refusal for the one lifted value that is free text. RECORD_START is spliced into a raw
+# string literal that Python reads from a heredoc; a CR ends the literal and a NUL cannot be passed
+# to bash. Either must be refused at the lift, by name, at exit 3 -- not run, and not read as a
+# FAIL (maintainer's point 7 on the pull request).
+# =============================================================================================
+
+class TestReverifyRefusesARecordStartItCannotSplice(unittest.TestCase):
+
+    def _trimmed(self, tmp):
+        return TestReverifyRefusesAPrefixItCannotHonour._trimmed(self, tmp)
+
+    def test_control_a_record_start_of_the_usual_kind_lifts(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p, shard = self._trimmed(tmp)
+            r = run_trim(p, "--reverify", shard)
+            self.assertEqual(r.returncode, 0, r.stdout)
+
+    def _with_record_start(self, tmp, ch):
+        """A proof whose RECORD_START line carries `ch` before the closing quote. Written in binary so
+        that a carriage return or a NUL reaches the file as itself."""
+        p, shard = self._trimmed(tmp)
+        proof = p / (shard + ".verify.sh")
+        raw = proof.read_bytes()
+        out, n = re.subn(rb'(?m)^(RECORD_START = r"[^"\n]*)(")$', lambda m: m.group(1) + ch + m.group(2), raw, count=1)
+        self.assertEqual(n, 1, "control: the proof must carry a RECORD_START line")
+        proof.write_bytes(out)
+        return p, shard
+
+    def test_a_carriage_return_in_record_start_is_refused_not_a_crash_read_as_a_fail(self):
+        """A raw CR ends the string literal (Python's tokenizer treats it as a newline), so the
+        spliced proof is a SyntaxError and bash reports the interpreter's exit 1 -- the FAIL code."""
+        with tempfile.TemporaryDirectory() as tmp:
+            p, shard = self._with_record_start(tmp, b"\r")
+            r = run_trim(p, "--reverify", shard)
+            self.assertEqual(r.returncode, 3, r.stdout)
+            self.assertIn("[REVERIFY_NOT_LIFTABLE]", r.stdout)
+            self.assertIn("RECORD_START", r.stdout)
+            self.assertNotIn("SyntaxError", r.stdout)
+            self.assertNotIn("[REVERIFY_VERDICT]", r.stdout)
+
+    def test_a_nul_in_record_start_is_refused_not_a_traceback(self):
+        """A NUL cannot be passed to bash at all (`embedded null byte`): without a refusal at the
+        lift, --reverify itself dies with a traceback."""
+        with tempfile.TemporaryDirectory() as tmp:
+            p, shard = self._with_record_start(tmp, b"\x00")
+            r = run_trim(p, "--reverify", shard)
+            self.assertEqual(r.returncode, 3, r.stdout)
+            self.assertIn("[REVERIFY_NOT_LIFTABLE]", r.stdout)
+            self.assertNotIn("Traceback", r.stdout)
+
+
+# =============================================================================================
+# The frontier note ("the only missing record is the frontier one ... the shape a bundled finalize
+# leaves") and the record-0 diff speak about record 0 ALONE. They are true only when every other
+# record is byte-identical and in order across the move -- the condition the stub label already
+# requires (`rebuilt == br[1:]`). Without it, an edit to record 0 that also reordered two archived
+# records printed the reassuring note and a diff of record 0, and said nothing of the reorder
+# (maintainer's point 8 on the pull request).
+# =============================================================================================
+
+class TestTheFrontierNoteAndDiffAreForTheFrontierAlone(unittest.TestCase):
+
+    def _repo_with_record_0_edited(self, tmp):
+        helper = TestVerifyShNamesAStubFinalize()
+        p = make_handoff_repo(tmp)
+        shard = helper._trim(p)
+        helper._edit_live(p, "commentary about session 0.", "commentary about session 0 (amended).",
+                          "record 0, a complete receipt, must change")
+        return helper, p, shard
+
+    def _swap_two_archived_records(self, shard):
+        text = shard.read_text(encoding="utf-8")
+        pos = [text.index("```handoff\nsession: S%d\n" % i) for i in (2, 3, 4)]
+        a, b = text[pos[0]:pos[1]], text[pos[1]:pos[2]]
+        self.assertNotEqual(a, b)
+        shard.write_text(text[:pos[0]] + b + a + text[pos[2]:], encoding="utf-8")
+
+    def test_control_record_0_edited_alone_keeps_the_note_and_the_diff(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            helper, p, shard = self._repo_with_record_0_edited(tmp)
+            helper._commit(p, "trim + record 0 edited")
+            v = helper._proof(p, shard)
+            self.assertEqual(v.returncode, 1, v.stdout)
+            self.assertIn("the only missing record is the frontier one", v.stdout)
+            self.assertIn("DIFF: record 0", v.stdout)
+
+    def test_a_reorder_beside_the_edit_withdraws_the_note_and_the_diff_and_names_the_reorder(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            helper, p, shard = self._repo_with_record_0_edited(tmp)
+            self._swap_two_archived_records(shard)
+            helper._commit(p, "trim + record 0 edited + two archived records swapped")
+            v = helper._proof(p, shard)
+            self.assertEqual(v.returncode, 1, v.stdout)
+            self.assertNotIn("the shape (BL-27) a bundled finalize leaves", v.stdout,
+                             "the reassuring note is not true when other records moved")
+            self.assertNotIn("DIFF: record 0", v.stdout, "a diff of record 0 alone would hide the reorder")
+            self.assertIn("NOTE: record 0 was edited AND the other record(s) are not byte-identical and in "
+                          "order across the move", v.stdout, v.stdout)
+            self.assertIn("reordered", v.stdout)
+
+    def test_a_stub_finalize_beside_a_reorder_is_still_not_labelled(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            helper = TestVerifyShNamesAStubFinalize()
+            p = helper._stub_repo(tmp)
+            shard = helper._trim(p)
+            helper._edit_live(p, "status: pending\n", "status: complete\n", "record 0 must be finalized")
+            self._swap_two_archived_records(shard)
+            helper._commit(p, "trim + stub finalize + a swap")
+            v = helper._proof(p, shard)
+            self.assertEqual(v.returncode, 1, v.stdout)
+            self.assertNotIn("pending stub", v.stdout)
+            self.assertNotIn("DIFF: record 0", v.stdout)
+
+
+# =============================================================================================
+# The stub label ("record 0 was a pending stub ... finalized", exit 4) is earned by (d): nothing
+# else failed. `other_fails` is every failure that is not L1 or L3 -- the L2 family, four kinds: a
+# front-matter line LOST, a front-matter line LEAKED into the shard, the footer ALTERED, the footer
+# MIGRATED into the shard. One test pinned the first. Narrowing `other_fails` to just that kind
+# passed all 203 tests (maintainer's point 9 on the pull request), so a stub finalize beside any of
+# the other three would have been labelled and exited 4. Each kind gets its own test here.
+# =============================================================================================
+
+class TestTheStubLabelNeedsEveryKindOfOtherFailureToBeAbsent(unittest.TestCase):
+
+    # --- a ledger with no footer: HANDOFFS.md ------------------------------------------------
+
+    def _handoffs(self, tmp):
+        helper = TestVerifyShNamesAStubFinalize()
+        p = helper._stub_repo(tmp)
+        shard = helper._trim(p)
+        helper._edit_live(p, "status: pending\n", "status: complete\n", "record 0 must be finalized")
+        return helper, p, shard
+
+    def test_control_a_stub_finalize_alone_is_labelled(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            helper, p, shard = self._handoffs(tmp)
+            helper._commit(p)
+            v = helper._proof(p, shard)
+            self.assertEqual(v.returncode, 4, v.stdout)
+            self.assertIn("record 0 was a pending stub", v.stdout)
+
+    def test_a_front_matter_line_leaked_into_the_shard_beside_a_finalize_is_not_labelled(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            helper, p, shard = self._handoffs(tmp)
+            text = shard.read_text(encoding="utf-8")
+            line = "This file currently holds **0**."          # a long front-matter line of the live ledger
+            self.assertNotIn(line + "\n", text.split("```handoff", 1)[0], "control: not already in the shard")
+            i = text.index("```handoff")
+            shard.write_text(text[:i] + line + "\n\n" + text[i:], encoding="utf-8")   # records untouched
+            helper._commit(p)
+            v = helper._proof(p, shard)
+            self.assertEqual(v.returncode, 1, v.stdout)
+            self.assertIn("L2 FRONT MATTER leaked", v.stdout, v.stdout)
+            self.assertNotIn("pending stub", v.stdout)
+            self.assertNotIn("exit 4", v.stdout)
+
+    # --- a ledger with a footer: CHANGELOG.md, with a stub marker declared for the test ---------
+
+    def _footed(self, tmp):
+        """A CHANGELOG fixture with a footer whose record 0 carries a `(in progress)` line, trimmed;
+        the frozen proof's STUB_PATTERN is set to match that line (the real CHANGELOG.md declares no
+        marker, so this is the only way to put a stub beside a footer), and the stub is finalized in
+        the live ledger. Returns (repo, shard path relative to it)."""
+        p = make_repo(tmp, footer=True)
+        cl = p / "CHANGELOG.md"
+        s = cl.read_text(encoding="utf-8")
+        old = "entry 0\n\nsee"
+        self.assertEqual(s.count(old), 1)
+        cl.write_text(s.replace(old, "entry 0\n\n(in progress)\nsee"), encoding="utf-8")
+        sh(p, "git", "commit", "-qa", "--amend", "-m", "seed")
+        r = run_trim(p, "--file", "CHANGELOG.md", "--write", "--today", "2026-02-01")
+        self.assertIn("[WROTE]", r.stdout, r.stdout)
+        shard = sorted((p / "docs" / "archive").glob("CHANGELOG-through-*.md"))[0]
+        proof = shard.with_name(shard.name + ".verify.sh")
+        text = proof.read_text(encoding="utf-8")
+        text2 = text.replace("STUB_PATTERN = ''", "STUB_PATTERN = " + repr(r"^\(in progress\)$"))
+        self.assertNotEqual(text2, text, "control: the proof must carry an empty STUB_PATTERN")
+        proof.write_text(text2, encoding="utf-8")
+        live = (p / "CHANGELOG.md")
+        t2 = live.read_text(encoding="utf-8")
+        self.assertEqual(t2.count("(in progress)\n"), 1, "control: record 0 is retained and still a stub")
+        live.write_text(t2.replace("(in progress)\n", "", 1), encoding="utf-8")
+        return p, shard
+
+    def _commit_and_prove(self, p, shard):
+        sh(p, "git", "add", "-A")
+        sh(p, "git", "commit", "-qm", "trim + finalize")
+        return sh(p, "bash", shard.relative_to(p).as_posix() + ".verify.sh")
+
+    def test_control_the_footed_fixture_labels_a_stub_finalize_alone(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p, shard = self._footed(tmp)
+            v = self._commit_and_prove(p, shard)
+            self.assertEqual(v.returncode, 4, v.stdout)
+            self.assertIn("record 0 was a pending stub", v.stdout)
+
+    def test_an_altered_footer_beside_a_finalize_is_not_labelled(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p, shard = self._footed(tmp)
+            live = p / "CHANGELOG.md"
+            text = live.read_text(encoding="utf-8")
+            self.assertEqual(text.count("prepend-only."), 1)
+            live.write_text(text.replace("prepend-only.", "prepend-only (edited)."), encoding="utf-8")
+            v = self._commit_and_prove(p, shard)
+            self.assertEqual(v.returncode, 1, v.stdout)
+            self.assertIn("L2 FOOTER is not byte-identical", v.stdout, v.stdout)
+            self.assertNotIn("pending stub", v.stdout)
+
+    def test_a_footer_migrated_into_the_shard_beside_a_finalize_is_not_labelled(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p, shard = self._footed(tmp)
+            text = shard.read_text(encoding="utf-8")
+            i = text.index("### ")
+            shard.write_text(text[:i] + FOOTER.strip() + "\n\n" + text[i:], encoding="utf-8")   # records untouched
+            v = self._commit_and_prove(p, shard)
+            self.assertEqual(v.returncode, 1, v.stdout)
+            self.assertIn("L2 FOOTER migrated into the shard", v.stdout, v.stdout)
+            self.assertNotIn("pending stub", v.stdout)
+
+
+# =============================================================================================
+# The rule had been stated too strongly: "trim while record 0 is complete -- before the claim, or
+# after the finalize is committed". A trim committed on its own while record 0 is a pending stub
+# passes (record 0 is untouched in that commit), yet the write-time warning advised against it. The
+# real rule is the one the proof enforces: do not put the trim in the commit that EDITS record 0
+# (maintainer's point 4 on the pull request).
+# =============================================================================================
+
+class TestTheTimingRuleIsTheOneTheProofEnforces(unittest.TestCase):
+
+    def test_a_trim_committed_on_its_own_while_record_0_is_a_stub_passes(self):
+        """The measurement behind the rewording: the stub is retained, untouched, in the trim commit."""
+        with tempfile.TemporaryDirectory() as tmp:
+            helper = TestVerifyShNamesAStubFinalize()
+            p = helper._stub_repo(tmp)
+            shard = helper._trim(p)
+            helper._commit(p, "trim, alone: record 0 is still a pending stub")
+            v = helper._proof(p, shard)
+            self.assertEqual(v.returncode, 0, v.stdout)
+            self.assertIn("OK:", v.stdout)
+
+    def test_the_write_time_warning_says_the_trim_is_fine_in_a_commit_of_its_own(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            helper = TestVerifyShNamesAStubFinalize()
+            p = helper._stub_repo(tmp)
+            r = run_trim(p, "--file", "HANDOFFS.md", "--cut", "2", "--today", "2026-02-01")
+            self.assertIn("FRONTIER_PENDING_STUB", r.stdout, r.stdout)
+            self.assertIn(TIMING_RULE, " ".join(r.stdout.split()))
+            self.assertIn("goes in a commit of its own", " ".join(r.stdout.split()),
+                          "the warning must say what is safe")
+            self.assertNotIn("either finalize record 0 and commit that first", r.stdout,
+                             "the retired advice: a trim before the finalize is fine")
+            self.assertNotIn("or trim before the claim", r.stdout)
+
+    def test_the_constant_does_not_claim_the_trim_must_wait_for_a_complete_record(self):
+        self.assertNotIn("before the claim", mod.TRIM_TIMING_RULE)
+        self.assertNotIn("after the finalize is committed", mod.TRIM_TIMING_RULE)
+        self.assertNotIn("before the claim", mod.VERIFY_TEMPLATE)
+
+
+# =============================================================================================
+# Found while testing the maintainer's point 1, and not one of the nine. The proof finds the trim
+# commit with `git log --diff-filter=A -- <shard>`, discarding stderr. If that walk FAILS (a
+# treeless partial clone whose remote is gone; a damaged object store) TRIM_SHA is empty, the
+# proof runs in its "trim not yet committed" mode -- HEAD's copy of the live ledger against the
+# working tree's, the same file -- and prints OK for a trim that is committed and was never
+# compared. Present in 1.5.0. A walk that fails is "the proof did not finish", exit 3.
+# =============================================================================================
+
+class TestAFailedHistoryWalkIsNotAnUncommittedTrim(unittest.TestCase):
+
+    def _trimmed(self, tmp, commit):
+        p = make_handoff_repo(tmp)
+        r = run_trim(p, "--file", "HANDOFFS.md", "--cut", "2", "--write", "--today", "2026-02-01")
+        self.assertIn("[WROTE]", r.stdout, r.stdout)
+        shard = sorted((p / "docs" / "archive").glob("HANDOFFS-through-*.md"))[0].relative_to(p).as_posix()
+        if commit:
+            sh(p, "git", "add", "-A")
+            sh(p, "git", "commit", "-qm", "trim")
+        return p, shard
+
+    def test_control_a_committed_trim_is_proved_against_its_commit(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p, shard = self._trimmed(tmp, commit=True)
+            v = sh(p, "bash", shard + ".verify.sh")
+            self.assertEqual(v.returncode, 0, v.stdout)
+            self.assertIn("the trim commit", v.stdout)
+            self.assertNotIn("not yet committed", v.stdout)
+
+    def test_control_an_uncommitted_trim_is_still_proved_against_head(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p, shard = self._trimmed(tmp, commit=False)
+            v = sh(p, "bash", shard + ".verify.sh")
+            self.assertEqual(v.returncode, 0, v.stdout)
+            self.assertIn("not yet committed", v.stdout)
+
+    def test_a_history_walk_that_fails_is_the_abort_not_a_pass(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p, shard = self._trimmed(tmp, commit=True)
+            sha = sh(p, "git", "rev-parse", "HEAD^^{tree}").stdout.strip()
+            obj = p / ".git" / "objects" / sha[:2] / sha[2:]
+            self.assertTrue(obj.is_file(), "control: the parent's root tree must be a loose object")
+            obj.chmod(0o644)
+            obj.unlink()
+            self.assertNotEqual(sh(p, "git", "log", "--diff-filter=A", "-1", "--format=%H", "--", shard).returncode,
+                                0, "control: the walk must fail here")
+            v = sh(p, "bash", shard + ".verify.sh")
+            self.assertEqual(v.returncode, 3, v.stdout)
+            self.assertIn("did not finish", v.stdout)
+            self.assertNotIn("OK:", v.stdout, "a proof that compared nothing must not say OK")
+            self.assertNotIn("not yet committed", v.stdout, "and must not pretend the trim is uncommitted")
+
+
+# =============================================================================================
+# A ledger under methodology/.
 #
 # The trimmer derives where a shard goes, and how a link is rebased, from the DIRECTORY the trimmed
 # ledger sits in. Legacy (a root ledger): shards in docs/archive/, links climb two levels. New (a
-# ledger under methodology/): shards in methodology/archive/ (decision D5), links climb one, and a
+# ledger under methodology/): shards in methodology/archive/, links climb one, and a
 # link that already starts with ../ is now ordinary, because the ledger is one level down and a
 # project file is exactly such a link. The legacy output must stay byte-for-byte what it was.
 # =============================================================================================
@@ -3443,7 +4255,7 @@ GOLD_SHARD = '# CHANGELOG.md — archive: 2026-01-01 → 2026-01-01\n\nRetired r
 GOLD_POINTER = '**Archived 1 record(s), 2026-01-01 → 2026-01-01** into [`docs/archive/CHANGELOG-through-2026-01-01.md`](docs/archive/CHANGELOG-through-2026-01-01.md) — same format, same order, frozen.\nLosslessness is proved by [`docs/archive/CHANGELOG-through-2026-01-01.md.verify.sh`](docs/archive/CHANGELOG-through-2026-01-01.md.verify.sh), which re-derives L1/L2/L3 from git; run it rather\nthan trusting this sentence. Written by `methodology_trim.py` v@VER@.\n\n'
 GOLD_ENTRY = "### 2026-02-01 · [ad hoc] Ledger trim: `CHANGELOG.md` → `docs/archive/CHANGELOG-through-2026-01-01.md` (1 record(s), 1,000 B → 500 B)\n\n**Written by:** `methodology_trim.py` v@VER@ — a tool action, not a session's judgment.\nMoved the oldest **1** record(s) (2026-01-01 → 2026-01-01) out of [`CHANGELOG.md`](CHANGELOG.md) into\n[`docs/archive/CHANGELOG-through-2026-01-01.md`](docs/archive/CHANGELOG-through-2026-01-01.md). Losslessness is asserted by L1 (records-zone concatenation), L2 (zone\npinning) and L3 (record partition), and is **re-derivable** — run [`docs/archive/CHANGELOG-through-2026-01-01.md.verify.sh`](docs/archive/CHANGELOG-through-2026-01-01.md.verify.sh)\nrather than trusting a digest printed here. Live file 1,000 B → 500 B (−50.0%).\n\n"
 GOLD_REBASED = '### 2026-01-01 · [ad hoc] one\n\nsee [a](../../a.md), [b](../../docs/b.md), [u](https://x.org/y), [f](#f) and `[c](c.md)`\n\n'
-FIXTURE_PROOF_TEMPLATE = REPO / "tools" / "fixtures" / "trim-verify-template-1.7.0.sh"
+FIXTURE_PROOF_TEMPLATE = REPO / "tools" / "fixtures" / "trim-verify-template-1.8.2.sh"
 
 
 def to_new_layout(p, runner=True, product=False):
@@ -3469,8 +4281,8 @@ def to_new_layout(p, runner=True, product=False):
 
 
 def with_parent_link(p, rel="methodology/CHANGELOG.md"):
-    """Add one entry-level link that climbs out of methodology/ -- the convention the plan gives a new
-    ledger for a link to a project file (C6) -- to EVERY record, in a commit of its own."""
+    """Add one entry-level link that climbs out of methodology/ -- the convention for a new
+    ledger's link to a project file -- to EVERY record, in a commit of its own."""
     f = p / rel
     f.write_text(f.read_text(encoding="utf-8").replace("[abs](https://example.com/a)",
                                                        "[up](../docs/x.md), [abs](https://example.com/a)"),
@@ -3754,7 +4566,7 @@ class TestALayoutTheTrimmerWillNotGuess(unittest.TestCase):
 
 
 class TestTheHistoryAcrossTwoArchiveDirectories(unittest.TestCase):
-    """D5 moves the archive LAST: a project whose ledger already moved still holds the shards its legacy
+    """The archive moves LAST: a project whose ledger already moved still holds the shards its legacy
     trims wrote under docs/archive/. They are its history, and a new shard's name must not reuse theirs."""
 
     def legacy_then_moved(self, tmp):
@@ -3865,6 +4677,26 @@ class TestReverifyAcrossTheLayouts(unittest.TestCase):
             bad = run_trim(p, "--reverify", rel)
             self.assertNotEqual(bad.returncode, 0, bad.stdout)
 
+    def test_a_prefix_of_the_other_layouts_depth_is_refused_by_name(self):
+        """The refusal of a frozen proof whose PREFIX is not the one this tool writes asks the ledger's own
+        layout: under methodology/ the climb is "../", so "../../" there is the legacy depth."""
+        with tempfile.TemporaryDirectory() as tmp:
+            p = new_repo(tmp)
+            trim_new(p, "--write")
+            sh(p, "git", "add", "-A")
+            sh(p, "git", "commit", "-qm", "trim")
+            shard = written_shard(p)
+            proof = shard.with_name(shard.name + ".verify.sh")
+            text = proof.read_text(encoding="utf-8")
+            self.assertIn('PREFIX = "../"', text)
+            proof.write_text(text.replace('PREFIX = "../"', 'PREFIX = "../../"'), encoding="utf-8")
+            r = run_trim(p, "--reverify", shard.relative_to(p).as_posix())
+            self.assertEqual(r.returncode, 3, r.stdout)
+            self.assertIn("[REVERIFY_NOT_LIFTABLE]", r.stdout)
+            self.assertIn('PREFIX is "../../"', r.stdout)
+            self.assertIn('writes "../"', r.stdout)
+            self.assertNotIn("[REVERIFY_VERDICT]", r.stdout, "a refusal is not a verdict")
+
     def test_a_legacy_shard_is_still_re_derived_with_the_legacy_prefix(self):
         with tempfile.TemporaryDirectory() as tmp:
             p = make_repo(tmp)
@@ -3876,49 +4708,11 @@ class TestReverifyAcrossTheLayouts(unittest.TestCase):
             self.assertEqual(ok.returncode, 0, ok.stdout)
 
 
-# The one deliberate change to the proof template since 1.7.0 (issue #93, TRIM_VERSION 1.8.1):
-# an abort before the checks exits 3 through `unfinished()`, where 1.7.0 exited 1 through
-# `sys.exit(text)`. The class below maps the first back to the second and pins everything else.
-ABORT_1_7_0 = r'''def show(ref, path):
-    p = subprocess.run(["git", "show", "%s:%s" % (ref, path)], stdout=subprocess.PIPE)
-    if p.returncode:
-        sys.exit("verify: cannot read %s:%s" % (ref, path))
-    return p.stdout.decode("utf-8")
-
-
-def readf(path):
-    with open(path, "r", encoding="utf-8", newline="") as fh:
-        return fh.read()
-'''
-ABORT_1_8_1 = r'''def unfinished(why):
-    # An abort BEFORE the checks is not a verdict. `sys.exit("<text>")` prints the text and exits
-    # 1, which is this script's FAIL code, so a proof that had compared nothing read as a trim that
-    # lost something. Exit 3 is "the proof did not finish": the code the shell head above uses when
-    # it cannot reach the repository root, and the code `--reverify`'s legend gives this case.
-    sys.stderr.write("verify: %s -- the proof did not finish; this is not a verdict (exit 3)\n"
-                     % why)
-    sys.exit(3)
-
-
-def show(ref, path):
-    p = subprocess.run(["git", "show", "%s:%s" % (ref, path)], stdout=subprocess.PIPE)
-    if p.returncode:
-        unfinished("cannot read %s:%s" % (ref, path))
-    return p.stdout.decode("utf-8")
-
-
-def readf(path):
-    try:
-        with open(path, "r", encoding="utf-8", newline="") as fh:
-            return fh.read()
-    except OSError as e:
-        unfinished("cannot read %s (%s)" % (path, e.strerror or e))
-'''
-
-
 class TestTheLegacyLayoutIsByteForByteWhatItWas(unittest.TestCase):
-    """Captured from the 1.7.0 tool before this phase changed it. Frozen proofs are never touched; this
-    is the guarantee that a trim in the layout every adopter has today writes what it always wrote."""
+    """The shard head, the pointer block and the ledger entry were captured from the 1.7.0 tool and hold on
+    this one; the proof template is compared with a frozen copy of 1.8.2's, the tool this phase changed.
+    Frozen proofs are never touched; this is the guarantee that a trim in the layout every adopter has
+    today writes what it always wrote."""
 
     SPAN = LEGACY_SPAN
     P = LEGACY_SHARD
@@ -3937,19 +4731,12 @@ class TestTheLegacyLayoutIsByteForByteWhatItWas(unittest.TestCase):
         got = mod.build_ledger_entry("CHANGELOG.md", self.P, self.P + ".verify.sh", 1, self.SPAN, 1000, 500, "2026-02-01")
         self.assertEqual(got, GOLD_ENTRY.replace("@VER@", mod.TRIM_VERSION))
 
-    def test_the_proof_template_differs_from_1_7_0_in_its_parameter_lines_and_the_abort_hunk_only(self):
-        """1.8.1 (issue #93, the abort code) is the one deliberate change to the template since 1.7.0.
-        It is mapped back to 1.7.0's text below, so every other byte is still pinned; the two
-        assertions before the mapping prove the exception is the exact block in use and that the
-        1.7.0 capture does not have it, so the mapping cannot quietly stop meaning anything."""
+    def test_the_proof_template_differs_from_1_8_2_in_its_parameter_lines_only(self):
         old = FIXTURE_PROOF_TEMPLATE.read_text(encoding="utf-8")
         new = mod.build_verify(CL, "CHANGELOG.md", self.P)
-        self.assertIn(ABORT_1_8_1, new)
-        self.assertNotIn(ABORT_1_8_1, old)
 
         def norm(t):
-            t = t.replace(ABORT_1_8_1, ABORT_1_7_0)
-            t = t.replace("methodology_trim.py v1.7.0", "methodology_trim.py vX")
+            t = t.replace("methodology_trim.py v1.8.2", "methodology_trim.py vX")
             t = t.replace("methodology_trim.py v%s" % mod.TRIM_VERSION, "methodology_trim.py vX")
             t = re.sub(r'(?m)^PREFIX = .*$', "PREFIX = <parameter>", t)
             t = re.sub(r'(?m)^PARENT_LINKS = .*\n', "", t)
@@ -3964,88 +4751,6 @@ class TestTheLegacyLayoutIsByteForByteWhatItWas(unittest.TestCase):
         self.assertIn('PREFIX = "../"', new)
         self.assertIn("PARENT_LINKS = True", new)
         self.assertNotIn('PREFIX = "../../"', new)
-
-
-# =============================================================================================
-# Issue #93, the abort code (the fork's BL-118). An abort BEFORE the checks is not a verdict. The
-# proof's `show()` ended in `sys.exit("verify: cannot read ...")`, which prints the text and exits
-# 1 -- the FAIL code -- so a proof that had compared nothing read as a trim that lost something.
-# Seen once in a 54-shard `--reverify` sweep over a partial clone: one blob fetch failed, the shard
-# read FAIL, and the re-run read 0. The fixture plants the field case rather than mocking it: a
-# depth-1 clone of a trimmed repository holds the trim commit and not its parent, so
-# `git show <trim>^:<ledger>` cannot be answered there and can everywhere else.
-# =============================================================================================
-
-class TestAnAbortBeforeTheChecksIsNotAVerdict(unittest.TestCase):
-
-    def _trimmed_and_shallow(self, tmp):
-        """TestReverify's fixture (make_handoff_repo, trimmed at --cut 2, committed), plus a depth-1
-        clone of it in which the trim commit is the only commit. Returns (source repo, clone, shard
-        path relative to either root, as the proof names it)."""
-        src = make_handoff_repo(str(Path(tmp) / "src"))
-        r = run_trim(src, "--file", "HANDOFFS.md", "--cut", "2", "--write", "--today", "2026-02-01")
-        self.assertIn("[WROTE]", r.stdout, r.stdout)
-        sh(src, "git", "add", "-A")
-        sh(src, "git", "commit", "-qm", "trim")
-        shard = sorted((src / "docs" / "archive").glob("HANDOFFS-through-*.md"))[0]
-        shard = shard.relative_to(src).as_posix()
-        clone = Path(tmp) / "shallow"
-        c = sh(Path(tmp), "git", "clone", "-q", "--depth", "1", "file://" + str(src.resolve()),
-               str(clone))
-        self.assertEqual(c.returncode, 0, c.stdout)
-        return src, clone, shard
-
-    def test_control_the_fixture_is_the_field_case(self):
-        """Prove the fixture first: the clone holds exactly the trim commit, names it as the shard's
-        adding commit and cannot show its parent -- and the SAME proof holds in the full repository,
-        so the missing parent is the only difference the other tests see."""
-        with tempfile.TemporaryDirectory() as tmp:
-            src, clone, shard = self._trimmed_and_shallow(tmp)
-            self.assertEqual(sh(clone, "git", "rev-list", "--count", "HEAD").stdout.strip(), "1")
-            trim = sh(clone, "git", "log", "--diff-filter=A", "-1", "--format=%H", "--", shard)
-            self.assertEqual(trim.stdout.strip(), sh(clone, "git", "rev-parse", "HEAD").stdout.strip())
-            self.assertNotEqual(sh(clone, "git", "show", "HEAD^:HANDOFFS.md").returncode, 0,
-                                "the parent must be unreadable here, or the fixture proves nothing")
-            full = sh(src, "bash", shard + ".verify.sh")
-            self.assertEqual(full.returncode, 0, full.stdout)
-            self.assertIn("OK:", full.stdout)
-
-    def test_the_frozen_proof_exits_3_with_its_reason_and_no_verdict(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            _src, clone, shard = self._trimmed_and_shallow(tmp)
-            r = sh(clone, "bash", shard + ".verify.sh")
-            self.assertEqual(r.returncode, 3, r.stdout)
-            self.assertIn("verify: cannot read", r.stdout)
-            self.assertIn("did not finish", r.stdout)
-            self.assertNotIn("FAIL:", r.stdout, "a proof that compared nothing has no FAIL to report")
-            self.assertNotIn("OK:", r.stdout, "and no OK either: it is not a verdict")
-
-    def test_reverify_reports_the_abort_as_exit_3_not_as_a_fail(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            _src, clone, shard = self._trimmed_and_shallow(tmp)
-            r = run_trim(clone, "--reverify", shard)
-            self.assertEqual(r.returncode, 3, r.stdout)
-            self.assertIn("[REVERIFY_VERDICT]", r.stdout)
-            self.assertIn("exit 3 (0:", r.stdout, "the legend's own 3: the proof did not finish")
-            self.assertIn("verify: cannot read", r.stdout)
-            self.assertNotIn("FAIL:", r.stdout)
-
-    def test_a_shard_file_that_cannot_be_read_is_the_same_abort(self):
-        """The other read before the checks: with the trim uncommitted the proof reads the live file
-        and the shard from the working tree, and a shard that is not there is an abort, not a FAIL."""
-        with tempfile.TemporaryDirectory() as tmp:
-            p = make_handoff_repo(tmp)
-            r = run_trim(p, "--file", "HANDOFFS.md", "--cut", "2", "--write", "--today", "2026-02-01")
-            self.assertIn("[WROTE]", r.stdout, r.stdout)
-            shard = sorted((p / "docs" / "archive").glob("HANDOFFS-through-*.md"))[0]
-            ok = sh(p, "bash", str(shard) + ".verify.sh")
-            self.assertEqual(ok.returncode, 0, "control: the uncommitted trim's proof holds\n" + ok.stdout)
-            shard.unlink()
-            r = sh(p, "bash", str(shard) + ".verify.sh")
-            self.assertEqual(r.returncode, 3, r.stdout)
-            self.assertIn("verify: cannot read", r.stdout)
-            self.assertIn(shard.name, r.stdout)
-            self.assertNotIn("FAIL:", r.stdout)
 
 
 if __name__ == "__main__":
