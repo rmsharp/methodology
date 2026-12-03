@@ -1,0 +1,27 @@
+read at 2026-12-03T08:24:19Z
+full listing: 104 issues and pulls (10 open), 78 comments, 2 review comments
+numbers 1..104, missing from the full listing: []
+issues   since 2026-12-03: filtered   0, full-then-filtered   3, omitted by filter [98, 99, 102]
+comments since 2026-12-03: filtered   1, full-then-filtered   1, omitted by filter none
+inline   since 2026-12-03: filtered   0, full-then-filtered   0, omitted by filter none
+issues   since 2026-12-02: filtered   1, full-then-filtered   4, omitted by filter [98, 99, 102]
+comments since 2026-12-02: filtered   2, full-then-filtered   2, omitted by filter none
+inline   since 2026-12-02: filtered   0, full-then-filtered   0, omitted by filter none
+issues   since 2026-11-30: filtered   2, full-then-filtered   5, omitted by filter [98, 99, 102]
+comments since 2026-11-30: filtered   2, full-then-filtered   2, omitted by filter none
+inline   since 2026-11-30: filtered   0, full-then-filtered   0, omitted by filter none
+issues   since 2026-11-28: filtered   5, full-then-filtered   7, omitted by filter [99, 102]
+comments since 2026-11-28: filtered   2, full-then-filtered   2, omitted by filter none
+inline   since 2026-11-28: filtered   0, full-then-filtered   0, omitted by filter none
+issues   since 2026-11-26: filtered   7, full-then-filtered   9, omitted by filter [99, 102]
+comments since 2026-11-26: filtered   6, full-then-filtered   6, omitted by filter none
+inline   since 2026-11-26: filtered   0, full-then-filtered   0, omitted by filter none
+issues   since 2026-11-01: filtered   9, full-then-filtered  10, omitted by filter [99]
+comments since 2026-11-01: filtered   8, full-then-filtered   8, omitted by filter none
+inline   since 2026-11-01: filtered   0, full-then-filtered   0, omitted by filter none
+issues   since 2026-10-01: filtered  23, full-then-filtered  23, omitted by filter none
+comments since 2026-10-01: filtered  21, full-then-filtered  21, omitted by filter none
+inline   since 2026-10-01: filtered   0, full-then-filtered   0, omitted by filter none
+issues   since 2026-08-01: filtered  42, full-then-filtered  42, omitted by filter none
+comments since 2026-08-01: filtered  42, full-then-filtered  42, omitted by filter none
+inline   since 2026-08-01: filtered   2, full-then-filtered   2, omitted by filter none

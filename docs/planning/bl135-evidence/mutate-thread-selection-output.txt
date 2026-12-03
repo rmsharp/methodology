@@ -1,0 +1,9 @@
+open threads dropped from the selection              FAILED (failures=4)
+closed threads dropped from the selection            FAILED (failures=6)
+every thread selected                                FAILED (failures=4)
+boundary made exclusive                              FAILED (failures=1)
+offset not converted to UTC                          FAILED (failures=1)
+GitHub's since filter restored                       FAILED (failures=10)
+selection skipped                                    FAILED (failures=4)
+listed count reports the selected count              FAILED (failures=2)
+8 mutants, 0 survived; restored exactly: True

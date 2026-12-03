@@ -307,6 +307,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-03 · [BL-135] S473 evidence -- GitHub's filtered listings compared with full ones over eight windows; eight planted bugs in the thread selection, all caught
+
+`docs/planning/bl135-evidence/since-filter-compare.py` and its output (read 2026-12-03T08:24Z; 104 issues and pulls, numbers without a gap): `issues?since=` omitted threads in six of eight windows (#99 even from 2026-11-01; none from 2026-10-01 or 2026-08-01); the conversation-comment listing omitted nothing in any; the inline one omitted nothing, and only the 2026-08-01 window held its two comments. `mutate-thread-selection.py` and its output: 8 planted bugs, 0 survived, tool restored exactly; the eleven of 2026-11-30 (`mutate-upstream-news.py`) were also re-run on the new code, 0 survived. Cause on GitHub's side not known. Fork only; nothing sent to `KJ5HST/methodology`.
+
 ### 2026-12-03 · [BL-135] S473 fix -- `bin/upstream-news` chooses its threads from the full listing, not from GitHub's `issues?since=`; 47 -> 55 tests, floor tightened
 
 At 08:12Z `issues?state=all&since=2026-12-03T00:00:00Z` returned nothing although #98, #99 and #102 each showed an `updated_at` of about 03:50Z, so the tool read 0 threads, 0 timelines and 0 description edit records and printed no event by anyone else. It now lists every issue and pull request with no `since=` (104 today) and reads each open one, plus each closed one whose own `updated_at` is at or after the window start (10 today; every open one because a cross-reference does not move `updated_at`). The `read:` line gives the threads read out of those listed. The two comment listings are unchanged. Tests first: 10 of 55 failed against the previous code; 55 pass after. Gate `upstream-news-unit-tests` 47 -> 55. Fork only (canonical-only, in no manifest); nothing sent to `KJ5HST/methodology`. Not read, by design: an event on a closed thread that leaves its `updated_at` older than the window.
