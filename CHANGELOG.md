@@ -307,6 +307,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-02 · [ad hoc] S472 close-out -- the six open upstream pull requests are checked; #99 and #102 descriptions edited and a comment posted on #98, each read back; the 27 gates read 27/27 on 97468e9d
+
+The fork's 27 gates read 27/27 pass, 0 fail, 0 unmeasured on a `--no-local` clone of `97468e9d80f7` (results `6a2d1f12f76e`, manifest `8d13a856c1c6`; 2026-12-03T03:51:36Z to 04:21:40Z, 30 min 4 s; `tests-sh-passed` 703 against its floor of 703). At 04:21:53Z nothing had arrived upstream from anyone else; #98 stood at 1 comment, the operator's. The receipt scores the predecessor (S471) 9 and this session 8. One correction to this ledger: the four checkpoint entries of this session headed `[BL-130] S472 checkpoint` carry the wrong tag (the check of all six pull requests is not that item's work); they stay as committed. Not done and owed: the `HANDOFFS.md` trim (five receipts; the next session's, before its claim), the push of local `main`, the commit-graph step in the gate-run clone. The three outward actions of the session are the three entries below; nothing else was sent to `KJ5HST/methodology`.
+
 ### 2026-12-02 · [ad hoc] S472 -- comment POSTED on upstream pull request #98, read back identical
 
 One outward action, the third of three on the operator's word 'all' after the exact texts were shown at the end of a turn: <https://github.com/KJ5HST/methodology/pull/98#issuecomment-7366993934> (2026-12-03T03:50:34Z, 816 B, sha256 `f80ca1202b5e`; saved as `docs/planning/pr-attention-evidence/pr98-comment-posted.md`). It tells the maintainer the rework they asked for on issue #100 is done (head `63f8cf2`), asks the one decision (their first follow-up on #94: should `--reverify` report a file outside the ledger table and carry on, or refuse with exit 3) and states the conflict with #99. Before it: #98 open at `63f8cf28` with no comment. After it: 1 comment, head unchanged.
