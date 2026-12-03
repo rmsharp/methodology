@@ -307,6 +307,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-03 · [BL-135] S473 backlog -- the item's row and body record the fixed blind spot; the live before-and-after output saved
+
+`docs/planning/BACKLOG.md` (the BL-135 row gains 'FIXED S473'; part 2, the two flaky upstream tests, stays open and is the operator's), a paragraph at the end of the item's body in `BACKLOG-DETAIL.md`, and `docs/planning/bl135-evidence/upstream-news-before-after-2026-12-03.txt`: against the same live data at 08:24Z the previous code read 0 threads and counted 1 event, the fixed code read 10 of 104 and counted 52; neither listed an event by anyone else. Fork only; nothing sent to `KJ5HST/methodology`.
+
 ### 2026-12-03 · [BL-135] S473 evidence -- GitHub's filtered listings compared with full ones over eight windows; eight planted bugs in the thread selection, all caught
 
 `docs/planning/bl135-evidence/since-filter-compare.py` and its output (read 2026-12-03T08:24Z; 104 issues and pulls, numbers without a gap): `issues?since=` omitted threads in six of eight windows (#99 even from 2026-11-01; none from 2026-10-01 or 2026-08-01); the conversation-comment listing omitted nothing in any; the inline one omitted nothing, and only the 2026-08-01 window held its two comments. `mutate-thread-selection.py` and its output: 8 planted bugs, 0 survived, tool restored exactly; the eleven of 2026-11-30 (`mutate-upstream-news.py`) were also re-run on the new code, 0 survived. Cause on GitHub's side not known. Fork only; nothing sent to `KJ5HST/methodology`.

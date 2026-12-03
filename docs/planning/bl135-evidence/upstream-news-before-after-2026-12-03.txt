@@ -1,0 +1,35 @@
+# The same live read, previous code (5c1a1129) and fixed code (3fa7c618), --since 2026-12-03T00:00:00Z.
+## previous
+upstream news: KJ5HST/methodology, events at or after 2026-12-03T00:00:00Z
+  window: given as --since
+  you: rmsharp (git name R. Mark Sharp)
+  read: 0 threads, 1 comments, 0 review comments, 0 timelines, 0 description edit records; read at 2026-12-03T08:24:37Z
+
+BY SOMEONE OTHER THAN YOU: 0 event(s)
+  nothing by anyone but you among the dated events
+
+BY YOU (counted, not listed): 1 event(s) on 1 thread(s)
+  #98   thread       1: commented x1; last 2026-12-03T03:50:34Z
+
+A zero above is a measured zero only beside the read: line. A failed read exits 3 and prints no verdict.
+exit 0
+## fixed
+upstream news: KJ5HST/methodology, events at or after 2026-12-03T00:00:00Z
+  window: given as --since
+  you: rmsharp (git name R. Mark Sharp)
+  read: 10 threads of 104 listed (every open one, and each closed one updated since), 1 comments, 0 review comments, 10 timelines, 12 description edit records; read at 2026-12-03T08:24:39Z
+
+BY SOMEONE OTHER THAN YOU: 0 event(s)
+  nothing by anyone but you among the dated events
+
+BY YOU (counted, not listed): 52 event(s) on 7 thread(s)
+  #96   pull request 15: cross-referenced x1, referenced x14; last 2026-12-03T08:18:03Z
+  #98   pull request 5: commented x1, referenced x4; last 2026-12-03T08:18:04Z
+  #99   pull request 11: cross-referenced x1, description edited x1, referenced x9; last 2026-12-03T08:18:04Z
+  #100  issue        1: cross-referenced x1; last 2026-12-03T03:50:13Z
+  #102  pull request 8: cross-referenced x2, description edited x1, referenced x5; last 2026-12-03T08:18:04Z
+  #103  pull request 7: cross-referenced x3, referenced x4; last 2026-12-03T08:18:03Z
+  #104  pull request 5: cross-referenced x3, referenced x2; last 2026-12-03T08:18:03Z
+
+A zero above is a measured zero only beside the read: line. A failed read exits 3 and prints no verdict.
+exit 0

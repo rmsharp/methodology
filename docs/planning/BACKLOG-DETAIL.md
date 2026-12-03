@@ -4794,4 +4794,6 @@ Smaller: the trimmer writes ledgers and shards at mode 0600 (`methodology_trim.p
 
 **Done when** the read-back prints the dated comment list and a Phase 0 uses it, and the operator has decided what, if anything, to send about the two tests.
 
+**S473, 2026-12-03: a blind spot of (1) fixed.** `bin/upstream-news` (built S469) chose the threads whose timeline and description edits it read with GitHub's `issues?since=`, which that day returned nothing for a window in which #98, #99 and #102 had been updated. It now lists every issue and pull request and chooses itself: each open one, and each closed one updated since (`3fa7c618`; 55 tests; evidence in [`bl135-evidence/`](bl135-evidence/): `since-filter-compare.py`, `upstream-news-before-after-2026-12-03.txt`, `mutate-thread-selection.py`). Not read: an event on a closed thread that leaves its `updated_at` older than the window. (2) is unchanged.
+
 ---
