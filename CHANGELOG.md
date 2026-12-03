@@ -307,6 +307,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-03 · [ad hoc] S473 second correction -- the push added 48 `referenced` entries on seven upstream threads, not 38 on six: ten more are on pull request 58
+
+The count in this session's first correction read only #93 and #95 to #104. Reading the numbers the pushed commit messages name found one more: ten commits cite the fork's learning row as 'Learning #' + '58', and GitHub linked each to upstream pull request 58 (closed, the operator's own). Full count: 48 entries, 37 distinct commits, on #58 (10), #96 (14), #98 (4), #99 (9), #102 (5), #103 (4) and #104 (2); the rows are added to `docs/planning/bl135-evidence/push-reference-entries-2026-12-03.tsv`. #58 carries entries from earlier days too. So a number written for a fork document still links upstream; a commit message that is not meant to mark an upstream thread should not write '#' before it. This session's fold commit `4a7bcae1`, not yet pushed, names that row the same way and will add one more entry when pushed.
+
 ### 2026-12-03 · [BL-135] S473 backlog -- the item's row and body record the fixed blind spot; the live before-and-after output saved
 
 `docs/planning/BACKLOG.md` (the BL-135 row gains 'FIXED S473'; part 2, the two flaky upstream tests, stays open and is the operator's), a paragraph at the end of the item's body in `BACKLOG-DETAIL.md`, and `docs/planning/bl135-evidence/upstream-news-before-after-2026-12-03.txt`: against the same live data at 08:24Z the previous code read 0 threads and counted 1 event, the fixed code read 10 of 104 and counted 52; neither listed an event by anyone else. Fork only; nothing sent to `KJ5HST/methodology`.

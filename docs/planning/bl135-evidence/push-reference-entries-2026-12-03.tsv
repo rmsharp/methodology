@@ -1,5 +1,16 @@
-# KJ5HST/methodology timeline entries "referenced" created at or after 2026-12-03T08:00:00Z on #93, #95-#104, read 2026-12-03 about 08:23Z.
-# Cause: the push of 28c34968..98133230 to the fork; the commit messages name upstream threads. Columns: thread, created_at, actor, commit.
+# KJ5HST/methodology timeline entries "referenced" created at or after 2026-12-03T08:00:00Z, read 2026-12-03 on #93, #95-#104 (about 08:23Z)
+# and, added later, on #58: every number the pushed commit messages name as "#N". Cause: the push of 28c34968..98133230 to the fork.
+# Columns: thread, created_at, actor, commit.
+58	2026-12-03T08:18:02Z	rmsharp	09b397fc838fbfb8a36952194c427d94189da5e6
+58	2026-12-03T08:18:02Z	rmsharp	15c6f61d0aa7ad67d58f74e7652ab64e23d15d87
+58	2026-12-03T08:18:02Z	rmsharp	247094d3ab9cc5c9b195f50aca75f65bbafa97bc
+58	2026-12-03T08:18:02Z	rmsharp	39719e407be02313b0fa564a192a15a3b8953827
+58	2026-12-03T08:18:02Z	rmsharp	426362691fc306e0c6c993a24cdbcba9d9fec580
+58	2026-12-03T08:18:03Z	rmsharp	0c8ceb6650544017fdfc8555651b0d0b05171adc
+58	2026-12-03T08:18:03Z	rmsharp	177ffeac75a69ec861a9e2687aa2bb0c0079ad73
+58	2026-12-03T08:18:03Z	rmsharp	445bd59156bd6a062a022bc6ae4602ca2d0ef081
+58	2026-12-03T08:18:03Z	rmsharp	52935969ebd5e191678661d37b58b2a91b40029b
+58	2026-12-03T08:18:03Z	rmsharp	86a47abab75af95147d94a9dffeb08d7e5565144
 96	2026-12-03T08:18:02Z	rmsharp	060dea2c6cd536852a6d92c5a4ef33d47753aadd
 96	2026-12-03T08:18:02Z	rmsharp	0c5bec52c32521efaa2a3617da2841a6a5b5dc05
 96	2026-12-03T08:18:02Z	rmsharp	0e96ad0c9a96a0588f389fdfb03d6bb6f048cf47
