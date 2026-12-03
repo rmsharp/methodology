@@ -1,0 +1,29 @@
+git version 2.56.0
+this fork: 24 tracked sources; past versions bin/sync stops accepting under log.follow=true: 34, in 7 files (gained: 0)
+    starter-kit/SESSION_RUNNER.md                 60 ->  51
+    starter-kit/RECOMMENDED_SKILLS.md             17 ->  16
+    starter-kit/BOOTSTRAP.md                      62 ->  50
+    starter-kit/methodology_dashboard.py          74 ->  68
+    ITERATIVE_METHODOLOGY.md                      42 ->  41
+    HOW_TO_USE.md                                 27 ->  23
+    FRAMEWORK_APPARATUS.md                        14 ->  13
+  with `-c log.follow=false` on the walk, under the setting: the commit list is the clean one for 24 of 24 sources
+  a project holding an unedited past starter-kit/SESSION_RUNNER.md (blob 1bdd92ed5694):
+    log.follow=false  bin/status exit 0: 3 versions behind
+    log.follow=false  bin/sync   exit 0: would update it
+    log.follow=true   bin/status exit 0: 3 versions behind
+    log.follow=true   bin/sync   exit 2: refused as a local modification
+upstream main d50ce290 (its own tools): 23 tracked sources; past versions bin/sync stops accepting under log.follow=true: 10, in 6 files (gained: 0)
+    starter-kit/SESSION_RUNNER.md                 47 ->  45
+    starter-kit/RECOMMENDED_SKILLS.md             16 ->  15
+    starter-kit/BOOTSTRAP.md                      39 ->  35
+    starter-kit/methodology_dashboard.py          35 ->  34
+    ITERATIVE_METHODOLOGY.md                      41 ->  40
+    HOW_TO_USE.md                                 21 ->  20
+  with `-c log.follow=false` on the walk, under the setting: the commit list is the clean one for 23 of 23 sources
+  a project holding an unedited past starter-kit/SESSION_RUNNER.md (blob 3368be281777):
+    log.follow=false  bin/status exit 0: 2 versions behind
+    log.follow=false  bin/sync   exit 0: would update it
+    log.follow=true   bin/status exit 0: locally modified
+    log.follow=true   bin/sync   exit 2: refused as a local modification
+the batched walk, 31 sources: the same answer with the setting on as off: True

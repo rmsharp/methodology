@@ -1,0 +1,3 @@
+git version 2.56.0
+31 sources, (commit, blob) pairs 1434, differences 0
+blobs held: a fresh partial clone 0; after the batched walk 0; after the tools' own walks (a second fresh partial clone) 554

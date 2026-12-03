@@ -1,0 +1,11 @@
+adopter projects present: 12 of 12
+bin/status over all of them: exit 0 and 0; output identical: True (388 lines)
+    seed: absent                                6
+    seed: present                              69
+    seed: present (stale format)                9
+    tracked: N versions behind                137
+    tracked: current                          132
+    tracked: locally modified                   1
+    tracked: missing                           18
+    distinct 'versions behind' counts printed: 14 (from 1 to 40)
+bin/sync --dry-run, one project at a time: identical output and exit code for 12 of 12; exit codes {0: 11, 2: 1}; runs that refuse a locally modified file: 1
