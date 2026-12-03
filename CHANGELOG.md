@@ -307,6 +307,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-03 · [ad hoc] S474 push record -- the fork's `origin/main` fast-forwarded to `74ecd886` at the operator's tick (10 commits), read back equal; this record stays local
+
+Pushed at the Phase 0 picker's go-ahead 'Push main to my fork', after this session's claim commit and without it: `git push origin 74ecd886:refs/heads/main`, `98133230..74ecd886`, a fast-forward, read back with `git ls-remote` as `74ecd886c65419dd2060ebf375f1b792aab98636`. One side effect, named in the question: one of the 10 commit messages mentions pull request 58, so GitHub adds a `referenced` entry to that closed upstream pull request. Nothing else was sent to `KJ5HST/methodology`.
+
 ### 2026-12-03 · [BL-117] S474 claim (in progress) -- show whether one batched `git log` walk gives `bin/status` and `bin/sync` the same per-file histories as their separate walks; nothing sent to `KJ5HST/methodology`
 
 Claimed after 'go', a Phase 0 report and one picker of two questions: the deliverable ('Speed-up proof (Recommended)'; the other options were a plan for the trim proofs, two flaky upstream tests and a better upstream read-back) and the go-aheads, two ticked ('Push main to my fork', 'Speed up gate runs': `git commit-graph write --reachable` in the throwaway gate-run clone). Phase 0: 0 undocumented commits, 0 merges, no pending receipt, `check-handoff` and `check-ledger` exit 0, the newest receipt's citation (27/27 at `2755366d`, results `60308d9afb25`) matches the results file, dashboard 72/100 and 0 high risks (the snapshot rides this claim), `context_budget.py --status` exit 2. Upstream: `upstream/main` `d50ce290`; `bin/upstream-news --since 2026-12-03T08:00:00Z` read 10 threads of 104 and 0 events by anyone but the operator. `HANDOFFS.md` held four receipts, so no trim. The receipt stays `status: pending` until Phase 3D. `CHANGELOG: pending` until close-out.
