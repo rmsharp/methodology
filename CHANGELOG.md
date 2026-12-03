@@ -307,6 +307,8 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-03 · [BL-117] S474 -- the BL-117 body records the suite results
+
 ### 2026-12-03 · [BL-117] S474 results -- with the batched walk the three gates that call the tools pass and take 691 s instead of 1,173 s
 
 Saved: `suite-timings-output.txt` and `timing-output.txt` (now three timing passes), in `docs/planning/bl117-target2-evidence/`. The first build of the prototype put its code in a new file and `bin/tests.sh` read 664 passed, 39 failed (`ModuleNotFoundError` in the throwaway checkouts the tests build); `prototype.py` now embeds the code in the two tools, from the same base commit, and all three pass: 101, 280 and 703. The report's sentence that a commit-graph file does not help the batched walk was too strong and is corrected (without the file `bin/status` read 0.13 to 0.18 s). Neither tool in this repository is changed.
