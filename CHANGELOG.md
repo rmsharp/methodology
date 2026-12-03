@@ -307,6 +307,14 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-03 · [ad hoc] Ledger trim: `HANDOFFS.md` → `docs/archive/HANDOFFS-through-2026-12-02-2.md` (6 record(s), 45,480 B → 23,129 B)
+
+**Written by:** `methodology_trim.py` v1.9.0 — a tool action, not a session's judgment.
+Moved the oldest **6** record(s) (2026-10-18 → 2026-12-02) out of [`HANDOFFS.md`](HANDOFFS.md) into
+[`docs/archive/HANDOFFS-through-2026-12-02-2.md`](docs/archive/HANDOFFS-through-2026-12-02-2.md). Losslessness is asserted by L1 (records-zone concatenation), L2 (zone
+pinning) and L3 (record partition), and is **re-derivable** — run [`docs/archive/HANDOFFS-through-2026-12-02-2.md.verify.sh`](docs/archive/HANDOFFS-through-2026-12-02-2.md.verify.sh)
+rather than trusting a digest printed here. Live file 45,480 B → 23,129 B (−49.1%).
+
 ### 2026-12-03 · [ad hoc] S475 merge -- `upstream/main` `d50ce290` merged into fork `main` (28 commits: the maintainer's merges of pull requests 92 and 94, with the v4.2 release text); nothing sent to `KJ5HST/methodology`
 
 Merge base `f34769f3`; six files conflicted. `starter-kit/methodology_trim.py` and `tools/test_methodology_trim.py` are byte for byte the files at pull request 99's head `47637be2`, where this fork had already combined upstream's 1.8.2 with its folder-layout work (version 1.9.0), with `tools/fixtures/trim-verify-template-1.8.2.sh` replacing `-1.7.0.sh`. Checked against a three-way merge from upstream's 1.7.0 (`972eb2cd`): that mechanical result fails 3 of the 4 tests in `TestReverifyAcrossTheLayouts` (`--reverify` refuses a proof written for a ledger under `methodology/`, exit 3), which the files taken pass 4 of 4; otherwise the code differs in the version number, comments and message strings that no longer name this fork's plan codes. `.quality-gates.json`: the `trimmer-unit-tests` floor, 222 here and 227 upstream, is 265, as measured; 27 gates, none removed, no other threshold moved. `FRAMEWORK_APPARATUS.md`: upstream's wording in both paragraphs. `CLAUDE.md`: the fork's side; the v4.2 entry went verbatim to `docs/RELEASE_HISTORY.md`. `CHANGELOG.md` and `HANDOFFS.md`: rebuilt from both parents with `docs/planning/upstream-resync-2026-10-evidence/fold-ledger.py` (32 upstream entries and 5 receipts, S40 to S44, added; checked: no fork entry or receipt changed, none duplicated). `README.md` merged by itself. A correction to this session's Phase 0 report: the fork's trimmer 1.8.1 was not upstream's 1.8.1, so besides upstream's 1.8.2 review fixes the fork also lacked upstream's 1.8.0, the diff of record 0 in a proof. Before this commit: 265 trimmer tests (2 skipped) and 397 dashboard tests pass; `check-layout-literals`, `check-links`, `check-learnings`, `check-ledger`, `check-handoff --all --allow-pending` and `check-backlog-anchors` exit 0. The pre-merge baseline of `bin/tests.sh` at `5c5bef63` read 703 passed, 0 failed.
