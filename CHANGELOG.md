@@ -307,6 +307,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-02 · [ad hoc] S472 -- the check of the six open upstream pull requests is written: #98, #99 and #102 need attention; drafts not sent
+
+The check is written up in `docs/planning/pr-attention-check-2026-12-02.md`. Three pull requests need attention: #98 (the rework the maintainer asked for on issue #100 is done and no comment says so; its description holds one decision for them), #99 (its description still cites the head of #98 from before the force-push, three commits there and two other open pull requests) and #102 (one sentence says finding 4 of #100 waits on a question the maintainer has answered). #96, #103 and #104 need nothing. Upstream's own gates, run serially at `main` and all six heads in fresh clones of a mirror fetched from GitHub: 12/12 at `main`, #104, #103, #102 and #98, 13/13 at #96, 18/18 at #99, no failure, none unmeasured; every gate result and test count a description states for its head matches; #99's shell suite re-run reads 302 passed, 0 failed, 0 skipped. The comment draft for #98 gained one clause about #96. Nothing was posted or edited on `KJ5HST/methodology`.
+
 ### 2026-12-02 · [BL-130] S472 checkpoint -- the proposed descriptions of #99 and #102 (not sent)
 
 The two proposed descriptions, derived from the live ones saved in the previous commit by `build-description-edits.py`. Not sent.

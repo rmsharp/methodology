@@ -1,0 +1,119 @@
+# gates-at-heads.sh, upstream's own quality_ratchet.py --run at each head, serial, fresh --no-local clones of a mirror
+# fetched from GitHub. Progress log, then each head's gate values from its results file.
+
+main d50ce290 exit=0 start=2026-12-02T23:52:07Z end=2026-12-02T23:56:09Z load={ 5.43 4.52 4.68 } dirty_paths_after=0
+104 f9af858f exit=0 start=2026-12-02T23:56:10Z end=2026-12-03T00:00:01Z load={ 15.78 8.97 6.43 } dirty_paths_after=0
+103 30cfc3d5 exit=0 start=2026-12-03T00:00:02Z end=2026-12-03T00:03:53Z load={ 5.20 7.02 6.19 } dirty_paths_after=0
+102 c93f1feb exit=0 start=2026-12-03T00:03:54Z end=2026-12-03T00:08:56Z load={ 4.62 5.91 5.91 } dirty_paths_after=0
+98 63f8cf28 exit=0 start=2026-12-03T00:08:56Z end=2026-12-03T00:12:57Z load={ 5.60 5.55 5.73 } dirty_paths_after=0
+96 b4af3293 exit=0 start=2026-12-03T00:12:57Z end=2026-12-03T00:16:11Z load={ 5.31 5.22 5.52 } dirty_paths_after=0
+99 47637be2 exit=0 start=2026-12-03T00:16:11Z end=2026-12-03T00:32:21Z load={ 4.89 5.29 5.50 } dirty_paths_after=0
+
+== main head d50ce29 manifest 06181a10ec42 ratchet 1.1.0: 12 pass, 0 fail, 0 unmeasured
+   tests-sh-passed                    measured  261  threshold  261  pass
+   tests-sh-failed                    measured    0  threshold    0  pass
+   dashboard-unit-tests               measured  229  threshold  229  pass
+   context-budget-unit-tests          measured  148  threshold  148  pass
+   trimmer-unit-tests                 measured  227  threshold  227  pass
+   ratchet-unit-tests                 measured   45  threshold   45  pass
+   check-links                        measured    0  threshold    0  pass
+   check-learnings                    measured    0  threshold    0  pass
+   check-handoff-all                  measured    0  threshold    0  pass
+   check-ledger                       measured    0  threshold    0  pass
+   commit-msg-selftest                measured    0  threshold    0  pass
+   pre-commit-selftest                measured    0  threshold    0  pass
+   quality_ratchet: 12/12 pass · 0 fail · 0 unmeasured · results b49e29a9e5ea · manifest 06181a10ec42
+== 104 head f9af858 manifest 06181a10ec42 ratchet 1.1.0: 12 pass, 0 fail, 0 unmeasured
+   tests-sh-passed                    measured  261  threshold  261  pass
+   tests-sh-failed                    measured    0  threshold    0  pass
+   dashboard-unit-tests               measured  229  threshold  229  pass
+   context-budget-unit-tests          measured  148  threshold  148  pass
+   trimmer-unit-tests                 measured  227  threshold  227  pass
+   ratchet-unit-tests                 measured   45  threshold   45  pass
+   check-links                        measured    0  threshold    0  pass
+   check-learnings                    measured    0  threshold    0  pass
+   check-handoff-all                  measured    0  threshold    0  pass
+   check-ledger                       measured    0  threshold    0  pass
+   commit-msg-selftest                measured    0  threshold    0  pass
+   pre-commit-selftest                measured    0  threshold    0  pass
+   quality_ratchet: 12/12 pass · 0 fail · 0 unmeasured · results b49e29a9e5ea · manifest 06181a10ec42
+== 103 head 30cfc3d manifest 06181a10ec42 ratchet 1.1.0: 12 pass, 0 fail, 0 unmeasured
+   tests-sh-passed                    measured  263  threshold  261  pass
+   tests-sh-failed                    measured    0  threshold    0  pass
+   dashboard-unit-tests               measured  229  threshold  229  pass
+   context-budget-unit-tests          measured  161  threshold  148  pass
+   trimmer-unit-tests                 measured  227  threshold  227  pass
+   ratchet-unit-tests                 measured   45  threshold   45  pass
+   check-links                        measured    0  threshold    0  pass
+   check-learnings                    measured    0  threshold    0  pass
+   check-handoff-all                  measured    0  threshold    0  pass
+   check-ledger                       measured    0  threshold    0  pass
+   commit-msg-selftest                measured    0  threshold    0  pass
+   pre-commit-selftest                measured    0  threshold    0  pass
+   quality_ratchet: 12/12 pass · 0 fail · 0 unmeasured · results 7d19b7869d0c · manifest 06181a10ec42
+== 102 head c93f1fe manifest 06181a10ec42 ratchet 1.1.0: 12 pass, 0 fail, 0 unmeasured
+   tests-sh-passed                    measured  261  threshold  261  pass
+   tests-sh-failed                    measured    0  threshold    0  pass
+   dashboard-unit-tests               measured  229  threshold  229  pass
+   context-budget-unit-tests          measured  177  threshold  148  pass
+   trimmer-unit-tests                 measured  256  threshold  227  pass
+   ratchet-unit-tests                 measured   45  threshold   45  pass
+   check-links                        measured    0  threshold    0  pass
+   check-learnings                    measured    0  threshold    0  pass
+   check-handoff-all                  measured    0  threshold    0  pass
+   check-ledger                       measured    0  threshold    0  pass
+   commit-msg-selftest                measured    0  threshold    0  pass
+   pre-commit-selftest                measured    0  threshold    0  pass
+   quality_ratchet: 12/12 pass · 0 fail · 0 unmeasured · results 78a9bbfccfbd · manifest 06181a10ec42
+== 98 head 63f8cf2 manifest 6da008344f60 ratchet 1.1.0: 12 pass, 0 fail, 0 unmeasured
+   tests-sh-passed                    measured  261  threshold  261  pass
+   tests-sh-failed                    measured    0  threshold    0  pass
+   dashboard-unit-tests               measured  229  threshold  229  pass
+   context-budget-unit-tests          measured  148  threshold  148  pass
+   trimmer-unit-tests                 measured  251  threshold  251  pass
+   ratchet-unit-tests                 measured   45  threshold   45  pass
+   check-links                        measured    0  threshold    0  pass
+   check-learnings                    measured    0  threshold    0  pass
+   check-handoff-all                  measured    0  threshold    0  pass
+   check-ledger                       measured    0  threshold    0  pass
+   commit-msg-selftest                measured    0  threshold    0  pass
+   pre-commit-selftest                measured    0  threshold    0  pass
+   quality_ratchet: 12/12 pass · 0 fail · 0 unmeasured · results f8ff173e21f4 · manifest 6da008344f60
+== 96 head b4af329 manifest e6210da5d324 ratchet 1.1.0: 13 pass, 0 fail, 0 unmeasured
+   tests-sh-passed                    measured  262  threshold  262  pass
+   tests-sh-failed                    measured    0  threshold    0  pass
+   dashboard-unit-tests               measured  229  threshold  229  pass
+   context-budget-unit-tests          measured  148  threshold  148  pass
+   trimmer-unit-tests                 measured  124  threshold  124  pass
+   ratchet-unit-tests                 measured   45  threshold   45  pass
+   close-out-report-unit-tests        measured   89  threshold   89  pass
+   check-links                        measured    0  threshold    0  pass
+   check-learnings                    measured    0  threshold    0  pass
+   check-handoff-all                  measured    0  threshold    0  pass
+   check-ledger                       measured    0  threshold    0  pass
+   commit-msg-selftest                measured    0  threshold    0  pass
+   pre-commit-selftest                measured    0  threshold    0  pass
+   quality_ratchet: 13/13 pass · 0 fail · 0 unmeasured · results 571d09d34c3d · manifest e6210da5d324
+== 99 head 47637be manifest 72583325c300 ratchet 1.5.0: 18 pass, 0 fail, 0 unmeasured
+   tests-sh-passed                    measured  302  threshold  302  pass
+   tests-sh-failed                    measured    0  threshold    0  pass
+   dashboard-unit-tests               measured  397  threshold  397  pass
+   context-budget-unit-tests          measured  163  threshold  163  pass
+   trimmer-unit-tests                 measured  265  threshold  265  pass
+   ratchet-unit-tests                 measured  120  threshold  120  pass
+   layout-unit-tests                  measured   76  threshold   76  pass
+   checker-layout-unit-tests          measured   11  threshold   11  pass
+   sync-layout-unit-tests             measured   82  threshold   82  pass
+   migrate-layout-unit-tests          measured  280  threshold  280  pass
+   migrate-layout-unit-tests-failed   measured    0  threshold    0  pass
+   layout-literals                    measured    0  threshold    0  pass
+   check-links                        measured    0  threshold    0  pass
+   check-learnings                    measured    0  threshold    0  pass
+   check-handoff-all                  measured    0  threshold    0  pass
+   check-ledger                       measured    0  threshold    0  pass
+   commit-msg-selftest                measured    0  threshold    0  pass
+   pre-commit-selftest                measured    0  threshold    0  pass
+   quality_ratchet: 18/18 pass · 0 fail · 0 unmeasured · results 8c7362ca5b27 · manifest 72583325c300
+
+# #99 47637be2: bash bin/tests.sh run once more in its clone for the skip count
+== Summary: 302 passed, 0 failed, 0 skipped ==
