@@ -3,7 +3,8 @@
 
 1. `--no-show-signature` is needed: with it left out, under `log.showSignature=true`, the batched walk differs
    from the tools (this repository holds signed commits; the tools' own answer does not move).
-2. What `log.follow=true` takes from the tools' own walks: which commits, on which walk.
+2. What `log.follow=true` takes from the tools' own walks (which commits, on which walk), and whether it moves
+   the batched walk when that is given one path only.
 
 Usage: python3 settings_controls.py        reads this checkout; the settings are given through the environment
 """
@@ -49,6 +50,13 @@ def main():
         print(f"  {walk:<8}  lost {lost:>4} (merge commits: {sum(len((b - a) & merges) for b, a in pairs)}); "
               f"gained {sum(len(a - b) for b, a in pairs)}; merge entries before {sum(len(b & merges) for b, _ in pairs)}, "
               f"after {sum(len(a & merges) for _, a in pairs)}")
+    one = ["starter-kit/SESSION_RUNNER.md"]
+    counts = {}
+    for value in ("false", "true"):
+        setting("log.follow", value)
+        counts[value] = len(W.batched(W.REPO, one)[one[0]]["full"])
+    print(f"the batched walk given ONE path ({one[0]}), full-walk commits: setting off {counts['false']}, "
+          f"on {counts['true']}")
 
 
 if __name__ == "__main__":

@@ -5,3 +5,4 @@ log.showSignature=true   the tools' own answer moved: False; batched walk differ
 the tools' walks over 24 tracked sources, log.follow=true against false, counting (commit, source) entries:
   mainline  lost    0 (merge commits: 0); gained 0; merge entries before 148, after 148
   full      lost  416 (merge commits: 416); gained 0; merge entries before 416, after 0
+the batched walk given ONE path (starter-kit/SESSION_RUNNER.md), full-walk commits: setting off 104, on 104

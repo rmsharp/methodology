@@ -307,6 +307,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-03 · [BL-117] S474 results -- the batched walk is not moved by `log.follow=true` even when given one file
+
+`settings_controls.py` gains that case (SESSION_RUNNER.md alone: 104 full-walk commits with the setting off and on) and its saved output is regenerated.
+
 ### 2026-12-03 · [BL-117] S474 results -- the signature flag is needed too, and under `log.follow=true` the tools' full walk lists no merge commit
 
 `docs/planning/bl117-target2-evidence/settings_controls.py` and its saved output. With `log.showSignature=true` the batched walk differs from the tools in 52 places if `--no-show-signature` is left out, 0 with it (42 of the 63 signed commits are listed from HEAD); the tools' own answer does not move. With `log.follow=true` the tools' full walk loses all 416 (commit, source) merge entries over the 24 tracked sources and gains none; the first-parent walk is unchanged.
