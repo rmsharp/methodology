@@ -307,6 +307,14 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-03 · [ad hoc] Ledger trim: `HANDOFFS.md` → `docs/archive/HANDOFFS-through-2026-11-30.md` (2 record(s), 62,028 B → 38,110 B)
+
+**Written by:** `methodology_trim.py` v1.8.1 — a tool action, not a session's judgment.
+Moved the oldest **2** record(s) (2026-11-30 → 2026-11-30) out of [`HANDOFFS.md`](HANDOFFS.md) into
+[`docs/archive/HANDOFFS-through-2026-11-30.md`](docs/archive/HANDOFFS-through-2026-11-30.md). Losslessness is asserted by L1 (records-zone concatenation), L2 (zone
+pinning) and L3 (record partition), and is **re-derivable** — run [`docs/archive/HANDOFFS-through-2026-11-30.md.verify.sh`](docs/archive/HANDOFFS-through-2026-11-30.md.verify.sh)
+rather than trusting a digest printed here. Live file 62,028 B → 38,110 B (−38.6%).
+
 ### 2026-12-03 · [ad hoc] S473 push record -- the fork's `origin/main` fast-forwarded to `98133230` at the operator's tick (88 commits, `28c34968..98133230`); read back equal
 
 The operator's picker answer at Phase 0 included 'Push main to my fork'. Before: `origin/main` `28c3496848585d01269f85975e3d95eb5c1c040b` (live and fetched), local 88 ahead and 0 behind, `git merge-base --is-ancestor` yes; a search of the added lines for token- and private-key-shaped strings read 0 (a planted sample was found by the same pattern), and the only email-shaped strings outside GitHub's own forms were `example.invalid` fixtures. `git push origin 98133230bd308fa49173b167826ee8039d772c1e:refs/heads/main` to `rmsharp/methodology` (the fork, not `KJ5HST/methodology`); `git ls-remote` read the same sha. One tracked line was uncommitted (this Phase 0's `dashboard_history.jsonl` snapshot) and was not part of the push. This entry stays local. Nothing sent to `KJ5HST/methodology`.
