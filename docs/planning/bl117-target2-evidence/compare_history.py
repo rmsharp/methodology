@@ -6,7 +6,8 @@ Usage: python3 compare_history.py SCRATCH_DIR [--git /usr/bin/git] [--skip-all-p
 Works on a --mirror clone made in SCRATCH_DIR, whose HEAD it moves; the repository it clones is only read.
 Sections: named tips; every merge commit on any ref as a tip; every path any commit ever touched; the broken
 forms (positive controls); a commit-graph file, without and with changed-path filters; a shallow clone; user
-git settings.
+git settings.  It exits 1 today: under `log.follow=true` the TOOLS' own answer changes (follow_setting.py), so
+that one row of section 7 differs.
 """
 import argparse
 import os

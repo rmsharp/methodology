@@ -307,6 +307,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-03 · [BL-117] S474 evidence -- three more scripts: a blob-less partial clone, the `log.follow` side finding, and a prototype patched into a scratch clone only
+
+`partial_clone.py` (same answers; counts the blobs each method fetches), `follow_setting.py` (under the git setting `log.follow=true` the tools' own per-file walks list fewer commits and `bin/sync` refuses an unedited past version; `-c log.follow=false` on the walk restores them) and `prototype.py` (patches the batched walk into a scratch clone, never this repository, then compares `bin/status` and `bin/sync --dry-run` over the twelve adopter projects and times them). `compare_history.py` gains one docstring sentence saying why it exits 1.
+
 ### 2026-12-03 · [BL-117] S474 evidence -- the harness for target 2: a batched walk compared with the tools' own walk functions on real and generated histories
 
 `docs/planning/bl117-target2-evidence/`: `walks.py` (the candidate: one `--full-history` walk with one diff per merge parent and one `--first-parent` walk, both `--raw`, so the blob comes with the path; the reference imports `local_history` from `bin/status` and `local_history_blobs` from `bin/sync`), `compare_history.py` (named tips, every merge commit as a tip, every path ever touched, broken forms as controls, commit-graph files, shallow clones, user git settings) and `fuzz.py` (random repositories written with `git fast-import`). No file outside that directory and this ledger changed; the two tools are untouched.
