@@ -59,6 +59,13 @@ trim-and-fold no longer grows this front matter. The fold rule is in the index.
      trim commit the shipped .verify.sh fails L2 (fork Learning #58). -->
 
 ```handoff
+session: S474
+date: 2026-12-03
+status: pending
+active_task: **IN PROGRESS: one measured yes or no (backlog item BL-117, target 2, `docs/planning/bl117-performance-profile.md` section 4): does one batched `git log` walk give `bin/status` and `bin/sync` the same per-file histories, merge commits included, as their separate per-file walks?** The operator's words: 'go', then the picker answers 'Speed-up proof (Recommended)' and the two go-aheads 'Push main to my fork' and 'Speed up gate runs' (a commit-graph file in the throwaway gate-run clone). No change to the two tools; nothing is sent to `KJ5HST/methodology`.
+```
+
+```handoff
 session: S473
 date: 2026-12-03
 status: complete
