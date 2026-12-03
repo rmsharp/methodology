@@ -307,6 +307,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-03 · [BL-117] S474 evidence -- the harness for target 2: a batched walk compared with the tools' own walk functions on real and generated histories
+
+`docs/planning/bl117-target2-evidence/`: `walks.py` (the candidate: one `--full-history` walk with one diff per merge parent and one `--first-parent` walk, both `--raw`, so the blob comes with the path; the reference imports `local_history` from `bin/status` and `local_history_blobs` from `bin/sync`), `compare_history.py` (named tips, every merge commit as a tip, every path ever touched, broken forms as controls, commit-graph files, shallow clones, user git settings) and `fuzz.py` (random repositories written with `git fast-import`). No file outside that directory and this ledger changed; the two tools are untouched.
+
 ### 2026-12-03 · [ad hoc] S474 push record -- the fork's `origin/main` fast-forwarded to `74ecd886` at the operator's tick (10 commits), read back equal; this record stays local
 
 Pushed at the Phase 0 picker's go-ahead 'Push main to my fork', after this session's claim commit and without it: `git push origin 74ecd886:refs/heads/main`, `98133230..74ecd886`, a fast-forward, read back with `git ls-remote` as `74ecd886c65419dd2060ebf375f1b792aab98636`. One side effect, named in the question: one of the 10 commit messages mentions pull request 58, so GitHub adds a `referenced` entry to that closed upstream pull request. Nothing else was sent to `KJ5HST/methodology`.
