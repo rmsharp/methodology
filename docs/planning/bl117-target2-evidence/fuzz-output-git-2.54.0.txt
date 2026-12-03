@@ -1,0 +1,27 @@
+git version 2.54.0 (Apple Git-157)
+seeds 100000 to 101999: 2000 histories, 4 sources each
+  (commit, blob) pairs compared                                 71775
+  commit dated before a parent                                   6413
+  commits                                                       47654
+  deletion                                                       2230
+  extra root                                                     1008
+  file replaced by a directory                                   3302
+  histories with backwards or forwards dates                      502
+  histories with forward dates                                   1014
+  histories with tied dates                                       484
+  merge                                                         20137
+  merge of three                                                 1276
+  merge x source: equals a later parent, not the first          21201
+  merge x source: equals every parent                           28023
+  merge x source: equals no parent                              10556
+  merge x source: equals the first parent only                  20768
+  mode change                                                    1824
+  move of one source onto another name                           2300
+  submodule entry                                                3268
+  symlink                                                        3404
+histories where the batched walk differs from the tools: 0
+positive controls (histories in which each broken form is caught):
+  full walk, no merge diffs                        1988 of 2000
+  full walk, merges against first parent only      1895 of 2000
+  mainline, merge diffs off                        1889 of 2000
+  full walk in topological order                   1811 of 2000

@@ -307,6 +307,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-03 · [BL-117] S474 results -- on 8,000 generated histories and on the real one (git 2.56.0) the batched walk gives the tools' answer; the one difference is the `log.follow` setting
+
+Saved outputs in `docs/planning/bl117-target2-evidence/`: `fuzz-output-git-2.56.0.txt` (6,000 histories, 214,637 (commit, blob) pairs, 60,477 merges: 0 differ), `fuzz-output-git-2.54.0.txt` (2,000 more with Apple's git: 0 differ), `history-output-git-2.56.0.txt` (8 named tips, all 114 merge commits as tips, all 1,871 paths ever, commit-graph files, shallow clones, user settings: 0 differ except under `log.follow=true`, where the tools' own answer moves).
+
 ### 2026-12-03 · [BL-117] S474 evidence -- three more scripts: a blob-less partial clone, the `log.follow` side finding, and a prototype patched into a scratch clone only
 
 `partial_clone.py` (same answers; counts the blobs each method fetches), `follow_setting.py` (under the git setting `log.follow=true` the tools' own per-file walks list fewer commits and `bin/sync` refuses an unedited past version; `-c log.follow=false` on the walk restores them) and `prototype.py` (patches the batched walk into a scratch clone, never this repository, then compares `bin/status` and `bin/sync --dry-run` over the twelve adopter projects and times them). `compare_history.py` gains one docstring sentence saying why it exits 1.

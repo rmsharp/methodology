@@ -1,0 +1,27 @@
+git version 2.56.0
+seeds 0 to 5999: 6000 histories, 4 sources each
+  (commit, blob) pairs compared                                214637
+  commit dated before a parent                                  19692
+  commits                                                      142821
+  deletion                                                       6706
+  extra root                                                     3234
+  file replaced by a directory                                   9866
+  histories with backwards or forwards dates                     1539
+  histories with forward dates                                   2981
+  histories with tied dates                                      1480
+  merge                                                         60477
+  merge of three                                                 3976
+  merge x source: equals a later parent, not the first          63513
+  merge x source: equals every parent                           83955
+  merge x source: equals no parent                              32162
+  merge x source: equals the first parent only                  62278
+  mode change                                                    5618
+  move of one source onto another name                           6870
+  submodule entry                                               10023
+  symlink                                                        9990
+histories where the batched walk differs from the tools: 0
+positive controls (histories in which each broken form is caught):
+  full walk, no merge diffs                        5972 of 6000
+  full walk, merges against first parent only      5739 of 6000
+  mainline, merge diffs off                        5658 of 6000
+  full walk in topological order                   5422 of 6000

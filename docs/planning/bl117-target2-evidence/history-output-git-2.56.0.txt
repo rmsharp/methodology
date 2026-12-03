@@ -1,0 +1,53 @@
+git version 2.56.0
+mirror of methodology at dc7232b2ce7e; commit-graph file present: False
+
+1. named tips (31 sources: every one any of these tips' manifests distributes)
+  fork main dc7232b2                 commits  3411  merges 106  sources   31  (commit, blob) pairs   1434  differences 0
+  upstream main d50ce290             commits   484  merges  72  sources   31  (commit, blob) pairs    874  differences 0
+  #104 f9af858f                      commits   485  merges  72  sources   31  (commit, blob) pairs    878  differences 0
+  #103 30cfc3d5                      commits   487  merges  72  sources   31  (commit, blob) pairs    884  differences 0
+  #102 c93f1feb                      commits   488  merges  72  sources   31  (commit, blob) pairs    882  differences 0
+  #99 47637be2                       commits   517  merges  72  sources   31  (commit, blob) pairs    942  differences 0
+  #98 63f8cf28                       commits   486  merges  72  sources   31  (commit, blob) pairs    882  differences 0
+  #96 b4af3293                       commits   459  merges  70  sources   31  (commit, blob) pairs    859  differences 0
+
+2. every merge commit on any ref, as the tip (114 tips)
+  tips 114  (commit, blob) pairs 61033  differences 0
+
+3. every path any commit on any ref ever touched (1871 paths; 0 with a wildcard or quote character; pathspecs read literally)
+  fork main                          commits  3411  merges 106  sources 1871  (commit, blob) pairs  22263  differences 0
+  upstream main                      commits   484  merges  72  sources 1871  (commit, blob) pairs   2608  differences 0
+
+4. positive controls: forms that leave a flag out, against the same reference (each differing pair is the comparison catching it)
+  fork main      full walk, no merge diffs                    differing (source, walk) pairs  38 of 93
+  fork main      full walk, merges against first parent only  differing (source, walk) pairs  25 of 93
+  fork main      mainline, merge diffs off                    differing (source, walk) pairs  29 of 93
+  fork main      full walk in topological order               differing (source, walk) pairs  17 of 93
+  upstream main  full walk, no merge diffs                    differing (source, walk) pairs  35 of 93
+  upstream main  full walk, merges against first parent only  differing (source, walk) pairs  24 of 93
+  upstream main  mainline, merge diffs off                    differing (source, walk) pairs  28 of 93
+  upstream main  full walk in topological order               differing (source, walk) pairs  12 of 93
+
+5. with a commit-graph file
+  fork main, graph --reachable       commits  3411  merges 106  sources   31  (commit, blob) pairs   1434  differences 0
+  upstream main, graph --reachable   commits   484  merges  72  sources   31  (commit, blob) pairs    874  differences 0
+  fork main, graph --reachable --changed-paths commits  3411  merges 106  sources   31  (commit, blob) pairs   1434  differences 0
+  upstream main, graph --reachable --changed-paths commits   484  merges  72  sources   31  (commit, blob) pairs    874  differences 0
+
+6. shallow clones
+  depth 1                            commits     1  merges   0  sources   31  (commit, blob) pairs     62  differences 0
+  depth 40                           commits    40  merges   0  sources   31  (commit, blob) pairs     62  differences 0
+  depth 400                          commits   400  merges   0  sources   31  (commit, blob) pairs     72  differences 0
+
+7. one user git setting at a time, fork main
+  log.follow=true            batched vs tools: 38   the setting moves the tools' own answer: 38
+  diff.renames=copies        batched vs tools:  0   the setting moves the tools' own answer:  0
+  log.showRoot=false         batched vs tools:  0   the setting moves the tools' own answer:  0   without --root: 33
+  log.diffMerges=off         batched vs tools:  0   the setting moves the tools' own answer:  0
+  log.showSignature=true     batched vs tools:  0   the setting moves the tools' own answer:  0
+  diff.relative=true         batched vs tools:  0   the setting moves the tools' own answer:  0
+  core.quotePath=false       batched vs tools:  0   the setting moves the tools' own answer:  0
+  log.decorate=full          batched vs tools:  0   the setting moves the tools' own answer:  0
+  diff.noRenames=true        batched vs tools:  0   the setting moves the tools' own answer:  0
+
+total differences between the batched walk and the tools (sections 1, 2, 3, 5, 6, 7): 38
