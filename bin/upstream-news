@@ -13,12 +13,21 @@ prints the events themselves, so that "new" is READ and never compared.
 What it reads (GitHub REST, plus one GraphQL call for description edits; nothing is written, posted,
 edited or pushed):
 
-  threads    issues?state=all&since=    every issue and pull request updated since (open or closed)
+  listing    issues?state=all           every issue and pull request, open or closed, with NO `since=`
   comments   issues/comments?since=     conversation comments created OR edited since
   inline     pulls/comments?since=      inline review comments created or edited since
   timeline   issues/N/timeline          per thread: reviews, closes, merges, force-pushes, renames, labels,
                                         cross-references, commits
   edits      GraphQL userContentEdits   per thread: who edited the description, and when
+
+Which threads get a timeline and an edit read: every OPEN one, and every closed one whose own `updated_at`
+is at or after `since`. They are chosen here, not by GitHub's `issues?since=`: on 2026-12-03 that filter
+returned nothing for a window in which three pull requests, each showing an `updated_at` about four hours
+old, had been updated, so no timeline and no description edit was read and the result still looked clear.
+Every open thread is read whatever its date because a cross-reference does not move `updated_at` (seen the
+same day). So NOT read: an event on a closed thread that leaves its `updated_at` older than `since`. The
+two comment listings keep GitHub's `since=`: that day the conversation one omitted nothing over seven
+windows, and the inline one returned both comments that exist in a window that holds them.
 
 What it prints: every event at or after `since` (inclusive, as GitHub's own `since` is) by anyone OTHER
 than the operator, in time order, with author, association and a link, each marked ***; the operator's
@@ -113,6 +122,12 @@ def default_since(text):
 
 
 # ---------------------------------------------------------------- the pure core
+
+def select_threads(listing, since):
+    """The listed issues and pull requests whose timeline and description edits are read: every open one,
+    and every closed one updated at or after `since`."""
+    return [t for t in listing if t["state"] == "open" or _utc(t["updated_at"]) >= since]
+
 
 def _one_line(text, limit=PREVIEW):
     s = " ".join((text or "").split())
@@ -233,9 +248,10 @@ def render(rep, *, repo, since, since_note, me_label, counts, read_at):
     out = ["upstream news: %s, events at or after %s" % (repo, since),
            "  window: " + since_note,
            "  you: " + me_label,
-           "  read: %d threads, %d comments, %d review comments, %d timelines, %d description edit records;"
-           " read at %s" % (counts["threads"], counts["comments"], counts["review_comments"],
-                            counts["timelines"], counts["edits"], read_at),
+           "  read: %d threads of %d listed (every open one, and each closed one updated since), %d comments,"
+           " %d review comments, %d timelines, %d description edit records; read at %s"
+           % (counts["threads"], counts["listed"], counts["comments"], counts["review_comments"],
+              counts["timelines"], counts["edits"], read_at),
            ""]
     others = rep["others"]
     out.append("BY SOMEONE OTHER THAN YOU: %d event(s)%s" % (len(others), "  (read every line)" if others else ""))
@@ -375,7 +391,8 @@ def main(argv=None, fetch=None, edits=None, git_name=None, receipts_text=None, n
         login = args.me or (fetch("user", paged=False) or {})["login"]
         names = {x for x in (login, git_name if git_name is not None else _git_name()) if x}
         base = "repos/%s" % args.repo
-        threads = fetch("%s/issues?state=all&since=%s&per_page=100" % (base, since))
+        listing = fetch("%s/issues?state=all&per_page=100" % base)
+        threads = select_threads(listing, since)
         comments = fetch("%s/issues/comments?since=%s&per_page=100" % (base, since))
         review_comments = fetch("%s/pulls/comments?since=%s&per_page=100" % (base, since))
         numbers = sorted(t["number"] for t in threads)
@@ -383,8 +400,9 @@ def main(argv=None, fetch=None, edits=None, git_name=None, receipts_text=None, n
         edit_records = edits(args.repo, numbers) if numbers else {}
         rep = collect(since=since, me=names, threads=threads, comments=comments,
                       review_comments=review_comments, timelines=timelines, edits=edit_records)
-        counts = {"threads": len(threads), "comments": len(comments), "review_comments": len(review_comments),
-                  "timelines": len(timelines), "edits": sum(len(v) for v in edit_records.values())}
+        counts = {"threads": len(threads), "listed": len(listing), "comments": len(comments),
+                  "review_comments": len(review_comments), "timelines": len(timelines),
+                  "edits": sum(len(v) for v in edit_records.values())}
         text_out = render(rep, repo=args.repo, since=since, since_note=note,
                           me_label="%s%s" % (login, " (git name %s)" % (names - {login}).pop()
                                              if names - {login} else ""),

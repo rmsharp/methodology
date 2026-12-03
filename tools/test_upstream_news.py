@@ -279,8 +279,8 @@ class TestRendering(unittest.TestCase):
         rep = collect(**over)
         return UN.render(rep, repo=REPO_NAME, since=over.get("since", SINCE), since_note="given as --since",
                          me_label="%s (git name %s)" % (ME, GIT_NAME),
-                         counts={"threads": len(THREADS), "comments": len(COMMENTS), "review_comments": 0,
-                                 "timelines": len(THREADS), "edits": 3},
+                         counts={"threads": len(THREADS), "listed": 104, "comments": len(COMMENTS),
+                                 "review_comments": 0, "timelines": len(THREADS), "edits": 3},
                          read_at="2026-11-30T21:00:00Z")
 
     def test_a_listed_event_carries_time_number_kind_author_and_a_marker(self):
@@ -340,12 +340,17 @@ class TestSinceParsing(unittest.TestCase):
 
 
 class FakeFetch:
-    """Stands in for `gh api`: answers by endpoint prefix, records every call, can fail on one."""
+    """Stands in for `gh api`: answers by endpoint prefix, records every call, can fail on one.
 
-    def __init__(self, fail_on=None):
+    `/issues?` answers as GitHub did on 2026-12-03: the full listing is right, and the listing filtered by
+    GitHub's own `since=` comes back EMPTY, though threads in it had been updated inside the window."""
+
+    def __init__(self, fail_on=None, listing=None, timelines=None):
         self.calls = []
         self.fail_on = fail_on
         self.edit_calls = []
+        self.listing = THREADS if listing is None else listing
+        self.timelines = TIMELINES if timelines is None else timelines
 
     def edits(self, repo, numbers):
         self.edit_calls.append((repo, sorted(numbers)))
@@ -365,9 +370,9 @@ class FakeFetch:
             return []
         if "/timeline" in endpoint:
             n = int(endpoint.split("/issues/")[1].split("/")[0])
-            return TIMELINES[n]
+            return self.timelines.get(n, [])
         if "/issues?" in endpoint:
-            return THREADS
+            return [] if "since=" in endpoint else self.listing
         raise AssertionError("unexpected endpoint " + endpoint)
 
 
@@ -394,7 +399,7 @@ class TestMain(unittest.TestCase):
     def test_every_source_is_read_for_every_updated_thread(self):
         _, _, fetch = self.run_main(["--since", "2026-11-26", "--me", ME])
         joined = " ".join(fetch.calls)
-        self.assertIn("/issues?state=all&since=2026-11-26T00:00:00Z", joined)
+        self.assertIn("/issues?state=all&per_page=100", joined)
         self.assertIn("/issues/comments?since=2026-11-26T00:00:00Z", joined)
         self.assertIn("/pulls/comments?since=2026-11-26T00:00:00Z", joined)
         for n in (100, 95, 93, 96, 104):
@@ -429,6 +434,86 @@ class TestMain(unittest.TestCase):
         code, out, _ = self.run_main(["--since", "2026-11-26"], fetch=FakeFetch("user"))
         self.assertEqual(code, 3)
         self.assertIn("READ FAILED", out)
+
+
+class TestWhichThreadsAreRead(unittest.TestCase):
+    """2026-12-03: GitHub's `issues?since=` listing omitted three pull requests updated about four hours
+    before, so the tool read 0 threads, no timeline and no description edit, and still reported no event by
+    anyone else. The threads are chosen here, from the full listing, on each thread's own fields."""
+
+    OPEN_QUIET = thread(97, created="2026-10-24T23:08:36Z", updated="2026-10-24T23:08:36Z", user=MAINT)
+    OPEN_MOVED = thread(99, pr=True, created="2026-10-30T10:00:00Z", updated="2026-12-03T03:50:12Z")
+    SHUT_MOVED = thread(98, pr=True, state="closed", created="2026-10-26T10:00:00Z",
+                        updated="2026-12-03T05:00:00Z", closed="2026-12-03T05:00:00Z")
+    SHUT_QUIET = thread(92, pr=True, state="closed", created="2026-10-01T10:00:00Z",
+                        updated="2026-10-24T20:00:00Z", closed="2026-10-24T20:00:00Z")
+    LISTING = [OPEN_QUIET, OPEN_MOVED, SHUT_MOVED, SHUT_QUIET]
+    LINES = {97: [tl("cross-referenced", "2026-12-03T04:00:00Z", MAINT)],
+             99: [tl("head_ref_force_pushed", "2026-12-03T03:00:00Z", MAINT)],
+             98: [tl("merged", "2026-12-03T05:00:00Z", MAINT), tl("closed", "2026-12-03T05:00:00Z", MAINT)],
+             92: []}
+
+    def run_main(self, since="2026-12-03T00:00:00Z", listing=None):
+        out = io.StringIO()
+        fetch = FakeFetch(listing=self.LISTING if listing is None else listing, timelines=self.LINES)
+        code = UN.main(["--since", since, "--me", ME], fetch=fetch, edits=fetch.edits, git_name=GIT_NAME,
+                       receipts_text="", now="2026-12-03T08:00:00Z", stdout=out)
+        return code, out.getvalue(), fetch
+
+    def timelines_read(self, fetch):
+        return sorted(int(c.split("/issues/")[1].split("/")[0]) for c in fetch.calls if "/timeline" in c)
+
+    def listed_line(self, out, number, event):
+        return [l for l in out.splitlines() if ("#%d " % number) in l and event in l and "***" in l]
+
+    def test_a_merge_the_filtered_listing_would_hide_is_listed(self):
+        code, out, _ = self.run_main()
+        self.assertEqual(code, 0)
+        self.assertEqual(len(self.listed_line(out, 98, "merged")), 1, out)
+        self.assertEqual(len(self.listed_line(out, 99, "head_ref_force_pushed")), 1, out)
+        self.assertNotIn("nothing by anyone but you", out)
+
+    def test_the_thread_listing_is_never_filtered_by_github(self):
+        _, _, fetch = self.run_main()
+        listings = [c for c in fetch.calls if "/issues?" in c]
+        self.assertEqual(listings, ["repos/%s/issues?state=all&per_page=100" % REPO_NAME])
+
+    def test_every_open_thread_is_read_whatever_its_update_date(self):
+        # A cross-reference does not move a thread's updated_at, so a quiet open thread is read too.
+        _, out, fetch = self.run_main()
+        self.assertIn(97, self.timelines_read(fetch))
+        self.assertEqual(len(self.listed_line(out, 97, "cross-referenced")), 1, out)
+
+    def test_a_closed_thread_is_read_only_when_updated_in_the_window(self):
+        _, _, fetch = self.run_main()
+        self.assertEqual(self.timelines_read(fetch), [97, 98, 99])
+        self.assertEqual(fetch.edit_calls, [(REPO_NAME, [97, 98, 99])])
+
+    def test_a_closed_thread_updated_exactly_at_the_boundary_is_read(self):
+        _, _, fetch = self.run_main(since="2026-12-03T05:00:00Z")
+        self.assertIn(98, self.timelines_read(fetch))
+        _, _, fetch = self.run_main(since="2026-12-03T05:00:01Z")
+        self.assertNotIn(98, self.timelines_read(fetch))
+
+    def test_an_offset_timestamp_is_compared_as_utc(self):
+        # 2026-12-02T23:30:00-06:00 is 2026-12-03T05:30:00Z: inside the window, though its text sorts below.
+        t = thread(98, pr=True, state="closed", created="2026-10-26T10:00:00Z",
+                   updated="2026-12-02T23:30:00-06:00")
+        _, _, fetch = self.run_main(listing=[t])
+        self.assertEqual(self.timelines_read(fetch), [98])
+
+    def test_the_read_line_gives_the_threads_read_out_of_those_listed(self):
+        _, out, _ = self.run_main()
+        line = [l for l in out.splitlines() if l.startswith("  read: ")][0]
+        self.assertIn("read: 3 threads of 4 listed", line)
+        self.assertIn("3 timelines", line)
+
+    def test_a_listing_with_nothing_to_read_says_how_many_it_listed(self):
+        code, out, fetch = self.run_main(listing=[self.SHUT_QUIET])
+        self.assertEqual(code, 0)
+        self.assertEqual(self.timelines_read(fetch), [])
+        self.assertEqual(fetch.edit_calls, [])
+        self.assertIn("read: 0 threads of 1 listed", out)
 
 
 class TestTheCommandLine(unittest.TestCase):
