@@ -59,6 +59,13 @@ trim-and-fold no longer grows this front matter. The fold rule is in the index.
      trim commit the shipped .verify.sh fails L2 (fork Learning #58). -->
 
 ```handoff
+session: S475
+date: 2026-12-03
+status: pending
+active_task: **IN PROGRESS: merge `upstream/main` (`d50ce290`, 28 commits the fork's `main` lacks, among them the maintainer's `methodology_trim.py` 1.8.2 review fixes from pull request 94 and the v4.2 release text) into fork `main`.** Trial merge before the claim: six conflicted files (`.quality-gates.json`, `CLAUDE.md`, `FRAMEWORK_APPARATUS.md`, `HANDOFFS.md`, `starter-kit/methodology_trim.py`, `tools/test_methodology_trim.py`), 46 conflict regions, 41 of them in the trimmer and its tests. Method: `docs/planning/upstream-resync-2026-10-plan.md` and its `fold-ledger.py`. The operator's words: 'go', then at the Phase 0 picker 'Why is option 1 preferred over 2' (the task question) and 'Yes, push (Recommended)', then 'merge'. Nothing is sent to `KJ5HST/methodology`; a push of the fork is asked at close.
+```
+
+```handoff
 session: S474
 date: 2026-12-03
 status: complete
