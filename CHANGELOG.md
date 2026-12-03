@@ -307,6 +307,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-03 · [BL-117] S474 results -- the signature flag is needed too, and under `log.follow=true` the tools' full walk lists no merge commit
+
+`docs/planning/bl117-target2-evidence/settings_controls.py` and its saved output. With `log.showSignature=true` the batched walk differs from the tools in 52 places if `--no-show-signature` is left out, 0 with it (42 of the 63 signed commits are listed from HEAD); the tools' own answer does not move. With `log.follow=true` the tools' full walk loses all 416 (commit, source) merge entries over the 24 tracked sources and gains none; the first-parent walk is unchanged.
+
 ### 2026-12-03 · [BL-117] S474 results -- the batched walk matches on a blob-less partial clone and over the twelve adopter projects; the `log.follow` effect reproduced on upstream's own tools
 
 Saved outputs: `partial-clone-output.txt` (0 differences; the batched walk fetched 0 blobs, the tools' own walks 554), `verdicts-output.txt` (prototype against the real tools over the 12 adopter projects, read-only: `bin/status` output identical, `bin/sync --dry-run` identical for 12 of 12) and `follow-setting-output.txt` (under `log.follow=true`, `bin/sync` stops accepting 34 past versions in 7 files on this fork and 10 in 6 files on upstream `main` `d50ce290`; `-c log.follow=false` on the walk restores every source). Nothing is fixed here.
