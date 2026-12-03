@@ -2,6 +2,7 @@
 
 **DONE as a measured profile (S470, 2026-12-02). Nothing in the tooling was changed. Fork only; nothing was sent to `KJ5HST/methodology`.**
 BL-117 is the backlog row for a performance session ([`BACKLOG.md`](BACKLOG.md), body in [`BACKLOG-DETAIL.md`](BACKLOG-DETAIL.md#bl-117)).
+**S474 measured target 2 of section 4 and it holds:** [`bl117-target2-equivalence.md`](bl117-target2-equivalence.md).
 The measured figures below are printed by `python3 docs/planning/bl117-evidence/analysis.py` from the files in
 [`bl117-evidence/`](bl117-evidence/), or sit in its `probe-outputs.txt`; the rest is arithmetic on those.
 

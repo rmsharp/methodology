@@ -1,0 +1,122 @@
+# BL-117 target 2: does one batched history walk give `bin/status` and `bin/sync` the same answer?
+
+**Measured at S474, 2026-12-03. Neither tool was changed. Fork only; nothing was sent to `KJ5HST/methodology`.**
+BL-117 is the backlog row for the fork's performance work. Its target 2
+([`bl117-performance-profile.md`](bl117-performance-profile.md), section 4) is: replace the one `git log` walk per
+file that `bin/status` and `bin/sync` make with one walk over all the files at once. This is the measurement that
+profile asked for first. The scripts and their saved outputs are in [`bl117-target2-evidence/`](bl117-target2-evidence/).
+
+## 1. The answer
+
+**Yes, if the batched walk carries flags that the per-file walks do not need.** One `git log` per walk form over all
+the tracked paths gave the same per-file histories as the tools' own functions: the same commits, the same file
+version (blob) at each, in the same order.
+
+```
+git log <walk> --root --no-renames --no-show-signature --raw --no-abbrev -z --format=%x01%H -- <all the paths>
+
+  <walk> for bin/status "full" and for bin/sync:   --full-history --diff-merges=separate
+  <walk> for bin/status "mainline":                --first-parent --diff-merges=first-parent
+```
+
+What each flag that matters does, shown by leaving it out:
+
+| left out or changed | what goes wrong | shown in |
+|---|---|---|
+| `--diff-merges=separate` on the full walk | git names no files for a merge, so every merge drops out: 38 of 93 (file, walk) results differ on this fork, 5,972 of 6,000 generated histories | `history-output-git-2.56.0.txt`, `fuzz-output-git-2.56.0.txt` |
+| `separate` replaced by `first-parent` on the full walk | merges that differ only from a later parent are missed: 25 of 93; 5,739 of 6,000 | same |
+| diffs for merges on the mainline walk | 29 of 93; 5,658 of 6,000 | same |
+| git's default date order (here the control adds `--topo-order`) | the commit order moves, and `bin/status` counts "versions behind" from it: 17 of 93; 5,422 of 6,000 | same |
+| `--root` | under the user setting `log.showRoot=false`, 33 results differ | `history-output-git-2.56.0.txt`, section 7 |
+| `--no-show-signature` | under `log.showSignature=true`, 52 results differ (42 of the signed commits are on this history) | `settings-controls-output.txt` |
+
+`--no-renames` only keeps one path per output line: leaving it out changed no result, because the tools drop a
+commit that holds no file at the path.
+
+## 2. What was compared
+
+The reference is the tools' own code: `local_history` imported from `bin/status` and `local_history_blobs` imported
+from `bin/sync`. "Same" means the two ordered lists of (commit, blob) are equal and the blob set equals
+`bin/sync`'s. The walk calls in upstream `main` and in the heads of the six open pull requests are the same two
+`git log` forms as here, so one answer covers them.
+
+| what was walked | result |
+|---|---|
+| 8 tips (this fork's `main`, upstream `main` `d50ce290`, the heads of #96, #98, #99, #102, #103, #104), the 31 files any of their manifests distributes | 0 differences |
+| each of the 114 merge commits on any ref, used as the tip | 0 differences in 61,033 (commit, blob) pairs |
+| every path any commit ever touched (1,871), at this fork's `main` and upstream `main` | 0 differences in 22,263 and 2,608 pairs |
+| with a commit-graph file, without and with changed-path filters | 0 differences |
+| shallow clones of depth 1, 40 and 400 | 0 differences |
+| nine user git settings, one at a time | 0 differences, except `log.follow=true` (section 4) |
+| 6,000 generated histories, git 2.56.0 (60,477 merges, 3,976 of three parents, extra roots, deletions, moves, mode changes, symlinks, submodule entries, a file turned into a directory, tied and backwards dates) | 0 histories differ, 214,637 pairs |
+| 2,000 more generated histories, Apple git 2.54.0 | 0 histories differ |
+| the same real history with Apple git 2.54.0 (all of the above except the 1,871-path row) | 0 differences, except `log.follow=true`, with the same figures |
+| a partial clone holding no file contents (`--filter=blob:none`) | 0 differences; the batched walk fetched 0 blobs, the tools' own walks 554 |
+| a prototype of the change, committed only in a scratch clone, run over the 12 adopter projects (read-only) | `bin/status` output identical (388 lines, 137 "N versions behind" rows with 14 different counts); `bin/sync --dry-run` identical output and exit code for 12 of 12 |
+
+## 3. What it saves
+
+**One run of each tool**, against an empty project, median of 7 runs alternated between a clone of this fork and the
+same clone with the prototype (load falling from 22 to 14; `timing-output.txt`):
+
+| | per-file walks | batched walk |
+|---|---|---|
+| `bin/status` | 2.480 s | 0.134 s |
+| `bin/sync --dry-run` | 1.375 s | 0.108 s |
+| `bin/status`, with a commit-graph file | 1.462 s | 0.135 s |
+| `bin/sync --dry-run`, with a commit-graph file | 0.775 s | 0.108 s |
+
+The commit-graph file speeds the per-file walks and not the batched one, so the two savings overlap and do not add.
+
+**The three test suites that call the tools** have not been timed with the prototype yet.
+
+## 4. A defect found on the way: `log.follow=true` makes `bin/sync` refuse unedited files
+
+`log.follow=true` is a git user setting that makes `git log` follow renames when it is given **one** path. The tools
+give it one path at a time. Under the setting their full walk lists **no merge commit at all** (416 of 416
+(commit, file) merge entries lost over the 24 tracked sources, none gained; the mainline walk is unchanged). A file
+version that exists only as the result of a merge then counts as nobody's:
+
+| | past versions `bin/sync` stops accepting | an unedited past `SESSION_RUNNER.md` that exists only that way |
+|---|---|---|
+| this fork's tools | 34, in 7 files | `bin/status`: "3 versions behind"; `bin/sync`: refused as a local modification, exit 2 |
+| upstream `main` `d50ce290`, its own tools | 10, in 6 files | `bin/status`: "locally modified"; `bin/sync`: refused as a local modification, exit 2 |
+
+With the setting off, `bin/sync` would update the same file. `git -c log.follow=false` on the walk gives the clean
+commit list on `bin/sync`'s walk for every source (24 of 24 here, 23 of 23 upstream). The batched walk of section 1
+gave the same answer with the setting on as off, over all the files and over `SESSION_RUNNER.md` alone (104 commits
+both ways; `settings-controls-output.txt`); carrying the same `-c` keeps that from resting on git's behaviour.
+Reproduction: `follow_setting.py`, `follow-setting-output.txt`. **Not fixed** (backlog item BL-136). I did not look
+for the setting on any adopter's machine other than this one, where it is not set.
+
+## 5. What a change would have to do
+
+1. Carry the flags in section 1, and `-c log.follow=false` on any walk of the files.
+2. Keep only entries whose mode is a file or symlink at exactly the asked path (`parse` in `walks.py`).
+3. **Say so when the walk fails.** Both tools now swallow a failed `git` call and return an empty history for one
+   file. A batched walk that fails empties every file's history at once, and every outdated file would then read as
+   locally modified.
+4. **Mind the git version.** `--diff-merges` is announced in git's
+   [2.31.0 release notes](https://raw.githubusercontent.com/git/git/master/Documentation/RelNotes/2.31.0.adoc);
+   today's per-file walks need nothing that new. Nothing older than 2.54.0 was run here, so an older git should be
+   assumed to refuse the flag until someone shows otherwise.
+5. Build the list of paths from the manifest actually in use: `bin/status` replaces its list with the source
+   checkout's own.
+
+## 6. Limits
+
+- This is measured agreement on the histories listed, not a proof for every possible history. Not generated: merges
+  of more than three parents, replace refs, grafts, SHA-256 repositories.
+- Two gits (Homebrew 2.56.0, Apple 2.54.0), both on one macOS machine.
+- The prototype answers the question; it is not a design. It keeps each function's signature and has the silent
+  failure of point 3.
+
+## 7. Recommendation
+
+The equivalence holds, so a change to the two tools is worth planning. Two separate things follow from this session,
+and each is the operator's decision:
+
+- **the `log.follow` defect** is small, affects users of upstream today, and can be fixed alone (one `-c` on each
+  walk) or inside the batched-walk change, which rewrites the same lines;
+- **the batched walk** changes two distributed tools, so it reaches anyone only through an upstream pull request,
+  which needs the operator's go-ahead.

@@ -4517,6 +4517,8 @@ spec, which the `bin/sync` overlay drops, has no backlog item of its own.
 
 **Candidate targets (none measured as a bottleneck; the first task is to profile, not to guess):** (a) the trimmer suite: a shared fixture repository per class, or classes run in parallel, against the isolation each test now has; (b) the gate run: gates that share a suite could share one run (the per-run memo already keys by command string), or suites could run concurrently (parallel suites tripped GitHub's rate limit once and flaked greps under load: the memory notes); (c) the proof's three `git show` calls and `--reverify`'s `git log --diff-filter=A` per shard, cheap once blobs are local. **Rule for the session:** measure first, change one thing, re-measure; a speed-up that changes any verdict or count is a defect, and a suite made faster by running less is not a speed-up.
 
+**S474, 2026-12-03: target 2 of the S470 profile measured, and it holds.** One `git log` walk over all the tracked paths gives `bin/status` and `bin/sync` the same per-file histories as their per-file walks, with `--diff-merges=separate` on the full walk and the other flags in [`bl117-target2-equivalence.md`](bl117-target2-equivalence.md): 0 differences on this repository's history and 8,000 generated ones, on two git versions, the one exception being the user setting `log.follow=true`, which moves the tools' own answer (BL-136). Neither tool was changed. Building it is a change to two distributed tools, so it reaches upstream only with the operator's go-ahead.
+
 <a id="bl-118"></a>
 **BL-118 — A generated proof that cannot read an artifact from git exits 1, the same code as a FAIL. Found 2026-10-17 (S335) in the first 54-shard sweep of the 1.8.0 trimmer; not fixed, at his choice to post PR #94 without it.**
 
@@ -4797,3 +4799,14 @@ Smaller: the trimmer writes ledgers and shards at mode 0600 (`methodology_trim.p
 **S473, 2026-12-03: a blind spot of (1) fixed.** `bin/upstream-news` (built S469) chose the threads whose timeline and description edits it read with GitHub's `issues?since=`, which that day returned nothing for a window in which #98, #99 and #102 had been updated. It now lists every issue and pull request and chooses itself: each open one, and each closed one updated since (`3fa7c618`; 55 tests; evidence in [`bl135-evidence/`](bl135-evidence/): `since-filter-compare.py`, `upstream-news-before-after-2026-12-03.txt`, `mutate-thread-selection.py`). Not read: an event on a closed thread that leaves its `updated_at` older than the window. (2) is unchanged.
 
 ---
+
+---
+
+<a id="bl-136"></a>
+**BL-136 — Under the git user setting `log.follow=true`, `bin/sync` refuses an unedited past version of a tracked file as a local modification. Found S474, 2026-12-03, while measuring BL-117's target 2.**
+
+**What happens.** git applies `log.follow` when `git log` is given one path, which is how both tools call it. Under the setting their `--full-history` walk lists no merge commit (416 of 416 (commit, file) merge entries lost over the 24 tracked sources here; the first-parent walk is unchanged), so a version that exists only as the result of a merge counts as nobody's. `bin/sync` stops accepting 34 past versions in 7 files with this fork's tools and 10 in 6 files with upstream `main` (`d50ce290`); for an unedited past `SESSION_RUNNER.md` of that kind it exits 2, and upstream's `bin/status` calls the file "locally modified". Figures and reproduction: [`bl117-target2-equivalence.md`](bl117-target2-equivalence.md) section 4, `bl117-target2-evidence/follow_setting.py`.
+
+**Candidate fix, not built.** `git -c log.follow=false` on the walks of `bin/status` and `bin/sync`; tried on `bin/sync`'s walk, it gave the clean commit list for every tracked source on the fork and on upstream `main`.
+
+**Done when** both tools give the same answer with the setting on as off, a test holds it, and the operator has decided whether the fix goes upstream.

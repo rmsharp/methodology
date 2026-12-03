@@ -307,6 +307,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-03 · [BL-117] S474 report -- target 2 holds; the `log.follow` defect becomes BL-136
+
+`docs/planning/bl117-target2-equivalence.md` states the answer, the flags, the coverage and the limits; the S470 profile points to it; the BL-117 row and body record it. New row and body **BL-136** (`log.follow=true` makes `bin/sync` refuse unedited past versions; not fixed). To keep `BACKLOG.md` under its 54,000 B gate (now 53,980 B), the BL-91 row loses its growth figures and a sentence about a planning session long since held; the BL-91 body already carries the figures.
+
 ### 2026-12-03 · [BL-117] S474 results -- Apple's git agrees on the real history, and one run of each tool is 7 to 18 times shorter with the batched walk
 
 Saved outputs: `history-output-git-2.54.0.txt` (git 2.54.0, all sections but the all-paths one: the same figures as 2.56.0 from section 4 on) and `timing-output.txt` (medians of 7 alternated runs against an empty project: `bin/status` 2.480 s to 0.134 s, `bin/sync --dry-run` 1.375 s to 0.108 s; with a commit-graph file 1.462 to 0.135 and 0.775 to 0.108; load 22 falling to 14). `prototype.py`'s timing now alternates the two clones.
