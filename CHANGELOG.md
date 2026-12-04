@@ -307,6 +307,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-03 · [ad hoc] S475 push record -- fork `origin/main` `493d0f1a..ab2f7b70`, at the operator's 'Yes, push'; nothing opened or commented on in `KJ5HST/methodology`
+
+37 commits, 9 of this session's and the 28 upstream commits merged; a fast-forward, pushed 23:58:20Z and read back equal with `git ls-remote`. The push question said the upstream commits' numbers (91 to 94, 97) were expected to add no reference note, unverified; checked after the push: the timelines of those five threads hold no event of any kind at or after 23:57Z (read about four minutes after), and `bin/upstream-news` at 00:01:50Z (2026-12-04) counted 0 events by anyone on the 10 threads it read. This record is pushed on the standing grant for a `CHANGELOG.md`-only push record.
+
 ### 2026-12-03 · [ad hoc] S475 close-out -- `upstream/main` `d50ce290` is merged into fork `main`; 27/27 gates on `7be85399`
 
 Receipt in `HANDOFFS.md` (self 7, predecessor 8). Delivered: the merge `a7022c99` of the 28 upstream commits, verified by `bin/tests.sh` 703/0 before and after and the 27 gates 27/27, 0 unmeasured, results `8e4acdb4134a`. The fork's trim tool, its tests and fixture now equal pull request 99's head files. Entries for the merge, the two trims and folds, the claim, the push and the evidence are below. No row was added to `docs/FORK_LEARNINGS.md`. The self-score reflects a first task recommendation that did not survive the operator's question, a Phase 0 account of what the fork lacked that missed upstream's 1.8.0, and one reason offered for merging now (newer proofs might read differently) that checked out empty. Local `main` is not yet pushed past `493d0f1a`; the push question follows. Nothing was sent to `KJ5HST/methodology`.
