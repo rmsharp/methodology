@@ -307,6 +307,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-04 · [issue #97] S476 claim (in progress) -- fix, on fork `main`, the trim proof that reads OK after a lossy trim when the shard is later deleted and restored; nothing sent to `KJ5HST/methodology`
+
+Claimed after 'go', a Phase 0 report and the task picker's 'Fix issue 97 (Recommended)'. Phase 0: 0 undocumented commits, 0 merges, no pending receipt, `check-handoff` and `check-ledger` exit 0; the newest receipt's citation (27/27 on `7be85399`, results `8e4acdb4134a`, manifest `bc6737c51b1f`) matches `docs/planning/upstream-resync-2026-12-evidence/gate-run-output.txt` and today's gate list, and the local results file is older (S473's run); dashboard 72/100, 0 high risks; `context_budget.py --status` exit 2; `HANDOFFS.md` held three receipts and this file 168,069 B, so no trim; `bin/upstream-news` since 2026-12-03T23:19:00Z: 10 of 104 threads read, 0 events by anyone; `upstream/main` still `d50ce290`. Found: S475's receipt says the batched history walk takes about 17 minutes off a gate run; its source, `docs/planning/bl117-target2-equivalence.md` section 3, says it saves about 8 and the run would then take about 17. Measured: of 275 shards under `docs/archive/` that have a proof script, none was added by more than one commit.
+
 ### 2026-12-03 · [ad hoc] S475 push record -- fork `origin/main` `493d0f1a..ab2f7b70`, at the operator's 'Yes, push'; nothing opened or commented on in `KJ5HST/methodology`
 
 37 commits, 9 of this session's and the 28 upstream commits merged; a fast-forward, pushed 23:58:20Z and read back equal with `git ls-remote`. The push question said the upstream commits' numbers (91 to 94, 97) were expected to add no reference note, unverified; checked after the push: the timelines of those five threads hold no event of any kind at or after 23:57Z (read about four minutes after), and `bin/upstream-news` at 00:01:50Z (2026-12-04) counted 0 events by anyone on the 10 threads it read. This record is pushed on the standing grant for a `CHANGELOG.md`-only push record.

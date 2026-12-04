@@ -59,6 +59,13 @@ trim-and-fold no longer grows this front matter. The fold rule is in the index.
      trim commit the shipped .verify.sh fails L2 (fork Learning #58). -->
 
 ```handoff
+session: S476
+date: 2026-12-04
+status: pending
+active_task: **IN PROGRESS: fix upstream issue 97 on fork `main`.** The trim proof finds the trim commit with `git log --diff-filter=A -1 -- "$SHARD"`, the newest commit that added the shard, so a shard deleted and later restored is judged against the restore commit and a record lost in the real trim reads OK (`starter-kit/methodology_trim.py:1144` and `:1479` before this session). Done when: a test reproduces the false OK and passes after the fix, for the written proof and for `--reverify`; the 275 proofs here re-derive with no verdict changed unexplained; the gates are run on the fix commit. The operator's words: 'go', then the picker answer 'Fix issue 97 (Recommended)'. Nothing is sent to `KJ5HST/methodology`.
+```
+
+```handoff
 session: S475
 date: 2026-12-03
 status: complete
