@@ -307,6 +307,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-07 · [issue #97] S476 evidence, part 2 -- the reproduction scripts
+
+`docs/planning/issue97-evidence/`: `scenarios.py` (delete and restore, revert and re-trim, a merge-only add, each with the oldest-add variant), `follow.py` and `follow2.py` (`log.follow=true`), `events.py` (the trigger's archive walk after a restore). Their 1.9.0 output is in that folder's `README.md`. Nothing sent to `KJ5HST/methodology`.
+
 ### 2026-12-07 · [issue #97] S476 evidence, part 1 -- the README and the proof sweep before and after the fix
 
 `docs/planning/issue97-evidence/`: `README.md` (what each script shows and the unchanged tool's output), `reverify_all.py`, and its two results, `reverify-1.9.0.tsv` and `reverify-1.9.1.tsv`: 275 proofs, every column equal. The reproduction scripts follow in part 2 (five files a commit). Nothing sent to `KJ5HST/methodology`.
