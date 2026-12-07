@@ -15,6 +15,7 @@ upstream.
 | `follow.py`, `follow2.py` | The proof under the git setting `log.follow=true`, same usage |
 | `events.py` | The trigger's `archive_events` (same newest-add walk) before and after a delete and restore, same usage |
 | `reverify_all.py` | `--reverify` over every `docs/archive/*.verify.sh`, one row per proof. Read-only. Usage: `python3 reverify_all.py <tool.py> <repo> <out.tsv>` |
+| `gate-run-output.txt` | The 27 gates on a clean clone of `ac686cc3` (the fix, the floor and this folder): 27/27, 0 unmeasured, `trimmer-unit-tests` 279, `tests-sh-passed` 703 |
 | `reverify-1.9.0.tsv`, `reverify-1.9.1.tsv` | That sweep at `48809aaf` with the tool before the fix (2026-12-04) and after it (2026-12-07): 275 proofs, every column equal (exit, record counts, source commit, FAIL lines); 272 exit 0, 2 exit 1, 1 exit 4, as S475 recorded |
 
 ## Output with the unchanged tool (1.9.0), 2026-12-04

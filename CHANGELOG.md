@@ -307,6 +307,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-07 · [issue #97] S476 close-out -- the trim proof judges the trim, not the newest add; 27/27 gates on ac686cc3
+
+Receipt in `HANDOFFS.md` (self 6, predecessor 8). Delivered: `methodology_trim.py` 1.9.1 (`9c335f03`), the gate floor (`7bc252f2`) and the evidence (`eb085401`, `ac686cc3`, and `docs/planning/issue97-evidence/gate-run-output.txt` with this entry): quality_ratchet 27/27 pass, 0 unmeasured, results `d8f835c72670`, manifest `6b751dc8aec0`, on a clean clone of `ac686cc3`, 20:23:07Z to 20:55:22Z. The self-score reflects a fix broader than the issue asked, against a full suite run left hung for three days (a test of mine read inherited stdin, and I ended my turn waiting on a notice a hung process never sends) that the operator had to ask about. No row was added to `docs/FORK_LEARNINGS.md`; the two lessons are memory notes. Upstream read at 20:56Z: no event by anyone since 2026-12-04 16:16Z. Fork `main` only; nothing sent to `KJ5HST/methodology`.
+
 ### 2026-12-07 · [issue #97] S476 evidence, part 2 -- the reproduction scripts
 
 `docs/planning/issue97-evidence/`: `scenarios.py` (delete and restore, revert and re-trim, a merge-only add, each with the oldest-add variant), `follow.py` and `follow2.py` (`log.follow=true`), `events.py` (the trigger's archive walk after a restore). Their 1.9.0 output is in that folder's `README.md`. Nothing sent to `KJ5HST/methodology`.
