@@ -307,6 +307,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-07 · [issue #97] S477 claim (in progress) -- fix, on fork `main`, the same newest-add walk in the trim tool's trigger (`archive_events`) and the dashboard's copy; nothing sent to `KJ5HST/methodology`
+
+Claimed after 'go', a Phase 0 report and the task picker's 'Fix sibling walk (Recommended)'. Phase 0: 0 undocumented commits (the frontier is HEAD, `51efef4a`), 0 merges, no pending receipt, `check-handoff` and `check-ledger` exit 0; the newest receipt's citation (27/27 on `ac686cc3`, results `d8f835c72670`, manifest `6b751dc8aec0`) matches `docs/planning/issue97-evidence/gate-run-output.txt`; dashboard 72/100, 0 high risks; `context_budget.py --status` exit 2 on the same ceilings; `HANDOFFS.md` held four receipts, so no trim; this file 174,351 B; `bin/upstream-news` since 2026-12-07T20:56:00Z: 10 of 104 threads read, 0 events by anyone; `upstream/main` still `d50ce290`. Found: open PRs 98 (`63f8cf28`) and 99 (`47637be2`) each carry a trim tool numbered 1.9.0, and fork `main`'s 1.9.1 is built on 99's.
+
 ### 2026-12-07 · [ad hoc] S476 push record -- fork `origin/main` `73c08b12..9215ea13`, at the operator's 'Yes, push (Recommended)'; nothing opened or commented on in `KJ5HST/methodology`
 
 6 commits (claim, fix, gate floor, two evidence commits, close-out), a fast-forward, pushed 21:00:25Z and read back equal with `git ls-remote`. No pushed commit message contains a `#N`; `bin/upstream-news` since 20:59Z, read at 21:00:30Z over 10 threads (issue 97 among them), counted 0 events by anyone, me included. This record is pushed on the standing grant for a `CHANGELOG.md`-only push record.

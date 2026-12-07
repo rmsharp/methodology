@@ -59,6 +59,13 @@ trim-and-fold no longer grows this front matter. The fold rule is in the index.
      trim commit the shipped .verify.sh fails L2 (fork Learning #58). -->
 
 ```handoff
+session: S477
+date: 2026-12-07
+status: pending
+active_task: **IN PROGRESS: fix, on fork `main`, the newest-add walk that issue 97 found in the trim proof, where it is still used: the trim tool's trigger (`archive_events`, `starter-kit/methodology_trim.py:1160`) and the dashboard (`tools/methodology_dashboard.py:1450` and its byte-identical twin in `starter-kit/`).** Each takes `git log --diff-filter=A -1` on a shard, so after a delete and restore the trim drops out of the trigger's figures (S476 measured 1 to 0). Done when: tests reproduce the drop in both tools and pass after the fix; the dashboard twins stay byte-identical; the gates run on the fix commit. The operator's words: 'go', then the picker answer 'Fix sibling walk (Recommended)'. Nothing is sent to `KJ5HST/methodology`.
+```
+
+```handoff
 session: S476
 date: 2026-12-07
 status: complete
