@@ -42,6 +42,7 @@
   "_s452_tightening_bl103c": "FORK-ONLY TIGHTENING (S452, 2026-11-15, BL-103 option (c)): ratchet-unit-tests 190 -> 207. Tightening needs no approval and the hook accepts it. MEASURED by running the suite, not derived: python3 tools/test_quality_ratchet.py read 'Ran 207 tests ... OK' (95 s, load average about 70) with quality_ratchet.py at 1.7.0. The 17 added tests are the clause's (TestTheUnmeasuredGatesAreNamed): 15 written first and read red on 1.6.0 (10 failures and 6 errors, 4 that assert an absence passing vacuously, docs/planning/bl103-evidence/repair4-red-on-1.6.0.txt), and 2 that a mutation round of 29 mutants asked for (27 real: 25 killed in round 1, the two survivors killed in round 2; docs/planning/bl103-evidence/mutate-repair4-round1-output.txt and -round2-output.txt). The count is of tests run, which is what the gate extracts; the four older load-sensitive BL-107 tests did not fail in this run.",
   "_s469_tightening_bl135": "FORK-ONLY TIGHTENING (S469, 2026-11-30, BL-135 part 1): one min gate added, upstream-news-unit-tests (committed at 45, tightened to 47 in the same session when two tests were added for a defect the first 45 missed), `python3 tools/test_upstream_news.py` with the `Ran (\\d+) tests` extract the sibling suites use; 26 -> 27 gates. tests-sh-passed 702 -> 703: bin/tests.sh gains ONE `pass` line for that suite (the count is derived from that line, and the close-out's whole-suite run in a scratch clone is what measures it). Adding a gate and raising a floor need no approval and the hook accepts both. 47 is MEASURED (Ran 47 tests, OK, 0.06 s); eleven planted bugs were all killed (docs/planning/bl135-evidence/mutate-output.txt). Fork only: bin/upstream-news is canonical-only and in no manifest.",
   "_s473_tightening_bl135": "FORK-ONLY TIGHTENING (S473, 2026-12-03, BL-135 part 1): upstream-news-unit-tests 47 -> 55. The eight new tests hold which threads bin/upstream-news reads: GitHub's `issues?since=` listing returned nothing that day for a window in which three pull requests had been updated, so the tool now lists every issue and pull request and chooses here (every open one, each closed one updated since). Ten tests failed against the previous code, eight of them new.",
+  "_s476_tightening_issue97": "FORK-ONLY TIGHTENING (S476, 2026-12-07, upstream issue 97): trimmer-unit-tests 265 -> 279. Tightening needs no approval and the hook accepts it. MEASURED by running the suite, not derived: `python3 tools/test_methodology_trim.py` read 'Ran 279 tests in 79.154s ... OK (skipped=2)' with methodology_trim.py at 1.9.1 (commit 9c335f03); both skips are the pre-existing regenerated-count fixtures the live HANDOFFS.md no longer carries. The 14 added tests are TestTheProofJudgesTheTrimNotTheNewestAdd; one test was renamed, none removed.",
   "version": 1,
   "results_file": ".quality-gates-results.json",
   "gates": [
@@ -81,7 +82,7 @@
     {
       "name": "trimmer-unit-tests",
       "direction": "min",
-      "threshold": 265,
+      "threshold": 279,
       "command": "python3 tools/test_methodology_trim.py",
       "extract": "Ran (\\d+) tests"
     },
