@@ -307,6 +307,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-07 · [issue #97] S476 evidence, part 1 -- the README and the proof sweep before and after the fix
+
+`docs/planning/issue97-evidence/`: `README.md` (what each script shows and the unchanged tool's output), `reverify_all.py`, and its two results, `reverify-1.9.0.tsv` and `reverify-1.9.1.tsv`: 275 proofs, every column equal. The reproduction scripts follow in part 2 (five files a commit). Nothing sent to `KJ5HST/methodology`.
+
 ### 2026-12-07 · [issue #97] S476 gate floor -- `trimmer-unit-tests` 265 to 279, as measured on the fix commit
 
 `.quality-gates.json`, with the reason in `_s476_tightening_issue97`: the suite read `Ran 279 tests ... OK (skipped=2)` on `9c335f03`. A tightening; no threshold was loosened. Nothing sent to `KJ5HST/methodology`.
