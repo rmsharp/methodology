@@ -307,6 +307,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-07 · [ad hoc] S476 push record -- fork `origin/main` `73c08b12..9215ea13`, at the operator's 'Yes, push (Recommended)'; nothing opened or commented on in `KJ5HST/methodology`
+
+6 commits (claim, fix, gate floor, two evidence commits, close-out), a fast-forward, pushed 21:00:25Z and read back equal with `git ls-remote`. No pushed commit message contains a `#N`; `bin/upstream-news` since 20:59Z, read at 21:00:30Z over 10 threads (issue 97 among them), counted 0 events by anyone, me included. This record is pushed on the standing grant for a `CHANGELOG.md`-only push record.
+
 ### 2026-12-07 · [issue #97] S476 close-out -- the trim proof judges the trim, not the newest add; 27/27 gates on ac686cc3
 
 Receipt in `HANDOFFS.md` (self 6, predecessor 8). Delivered: `methodology_trim.py` 1.9.1 (`9c335f03`), the gate floor (`7bc252f2`) and the evidence (`eb085401`, `ac686cc3`, and `docs/planning/issue97-evidence/gate-run-output.txt` with this entry): quality_ratchet 27/27 pass, 0 unmeasured, results `d8f835c72670`, manifest `6b751dc8aec0`, on a clean clone of `ac686cc3`, 20:23:07Z to 20:55:22Z. The self-score reflects a fix broader than the issue asked, against a full suite run left hung for three days (a test of mine read inherited stdin, and I ended my turn waiting on a notice a hung process never sends) that the operator had to ask about. No row was added to `docs/FORK_LEARNINGS.md`; the two lessons are memory notes. Upstream read at 20:56Z: no event by anyone since 2026-12-04 16:16Z. Fork `main` only; nothing sent to `KJ5HST/methodology`.
