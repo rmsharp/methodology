@@ -307,6 +307,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-10 · [ad hoc] S477 evidence (1 of 3) -- four scripts under `docs/planning/srf-red-removal-evidence/`
+
+`srf_history.py` (the SRF each trim of a ledger faced, against both boundaries, using the trimmer's own `archive_events`), `growth.py` (front-matter, entry and per-session sizes; proof and shard bytes), `walk_cost.py` (three forms of the per-shard add walk, timed) and `walk_repro.py` (the dropped walk fix's defect, reproduced: the trigger's and the dashboard's archive event is lost after a shard delete and restore, and under `log.follow=true`). All four are read-only, take the checkout as an argument and run with `python3 -I`. Their saved outputs and the addendum to `docs/planning/srf-red-refusal-adjudication.md` follow in the next two commits, because a commit carries at most five files.
+
 ### 2026-12-10 · [ad hoc] S477 gate floor -- `trimmer-unit-tests` 279 to 282, measured on `4f060d6b`
 
 `.quality-gates.json`: the gate's own command, `python3 tools/test_methodology_trim.py`, read `Ran 282 tests in 106.302s ... OK (skipped=2)` on the 1.10.0 commit. Net +3: one test removed on purpose (the refusal it pinned is gone), four added; the note `_s477_tightening_srf_refusal` says so. No other floor moves: the dashboard gate still reads 397 (its pin test changed, its count did not) and `tests-sh-passed` 703 is re-measured by the gate run.
