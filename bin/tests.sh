@@ -5344,7 +5344,7 @@ t56 "the unit is bytes, not characters: a ledger of 2-byte characters under the 
 mk60 "$H60/stub-over.md" $(( CEIL60 + 100 )) stub
 t56 "a claim that finds the ledger left over is told at once (the newest receipt is a Phase 1B stub)" 1 "stub-over.md is $(fmt60 $(( CEIL60 + 100 ))) B, over the $CF60 B ceiling by 100 B" "$H60/stub-over.md" --allow-pending
 t56 "the finding is a block of its own, headed by the ceiling"                                         1 "check-handoff: FAIL — the file is over its $CF60 B ceiling in" "$H60/one.md"
-t56 "the note names the way out: the trimmer's --cut 3 --force"                                      1 "--cut 3 --force" "$H60/one.md"
+t56 "the note names the way out: the trimmer's --cut 3 (no --force: the SRF refusal is gone)"       1 "(--cut 3 at this" "$H60/one.md"
 t56 "the note points at the retention rule in the front matter, not at a path"                       1 "front matter" "$H60/one.md"
 [ "$(nslot "$H60/one.md")" = "0" ] && [ "$(nloc "$H60/one.md")" = "0" ] && [ "$(c57 "$H60/one.md")" = "0" ] && [ "$(c58 "$H60/one.md")" = "0" ] && [ "$(c60 "$H60/one.md")" = "1" ] \
     && pass "check-handoff: the finding begins with the file name, so the answer-slot, locator, key_files and commit: counters cannot absorb it" \

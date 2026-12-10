@@ -1312,7 +1312,7 @@ def main() -> int:
             for msg in size_findings:
                 print("  error: %s" % msg)
             print("  note: every session that reads the ledger pays for the whole file. The way out is")
-            print("        the trim; the retention rule, and the flags it gives (--cut 3 --force at this")
+            print("        the trim; the retention rule, and the flags it gives (--cut 3 at this")
             print("        writing), are in the ledger's front matter. Run the trimmer's dry run first.")
         return 1
 
