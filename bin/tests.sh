@@ -5570,6 +5570,82 @@ grep -qF 'A `pending` there stays `pending`' <<<"$S63" \
     && pass "spec: a shard says a 'pending' commit: slot stays 'pending' there" \
     || fail "spec: the 'A shard freezes' bullet does not say a pending commit: slot stays pending in a shard"
 
+echo "== Test 64: status and sync give the same answer when git's log.follow is true (BL-136, RED-first) =="
+# With the user setting log.follow=true, git log given ONE path follows renames and lists no merge commit, so a
+# version that exists only as a merge's result counted as nobody's: bin/sync refused an unedited file as a local
+# modification, and bin/status called it "locally modified". Test 41's repo has no such version (each of its
+# versions is also an ordinary commit's), so two are added here: m1, resolved in a merge on main's own line (the
+# first-parent walk still sees it, so only sync was wrong), and m2, resolved in a merge on a side branch that main
+# did not take (both tools were wrong). The setting is passed as GIT_CONFIG_*, which overrides a developer's own
+# config in both directions and is itself overridden by the tools' `git -c`.
+F=starter-kit/SAFEGUARDS.md
+D=SAFEGUARDS.md
+T0=1700000000
+mh_fixture
+t64_resolve() {  # t64_resolve <t> <branch to merge> <resolved content> <message>: a merge whose result is in neither parent
+    mh_git "$1" merge -q "$2" -m "$4" >/dev/null 2>&1
+    printf '%s\n' "$3" > "$M/$F"; git -C "$M" add "$F"; mh_git "$1" commit -qm "$4"
+}
+git -C "$M" checkout -qb side3
+printf 'v6side\n' > "$M/$F"; mh_git 9 commit -qam s3
+git -C "$M" checkout -q main
+printf 'v6main\n' > "$M/$F"; mh_git 10 commit -qam c4
+t64_resolve 11 side3 m1 mC
+printf 'v7\n' > "$M/$F"; mh_git 12 commit -qam c5
+git -C "$M" checkout -qb side4
+printf 'x1\n' > "$M/$F"; mh_git 13 commit -qam u1
+git -C "$M" checkout -qb side5 main
+printf 'x2\n' > "$M/$F"; mh_git 14 commit -qam u2
+git -C "$M" checkout -q side4
+t64_resolve 15 side5 m2 mD
+printf 'x3\n' > "$M/$F"; mh_git 16 commit -qam u3
+git -C "$M" checkout -q main
+mh_git 17 merge -q -s ours side4 -m mE >/dev/null
+t64_git() {  # t64_git <true|false> <command...>: run it with log.follow set that way
+    local v="$1"; shift
+    GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=log.follow GIT_CONFIG_VALUE_0="$v" "$@"
+}
+t64_merges() {  # merge commits git's own full walk lists for $F under the setting
+    t64_git "$1" git -C "$M" log --full-history --format=%P -- "$F" | awk 'NF > 1' | wc -l | tr -d ' '
+}
+t64_only_in() {  # how many commits hold the content: counts versions that are in a merge and nowhere else
+    git -C "$M" log --all --format=%H | while read -r c; do
+        [ "$(git -C "$M" show "$c:$F" 2>/dev/null)" = "$1" ] && echo "$c"
+    done | wc -l | tr -d ' '
+}
+[ "$(cat "$M/$F")/$(t64_only_in m1)/$(t64_only_in m2)" = "v7/1/1" ] \
+    && pass "fixture: canonical is v7, and m1 and m2 are each held by one commit, their merge" \
+    || fail "fixture: canonical $(cat "$M/$F"), m1 held by $(t64_only_in m1) and m2 by $(t64_only_in m2) commits"
+[ "$(t64_merges false)" -gt 0 ] && [ "$(t64_merges true)" = "0" ] \
+    && pass "control: the setting is in force and git's full walk lists no merge under it ($(t64_merges false) without)" \
+    || fail "control: git's full walk lists $(t64_merges true) merge(s) with log.follow true and $(t64_merges false) with it false"
+P="$(mktemp_project)"
+t64_git false "$M/bin/sync" "$P" --mode=commit --source=local >/dev/null
+t64_status() {  # t64_status <true|false> <content>
+    printf '%s\n' "$2" > "$P/$D"
+    t64_git "$1" "$M/bin/status" --source=local "$P" \
+        | awk -v d="$D" '$2 == d { $1 = $2 = $3 = ""; sub(/^ +/, ""); sub(/ +$/, ""); print }'
+}
+for v in m1 m2; do
+    off="$(t64_status false "$v")"
+    [[ "$off" == *behind* ]] \
+        && pass "control: without the setting $v reads '$off'" \
+        || fail "control: without the setting $v reads '$off', not behind"
+    on="$(t64_status true "$v")"
+    [ "$on" = "$off" ] && pass "status: $v reads '$on' with log.follow=true, as without it" \
+        || fail "status: $v reads '$on' with log.follow=true and '$off' without it"
+    printf '%s\n' "$v" > "$P/$D"
+    t64_git true "$M/bin/sync" "$P" --source=local >/dev/null 2>&1; rc=$?
+    after="$(cat "$P/$D")"
+    [ "$rc/$after" = "0/v7" ] && pass "sync: with log.follow=true an unedited $v is upgraded, not refused" \
+        || fail "sync: with log.follow=true an unedited $v exits $rc and leaves $after, not 0 and v7"
+done
+printf 'v7-local\n' > "$P/$D"
+t64_git true "$M/bin/sync" "$P" --source=local >/dev/null 2>&1; rc=$?
+[ "$rc/$(cat "$P/$D")" = "2/v7-local" ] && pass "control: with log.follow=true a real local edit is still refused" \
+    || fail "control: with log.follow=true a local edit exits $rc and leaves $(cat "$P/$D")"
+rm -rf "$M" "$P"
+
 echo ""
 echo "== Summary: $PASS passed, $FAIL failed, $SKIP skipped =="
 [ "$FAIL" = "0" ]

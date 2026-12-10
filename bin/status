@@ -114,10 +114,15 @@ def blobs_at(methodology_root: Path, commits: list, src: str) -> dict:
 def history_walk(methodology_root: Path, src: str, walk_flag: str, blobs: dict) -> list:
     """List of (commit_sha, blob_sha) for the file along one walk, newest first.
 
-    ``blobs`` caches commit -> blob across walks, since the two walks share commits."""
+    ``blobs`` caches commit -> blob across walks, since the two walks share commits.
+
+    log.follow=false, because git applies the user's log.follow to a log of one path, and that
+    walk lists no merge commit: a version that exists only as a merge's result read as a local
+    modification."""
     try:
         log = subprocess.run(
-            ["git", "-C", str(methodology_root), "log", walk_flag, "--format=%H", "--", src],
+            ["git", "-C", str(methodology_root), "-c", "log.follow=false",
+             "log", walk_flag, "--format=%H", "--", src],
             capture_output=True, text=True, check=True,
         ).stdout.strip().splitlines()
     except (FileNotFoundError, subprocess.CalledProcessError):
