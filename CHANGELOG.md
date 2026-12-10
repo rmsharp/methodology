@@ -307,6 +307,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-10 · [ad hoc] S477 gate floor -- `trimmer-unit-tests` 279 to 282, measured on `4f060d6b`
+
+`.quality-gates.json`: the gate's own command, `python3 tools/test_methodology_trim.py`, read `Ran 282 tests in 106.302s ... OK (skipped=2)` on the 1.10.0 commit. Net +3: one test removed on purpose (the refusal it pinned is gone), four added; the note `_s477_tightening_srf_refusal` says so. No other floor moves: the dashboard gate still reads 397 (its pin test changed, its count did not) and `tests-sh-passed` 703 is re-measured by the gate run.
+
 ### 2026-12-10 · [ad hoc] S477 docs -- the fork's retention rule no longer calls for `--force`: `HANDOFFS.md` front matter, `bin/check-handoff`'s note and Test 56
 
 `HANDOFFS.md` (front matter, the retention rule): `--cut 3 --force` and "the force is warranted, not an override" become `--cut 3`, with one sentence saying trim tool 1.9.1 and earlier needed `--force` because its `SRF_RED` refusal fired on every on-schedule retention trim (BL-59), that 1.10.0 removed it, and that `--force` is still accepted and does nothing. `bin/check-handoff`: the over-ceiling note now reads `(--cut 3 at this writing)`. `bin/tests.sh` Test 56: the assertion that pinned the old note text now greps `(--cut 3 at this`, which the old text did not contain; same assertion count. Checked directly on an oversized scratch copy of the ledger: the note prints the new wording once; `check-handoff` exits 0 on the live ledger (38,190 B of 65,536 B). The full `bin/tests.sh` runs in the gate run for the last code commit. Left as history on purpose: the receipts and ledger entries of earlier sessions that say `--cut 3 --force`, and the planning documents (`srf-red-refusal-adjudication.md` and others). Nothing sent to `KJ5HST/methodology`.
