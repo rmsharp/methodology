@@ -44,13 +44,14 @@
   "_s473_tightening_bl135": "FORK-ONLY TIGHTENING (S473, 2026-12-03, BL-135 part 1): upstream-news-unit-tests 47 -> 55. The eight new tests hold which threads bin/upstream-news reads: GitHub's `issues?since=` listing returned nothing that day for a window in which three pull requests had been updated, so the tool now lists every issue and pull request and chooses here (every open one, each closed one updated since). Ten tests failed against the previous code, eight of them new.",
   "_s476_tightening_issue97": "FORK-ONLY TIGHTENING (S476, 2026-12-07, upstream issue 97): trimmer-unit-tests 265 -> 279. Tightening needs no approval and the hook accepts it. MEASURED by running the suite, not derived: `python3 tools/test_methodology_trim.py` read 'Ran 279 tests in 79.154s ... OK (skipped=2)' with methodology_trim.py at 1.9.1 (commit 9c335f03); both skips are the pre-existing regenerated-count fixtures the live HANDOFFS.md no longer carries. The 14 added tests are TestTheProofJudgesTheTrimNotTheNewestAdd; one test was renamed, none removed.",
   "_s477_tightening_srf_refusal": "FORK-ONLY TIGHTENING (S477, 2026-12-10): trimmer-unit-tests 279 -> 282. Tightening needs no approval and the hook accepts it. MEASURED by running the gate's own command: `python3 tools/test_methodology_trim.py` read 'Ran 282 tests in 106.302s ... OK (skipped=2)' with methodology_trim.py at 1.10.0 (commit 4f060d6b). One test was REMOVED on purpose, test_srf_red_refuses_and_force_overrides, because the refusal it pinned is gone (1.10.0 removes it: at a steady retention policy SRF is 1.00 at every scheduled trim, docs/planning/srf-red-refusal-adjudication.md section 11.1); four were added in its place (a trim at SRF 1.00 or more proceeds without --force; --force changes nothing; the help says it is ignored; the threshold is gone) and two were reworded (the abstention test lost a now-vacuous assertion, the two-boundary test asserts the new wording).",
+  "_s478_tightening_bl136": "FORK-ONLY TIGHTENING (S478, 2026-12-10, BL-136): tests-sh-passed 703 -> 712, the nine assertions of bin/tests.sh Test 64. Tightening needs no approval and the hook accepts it. Set before the gate run that measures it.",
   "version": 1,
   "results_file": ".quality-gates-results.json",
   "gates": [
     {
       "name": "tests-sh-passed",
       "direction": "min",
-      "threshold": 703,
+      "threshold": 712,
       "command": "bash bin/tests.sh",
       "extract": "== Summary: (\\d+) passed",
       "timeout_seconds": 3600,

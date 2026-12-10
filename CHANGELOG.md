@@ -307,6 +307,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-10 · [BL-136] S478 record -- the backlog row reads fixed on the fork, the detail records the other walks, and `tests-sh-passed` goes 703 to 712
+
+BL-136 stays open for the upstream decision. The floor is the nine assertions of Test 64, set before the gate run that measures it. Nothing sent to `KJ5HST/methodology`.
+
 ### 2026-12-10 · [BL-136] fix -- `bin/sync` and `bin/status` turn git's `log.follow` off on their history walks
 
 Under the user setting `log.follow=true`, `git log` of one path lists no merge commit, so a version that exists only as a merge's result counted as a local edit. Both walks now pass `-c log.follow=false`. `bin/tests.sh` Test 64 (new, 9 assertions): 3 failed before the fix (`sync` on both merge-only versions, `status` on the side-branch one), 0 after. On this repository's history the old tools lost 35 past versions in 8 files with the setting on; the fixed ones lose 0. Not changed: other single-path walks (detail in `BACKLOG-DETAIL.md#bl-136`). Fork `main` only; nothing sent to `KJ5HST/methodology`.

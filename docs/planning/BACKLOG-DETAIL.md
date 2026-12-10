@@ -4810,3 +4810,7 @@ Smaller: the trimmer writes ledgers and shards at mode 0600 (`methodology_trim.p
 **Candidate fix, not built.** `git -c log.follow=false` on the walks of `bin/status` and `bin/sync`; tried on `bin/sync`'s walk, it gave the clean commit list for every tracked source on the fork and on upstream `main`.
 
 **Done when** both tools give the same answer with the setting on as off, a test holds it, and the operator has decided whether the fix goes upstream.
+
+**Fixed on fork `main`, S478 (2026-12-10), `5f2ae332`:** the candidate fix, in `bin/sync` and both walks of `bin/status`; `bin/tests.sh` Test 64. On this repository's history the old tools then lost 35 past versions in 8 files with the setting on; the fixed ones lose 0. Owed: the upstream decision.
+
+**Other single-path walks, measured S478, not changed.** `git log -1 --format=%H -- CHANGELOG.md` (the trim tool's `check_P1`, the dashboard, Phase 0 in `SESSION_RUNNER.md`) returns an older commit when the ledger's newest change is a merge, so each would over-report unrecorded commits (a fixture: 1 against 0; this repository answers alike today). `context_budget.py`'s `_behind` walk reads 52 commits of `SESSION_RUNNER.md` instead of 61, and 20 of itself instead of 11. The newest-add walks (`archive_events`, the dashboard) lose an event (S477). All of these change a message or a refusal; none changes which files are written. Walks given two paths, such as the ratchet's gate history, answer alike.
