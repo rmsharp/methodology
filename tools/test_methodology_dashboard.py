@@ -2514,11 +2514,13 @@ class TestFmtRatioAndTwins(unittest.TestCase):
         2.22.0 is BL-101 P5: the dashboard reads a project that keeps its methodology files under
         methodology/ as it reads one that keeps them at the root -- changed output, so MINOR.
         2.23.0 is BL-79: the Phase 3G report tool becomes installed content, so a synced copy is not
-        counted as the adopter's own source -- changed output, so MINOR."""
-        self.assertEqual(md.DASHBOARD_VERSION, "2.23.0")
+        counted as the adopter's own source -- changed output, so MINOR. 2.23.1 is a comment only
+        (S477): the row that names `--check` rather than `--write` stopped citing the trim tool's
+        SRF refusal, which methodology_trim.py 1.10.0 removed -- no output changes, so PATCH."""
+        self.assertEqual(md.DASHBOARD_VERSION, "2.23.1")
         starter_src = Path(STARTER_PY).read_text(encoding="utf-8")
-        self.assertTrue(re.search(r'^DASHBOARD_VERSION\s*=\s*"2\.23\.0"', starter_src, re.MULTILINE),
-                        "starter-kit twin must also declare DASHBOARD_VERSION 2.23.0")
+        self.assertTrue(re.search(r'^DASHBOARD_VERSION\s*=\s*"2\.23\.1"', starter_src, re.MULTILINE),
+                        "starter-kit twin must also declare DASHBOARD_VERSION 2.23.1")
 
     # NOTE: upstream's `TestCliRemedyProportionality` (issue #67 / PR #73) is deliberately not
     # merged here -- this fork's own, earlier issue-#67 fix (S62) took a different, more general

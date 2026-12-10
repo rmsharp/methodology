@@ -121,6 +121,9 @@ def resolve_layout(root, anchor="SESSION_RUNNER.md"):
 # A's severity there (P2). Changed output on a distributed tool: MINOR. Fork-only -- upstream's line
 # continues from 2.11.1, so the two stay apart until a dashboard PR reconciles them. (2.18.0, the
 # resync's merge of upstream's 2.11.x line, is described in git: `git log -S'2.18.0'` on this file.)
+# 2.23.1: a comment only (S477). The row that names `--check` rather than `--write` no longer cites the trim
+# tool's SRF refusal as a reason `--write` can decline: methodology_trim.py 1.10.0 removed it. No output
+# changes. Patch: this file's rule is to bump on any change.
 # 2.23.0: BL-79. The Phase 3G report tool (starter-kit/close_out_report.py) is installed content: it has
 # its own row and signature set in _FRAMEWORK_INSTALLED_CONTENT, so a synced copy is not counted as the
 # adopter's own source (the v3.2 regression, by a fifth route). Changed output on a distributed tool: MINOR.
@@ -140,7 +143,7 @@ def resolve_layout(root, anchor="SESSION_RUNNER.md"):
 # and signature set in _FRAMEWORK_INSTALLED_CONTENT. Changed output on a distributed tool: MINOR.
 # Fork-only -- upstream's line continues from 2.11.3, so the two stay apart until a dashboard PR
 # reconciles them.
-DASHBOARD_VERSION = "2.23.0"
+DASHBOARD_VERSION = "2.23.1"
 
 ROOT = Path(__file__).parent
 # `"methodology"` was here and is deliberately gone (plan D4(c)): the scanner was structurally
@@ -2641,12 +2644,12 @@ def collect_trim_metrics(path, files, role="adopter"):
 
         # `--check` and NOT `--write`, deliberately. A trigger firing is not the same as a trim
         # being the right move, and the tool knows the difference: on this repo `--write`
-        # against HANDOFFS.md refuses twice over -- once because the undocumented set is
-        # non-empty (a trim commit would advance the Phase 0 frontier and hide those commits
-        # permanently) and once because SRF is past RED, where archiving resets the level and
-        # not the rate. An advisory promising "--write to archive" would name a command that
-        # declines, which is the misdirection this wording exists to avoid. `--check` reports
-        # the full trigger and the refusal, writes nothing, and keeps this row read-only.
+        # against HANDOFFS.md refuses while the undocumented set is non-empty (a trim commit
+        # would advance the Phase 0 frontier and hide those commits permanently). (Through trim
+        # tool 1.9.1 it also refused when SRF was past RED; 1.10.0 removed that refusal.) An
+        # advisory promising "--write to archive" would name a command that declines, which is
+        # the misdirection this wording exists to avoid. `--check` reports the full trigger and
+        # any refusal, writes nothing, and keeps this row read-only.
         if result["tool_present"]:
             remedy = ("run `python3 %s --file %s --check` for the full report and whether a "
                       "trim is the right move" % (result["tool_path"], w["path"]))

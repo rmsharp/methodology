@@ -496,10 +496,16 @@ shard *untracked*, prints the rollback, and leaves the commit to you. Stage both
 while the shard, being untracked, never enters history at all. `--budget-bytes <N>` overrides the
 tool's byte budget for a single run.
 
-**Archiving again is not always the answer.** If the file has already given back everything the
-last archive removed, another archive resets the *level* and not the *rate* — the tool measures
-exactly that and **refuses to fire**; `--force` is how you overrule it deliberately. Before a file's
-first archive there is no baseline to measure against, so it abstains rather than compute a zero.
+**Archiving again is not always the answer.** If the file has already regrown everything the last
+archive removed, another archive resets the *level* and not the *rate*. The tool reports that figure,
+SRF (the share of what the last archive removed that has grown back; 1.00 means the file is as large
+as it was before that archive), and **never refuses on it**: at a steady retention policy it reads
+1.00 at every scheduled archive, and it carries no time, so it cannot say whether the archive was
+worth having. If a file refills quickly, the lever is the growth rate (fewer or smaller entries per
+session), not a different archive. (Before `methodology_trim.py` 1.10.0 the tool refused an archive
+at 1.00 or more and `--force` overrode it; `--force` is still accepted and does nothing.) Before a
+file's first archive there is no baseline to measure against, so it abstains rather than compute a
+zero.
 
 #### The shard convention
 
