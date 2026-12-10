@@ -307,6 +307,14 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-10 · [ad hoc] Ledger trim: `HANDOFFS.md` → `docs/archive/HANDOFFS-through-2026-12-03.md` (2 record(s), 43,692 B → 28,475 B)
+
+**Written by:** `methodology_trim.py` v1.10.0 — a tool action, not a session's judgment.
+Moved the oldest **2** record(s) (2026-12-03 → 2026-12-03) out of [`HANDOFFS.md`](HANDOFFS.md) into
+[`docs/archive/HANDOFFS-through-2026-12-03.md`](docs/archive/HANDOFFS-through-2026-12-03.md). Losslessness is asserted by L1 (records-zone concatenation), L2 (zone
+pinning) and L3 (record partition), and is **re-derivable** — run [`docs/archive/HANDOFFS-through-2026-12-03.md.verify.sh`](docs/archive/HANDOFFS-through-2026-12-03.md.verify.sh)
+rather than trusting a digest printed here. Live file 43,692 B → 28,475 B (−34.8%).
+
 ### 2026-12-10 · [ad hoc] S477 push -- fork `main` to `origin`, `51efef4a` to `c8664ed4`
 
 The operator's words: 'yes, push to origin'. 10 commits (the claim, the deliverable change, the fix, the docs, the retention rule, the gate floor, three evidence commits and the close-out), fast-forward, read back by `git ls-remote origin` as `c8664ed4`. No commit message among them carries a hash-number reference, so no reference note is expected on any upstream thread (not checked on the threads themselves). Nothing was sent to `KJ5HST/methodology`. This entry's own commit follows to `origin` under the standing grant for a `CHANGELOG.md`-only push record.
