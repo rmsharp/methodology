@@ -1,5 +1,7 @@
 # The `SRF_RED` refusal of the `HANDOFFS.md` trim — adjudicated
 
+> **Superseded by §12 (S477, 2026-12-10): the refusal was removed in `methodology_trim.py` 1.10.0.** The verdict below, *the refusal STANDS*, is S124's, and §11.1 had already shown the rule it defends cannot be satisfied on schedule.
+
 **Session:** S124 (2026-08-29), fork side. **Deliverable:** this document.
 **Predecessor's brief:** S123 `next_steps` **(c)** — *"`HANDOFFS.md` is past the trimmer's budget and
 the trigger fires… that trim is the obvious next deliverable; run `--check` rather than trusting
@@ -545,3 +547,49 @@ half of the file a trimming session reads *to decide whether to trim*.
 6. **Out-of-repo citation rot, which no checker here can see.** 15 bare `CHANGELOG.md:<line>` /
    `HANDOFFS.md:<line>` anchors live in the operator's cross-session memory; at least two were already
    stale before this session, and this trim invalidates more.
+
+---
+
+## 12. S477 (2026-12-10) — the refusal is removed; SRF is still reported
+
+**What changed.** `starter-kit/methodology_trim.py` 1.10.0 (commit `4f060d6b`) no longer refuses a trim
+on SRF. The `SRF_RED` constant, the refusal and its exit-2 finding are gone. `--force` is still
+accepted and does nothing, so every existing command (including the retention trim's `--cut 3 --force`)
+runs; its help text says so. SRF is still printed for both boundaries and now carries its own
+definition: the share of what that trim removed that has grown back, with no time in it. Nothing acts
+on it. No new finding code; a trim writes what it wrote.
+
+**Why removal and not a repair.** §11.1 proves any steady-state retention policy reads SRF = 1.0000
+at every scheduled trim, so the refusal fires on a coin flip, and obeyed ("do not archive again") it
+leaves the file growing toward the size at which a default Read returns nothing. Measured on this
+repository, S477, by `docs/planning/srf-red-removal-evidence/srf_history.py` (saved outputs beside it):
+
+| Boundary the next trim faced | `CHANGELOG.md`, trims since 2026-10-20 | `HANDOFFS.md`, all trims |
+|---|---|---|
+| most recent archive (what the tool refused on) | **5 of 10** at 1.00 or more | **123 of 240** |
+| largest-drop archive (what H3 literally says) | 0 of 10 | 2 of 240, both August 2026, before the retention policy |
+
+Moving the refusal to the largest-drop boundary was the other candidate. It does not fix anything: on
+that boundary `HANDOFFS.md` has read 0.075 or less since 2026-11-13 and `CHANGELOG.md` 0.263 at the
+last row, so it would never fire. A refusal that cannot fire is no refusal, and an unreachable rule
+costs a reader as much as a wrong one.
+
+**A wording the removal also retires.** The refusal's text ("the last archive has been entirely given
+back") and the plan sentence S477 first repeated unchecked ("a trim at 1.00 bought nothing") say more
+than SRF measures. SRF has no time axis: a file that regrows the whole relief in a year and one that does it in
+a day read the same, and "bought nothing" would be true only if pre equalled post, where SRF is
+undefined. What 1.00 says is that the file is as big as it was before that trim.
+
+**What this does not establish.**
+- It did not run a live `--cut 3` retention trim of this repository's `HANDOFFS.md` on 1.10.0. The
+  proof is the fixture in `tools/test_methodology_trim.py`
+  (`test_a_trim_at_srf_one_or_more_proceeds_without_force`: SRF 1.0140, `[WROTE]`, exit 0) and the gate run.
+- It does not supply the *rate* control §11.5 (1) asked for: a per-entry budget for `CHANGELOG.md`.
+  With the refusal gone nothing is left standing in the trim's way, and nothing yet slows the refill
+  (mean live entry 1,005 B; about 7.3 KB per session at 7 entries; `growth-output.txt`).
+- It leaves the issue-97 sibling walks (`archive_events`, the dashboard's `_newest_archive_sha`)
+  unchanged. They lose an event after a shard is deleted and restored or under `log.follow=true`
+  (`walk_repro.py`); with no refusal that now only misprints a figure. `walk_cost.py` measured the
+  fix at 10 to 12 s for 241 `HANDOFFS` shards, if it is ever wanted.
+- It sends nothing upstream. The upstream tool has the same rule; changing it is a pull request and
+  the operator's call.

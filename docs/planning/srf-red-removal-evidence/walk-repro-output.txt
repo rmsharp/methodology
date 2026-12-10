@@ -1,0 +1,9 @@
+trim commit        a7646de
+after the trim    : events [('a7646de', True)] | dashboard a7646de
+                     [SRF] SRF 0.0000 vs the most recent archive a7646de; 0.0000 vs the largest-drop archive a7646de — both boundar
+restore commit     942de45
+after restore     : events [] | dashboard None
+                     [SRF_UNDEFINED] no prior archive — SRF is undefined before a ledger's first archive. Abstaining rather than co
+log.follow unset  : events ['57be534'] trim 57be534 | dashboard 57be534
+log.follow=true   : events [] | dashboard None
+                     [SRF_UNDEFINED] no prior archive — SRF is undefined before a ledger's first archive. Abstaining rather than co

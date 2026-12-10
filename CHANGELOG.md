@@ -307,6 +307,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-10 · [ad hoc] S477 evidence (3 of 3) -- the walk outputs, and section 12 of `docs/planning/srf-red-refusal-adjudication.md`
+
+`walk-cost-output.txt` (241 `HANDOFFS.md` shards: 9.79 s for the newest-add walk, 11.86 s for every add, 10.05 s topo-ordered, at load near 10; 37 `CHANGELOG.md` shards 1.1 to 1.6 s; no shard has more than one add) and `walk-repro-output.txt` (the lost archive event: 1 event after the trim, 0 after a delete and restore, 0 under `log.follow=true`, `[SRF_UNDEFINED]` and a dashboard `None` both times). The adjudication document gains a pointer under its title (its verdict, *the refusal stands*, is S124's and is superseded) and section 12: what 1.10.0 changed, the measured table behind the removal, why moving the refusal to the largest-drop boundary would leave it unable to fire, why "bought nothing" overstates what SRF measures, and four things it does not establish (no live retention trim yet, the `CHANGELOG.md` per-entry budget of section 11.5 (1) still owed, the sibling walks untouched, nothing sent upstream). `check-links`: OK.
+
 ### 2026-12-10 · [ad hoc] S477 evidence (2 of 3) -- the saved outputs of the SRF history and the growth measurement
 
 `srf-history-changelog-output.txt` (10 trims since 2026-10-20, 5 faced SRF 1.00 or more against the most recent archive, 0 against the largest-drop archive), `srf-history-handoffs-output.txt` (240 trims, 123 and 2; the two are August 2026, before the retention policy) and `growth-output.txt` (`CHANGELOG.md` front matter 28,693 B with 35 pointer blocks; 152 live entries, mean 1,005 B; 7,259 B per session at a median 7 entries; 275 proof scripts 5,085,798 B, 8.9% of the 57,140,489 B tracked repository). Run from the root at `56fcd3d8`, `python3 -I`, a hard time limit, input closed; each exit 0. The first two print the figure of each row as the one the NEXT trim faced.

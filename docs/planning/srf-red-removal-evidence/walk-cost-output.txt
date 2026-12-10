@@ -1,0 +1,6 @@
+newest (-1), today   241 shards    9.79 s  shards with >1 add: 0
+all adds             241 shards   11.86 s  shards with >1 add: 0
+all adds, topo       241 shards   10.05 s  shards with >1 add: 0
+newest (-1), today    37 shards    1.12 s  shards with >1 add: 0
+all adds              37 shards    1.34 s  shards with >1 add: 0
+all adds, topo        37 shards    1.58 s  shards with >1 add: 0
