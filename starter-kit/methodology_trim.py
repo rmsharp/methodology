@@ -54,7 +54,20 @@ import sys
 import tempfile
 from pathlib import Path
 
-TRIM_VERSION = "1.9.1"   # 1.9.1: issue #97 -- the proof took the NEWEST commit that added the shard
+TRIM_VERSION = "1.10.0"  # 1.10.0: the SRF refusal is removed. A trim used to be refused (exit 2,
+                         # [SRF_RED]) when the file had grown back to its size before the last trim,
+                         # and --force overrode it. At a steady retention policy that is every
+                         # scheduled trim (trim at X back to Y: relief X - Y, regrowth X - Y, so SRF
+                         # is exactly 1.00), so it fired on a coin flip -- 5 of the last 10
+                         # CHANGELOG.md trims and 123 of 240 HANDOFFS.md trims on the repository that
+                         # wrote this -- and, obeyed, left a file to grow toward the size at which a
+                         # default Read returns nothing. SRF is still REPORTED, defined on its line,
+                         # and nothing acts on it; the report no longer calls the choice of boundary
+                         # "H3". --force is accepted and ignored, so existing commands run. Minor: a
+                         # trim the tool refused now proceeds. No new finding code, and a trim writes
+                         # what it wrote, its proof apart.
+                         #
+                         # 1.9.1: issue #97 -- the proof took the NEWEST commit that added the shard
                          # for the trim commit, so a shard deleted and restored was judged against
                          # the restore commit, and a trim that had lost a record printed OK. The
                          # proof now judges the newest change that took records out of the ledger and
@@ -348,7 +361,6 @@ DEFAULT_BUDGET_BYTES = 192 * 1024  # 196,608 — the per-file byte budget, still
 # now takes it too. Re-deriving the two thresholds was considered and rejected on the measurement
 # rather than on taste; the arithmetic is in read-cap-premise-correction-plan.md, Phase B.
 BYTE_STOP_FRACTION = 0.5       # hysteresis — stops a trim re-firing on the next record
-SRF_RED = 1.00                 # plan §3.3 H3: at or above this, a reset is the wrong move
 ARCHIVE_DIR = "docs/archive"   # layout: ok -- the legacy half of the shard-directory table (LEGACY below)
 REBASE_PREFIX = "../../"       # docs/archive/<shard>.md -> repo root is exactly two levels
 NEW_DIR = "methodology"        # layout: ok -- the directory a migrated project keeps its framework files in
@@ -1171,7 +1183,7 @@ def archive_events(repo, spec, layout=LEGACY):
     # Order by position in the commit graph, NEWEST first, then reverse — never by %ct. Two
     # archives committed in the same second are ordinary (a script, a test), and a timestamp tie
     # falls back to sha order, which is arbitrary: "the most recent archive" would then be a coin
-    # flip, and the SRF refusal is decided by exactly that choice.
+    # flip, and the SRF figure reported against it is decided by exactly that choice.
     #
     # MUTATION NOTE, recorded rather than papered over: replacing this with a plain `events.sort()`
     # (i.e. sha order) SURVIVES the test suite. It is not an equivalent mutant — sha order is wrong
@@ -1218,10 +1230,23 @@ def evaluate_trigger(repo, path, spec, zones, budget, result):
 
     events = archive_events(repo, spec, layout_for(posixpath.relpath(str(path.resolve()), str(repo))))
 
-    # --- SRF: reported for BOTH boundaries, because they differ by 3x on the same file ---------
+    # --- SRF, the Sawtooth Recovery Fraction: how much of what a trim removed the file has since
+    # grown back. SRF = (now - post) / (pre - post), where pre and post are the ledger's sizes just
+    # before and just after the trim commit and now is its size today. 0 means none of the saving is
+    # used up; 1.00 means the file is as large as it was before that trim. It has no time in it: 1.00
+    # a day after a trim and 1.00 a year after read the same, so it cannot say whether a trim was
+    # worth having, only how much room has been used.
+    #
+    # It is REPORTED, against both boundaries (the most recent trim, and the trim with the largest
+    # drop, the two differ by 3x on the same file), and NOTHING ACTS ON IT. Through 1.9.1 a figure of
+    # 1.00 or more against the most recent trim refused the trim (SRF_RED, exit 2, overridden by
+    # --force). At a steady retention policy that figure is 1.00 at every scheduled trim: trim at X
+    # back to Y, relief X - Y, the trigger fires again at X, regrowth X - Y. So the refusal fired on
+    # a coin flip, and obeyed ("do not archive again") it left the file growing toward the size at
+    # which a default Read returns nothing. The rate question it was meant to prompt needs a rate.
     if not events:
-        t.srf_abstains = ("no prior archive — SRF is undefined before a ledger's first archive "
-                          "(H3's own stated limit). Abstaining rather than computing a zero.")
+        t.srf_abstains = ("no prior archive — SRF is undefined before a ledger's first archive. "
+                          "Abstaining rather than computing a zero.")
     else:
         def srf(pre, post):
             return None if pre == post else (t.size_bytes - post) / float(pre - post)
@@ -2638,20 +2663,18 @@ def evaluate(path, opts, result):
         v, sha = trigger.srf
         lv, lsha = trigger.srf_largest
         if sha == lsha:
-            note = ("both boundaries resolve to the same archive, so there is nothing to choose "
-                    "between here")
+            note = "both boundaries resolve to the same archive, so they are one figure"
         elif v <= 0 or lv <= 0:
             # A non-positive SRF means the file is now no larger than it was right after that
             # archive — real information, but a ratio between the two is not meaningful.
             note = ("at least one boundary gives a non-positive SRF (the file has not grown back "
                     "past it at all), so the two are not usefully compared as a ratio")
         else:
-            note = ("the two boundaries differ by %.2fx on the same file; the refusal below uses "
-                    "the MOST RECENT one, which is a policy addition on top of H3 (H3 says \"the "
-                    "largest single size drop\") and is labelled as an addition, not dressed as a "
-                    "reading" % (v / lv))
-        result.add("SRF", "SRF %.4f vs the most recent archive %s; %.4f vs H3's largest-drop "
-                          "boundary %s — %s" % (v, sha[:7], lv, lsha[:7], note))
+            note = "the two boundaries differ by %.2fx on the same file" % (v / lv)
+        result.add("SRF", "SRF %.4f vs the most recent archive %s; %.4f vs the largest-drop "
+                          "archive %s — %s. SRF is the share of what that trim removed that has "
+                          "grown back, with no time in it; it is reported and no trim is refused "
+                          "on it" % (v, sha[:7], lv, lsha[:7], note))
 
     if opts.check:
         result.exit = 1 if trigger.fires else 0
@@ -2663,17 +2686,6 @@ def evaluate(path, opts, result):
         return result
 
     if not check_P1(repo, ledger_rel, result):
-        return result
-
-    if trigger.srf and trigger.srf[0] is not None and trigger.srf[0] >= SRF_RED and not opts.force:
-        result.add(
-            "SRF_RED",
-            "SRF %.4f (RED) against %s. The last archive has been entirely given back; archiving "
-            "again resets the LEVEL and not the RATE — see plan §3.3, whose action rule for RED is "
-            "\"do not archive again\". Re-run with --force to archive anyway."
-            % (trigger.srf[0], trigger.srf[1][:7]),
-            exit_code=2,
-        )
         return result
 
     records = zones.records()
@@ -2939,7 +2951,9 @@ def main(argv=None):
                    help="actually write. Absent -> dry run, which is the default.")
     p.add_argument("--cut", metavar="N|YYYY-MM-DD|@REF", help="override the computed cut point")
     p.add_argument("--budget-bytes", type=int, default=None, help="override the byte budget")
-    p.add_argument("--force", action="store_true", help="proceed despite the SRF-RED refusal")
+    p.add_argument("--force", action="store_true",
+                   help="accepted and ignored. It once overrode a refusal on the SRF figure, which "
+                        "1.10.0 removed; the flag stays so that existing commands still run")
     p.add_argument("--check", action="store_true",
                    help="evaluate the trigger and report; never writes, even with --write")
     p.add_argument("--reverify", metavar="SHARD",

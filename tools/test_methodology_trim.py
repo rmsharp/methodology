@@ -1047,7 +1047,7 @@ class TestEndToEnd(unittest.TestCase):
             p = make_repo(tmp)
             r = run_trim(p, "--file", "CHANGELOG.md", "--check")
             self.assertIn("[SRF_UNDEFINED]", r.stdout)
-            self.assertNotIn("[SRF_RED]", r.stdout, "abstention must not block")
+            self.assertIn("no prior archive", r.stdout)
 
     def test_check_never_writes_even_with_write(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -1072,29 +1072,62 @@ class TestEndToEnd(unittest.TestCase):
             self.assertIn("[NO_CONFIG]", r.stdout)
             self.assertEqual(r.returncode, 3)
 
-    def test_srf_red_refuses_and_force_overrides(self):
+    # --- No trim is refused on SRF (1.10.0) ---------------------------------------------------------
+    #
+    # Through 1.9.1 a trim was refused (exit 2, [SRF_RED]) when the file had grown back to its size
+    # before the last trim, and `--force` overrode it. At a steady retention policy that is every
+    # scheduled trim: trim at X back to Y, relief X - Y, the trigger fires again at X, regrowth X - Y,
+    # so SRF is exactly 1.0000 and the test was `>=` (docs/planning/srf-red-refusal-adjudication.md
+    # section 11.1). Measured on this repository: 5 of the last 10 CHANGELOG.md trims and 123 of 240
+    # HANDOFFS.md trims faced 1.00 or more. The fixture below is the state the tool used to refuse.
+    def _trimmed_then_regrown_past_its_size_before_the_trim(self, tmp):
+        p = make_repo(tmp)
+        run_trim(p, "--file", "CHANGELOG.md", "--write", "--today", "2026-02-01")
+        sh(p, "git", "add", "-A")
+        sh(p, "git", "commit", "-qm", "trim")
+        pre = int(sh(p, "git", "cat-file", "-s",
+                     sh(p, "git", "rev-parse", "HEAD^:CHANGELOG.md").stdout.strip()).stdout)
+        text = (p / "CHANGELOG.md").read_text(encoding="utf-8")
+        grow = "".join("### 2026-03-%02d · [ad hoc] new %d\n\n%s\n\n" % (i % 28 + 1, i, "y" * 3000)
+                       for i in range(40))
+        idx = text.index("### ")
+        (p / "CHANGELOG.md").write_text(text[:idx] + grow + text[idx:], encoding="utf-8")
+        sh(p, "git", "add", "-A")
+        sh(p, "git", "commit", "-qm", "growth recorded")
+        self.assertGreater((p / "CHANGELOG.md").stat().st_size, pre,
+                           "control: the file must really be back past its pre-archive size")
+        return p
+
+    def test_a_trim_at_srf_one_or_more_proceeds_without_force(self):
         with tempfile.TemporaryDirectory() as tmp:
-            p = make_repo(tmp)
-            run_trim(p, "--file", "CHANGELOG.md", "--write", "--today", "2026-02-01")
-            sh(p, "git", "add", "-A")
-            sh(p, "git", "commit", "-qm", "trim")
-            # Grow the file back past its pre-archive size -> SRF >= 1.00.
-            pre = int(sh(p, "git", "cat-file", "-s",
-                         sh(p, "git", "rev-parse", "HEAD^:CHANGELOG.md").stdout.strip()).stdout)
-            text = (p / "CHANGELOG.md").read_text(encoding="utf-8")
-            grow = "".join("### 2026-03-%02d · [ad hoc] new %d\n\n%s\n\n" % (i % 28 + 1, i, "y" * 3000)
-                           for i in range(40))
-            idx = text.index("### ")
-            (p / "CHANGELOG.md").write_text(text[:idx] + grow + text[idx:], encoding="utf-8")
-            sh(p, "git", "add", "-A")
-            sh(p, "git", "commit", "-qm", "growth recorded")
-            self.assertGreater((p / "CHANGELOG.md").stat().st_size, pre,
-                               "control: the file must really be back past its pre-archive size")
+            p = self._trimmed_then_regrown_past_its_size_before_the_trim(tmp)
             r = run_trim(p, "--file", "CHANGELOG.md", "--write", "--today", "2026-04-01")
-            self.assertIn("[SRF_RED]", r.stdout, r.stdout)
-            self.assertNotIn("[WROTE]", r.stdout)
-            r2 = run_trim(p, "--file", "CHANGELOG.md", "--write", "--force", "--today", "2026-04-01")
-            self.assertIn("[WROTE]", r2.stdout, r2.stdout)
+            m = re.search(r"\[SRF\] SRF ([\d.]+) vs the most recent archive", r.stdout)
+            self.assertIsNotNone(m, r.stdout)
+            self.assertGreaterEqual(float(m.group(1)), 1.0, "control: the state the tool used to refuse")
+            self.assertIn("[WROTE]", r.stdout, r.stdout)
+            self.assertNotIn("SRF_RED", r.stdout)
+            self.assertEqual(r.returncode, 0, r.stdout)
+
+    def test_force_is_still_accepted_and_changes_nothing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = self._trimmed_then_regrown_past_its_size_before_the_trim(tmp)
+            plain = run_trim(p, "--file", "CHANGELOG.md", "--today", "2026-04-01")
+            forced = run_trim(p, "--file", "CHANGELOG.md", "--force", "--today", "2026-04-01")
+            self.assertIn("[SRF]", plain.stdout, plain.stdout)
+            self.assertEqual(forced.returncode, plain.returncode, forced.stdout)
+            self.assertEqual(forced.stdout, plain.stdout, "--force must not change what the tool says or does")
+
+    def test_the_help_says_force_is_ignored_and_names_no_refusal(self):
+        r = subprocess.run([sys.executable, str(TRIM_PY), "--help"], stdin=subprocess.DEVNULL,
+                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        flat = " ".join(r.stdout.split())
+        self.assertIn("--force", flat)
+        self.assertIn("ignored", flat, "the help must say the flag does nothing")
+        self.assertNotIn("SRF-RED", flat, "the old wording promised an override of a refusal that is gone")
+
+    def test_the_srf_threshold_is_gone(self):
+        self.assertFalse(hasattr(mod, "SRF_RED"), "a threshold nothing reads is a refusal waiting to come back")
 
 
 # =============================================================================================
@@ -2763,10 +2796,12 @@ class TestReviewRegressions(unittest.TestCase):
         for gone in ("line_headroom", "line_abstains", "line_fires"):
             self.assertFalse(hasattr(t, gone), "%s went with the line arm" % gone)
 
-    def test_srf_reports_both_boundaries_and_the_refusal_uses_the_most_recent(self):
-        """The design's one explicitly-labelled departure from H3. Every other fixture creates a
-        single archive event, so most-recent and largest-drop coincide and the choice is untested.
-        Here the two events are built directly, with deliberately different drops."""
+    def test_srf_reports_both_boundaries_and_no_trim_is_refused_on_either(self):
+        """Every other fixture creates a single archive event, so most-recent and largest-drop
+        coincide and printing both is untested. Here the two events are built directly, with
+        deliberately different drops. Through 1.9.1 the most recent one decided a refusal; both are
+        now reported for information, and the line says what the figure measures and that no trim
+        is refused on it."""
         with tempfile.TemporaryDirectory() as tmp:
             p = make_repo(tmp, n_records=40, body=3000)
             arch = p / "docs" / "archive"
@@ -2820,11 +2855,12 @@ class TestReviewRegressions(unittest.TestCase):
             self.assertNotIn("non-positive", out,
                              "control: both SRFs must be positive, or no ratio is printed")
             self.assertIn("vs the most recent archive", out, out)
-            self.assertIn("H3's largest-drop boundary", out, out)
-            self.assertIn("policy addition on top of H3", out,
-                          "the departure must be labelled as a departure, per design §5.3")
-            # And the two reported values must actually differ — otherwise the label is decoration.
-            m = re.search(r"SRF ([\d.]+) vs the most recent archive \w+; ([\d.-]+) vs H3", out)
+            self.assertIn("vs the largest-drop archive", out, out)
+            self.assertIn("grown back", out, "the line says what the figure measures")
+            self.assertIn("no trim is refused on it", out, "the figure is information, and says so")
+            self.assertNotIn("policy addition", out, "no refusal is left to label as a departure from H3")
+            # And the two reported values must actually differ — otherwise printing both is decoration.
+            m = re.search(r"SRF ([\d.]+) vs the most recent archive \w+; ([\d.-]+) vs the largest-drop", out)
             self.assertIsNotNone(m, out)
             self.assertNotEqual(m.group(1), m.group(2),
                                 "the two boundaries must yield different SRFs in this fixture")
