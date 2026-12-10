@@ -307,6 +307,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-10 · [BL-136] S478 evidence -- `docs/planning/bl136-evidence/`: the before and after run on real history, the other-walk measurement, the gate output
+
+`quality_ratchet: 27/27 pass · 0 fail · 0 unmeasured · results e928af54b3f5 · manifest c4cd5b45bec1`, on a `--no-local` clone of `5747f3ee`, 21:09:52Z to 21:37:37Z, tree clean after. Nothing sent to `KJ5HST/methodology`.
+
 ### 2026-12-10 · [BL-136] S478 record -- the backlog row reads fixed on the fork, the detail records the other walks, and `tests-sh-passed` goes 703 to 712
 
 BL-136 stays open for the upstream decision. The floor is the nine assertions of Test 64, set before the gate run that measures it. Nothing sent to `KJ5HST/methodology`.

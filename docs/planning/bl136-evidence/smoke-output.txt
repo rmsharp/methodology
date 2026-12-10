@@ -1,0 +1,27 @@
+# before: a --no-local clone at b44efff8 (the claim commit, unfixed tools)
+24 tracked sources, 530 versions with the setting off; lost with it on: 35 in 8 files; gained: 0
+  log.follow=false  bin/status exit 0: 3 versions behind
+  log.follow=false  bin/sync   exit 0: would update it
+  log.follow=true   bin/status exit 0: 3 versions behind
+  log.follow=true   bin/sync   exit 2: refused as a local modification
+
+# after: a --no-local clone at 5747f3ee (fixed tools)
+24 tracked sources, 530 versions with the setting off; lost with it on: 0 in 0 files; gained: 0
+  log.follow=false  bin/status exit 0: 3 versions behind
+  log.follow=false  bin/sync   exit 0: would update it
+  log.follow=true   bin/status exit 0: 3 versions behind
+  log.follow=true   bin/sync   exit 0: would update it
+
+# siblings.sh on this checkout at 5747f3ee
+== this repository ==
+same    frontier, git log -1 -- CHANGELOG.md (trim P1, dashboard, Phase 0) (1 line(s))
+same    frontier, git log -1 -- HANDOFFS.md (1 line(s))
+DIFFERS context_budget _behind walk, SESSION_RUNNER.md (off: 61 line(s), on: 52)
+DIFFERS context_budget _behind walk, context_budget.py (off: 11 line(s), on: 20)
+same    context_budget size_history (--first-parent), CLAUDE.md (60 line(s))
+same    two paths (ratchet gate history) (111 line(s))
+== a ledger whose newest change is a merge ==
+off: frontier = merge, commits after it: 0
+on:  frontier = c2, commits after it: 1
+
+git version 2.56.0
