@@ -307,6 +307,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-10 · [BL-136] S478 close-out -- `bin/sync` and `bin/status` ignore `log.follow`; 27/27 gates on `5747f3ee`
+
+`HANDOFFS.md`: the S478 receipt is complete (self 7, predecessor 8). No fork-learnings row, so the retirement rule is not triggered. Upstream read at 21:38Z: 0 events by anyone; nothing sent to `KJ5HST/methodology`. This file is under its 196,608 B trigger: no trim. Not pushed at the time of this entry.
+
 ### 2026-12-10 · [BL-136] S478 evidence -- `docs/planning/bl136-evidence/`: the before and after run on real history, the other-walk measurement, the gate output
 
 `quality_ratchet: 27/27 pass · 0 fail · 0 unmeasured · results e928af54b3f5 · manifest c4cd5b45bec1`, on a `--no-local` clone of `5747f3ee`, 21:09:52Z to 21:37:37Z, tree clean after. Nothing sent to `KJ5HST/methodology`.
