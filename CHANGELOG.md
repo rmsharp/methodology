@@ -307,6 +307,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-10 · [ad hoc] S477 push -- fork `main` to `origin`, `51efef4a` to `c8664ed4`
+
+The operator's words: 'yes, push to origin'. 10 commits (the claim, the deliverable change, the fix, the docs, the retention rule, the gate floor, three evidence commits and the close-out), fast-forward, read back by `git ls-remote origin` as `c8664ed4`. No commit message among them carries a hash-number reference, so no reference note is expected on any upstream thread (not checked on the threads themselves). Nothing was sent to `KJ5HST/methodology`. This entry's own commit follows to `origin` under the standing grant for a `CHANGELOG.md`-only push record.
+
 ### 2026-12-10 · [ad hoc] S477 close-out -- the trim tool no longer refuses a trim on SRF; 27/27 gates on `6b5dc08e`
 
 `HANDOFFS.md`: the S477 receipt is complete (self 6, predecessor 7). Gates on a `--no-local` clone of `6b5dc08efdfd`: `quality_ratchet: 27/27 pass · 0 fail · 0 unmeasured · results c34b3501c532 · manifest 7494acf2e676`, 19:57:18Z to 20:34:00Z (`docs/planning/srf-red-removal-evidence/gate-run-output.txt`). Runtime smoke on real data, dry runs on the state before the 2026-12-02 `CHANGELOG.md` trim: 1.9.1 refuses (`SRF_RED`, exit 2), 1.10.0 exits 0 and would archive 90 of 150 entries (`smoke-output.txt`). No fork-learnings row, so the retirement rule is not triggered. Upstream read at 20:34Z: 0 events by anyone; nothing sent to `KJ5HST/methodology`. Not pushed at the time of this entry. Next session: `HANDOFFS.md` holds five receipts, so its retention trim is due after the Phase 0 report.
