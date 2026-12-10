@@ -1,0 +1,24 @@
+Runtime smoke, S477, 2026-12-10: CHANGELOG.md as it stood just before the real 2026-12-02 trim (a75d6f0^ = 649e3115, 203981 B),
+in a --no-local scratch clone. Dry runs, nothing written. 1.9.1 is starter-kit/methodology_trim.py at 420296f5; 1.10.0 is at 4f060d6b.
+
+=== methodology_trim.py v1.9.1 : --file CHANGELOG.md
+== CHANGELOG.md ==
+  [TRIGGER_READ] 203,981 B against a 196,608 B Class A archive threshold (this file is a ROOT ledger the trimmer can act on, so the arm is denominated against the 262,144 B hard refusal, not against the one-read cap). FOR REFERENCE AND NOT AS A FAULT: it is also past the 56,750 B one-read cap, so a whole-file read comes back truncated — but delivery is an ordered prefix and this ledger is newest-on-top, so what truncates is the OLDEST records
+  [TRIGGER_BYTES] 203,981 B against a 196,608 B budget
+  [SRF] SRF 1.0620 vs the most recent archive 6757666; 0.3284 vs H3's largest-drop boundary 79506ca — the two boundaries differ by 3.23x on the same file; the refusal below uses the MOST RECENT one, which is a policy addition on top of H3 (H3 says "the largest single size drop") and is labelled as an addition, not dressed as a reading
+  [SRF_RED] SRF 1.0620 (RED) against 6757666. The last archive has been entirely given back; archiving again resets the LEVEL and not the RATE — see plan §3.3, whose action rule for RED is "do not archive again". Re-run with --force to archive anyway.
+exit 2
+
+=== methodology_trim.py v1.10.0 : --file CHANGELOG.md
+== CHANGELOG.md ==
+  [TRIGGER_READ] 203,981 B against a 196,608 B Class A archive threshold (this file is a ROOT ledger the trimmer can act on, so the arm is denominated against the 262,144 B hard refusal, not against the one-read cap). FOR REFERENCE AND NOT AS A FAULT: it is also past the 56,750 B one-read cap, so a whole-file read comes back truncated — but delivery is an ordered prefix and this ledger is newest-on-top, so what truncates is the OLDEST records
+  [TRIGGER_BYTES] 203,981 B against a 196,608 B budget
+  [SRF] SRF 1.0620 vs the most recent archive 6757666; 0.3284 vs the largest-drop archive 79506ca — the two boundaries differ by 3.23x on the same file. SRF is the share of what that trim removed that has grown back, with no time in it; it is reported and no trim is refused on it
+  [CUT_STRADDLES_DAY] the cut key 2026-11-28 also appears among the RETAINED records, so the shard name is a span label and not a day boundary. The cut is positional by design (§2.3); pass --cut <earlier date> if you want a clean calendar seam.
+  [L1_OK] records-zone concatenation is byte-identical (asserted on the artifacts)
+  [L2_OK] zones pinned; front-matter diff confined to declared changes
+  [L3_OK] 150 record(s) partitioned; every one byte-identical across the move
+  [DRY_RUN] would archive 90 of 150 record(s) (2026-11-14 → 2026-11-28) to docs/archive/CHANGELOG-through-2026-11-28.md; live 203,981 B → 98,370 B. Nothing written — pass --write.
+exit 0
+
+git status in the clone after both runs: 0 changed paths

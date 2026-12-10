@@ -307,6 +307,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-10 · [ad hoc] S477 close-out -- the trim tool no longer refuses a trim on SRF; 27/27 gates on `6b5dc08e`
+
+`HANDOFFS.md`: the S477 receipt is complete (self 6, predecessor 7). Gates on a `--no-local` clone of `6b5dc08efdfd`: `quality_ratchet: 27/27 pass · 0 fail · 0 unmeasured · results c34b3501c532 · manifest 7494acf2e676`, 19:57:18Z to 20:34:00Z (`docs/planning/srf-red-removal-evidence/gate-run-output.txt`). Runtime smoke on real data, dry runs on the state before the 2026-12-02 `CHANGELOG.md` trim: 1.9.1 refuses (`SRF_RED`, exit 2), 1.10.0 exits 0 and would archive 90 of 150 entries (`smoke-output.txt`). No fork-learnings row, so the retirement rule is not triggered. Upstream read at 20:34Z: 0 events by anyone; nothing sent to `KJ5HST/methodology`. Not pushed at the time of this entry. Next session: `HANDOFFS.md` holds five receipts, so its retention trim is due after the Phase 0 report.
+
 ### 2026-12-10 · [ad hoc] S477 evidence (3 of 3) -- the walk outputs, and section 12 of `docs/planning/srf-red-refusal-adjudication.md`
 
 `walk-cost-output.txt` (241 `HANDOFFS.md` shards: 9.79 s for the newest-add walk, 11.86 s for every add, 10.05 s topo-ordered, at load near 10; 37 `CHANGELOG.md` shards 1.1 to 1.6 s; no shard has more than one add) and `walk-repro-output.txt` (the lost archive event: 1 event after the trim, 0 after a delete and restore, 0 under `log.follow=true`, `[SRF_UNDEFINED]` and a dashboard `None` both times). The adjudication document gains a pointer under its title (its verdict, *the refusal stands*, is S124's and is superseded) and section 12: what 1.10.0 changed, the measured table behind the removal, why moving the refusal to the largest-drop boundary would leave it unable to fire, why "bought nothing" overstates what SRF measures, and four things it does not establish (no live retention trim yet, the `CHANGELOG.md` per-entry budget of section 11.5 (1) still owed, the sibling walks untouched, nothing sent upstream). `check-links`: OK.
