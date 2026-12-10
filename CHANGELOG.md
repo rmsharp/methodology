@@ -307,6 +307,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-10 · [BL-136] S478 claim (in progress) -- under git's `log.follow=true`, `bin/sync` refuses unedited past file versions as local modifications; nothing sent to `KJ5HST/methodology`
+
+Claimed after 'go', a Phase 0 report and the task picker's 'Fix log.follow bug (Recommended)'. Phase 0: 0 undocumented commits (the frontier was HEAD, `9f387e71`), 0 merges, no pending receipt, `check-handoff` and `check-ledger` exit 0; the newest receipt's gate citation (27/27 on `6b5dc08e`) matches `docs/planning/srf-red-removal-evidence/gate-run-output.txt`; dashboard 72/100, 0 high risks; `context_budget.py --status` reads OVER on `docs/FORK_LEARNINGS.md`, `SESSION_RUNNER.md`, `SAFEGUARDS.md` and the read-set total; `bin/upstream-news` since 2026-12-10T20:34:23Z: 10 of 104 threads read, 0 events by anyone; `upstream/main` still `d50ce290`. `HANDOFFS.md` held five receipts: trimmed and folded before this claim (`195af89d`, `c470fee5`).
+
 ### 2026-12-10 · [ad hoc] S478 fold -- the trim's pointer block leaves `HANDOFFS.md`, one row joins `docs/HANDOFFS_ARCHIVE_INDEX.md`
 
 Own commit, after `195af89d` (the trim, whose shard proof reads OK). Nothing sent to `KJ5HST/methodology`.

@@ -59,6 +59,13 @@ trim-and-fold no longer grows this front matter. The fold rule is in the index.
      trim commit the shipped .verify.sh fails L2 (fork Learning #58). -->
 
 ```handoff
+session: S478
+date: 2026-12-10
+status: pending
+active_task: **IN PROGRESS: BL-136, on fork `main`: under git's user setting `log.follow=true`, `bin/sync` refuses unedited past file versions as local modifications.** `git log` given one path then follows renames and lists no merge commit, so a version that exists only as a merge result counts as nobody's (measured S474, `docs/planning/bl117-target2-equivalence.md` section 4). The walks are in `bin/sync` and `bin/status`. Done when: a test reproduces the refusal under the setting and fails before the fix; both walks turn the setting off; the gates run on the fix commit. The operator's words: 'go', then the picker answer 'Fix log.follow bug (Recommended)'. Nothing is sent to `KJ5HST/methodology`.
+```
+
+```handoff
 session: S477
 date: 2026-12-10
 status: complete
