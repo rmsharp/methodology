@@ -307,6 +307,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-10 · [ad hoc] S477 evidence (2 of 3) -- the saved outputs of the SRF history and the growth measurement
+
+`srf-history-changelog-output.txt` (10 trims since 2026-10-20, 5 faced SRF 1.00 or more against the most recent archive, 0 against the largest-drop archive), `srf-history-handoffs-output.txt` (240 trims, 123 and 2; the two are August 2026, before the retention policy) and `growth-output.txt` (`CHANGELOG.md` front matter 28,693 B with 35 pointer blocks; 152 live entries, mean 1,005 B; 7,259 B per session at a median 7 entries; 275 proof scripts 5,085,798 B, 8.9% of the 57,140,489 B tracked repository). Run from the root at `56fcd3d8`, `python3 -I`, a hard time limit, input closed; each exit 0. The first two print the figure of each row as the one the NEXT trim faced.
+
 ### 2026-12-10 · [ad hoc] S477 evidence (1 of 3) -- four scripts under `docs/planning/srf-red-removal-evidence/`
 
 `srf_history.py` (the SRF each trim of a ledger faced, against both boundaries, using the trimmer's own `archive_events`), `growth.py` (front-matter, entry and per-session sizes; proof and shard bytes), `walk_cost.py` (three forms of the per-shard add walk, timed) and `walk_repro.py` (the dropped walk fix's defect, reproduced: the trigger's and the dashboard's archive event is lost after a shard delete and restore, and under `log.follow=true`). All four are read-only, take the checkout as an argument and run with `python3 -I`. Their saved outputs and the addendum to `docs/planning/srf-red-refusal-adjudication.md` follow in the next two commits, because a commit carries at most five files.

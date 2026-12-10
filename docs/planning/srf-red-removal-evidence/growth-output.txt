@@ -1,0 +1,5 @@
+CHANGELOG.md front matter: 28,693 B, 309 lines, 35 pointer blocks ('**Archived')
+CHANGELOG.md entries: 152 live; mean 1,005 B, median 856 B, max 2,773 B, sum 152,796 B
+bytes per session (sessions named in live headings, 15): mean 7,259 B, median 7,104 B; entries per session median 7
+HANDOFFS.md receipts: 1,423, 7,493, 7,385, 8,067, 7,597 B
+docs/archive: 275 proof scripts 5,085,798 B; 279 shards 9,936,446 B; tracked repo 57,140,489 B (proofs 8.9%, shards 17.4%)
