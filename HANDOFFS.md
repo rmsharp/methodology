@@ -59,6 +59,13 @@ trim-and-fold no longer grows this front matter. The fold rule is in the index.
      trim commit the shipped .verify.sh fails L2 (fork Learning #58). -->
 
 ```handoff
+session: S479
+date: 2026-12-11
+status: pending
+active_task: **IN PROGRESS: a plan for BL-117's target 2 (the performance session for the fork's own tooling): replace the per-file `git log` walks in three of the 27 gates with one batched history walk, which S474 measured as 1,173 s to 691 s** (`docs/planning/bl117-target2-equivalence.md`). The deliverable is ONE plan document in `docs/planning/`, with a grep-based inventory of the walks, per-phase completion criteria, and the surface each criterion is shown on. Nothing is built, no distributed tool is changed, and nothing is sent to `KJ5HST/methodology`. Done when: the plan is committed, its inventory re-derived by search in this session, and its open decisions asked of the operator. The operator's words: 'go', then the picker answer 'Plan BL-117 target 2 (Recommended)'.
+```
+
+```handoff
 session: S478
 date: 2026-12-10
 status: complete
