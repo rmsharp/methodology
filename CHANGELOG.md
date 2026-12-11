@@ -307,6 +307,14 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-11 · [ad hoc] Ledger trim: `HANDOFFS.md` → `docs/archive/HANDOFFS-through-2026-12-10.md` (3 record(s), 42,972 B → 21,615 B)
+
+**Written by:** `methodology_trim.py` v1.10.0 — a tool action, not a session's judgment.
+Moved the oldest **3** record(s) (2026-12-03 → 2026-12-10) out of [`HANDOFFS.md`](HANDOFFS.md) into
+[`docs/archive/HANDOFFS-through-2026-12-10.md`](docs/archive/HANDOFFS-through-2026-12-10.md). Losslessness is asserted by L1 (records-zone concatenation), L2 (zone
+pinning) and L3 (record partition), and is **re-derivable** — run [`docs/archive/HANDOFFS-through-2026-12-10.md.verify.sh`](docs/archive/HANDOFFS-through-2026-12-10.md.verify.sh)
+rather than trusting a digest printed here. Live file 42,972 B → 21,615 B (−49.7%).
+
 ### 2026-12-11 · [ad hoc] S480 evidence -- `docs/planning/pr-attention-check-2026-12-11.md`: no open pull request needs augmenting; three wait on the maintainer's answer; a 583 B nudge is drafted and NOT posted
 
 The operator asked whether any pull request needs augmenting and for a very short nudge to the maintainer. Read, nothing written outward: all six heads and `upstream/main` (`d50ce290`) are the commits the 2026-12-02 check ended on (`git ls-remote` of the pull-request refs and `gh pr list`); `bin/upstream-news --since 2026-12-11T19:44:53Z`, read 22:41:56Z, counted 0 events by anyone but the operator; every `#N` and sha in the six live bodies was read in its sentence and none is now false (#99 names the other five open pull requests; #98's head and its withdrawn `65990cda`; #102's "#103 is open for it" and "#104 carries the change"). The gates were not re-run: no head or base moved. What waits on the maintainer: #96 (our comment of 2026-12-02 asks whether to cut the `SAFEGUARDS.md` bullet or settle it at merge), #98 (our comment of 2026-12-03 asks the `--reverify` question), #99 (its decisions 1 to 4, the third being the order against #98), and review of #102, #103 and #104; he last wrote on 2026-11-26 and last committed to `main` on 2026-10-25. The three fork-only fixes (issue 97 `9c335f03`, the SRF refusal removal `4f060d6b`, the `log.follow` fix `5f2ae332`) are on no upstream branch and stay held for a batch (his answer), so they are not an augmentation now. The draft nudge (one comment, recommended on #99, with an `@`-mention) carries no fork term (scanned: session numbers, backlog codes, 'fork', 'operator', 'session', 'plan', 'Learning': 0). Posting it is his separate go-ahead, asked after the text is shown. Nothing was sent to `KJ5HST/methodology`.
