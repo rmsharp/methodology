@@ -1,0 +1,39 @@
+# timing-output.txt -- the three gates, three runs, S479, 2026-12-11. Apple M2 Max, macOS 27.2, Python 3.12.15, git 2.56.0.
+# Each: a fresh 'git clone --no-local' of HEAD 58df2383, core.hooksPath set, 'git commit-graph write --reachable', the three gates serial,
+# each under a perl alarm. One run per side. 'load' is the 1, 5 and 15 minute averages when the run began.
+
+## instrumented-baseline   (run_suites.sh: the two tools patched with instrument.py, which appends a line per walk)
+start 2026-12-11T19:50:06Z load load average: 4.62, 4.42, 4.00
+sync-layout-unit-tests exit 0 in 68 s
+migrate-layout-unit-tests exit 0 in 643 s
+tests-sh exit 0 in 704 s
+end 2026-12-11T20:13:41Z
+sync-layout-unit-tests.out:Ran 101 tests in 68.237s
+migrate-layout-unit-tests.out:Ran 280 tests in 642.721s
+sync-layout-unit-tests.out:OK
+migrate-layout-unit-tests.out:OK
+tests-sh.out:== Summary: 712 passed, 0 failed, 0 skipped ==
+
+## clean-baseline   (run_lazy.sh baseline: nothing patched)
+start baseline 2026-12-11T20:27:48Z load load average: 3.95, 5.28, 8.91
+sync-layout-unit-tests exit 0 in 69 s
+migrate-layout-unit-tests exit 0 in 550 s
+tests-sh exit 0 in 681 s
+end 2026-12-11T20:49:28Z
+sync-layout-unit-tests.out:Ran 101 tests in 68.335s
+migrate-layout-unit-tests.out:Ran 280 tests in 549.981s
+sync-layout-unit-tests.out:OK
+migrate-layout-unit-tests.out:OK
+tests-sh.out:== Summary: 712 passed, 0 failed, 0 skipped ==
+
+## lazy-prototype   (run_lazy.sh prototype: lazy_prototype.py patched in)
+start prototype 2026-12-11T20:14:07Z load load average: 9.99, 17.06, 15.63
+sync-layout-unit-tests exit 0 in 16 s
+migrate-layout-unit-tests exit 0 in 171 s
+tests-sh exit 0 in 552 s
+end 2026-12-11T20:26:26Z
+sync-layout-unit-tests.out:Ran 101 tests in 15.959s
+migrate-layout-unit-tests.out:Ran 280 tests in 170.290s
+sync-layout-unit-tests.out:OK
+migrate-layout-unit-tests.out:OK
+tests-sh.out:== Summary: 712 passed, 0 failed, 0 skipped ==

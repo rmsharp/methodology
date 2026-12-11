@@ -307,6 +307,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-11 · [BL-117] S479 evidence (2 of 3) -- the lazy prototype, the 12-adopter comparison script, and the counted and timed runs of the three gates
+
+Four new files in `docs/planning/bl117-target2-plan-evidence/`: `lazy_prototype.py` (patches a scratch clone, never this repository: a `LazyHistory` object in `bin/status`, a `LazyHistoryBlobs` object in `bin/sync`), `adopters_compare.py`, and two saved outputs. **Counted** (`walk-counts-output.txt`, a scratch clone of `58df2383` with a commit-graph file): across the sync layout suite, the migration suite and `bin/tests.sh`, 19,631 walks made and 104 read (99.5% never read); 101 tests, 280 tests and `712 passed, 0 failed, 0 skipped`. **Timed** (`timing-output.txt`, one run per side): unpatched 1,300 s, lazy prototype 739 s, same verdicts. Nothing in the repository's tools or tests changed.
+
 ### 2026-12-11 · [BL-117] S479 evidence (1 of 3) -- the scripts that count a history walk made against a walk read, and time the three gates
 
 Four new files in `docs/planning/bl117-target2-plan-evidence/`: `instrument.py` (patches the two tools of ONE scratch clone to log a line where a walk starts and where it is read; it refuses to touch this repository), `summarize.py` (prints made against read per suite), `run_suites.sh` (clone, commit-graph, instrument, run the three gates serially, each under a hard limit) and `run_lazy.sh` (the same recipe, unpatched or with the lazy prototype). Nothing in the repository's tools or tests changed.

@@ -1,0 +1,42 @@
+# walk-counts-output.txt -- the instrumented baseline run, S479, 2026-12-11
+# Command: bash docs/planning/bl117-target2-plan-evidence/run_suites.sh <scratch-dir> <done-file>   (clone of HEAD 58df2383, commit-graph written, serial, hard limits)
+# Machine: Apple M2 Max, macOS 27.2, Python 3.12.15, git 2.56.0. Load at start: 4.62 4.42 4.00.
+
+## suites.out (the three gates' exit codes and wall seconds)
+start 2026-12-11T19:50:06Z load load average: 4.62, 4.42, 4.00
+sync-layout-unit-tests exit 0 in 68 s
+migrate-layout-unit-tests exit 0 in 643 s
+tests-sh exit 0 in 704 s
+end 2026-12-11T20:13:41Z
+
+## each gate's own verdict line
+sync-layout-unit-tests.out:Ran 101 tests in 68.237s
+migrate-layout-unit-tests.out:Ran 280 tests in 642.721s
+sync-layout-unit-tests.out:OK
+migrate-layout-unit-tests.out:OK
+tests-sh.out:== Summary: 712 passed, 0 failed, 0 skipped ==
+
+## python3 docs/planning/bl117-target2-plan-evidence/summarize.py walklog.tsv
+== sync-layout-unit-tests
+  bin/status runs   15   walks made    720   walks needed      4   avoidable    716 (99.4%)   runs needing none 13   runs whose needed set is not inside made 0
+  bin/sync   runs   45   walks made   1080   walks needed      3   avoidable   1077 (99.7%)   runs needing none 42   runs whose needed set is not inside made 0
+  both    walks made 1800   needed 7   avoidable 1793 (99.6%)
+== migrate-layout-unit-tests
+  bin/status runs  259   walks made  12432   walks needed      6   avoidable  12426 (100.0%)   runs needing none 256   runs whose needed set is not inside made 0
+  bin/sync   runs    1   walks made     24   walks needed      0   avoidable     24 (100.0%)   runs needing none 1   runs whose needed set is not inside made 0
+  both    walks made 12456   needed 6   avoidable 12450 (100.0%)
+== tests-sh
+  bin/status runs   58   walks made   2784   walks needed     60   avoidable   2724 (97.8%)   runs needing none 32   runs whose needed set is not inside made 0
+  bin/sync   runs  108   walks made   2591   walks needed     31   avoidable   2560 (98.8%)   runs needing none 80   runs whose needed set is not inside made 0
+  both    walks made 5375   needed 91   avoidable 5284 (98.3%)
+
+## raw event counts in the log (tool, kind): made = walks started per source file per run; needed = file read
+   7968 status	made
+     35 status	needed
+   3695 sync	made
+     34 sync	needed
+
+## per-suite raw log lines (excluding SUITE markers)
+6243 migrate-layout-unit-tests
+1445 sync-layout-unit-tests
+4044 tests-sh
