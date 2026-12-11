@@ -1,0 +1,11 @@
+# shim-check-output.txt -- an independent count of the tools' walks in the sync-layout suite, S479, 2026-12-11
+# A `git` shim first on PATH appends each invocation's arguments to a file and runs the real git (git 2.56.0). The tools' own walks are the
+# invocations that carry `-c log.follow=false` (bin/status:124, bin/sync:126). Same suite, two scratch clones of 58df2383 with a commit-graph:
+# `baseline` (nothing patched) and `lazyproto` (lazy_prototype.py patched in). Command, in each clone:
+#   PATH=<shim dir>:$PATH GITLOG=<file> python3 tools/test_sync_layouts.py
+baseline: Ran 101 tests in 71.959s, OK
+   git invocations 3733; tool walks (carry log.follow=false): 1800
+lazyproto: Ran 101 tests in 15.431s, OK
+   git invocations 195; tool walks (carry log.follow=false): 7
+# The instrumented count for this suite (walk-counts-output.txt): walks made 1,800, walks read 7.
+# So the original tools start exactly the walks `made` counted and the lazy ones exactly the walks `needed` counted.

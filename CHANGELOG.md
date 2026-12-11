@@ -307,6 +307,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-11 · [BL-117] S479 evidence (3 of 3) -- the lazy prototype over the 12 adopter projects, and an independent count of the tools' walks
+
+Two saved outputs in `docs/planning/bl117-target2-plan-evidence/`. `adopters-output.txt`: the original and the lazy tools give identical output over the 12 adopter projects (read-only; 388 lines from `bin/status`, 12 of 12 `bin/sync --dry-run` runs), and the lazy ones start 42 of `bin/status`'s 48 walks and 140 of `bin/sync`'s 288, so it does little for an adopter's own run. `shim-check-output.txt`: a `git` shim on `PATH` counts the tools' own walks in the sync layout suite as exactly 1,800 unpatched and 7 lazy, the figures the instrumented run gave as made and read. Nothing in the repository's tools or tests changed.
+
 ### 2026-12-11 · [BL-117] S479 evidence (2 of 3) -- the lazy prototype, the 12-adopter comparison script, and the counted and timed runs of the three gates
 
 Four new files in `docs/planning/bl117-target2-plan-evidence/`: `lazy_prototype.py` (patches a scratch clone, never this repository: a `LazyHistory` object in `bin/status`, a `LazyHistoryBlobs` object in `bin/sync`), `adopters_compare.py`, and two saved outputs. **Counted** (`walk-counts-output.txt`, a scratch clone of `58df2383` with a commit-graph file): across the sync layout suite, the migration suite and `bin/tests.sh`, 19,631 walks made and 104 read (99.5% never read); 101 tests, 280 tests and `712 passed, 0 failed, 0 skipped`. **Timed** (`timing-output.txt`, one run per side): unpatched 1,300 s, lazy prototype 739 s, same verdicts. Nothing in the repository's tools or tests changed.

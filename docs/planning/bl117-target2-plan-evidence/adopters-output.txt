@@ -1,0 +1,3 @@
+adopter projects present: 12 of 12
+bin/status over all of them: exit 0 and 0; output identical: True (388 lines); git log walks started: original 48, lazy 42
+bin/sync --dry-run, one project at a time: identical output and exit code for 12 of 12; exit codes {0: 11, 2: 1}; git log walks started over the 12 runs: original 288, lazy 140
