@@ -59,6 +59,13 @@ trim-and-fold no longer grows this front matter. The fold rule is in the index.
      trim commit the shipped .verify.sh fails L2 (fork Learning #58). -->
 
 ```handoff
+session: S480
+date: 2026-12-11
+status: pending
+active_task: **IN PROGRESS: a review of the six open pull requests on `KJ5HST/methodology` (#96, #98, #99, #102, #103, #104) for what each still needs from us, and ONE very short nudge text for the maintainer covering the ones that need his attention.** The deliverable is the review and the draft text, shown to the operator in full; nothing is posted, edited, pushed or sent to `KJ5HST/methodology` without his separate go-ahead. No code, test, gate or floor changes. BL-117 Phase 1 is next session's, by his choice. Done when: each pull request's state is re-read live, the stale cross-references are listed, the draft is shown, and the two owed ledger trims are done. The operator's words: 'go', then at the task picker 'are there any PRs that we need to augment? Develop a very short text to use as a nudge to the maintainer for the PRs that need his attention. We will work on BL-117 next session'.
+```
+
+```handoff
 session: S479
 date: 2026-12-11
 status: complete
