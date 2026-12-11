@@ -307,6 +307,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.8.1.
 
 ## 2026-12
 
+### 2026-12-11 · [BL-136] S478 push record -- fork `main` to `origin`, `9f387e71` to `1ed71d3d`; the upstream send is on hold
+
+The operator's words: 'Yes, push (Recommended)' and, for sending the fix upstream, 'Hold for a batch (Recommended)'. 7 commits, fast-forward, read back by `git ls-remote origin` as `1ed71d3d`. No commit message among them carries a hash-number reference; `bin/upstream-news` read at 2026-12-11T19:31:35Z counted 0 events by anyone, me included. BL-136 stays open for the batch: `BACKLOG.md` and its detail still say the upstream decision is owed, and it is now made. Nothing was sent to `KJ5HST/methodology`. This entry's own commit follows to `origin` under the standing grant for a `CHANGELOG.md`-only push record.
+
 ### 2026-12-10 · [BL-136] S478 close-out -- `bin/sync` and `bin/status` ignore `log.follow`; 27/27 gates on `5747f3ee`
 
 `HANDOFFS.md`: the S478 receipt is complete (self 7, predecessor 8). No fork-learnings row, so the retirement rule is not triggered. Upstream read at 21:38Z: 0 events by anyone; nothing sent to `KJ5HST/methodology`. This file is under its 196,608 B trigger: no trim. Not pushed at the time of this entry.
