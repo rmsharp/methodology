@@ -1,0 +1,663 @@
+# CHANGELOG.md — archive: 2026-10-03 → 2026-12-02
+
+Retired records from [`CHANGELOG.md`](../../CHANGELOG.md), moved here so the live ledger stays small enough to read
+in one pass. Same format, same newest-on-top order — this is the same ledger, continued.
+
+Holds **96 record(s), 2026-10-03 → 2026-12-02**. Cut key: `2026-12-02`. Counts here are computed from the file
+itself, never carried forward. This shard is frozen: it states no forward-looking rule,
+because the live file owns those and a copy of one was wrong a day after it was written.
+
+---
+
+### 2026-12-02 · [BL-130] S472 checkpoint -- threads, budget at heads and merge matrix of the open pull requests
+
+Outputs, read only: who spoke last on each open pull request and issue (23:55Z: #96's last comment is the operator's; #95 and #100 end on the maintainer's of 2026-11-26; #104, #103, #102, #99 and #98 have no comment); upstream's own budget tool at each head (only #96, and `main` merged with it, read OVER); and the merge matrix (#98 conflicts with #99 in 3 files and 5 regions at the new head as at the old; #99 with #96 in 2 files and 3 regions under the union driver, with `CHANGELOG.md` added as GitHub sees it).
+
+### 2026-12-02 · [BL-130] S472 checkpoint -- the scripts of the open-pull-request check; nothing sent to `KJ5HST/methodology`
+
+Checkpoint of the S472 check: `docs/planning/pr-attention-evidence/` gets `merge-matrix.py` (conflicts between every pair of open heads as GitHub sees them, attributes off), `gates-at-heads.sh` (upstream's own gates at each head, serially, in fresh clones of a mirror fetched from GitHub) and `build-description-edits.py` (the proposed descriptions of #99 and #102 derived from the live ones by exact replacements; posts nothing). Nothing sent to `KJ5HST/methodology`.
+
+### 2026-12-02 · [ad hoc] S472 claim (in progress) -- check the six open upstream pull requests for anything that needs attention; draft any reply owed; nothing sent to `KJ5HST/methodology`
+
+Claimed after 'go', a Phase 0 report and two single-question pickers: the deliverable ('Check all six PRs') and the forced `CHANGELOG.md` trim ('Yes, trim now', done first as `a75d6f03`, 203,981 B to 98,368 B, shard proof OK). Phase 0: 0 undocumented commits, 0 merges, no pending receipt, `check-handoff` and `check-ledger` exit 0, the newest receipt's citation (27/27 at `8012e040`, results `6a2d1f12f76e`) matches the results file, dashboard 72/100 and 0 high risks (the snapshot rides this claim), the budget tool OVER as before. Upstream read live at 23:24Z: `upstream/main` `d50ce290`; #104, #103, #102, #99, #98 OPEN/CLEAN at 0 comments and 0 reviews; #96 DIRTY at 3 comments, the last the operator's.
+
+### 2026-12-02 · [ad hoc] Ledger trim: `CHANGELOG.md` → `docs/archive/CHANGELOG-through-2026-11-28.md` (90 record(s), 203,981 B → 98,368 B)
+
+**Written by:** `methodology_trim.py` v1.8.1 — a tool action, not a session's judgment.
+Moved the oldest **90** record(s) (2026-11-14 → 2026-11-28) out of [`CHANGELOG.md`](../../CHANGELOG.md) into
+[`docs/archive/CHANGELOG-through-2026-11-28.md`](../../docs/archive/CHANGELOG-through-2026-11-28.md). Losslessness is asserted by L1 (records-zone concatenation), L2 (zone
+pinning) and L3 (record partition), and is **re-derivable** — run [`docs/archive/CHANGELOG-through-2026-11-28.md.verify.sh`](../../docs/archive/CHANGELOG-through-2026-11-28.md.verify.sh)
+rather than trusting a digest printed here. Live file 203,981 B → 98,368 B (−51.8%).
+
+### 2026-12-02 · [BL-79] S471 close-out -- the reply on upstream pull request #96 is posted and read back identical; the 27 gates read 27/27 on 8012e040; next session: see whether another pull request needs attention
+
+The fork's 27 gates read 27/27 pass, 0 fail, 0 unmeasured on a `--no-local` clone of `8012e0401bb9` (results `6a2d1f12f76e`, manifest `8d13a856c1c6`; 2026-12-02T22:29:50Z to 23:00:00Z, 30 min 10 s; `tests-sh-passed` 703 against its floor of 703). At 23:00:17Z nothing had arrived upstream from anyone else since the post; #104, #103, #102, #99 and #98 stood at 0 comments and 0 reviews, #96 at 3 comments, the last the operator's. The receipt scores the predecessor (S470) 8 and this session 6: the orientation report did not say the maintainer's #96 comment was unanswered, and the first picker recommended a deliverable without a case. The operator's words for the next session: 'see if another PR needs attention'. Not done and owed: the `CHANGELOG.md` trim (over its trigger; needs `--force` and a Yes), the push of local `main`, the commit-graph step in the gate-run clone. The one outward act of the session is the comment; nothing was pushed. No row appended to the fork's learnings.
+
+### 2026-12-02 · [BL-79] S471 -- the reply comment on upstream pull request #96 is POSTED on GitHub as the text shown to the operator, and read back identical
+
+One outward action, on the operator's words 'post as written' after the full text was shown at the end of a turn: <https://github.com/KJ5HST/methodology/pull/96#issuecomment-7360751751> (2026-12-02T22:28:54Z, 795 B, sha256 `af07b82b609d`, read back byte for byte). It answers the maintainer's comment of 2026-11-26: the description now says 89 tests; the head is unchanged; and it reports that the pull request takes `starter-kit/SAFEGUARDS.md` over its token ceiling (about 6,240 against 6,100; the one added line is 544 B and `main` has about 150 B of room), offering one commit that cuts the line or leaving it to merge time. Before the post, read only: #96 open at `b4af3293` with 2 comments, the last the maintainer's, `upstream/main` `d50ce290`, 0 events by anyone but the operator since 2026-12-01. After it: 3 comments, 0 reviews, head unchanged; #104, #103, #102, #99 and #98 unchanged (CLEAN, 0 comments, 0 reviews). Recorded in `docs/planning/pr96-description-evidence/` (`pr96-reply-posted-body.md`, README) and in BL-79's index row. Nothing was pushed, and nothing else was sent to `KJ5HST/methodology`.
+
+### 2026-12-02 · [BL-79] S471 claim (in progress) -- post one reply comment on upstream pull request #96, the text shown to the operator first; nothing sent to `KJ5HST/methodology` yet
+
+Claimed after 'go', a prose Phase 0 report, a four-question picker the operator declined to answer, and their observation that the maintainer's #96 comment of 2026-11-26 had no response (my report had compared comment counts and not said so). Their words on the drafted reply: 'post as written ; this is the deliverable for this session. Next session will be to see if another PR needs attention.' Phase 0: 0 undocumented commits, 0 merges, no pending receipt, `check-handoff` and `check-ledger` exit 0, dashboard 72/100 and 0 high risks (the snapshot rides this claim); the newest receipt's citation (27/27 at `af048735`, results `41b82f486609`) matches `.quality-gates-results.json`; upstream read live: `upstream/main` `d50ce290`, 0 events by anyone but the operator since 2026-11-29, #104 #103 #102 #99 #98 OPEN/CLEAN at 0 comments and 0 reviews, #96 DIRTY at 2 comments. The trim (`252c4e4f`, S467 alone to `HANDOFFS-through-2026-11-29-4.md`, proof OK) and its fold came first by the written rule. `CHANGELOG.md` is over its 196,608 B trigger and is not trimmed: that needs `--force` and the operator has not approved it. The receipt stays `status: pending` until Phase 3D. `CHANGELOG: pending` until close-out.
+
+### 2026-12-02 · [ad hoc] S471 fold -- the trim's pointer block leaves `HANDOFFS.md` and one row joins `docs/HANDOFFS_ARCHIVE_INDEX.md`
+
+The block (3 lines and the blank after it) became the row `| 1 | 2026-11-29 → 2026-11-29 | HANDOFFS-through-2026-11-29-4.md | v1.8.1 |`, inserted under the index table's last row (the `-2026-11-29-3` row). Own commit, as the index's rule says (fork Learning #58). It follows the trim `252c4e4f` (four records to three: the shard holds S467 alone, read from its `session:` line, and the live file keeps S470, S469 and S468; 53,812 B to 42,489 B before the fold). The shard's `.verify.sh` read OK before the trim commit and after the fold. Nothing was sent to `KJ5HST/methodology`.
+
+### 2026-12-02 · [ad hoc] Ledger trim: `HANDOFFS.md` → `docs/archive/HANDOFFS-through-2026-11-29-4.md` (1 record(s), 53,812 B → 42,489 B)
+
+**Written by:** `methodology_trim.py` v1.8.1 — a tool action, not a session's judgment.
+Moved the oldest **1** record(s) (2026-11-29 → 2026-11-29) out of [`HANDOFFS.md`](../../HANDOFFS.md) into
+[`docs/archive/HANDOFFS-through-2026-11-29-4.md`](../../docs/archive/HANDOFFS-through-2026-11-29-4.md). Losslessness is asserted by L1 (records-zone concatenation), L2 (zone
+pinning) and L3 (record partition), and is **re-derivable** — run [`docs/archive/HANDOFFS-through-2026-11-29-4.md.verify.sh`](../../docs/archive/HANDOFFS-through-2026-11-29-4.md.verify.sh)
+rather than trusting a digest printed here. Live file 53,812 B → 42,489 B (−21.0%).
+
+### 2026-12-02 · [BL-117] S470 close-out -- the performance profile of the fork's 27-gate run is written (two gates are 81%, git history walks 31%, a commit-graph file cut 15.6% to 22.4%); nothing changed in the tooling; nothing sent to KJ5HST/methodology
+
+The real `quality_ratchet.py --run` on a `--no-local` clone of `af048735a445` with a commit-graph file added read 27/27 pass, 0 fail, 0 unmeasured (results `41b82f486609`, manifest `8d13a856c1c6`; 20:52:48Z to 21:19:44Z, 26 min 56 s, so 1,616 s: 298 s or 15.6% under last session's real 1,914 s, against the harness's 22.4%, a gap of 11% between harness and real run that is not explained; `tests-sh-passed` 703 against its floor of 703, `backlog-size` 53,845 of 54,000). This commit adds the receipt (self 8, predecessor 9), this entry, the report's real-run caveat in three places and `docs/planning/bl117-evidence/real-run-output.txt` (the ratchet's own table, colour removed). **`CHANGELOG.md` is now over the trimmer's trigger** (197,011 B before this entry, 196,608 B; `--check` exits 1): the next session's Phase 0 reports it and trims before its claim; `HANDOFFS.md` holds four receipts with room for no fifth, so the same session trims it first. Pushed nowhere: local `main` stays unpushed; no comment, edit, push or pull request on `KJ5HST/methodology`. No row appended to the fork's learnings, so the retirement rule is not triggered. The actions of the session, in order: trim `641bb260`, fold `445bd591`, claim `557531be`, evidence `ac94d067`, `499bc51f`, `e41f01db`, `a30e6deb`, the profile `af048735`.
+
+### 2026-12-02 · [BL-117] S470 the profile -- `docs/planning/bl117-performance-profile.md`: where the fork's 27-gate run spends its 31 minutes, measured; nothing in the tooling changed; nothing sent to `KJ5HST/methodology`
+
+The run is 30.8 to 31.6 minutes over three serial passes on one clean `--no-local` clone (1,845 to 1,896 s; the real run at the previous session read 1,914 s). Two gates are 81% of it: the migration tool's command-level suite (777 s, 280 tests, 99% of it subprocesses, 241 of them `bin/migrate-layout` runs of 3.1 s each) and `bash bin/tests.sh` (731 s). Underneath, `git log` history walks (19,593 of them, 568 s on git's own clock, about 31%; `bin/status` starts 48 per run and `bin/sync` 24, 40 ms each at 3,378 commits) and nine unit suites that run twice in one run (351 s, 18.8%: Test 18 of `bin/tests.sh` and again as gates) and one suite that runs `quality_ratchet.py --selftest` five times (39.6 s). **A commit-graph file in the clone cut the whole run from 1,868 s to 1,450 s (22.4%) with `bin/tests.sh` still 703 passed, the ten suites still 397, 174, 222, 103, 47, 207, 75, 18, 101 and 280 tests and every gate command exit 0** (one pass with it, eight times the 52 s spread of the passes without). Five targets are ranked with what each must preserve; none is built, and #2 (one batched walk in two distributed tools) needs an equivalence proof first. The trimmer's suite (47 s, 2.5%), which BL-117 named as a candidate, is not a target. `analysis.py` gained the slowest test and the total of `bin/sync` runs per suite after a re-read found the report citing figures the script did not print; `analysis-output.txt` was regenerated. BL-117's index row now says PROFILED and links the report (53,955 to 53,845 B of 54,000 B); the row stays open for the targets.
+
+### 2026-12-02 · [BL-117] S470 evidence 4 of 4 -- the suite profiles, the git trace summary, the probe outputs and the analysis output; nothing sent to `KJ5HST/methodology`
+
+`suiteprof.json` (five suites, per test and per subprocess: the migration suite is 99% subprocesses and 241 of them are `bin/migrate-layout` runs of 3.1 s each), `trace3-git-summary.json` (83,972 git processes of pass 3; 19,593 per-file history walks, 568 s on git's own clock), `probe-outputs.txt` (a walk costs 17.7 ms at 779 commits and 42.4 ms at 3,378; 31 walks 1,307 ms against one batched walk 58 ms; a commit-graph file 43.8 ms to 20.0 ms; one `bin/migrate-layout`, `bin/status` and `bin/sync` broken into their subprocesses) and `analysis-output.txt` (`python3 docs/planning/bl117-evidence/analysis.py`, exit 0). The 212 MB raw trace is not kept. Checkpoint commit 4 of 4.
+
+### 2026-12-02 · [BL-117] S470 evidence 3 of 4 -- the four whole-run passes, each the 27 gates timed serially on a `--no-local` clone of `557531bea700`; nothing sent to `KJ5HST/methodology`
+
+`pass1.json` 1,896.2 s (the first run in a fresh clone), `pass2.json` 1,862.5 s, `pass3-trace2.json` 1,844.7 s (git's own trace on), `pass4-commit-graph.json` 1,449.7 s (a copy of the same clone with one file added by `git commit-graph write --reachable`). Every pass reads `bin/tests.sh` 703 passed, 0 failed, 0 skipped, the ten suites at 397, 174, 222, 103, 47, 207, 75, 18, 101 and 280 tests, and every gate command exits 0. The load average read 5 to 19 and one process that is not mine (`node (vitest 1)`) held one core at 100% throughout; it was left running. Checkpoint commit 3 of 4.
+
+### 2026-12-02 · [BL-117] S470 evidence 2 of 4 -- the analysis scripts and the manifest source list; nothing sent to `KJ5HST/methodology`
+
+`analysis.py` prints every table the profile report cites from the saved measurements (and a figure the report states that it does not print is one to distrust); `summarize_trace.py` condenses a git trace2 event file (`GIT_TRACE2_EVENT`, 212 MB for one run, not kept) into per-signature counts and git's own seconds, marking the subcommands that start other processes as inclusive (`upload-pack` was added after the first summary double-counted its `pack-objects`); `add_counts.py` adds the `counts` block (the `bin/tests.sh` summary line and each suite's test count) to a pass file from that pass's own captured output; `manifest-sources.txt` is the 31 distributed sources `probe_walks.py` walks. Checkpoint commit 2 of 4.
+
+### 2026-12-02 · [BL-117] S470 evidence 1 of 4 -- the four measuring scripts, `docs/planning/bl117-evidence/`; nothing sent to `KJ5HST/methodology`
+
+`profile_gates.py` times each gate command of a project's `.quality-gates.json` the way `quality_ratchet.py` runs one (shell, project root, pipes, own process group, the ratchet's memo) without the kill at the budget, and stamps each `== Test` header of `bin/tests.sh`; `profile_suite.py` runs one unittest file unchanged and records each test's time and every subprocess it starts (a `Popen.__init__`/`wait` hook that reads the clock only); `profile_cmd.py` does the same for one command; `probe_walks.py` times one history walk against the history it walks, and one batched walk against one per source. Scratch-measured first: a smoke run of each on fast gates and suites read the expected counts. Checkpoint commit 1 of 4 (five files each, the cap) before the data files that were measured with them.
+
+### 2026-12-02 · [BL-117] S470 claim (in progress) -- one measured performance profile of the fork's own tooling (the 27-gate run, the trimmer's suite, the migration tool's suite), each timed on a clean clone, nothing changed; nothing sent to `KJ5HST/methodology`
+
+Claimed after 'go', a prose Phase 0 report and one picker ('Performance baseline (Recommended)'; the other options were a draft of the maintainer issue (BL-135 part 2), runner wording for large receipts (BL-115) and backlog headroom). Phase 0: 0 undocumented commits, 0 merges, no pending receipt, `check-handoff` and `check-ledger` exit 0, dashboard 72/100 and 0 high risks (the snapshot rides this claim); the newest receipt's citation (27/27 at `6f6f9b2e`, results `bc050ed7df03`) matches `.quality-gates-results.json`; upstream read live with `bin/upstream-news` and equal to S469's baseline: `upstream/main` `d50ce290`, 0 events by anyone but the operator since 2026-11-29, #104 #103 #102 #99 #98 OPEN/CLEAN at 0 comments and 0 reviews, #96 DIRTY at 2 comments. The trim (`641bb260`, S466 alone to `HANDOFFS-through-2026-11-29-3.md`, proof OK) and the fold (`445bd591`) came first by the written rule. The receipt stays `status: pending` until Phase 3D.
+
+### 2026-12-02 · [ad hoc] S470 fold -- the trim's pointer block leaves `HANDOFFS.md` and one row joins `docs/HANDOFFS_ARCHIVE_INDEX.md`
+
+The block (3 lines and the blank after it) became the row `| 1 | 2026-11-29 → 2026-11-29 | HANDOFFS-through-2026-11-29-3.md | v1.8.1 |`, inserted under the index table's last row (the `-2026-11-29-2` row). Own commit, as the index's rule says (fork Learning #58). It follows the trim `641bb260` (four records to three: the shard holds S466 alone, read from its `session:` line, and the live file keeps S469, S468 and S467; 53,835 B to 42,732 B before the fold). The shard's `.verify.sh` read OK before and after. Nothing was sent to `KJ5HST/methodology`.
+
+### 2026-12-02 · [ad hoc] Ledger trim: `HANDOFFS.md` → `docs/archive/HANDOFFS-through-2026-11-29-3.md` (1 record(s), 53,835 B → 42,732 B)
+
+**Written by:** `methodology_trim.py` v1.8.1 — a tool action, not a session's judgment.
+Moved the oldest **1** record(s) (2026-11-29 → 2026-11-29) out of [`HANDOFFS.md`](../../HANDOFFS.md) into
+[`docs/archive/HANDOFFS-through-2026-11-29-3.md`](../../docs/archive/HANDOFFS-through-2026-11-29-3.md). Losslessness is asserted by L1 (records-zone concatenation), L2 (zone
+pinning) and L3 (record partition), and is **re-derivable** — run [`docs/archive/HANDOFFS-through-2026-11-29-3.md.verify.sh`](../../docs/archive/HANDOFFS-through-2026-11-29-3.md.verify.sh)
+rather than trusting a digest printed here. Live file 53,835 B → 42,732 B (−20.6%).
+
+### 2026-11-30 · [BL-135] S469 close-out -- bin/upstream-news, the dated read-back of the upstream repository, is built, tested (47), wired (gate upstream-news-unit-tests) and run live on 2026-11-26; nothing sent to KJ5HST/methodology
+
+BL-135 part (1) is built; part (2) (an issue about two assertions in the maintainer's `bin/tests.sh`) is not, and is his call, so the row stays open. The fork's 27 gates read 27/27 pass, 0 unmeasured on a `--no-local` clone of `6f6f9b2ed97c` (results `bc050ed7df03`, manifest `8d13a856c1c6`; 22:24:28Z to 22:56:22Z, 31 min 54 s; `tests-sh-passed` measured exactly 703, the floor derived from the one added `pass` line; `upstream-news-unit-tests` 47). A first run on `56e15336` was stopped about five minutes in, when the de-duplication defect (entry below) showed. The receipt scores the predecessor (S468) 9 and this session 8: the tool shipped past its first 45 tests with a defect that hid same-second events, found by comparing two of its own runs; and one committed ledger sentence ('found by the first run') is false and was corrected in a later entry, not amended. Pushed nowhere: local `main` stays unpushed (his answer 'No, not this session'); no comment, edit, push or pull request on `KJ5HST/methodology`. No row appended to the fork's learnings, so the retirement rule is not triggered. The actions of the session, in order: trim `c11469f6`, fold `0c8ceb66`, claim `ceba15c8`, build `d5bafbe9`, evidence `e4a3e939`, wiring `9e28d2bb`, backlog `56e15336`, fix `8c80fd6d`, evidence regenerated and gate 45 to 47 `6f6f9b2e`.
+
+### 2026-11-30 · [BL-135] S469 evidence regenerated and the gate tightened -- `upstream-news-unit-tests` 45 -> 47; the mutation round is 11 mutants (11 killed), the live replay again reads 40 own events on 7 threads
+
+After the fix in the entry below: `docs/planning/bl135-evidence/mutate-upstream-news.py` gains two mutants (the global de-duplication put back; the edit-history de-duplication removed), `mutate-output.txt` reads '11 mutants, 0 survived; restored exactly: True', and `replay-since-2026-11-26-output.txt` is the live run again (8 events by him, 40 of the operator's own on 7 threads; the file the previous evidence entry describes was produced by the buggy tool and read 26). `.quality-gates.json`: `upstream-news-unit-tests` 45 -> 47 (a tightening; the hook accepts it), its `why` and the note `_s469_tightening_bl135` updated to say so and why. The whole-suite run that was started on the earlier commit was stopped (a stale commit) and restarts on the final work commit.
+
+### 2026-11-30 · [BL-135] S469 fix -- `bin/upstream-news` hid events: it de-duplicated on (time, thread, kind, actor, link), so two events of one kind in one second collapsed into one; 47 tests (two added), the live replay reads 40 own events on 7 threads again
+
+**How it was found:** by comparing two runs of the tool against the same data. The first live run counted 40 of the operator's events on 7 threads; the replay saved as evidence, produced after the tool began linking the thread for page-less events, read 26. Until that change the link was GitHub's API URL for the event, which is unique, so the key never collided; with the thread's URL it did, and five `referenced` events written in one second on #95 became one. For the maintainer's side the same collapse would have hidden a second label, or a second force-push, in a given second: the defect this tool exists to end, inside the tool. **The unit tests did not see it** (45 green, 9 of 9 mutants killed) because no fixture held two same-kind events in one second: the tests pin what the author thought of. The two tests added (`test_two_events_of_one_kind_in_the_same_second_are_both_listed`, `test_the_operators_same_second_events_are_all_counted`) read RED on the buggy tool (2 failures of 47) and green after the fix. **The fix:** no de-duplication in `collect()`'s `add`; the one source that does duplicate (the description-edit history lists an edit twice) is de-duplicated where it is read, by (time, actor). **A correction to the build entry above:** it says a fixture slip of mine 'was found by the first run'. It was found by re-reading the test file before any run (the first run was red for the missing tool). The evidence file and its counts are regenerated in the next commit.
+
+### 2026-11-30 · [BL-135] S469 backlog -- the BL-135 index row records part (1) BUILT (`bin/upstream-news`); the row stays open for part (2), which is the maintainer's file and the operator's call
+
+`docs/planning/BACKLOG.md` 53,903 B to 53,955 B of 54,000 B (45 B left: a new row needs a cut first); `bin/check-backlog-anchors` and the two backlog proofs read exit 0. Only the index row changed: `BACKLOG-DETAIL.md` stays as it is (its routing block is pinned by a proof, and part (2) is still open). No item closed, so no row moved to `BACKLOG-COMPLETED.md`.
+
+### 2026-11-30 · [BL-135] S469 wiring -- `bin/tests.sh` runs `tools/test_upstream_news.py` (one more `pass` line); `.quality-gates.json` gains the gate `upstream-news-unit-tests` (45) and `tests-sh-passed` goes 702 -> 703; 26 -> 27 gates
+
+Both changes tighten (a gate added, a floor raised), so `quality_ratchet.py --precommit` accepts them (read: '1 gate(s) added: upstream-news-unit-tests', exit 0). The new gate's `extract` is the siblings' (`Ran (\d+) tests`) and reads 45 from the real command. The 703 is DERIVED from the one added `pass` line; the close-out's whole-suite run in a scratch clone is what measures it, and a run that reads otherwise is corrected before the receipt cites it. The note `_s469_tightening_bl135` in the gates file records the reason, as the earlier tightenings do.
+
+### 2026-11-30 · [BL-135] S469 evidence -- `docs/planning/bl135-evidence/`: the live replay of 2026-11-26 and the mutation round for `bin/upstream-news`
+
+`replay-since-2026-11-26-output.txt` is `python3 bin/upstream-news --since 2026-11-26` run against the live repository at 2026-11-30 (exit 0): it lists his four replies (#100 20:19:17Z, #93 20:19:18Z, #95 20:19:21Z, #96 20:19:22Z, each by KJ5HST, OWNER, with the comment's link), his close of #93 at 20:19:19Z, and the cross-references he made, and counts the operator's 40 own events on 7 threads without listing them: the day S454's count comparison read as 'equal'. `mutate-upstream-news.py` plants nine bugs one at a time into the tool, runs the 45 tests and requires each to turn them red, restoring the tool in a `finally`; `mutate-output.txt` is its run: 9 mutants, 0 survived, restored exactly (exit 0).
+
+### 2026-11-30 · [BL-135] S469 build -- `bin/upstream-news`, the dated read-back of the upstream repository, and its 45 tests (`tools/test_upstream_news.py`); fork only, nothing sent to `KJ5HST/methodology`
+
+BL-135 part (1). `python3 bin/upstream-news [--since DATE] [--me LOGIN] [--repo OWNER/NAME]` prints every event at or after `--since` (inclusive, as GitHub's own `since` is) by anyone other than the operator, in time order, with author, association, a one-line preview and a link, each marked `***`; the operator's own events as counts per thread; and any thread updated in the window that no dated event explains. It reads five sources, all read-only: `issues?state=all&since=`, `issues/comments?since=` (created or edited), `pulls/comments?since=`, each updated thread's `timeline`, and one GraphQL call for who edited each description and when (GitHub's own edit history, `... on Comment { userContentEdits }`). With no `--since` the window opens at the newest receipt's date minus one day (a session can span midnight; the price is a few known events). A `read:` line states what was read, so an empty list is a measured zero; a failed or malformed read exits 3 and prints no verdict (never an all-clear from a partial read). Python 3 stdlib; canonical-only (not in `bin/_manifest.py`); its one literal receipts-file name carries a `# layout: ok --` marker, so `layout-literals` still reads 0 sites. The tests were written first and read red (no tool); they replay 2026-11-26 from fixtures shaped like the REST responses (his four replies and the close of #93 must all be listed, the operator's own events must be counted and not listed, the boundary is inclusive, a description edit by him must be listed and by the operator must not, a failed read must exit 3). A mutation round of nine planted bugs killed all nine (the script and its output are in the next commit's evidence directory); one test slip of mine (a fixture event dated inside the window) was found by the first run and fixed in the fixture. The change is not wired into `bin/tests.sh` or `.quality-gates.json` yet (the next commit).
+
+### 2026-11-30 · [BL-135] S469 claim (in progress) -- build part (1) of BL-135: the dated read-back of the upstream repository, a script that lists the comments and reviews newer than a date with author and time; nothing sent to `KJ5HST/methodology`
+
+Claimed after 'go', a prose Phase 0 report and one picker ('BL-135 part 1: dated read-back (Recommended)'; the other options were a cold read of piece 3's text, no deliverable, and something else; the second question, whether to push local `main` to the fork, was answered 'No, not this session'). Phase 0: 0 undocumented commits, 0 merges, no pending receipt, `check-handoff` and `check-ledger` exit 0, dashboard 72/100 and 0 high risks (the snapshot rides this claim); the newest receipt's citation (26/26 at `3aa337aa`, results `b6b527e3fe0a`) matches `.quality-gates-results.json`; upstream read live and equal to S468's baseline: `upstream/main` `d50ce290`, the only comment since 2026-11-26 20:19:22Z is KJ5HST's on #96 (already known), #104 `f9af858f`, #103 `30cfc3d5`, #102 `c93f1feb`, #99 `47637be2` and #98 `63f8cf28` CLEAN at 0 comments and 0 reviews, #96 `b4af3293` DIRTY at 2; the saved read-back reads 0 failed. D9's trigger has not fired. BL-101 P18 was not re-measured. `HANDOFFS.md` held four receipts with 11,752 B left, so the trim ran before this claim (`c11469f6`, fold `0c8ceb66`). `CHANGELOG: pending` until close-out.
+
+### 2026-11-30 · [ad hoc] S469 fold -- the trim's pointer block leaves `HANDOFFS.md` and one row joins `docs/HANDOFFS_ARCHIVE_INDEX.md`
+
+The block (3 lines and the blank after it) became the row `| 1 | 2026-11-29 → 2026-11-29 | HANDOFFS-through-2026-11-29-2.md | v1.8.1 |`, inserted under the index table's last row (the `-2026-11-29` row). Own commit, as the index's rule says (fork Learning #58). It follows the trim `c11469f6` (four records to three: the shard holds S465 alone, read from its `session:` line, and the live file keeps S468, S467 and S466; 53,784 B to 42,012 B before the fold, 41,556 B after). Nothing was sent to `KJ5HST/methodology`.
+
+### 2026-11-30 · [ad hoc] Ledger trim: `HANDOFFS.md` → `docs/archive/HANDOFFS-through-2026-11-29-2.md` (1 record(s), 53,784 B → 42,012 B)
+
+**Written by:** `methodology_trim.py` v1.8.1 — a tool action, not a session's judgment.
+Moved the oldest **1** record(s) (2026-11-29 → 2026-11-29) out of [`HANDOFFS.md`](../../HANDOFFS.md) into
+[`docs/archive/HANDOFFS-through-2026-11-29-2.md`](../../docs/archive/HANDOFFS-through-2026-11-29-2.md). Losslessness is asserted by L1 (records-zone concatenation), L2 (zone
+pinning) and L3 (record partition), and is **re-derivable** — run [`docs/archive/HANDOFFS-through-2026-11-29-2.md.verify.sh`](../../docs/archive/HANDOFFS-through-2026-11-29-2.md.verify.sh)
+rather than trusting a digest printed here. Live file 53,784 B → 42,012 B (−21.9%).
+
+### 2026-11-30 · [BL-130] S468 close-out -- piece 11 is PUSHED and OPENED as KJ5HST/methodology#104 at the operator's two go-aheads; the opening question carried the text only as a shortened picker preview (a standing rule broken), the posted body equals the draft
+
+Receipt complete in `HANDOFFS.md` (self 6, predecessor 9; `bin/check-handoff` exits 0 with 0 records over its 12,288 B budget). The fork's 26 gates read 26/26 pass, 0 fail, 0 unmeasured on a `--no-local` clone of `3aa337aaaceb` (results `b6b527e3fe0a`, manifest `597970e9ef98`, the same hashes as S465's to S467's runs; 2026-11-30T19:47:59Z to 20:20:13Z, 32 min 14 s; `tests-sh-passed` 702 against its floor of 702). The entries below this one record the work (`3aa337aa`), the pull request, the push, the claim (`dfc0337d`), the fold (`86a47aba`) and the trim (`b9778c01`, S464 alone to `HANDOFFS-through-2026-11-29.md`). **The rule broken:** the operator's feedback rule (S250, S434) is to end a turn with the full exact text of an outward post and ask in the next turn. At the opening question the text was only in the picker's `preview`, shortened in about ten places and said to be so in its last line, in the same turn as the question; he answered 'Yes, open it as shown (Recommended)'. The body posted is S467's text unchanged (hash `2038c23ecf5b`; live body 6,163 B read back equal), so no word he had not seen in full at S467 went out, but his approval of this question was on a condensed rendering. Recorded in the receipt, the report and the feedback memory; nothing was done to #104 about it (an edit is outward, his go-ahead). **Room:** see the receipt's next_steps (2). No row appended to the fork's learnings (the lesson is the operator's feedback rule, not a framework lesson), so the retirement rule is not triggered. Carried to the operator, nothing asked: piece 3's route after #103 merges, a cold read of its text, the push of local `main`, whether to tell the maintainer on #96 about the `SAFEGUARDS.md` overage, whether he wants #104's body read in full.
+
+### 2026-11-30 · [BL-130] S468 plan and draft record the sent state -- the issue-100 plan (status line, §3 piece 11, D10's row) and `docs/planning/issue100-piece11-pr-draft.md` (status paragraph, last paragraph) now say piece 11 was pushed and opened as #104
+
+Three edits to the plan and three to the draft, each replacing a sentence that said the branch was 'not pushed or opened' or that the push and the opening 'still wait' for the operator. The draft's `PR TEXT` block is untouched (its hash is `2038c23ecf5b`, the same as at `457a6ed4`). Piece 3's rows are unchanged: it waits for #103. Nothing was sent to `KJ5HST/methodology` by this commit.
+
+### 2026-11-30 · [BL-130] S468 pull request opened -- piece 11 is [KJ5HST/methodology#104](https://github.com/KJ5HST/methodology/pull/104), from `rmsharp:issue100-piece11` (`f9af858f`) to `main` (`d50ce290`)
+
+At the operator's explicit go-ahead ('Yes, open it as shown (Recommended)'), after the heads were read again (#103 `30cfc3d5`, #102 `c93f1feb`, #99 `47637be2`, #98 `63f8cf28`, #96 `b4af3293`, all as at Phase 0). One `POST /repos/KJ5HST/methodology/pulls` with the title and body taken from the text between the `PR TEXT` markers (its hash `2038c23ecf5b` equal to `457a6ed4`'s; `fork-word-scan.sh` 0 hits in the text, the added lines and the commit message). **Read back:** state open, `mergeable_state` clean, 1 commit, 2 files, +3 −3, 0 comments; the live title (112 B) and body (6,163 B) equal the files exactly. The other five pull requests are unchanged. No comment was posted anywhere.
+
+### 2026-11-30 · [BL-130] S468 branch pushed -- `issue100-piece11` (`f9af858f`) is on the fork `rmsharp/methodology` (public)
+
+At the operator's explicit go-ahead ('Yes, push it (Recommended)'), asked with the commit's three changed lines shown and the fork's public visibility stated. `git push origin issue100-piece11:refs/heads/issue100-piece11` created the branch (it did not exist; `git ls-remote` read 0 before); read back: `git ls-remote`, the GitHub branches API and `git rev-parse` all read `f9af858fce4c3f7e10cdebe464fcf90296760421`. Nothing was sent to `KJ5HST/methodology` by the push.
+
+### 2026-11-30 · [BL-130] S468 claim (in progress) -- piece 11's pull request (D10): push the fork branch `issue100-piece11`, then open its own pull request on `KJ5HST/methodology`, each step only on the operator's separate go-ahead with the text shown again; nothing sent yet
+
+Claimed after 'go', a prose Phase 0 report and one picker ('Piece 11: push branch, open PR (Recommended)'; the other three options were: a cold read of piece 11's text first, push local `main` to the fork, and BL-135's read-back). Phase 0: 0 undocumented commits, 0 merges, no pending receipt, `check-handoff` and `check-ledger` exit 0, dashboard 72/100 and 0 high risks (the snapshot rides this claim); the newest receipt's citation (26/26 at `457a6ed4`, results `b6b527e3fe0a`) matches `.quality-gates-results.json`; upstream read live and equal to S467's baseline: `upstream/main` `d50ce290`, the only comment since 2026-11-26 20:19:22Z is KJ5HST's on #96 (already known), #103 `30cfc3d5`, #102 `c93f1feb`, #99 `47637be2` and #98 `63f8cf28` CLEAN at 0 comments and 0 reviews, #96 `b4af3293` DIRTY at 2; the saved read-back reads 0 failed. No head moved, so the text's merge claims (the S462 heads) still hold as written. D9's trigger has not fired, so Batch B stays unstarted. BL-101 P18 was not re-measured. `HANDOFFS.md` held four receipts with 11,553 B left, so the trim ran before this claim (`b9778c01`, fold `86a47aba`). `CHANGELOG: pending` until close-out.
+
+### 2026-11-30 · [ad hoc] S468 fold -- the trim's pointer block leaves `HANDOFFS.md` and one row joins `docs/HANDOFFS_ARCHIVE_INDEX.md`
+
+The block (3 lines and the blank after it) became the row `| 1 | 2026-11-29 → 2026-11-29 | HANDOFFS-through-2026-11-29.md | v1.8.1 |`, inserted under the index table's last row (the `-6` row). Own commit, as the index's rule says (fork Learning #58). It follows the trim `b9778c01` (four records to three: the shard holds S464 alone and the live file keeps S467, S466 and S465; 53,983 B to 42,145 B before the fold). The shard's `.verify.sh` reads OK on the working tree after the fold. Nothing was sent to `KJ5HST/methodology`.
+
+### 2026-11-30 · [ad hoc] Ledger trim: `HANDOFFS.md` → `docs/archive/HANDOFFS-through-2026-11-29.md` (1 record(s), 53,983 B → 42,145 B)
+
+**Written by:** `methodology_trim.py` v1.8.1 — a tool action, not a session's judgment.
+Moved the oldest **1** record(s) (2026-11-29 → 2026-11-29) out of [`HANDOFFS.md`](../../HANDOFFS.md) into
+[`docs/archive/HANDOFFS-through-2026-11-29.md`](../../docs/archive/HANDOFFS-through-2026-11-29.md). Losslessness is asserted by L1 (records-zone concatenation), L2 (zone
+pinning) and L3 (record partition), and is **re-derivable** — run [`docs/archive/HANDOFFS-through-2026-11-29.md.verify.sh`](../../docs/archive/HANDOFFS-through-2026-11-29.md.verify.sh)
+rather than trusting a digest printed here. Live file 53,983 B → 42,145 B (−21.9%).
+
+**Session note (S468):** the one archived record is S464's receipt (read from the shard's `session:` line); `HANDOFFS.md` keeps S467, S466 and S465. Run by the retention policy in that file's front matter (keep three, trim above four; its room was 11,553 B, under the 12,288 B a receipt needs) as `--cut 3 --force`: the force is the policy's own, `SRF_RED` refuses every on-schedule retention trim. The shard proof reads OK on the working tree before this commit. The pointer block the tool left in `HANDOFFS.md` is folded in its own commit next (fork Learning #58). Nothing was sent to `KJ5HST/methodology`.
+
+### 2026-11-29 · [BL-130] S467 close-out -- D10 decided and recorded (piece 11 alone now as its own pull request from the fork branch `issue100-piece11`, piece 3 after #103 merges); nothing pushed or sent
+
+Receipt complete in `HANDOFFS.md` (self 8, predecessor 9; `bin/check-handoff` exits 0 with 0 records over its 12,288 B budget). The fork's 26 gates read 26/26 pass, 0 fail, 0 unmeasured on a `--no-local` clone of `457a6ed44257` (results `b6b527e3fe0a`, manifest `597970e9ef98`, the same hashes as S465's and S466's runs; 2026-11-30T00:21:20Z to 01:02:17Z, 40 min 57 s; `tests-sh-passed` 702 against its floor of 702). The entries below this one record the trim (`a4176f12`, S463 alone to `HANDOFFS-through-2026-11-28-6.md`), the fold (`52935969`), the claim (`28036a26`) and the deliverable (`457a6ed44257`). **Room:** `HANDOFFS.md` closes at four receipts (S467 to S464) with about 11.6 KB left under a 12,288 B record, so a fifth does not fit and S468 trims before its claim. No row appended to the fork's learnings, so the retirement rule is not triggered. Carried to the operator, nothing asked or sent: the push of `issue100-piece11` and the opening of its pull request (each his go-ahead, the text shown again, the five heads read first), piece 3's route and its two hash-changing choices once #103 merges, a cold read of either text, the push of local `main` to the fork (49 ahead before this commit), whether to tell the maintainer on #96 about the `SAFEGUARDS.md` budget, and BL-94's third paid run. Local to the fork; nothing sent to `KJ5HST/methodology`.
+
+### 2026-11-29 · [BL-130] S467 -- D10 decided: piece 11 goes alone now as its own pull request from the fork branch `issue100-piece11`, piece 3 waits until #103 merges; recorded in the issue-100 plan; nothing pushed, opened or sent
+
+After both PR texts were pasted in full (the blocks between the `PR TEXT` markers of `docs/planning/issue100-piece11-pr-draft.md` and `docs/planning/issue100-piece3-pr-draft.md`; byte-identical to `HEAD` after the edits, checked by hash), the operator took 'Piece 11 alone now; 3 waits (Recommended)' (the other two options: hold both for one #100 pull request with Batch B, or neither yet with his edits first), asked no edit to either text, and named the remote branch `issue100-piece11` ('issue100-piece11 (Recommended)', the local branch's own name). D10 is a new row in `docs/planning/issue100-fixes-plan.md` §4; the plan's status line and the two drafts' fork-only paragraphs, which said the route 'has not been asked', now point at it. **Not a go-ahead to send:** pushing the branch to the fork and opening the pull request each still need the operator's separate yes with the final text shown again; the session that does either claims it by name and reads the five open heads first. The two choices that change `2ff995d0`'s hash (the 3F conditional, the blank line) are asked when piece 3 is next in play. `check-links` exits 0. Local to the fork; nothing sent to `KJ5HST/methodology`.
+
+### 2026-11-29 · [BL-130] S467 claim (in progress) -- pieces 3 and 11 of the issue-100 plan: show both PR drafts to the operator, take his edits, record each text's route; nothing sent to KJ5HST/methodology
+
+Claimed after 'go', a prose Phase 0 report and one picker ('Show pieces 3 and 11 (Recommended)'; the other three options were: push local `main` to the fork, a cold read of one text, and BL-94's third paid run). Phase 0: 0 undocumented commits, 0 merges, no pending receipt, `check-handoff` and `check-ledger` exit 0, dashboard 72/100 and 0 high risks (the snapshot rides this claim); the newest receipt's citation (26/26 at `dbef443a`) matches `.quality-gates-results.json` and only docs have changed since; upstream read live and equal to S466's baseline: `upstream/main` `d50ce290`, the only comment since 2026-11-26 20:19:22Z is KJ5HST's on #96 (already known), #103 `30cfc3d5`, #102 `c93f1feb`, #99 `47637be2` and #98 `63f8cf28` CLEAN at 0 comments and 0 reviews, #96 `b4af3293` DIRTY at 2; the saved read-back reads 0 failed. D9's trigger has not fired, so Batch B stays unstarted. BL-101 P18 was not re-measured (S466 found the six legacy-layout projects each live or dirty). `HANDOFFS.md` held four receipts with 11,304 B left, so the trim ran before this claim (`a4176f12`, fold `52935969`). The deliverable is the two drafts shown in full, his edits applied, and one route recorded per text; Phase 3 close-out follows. `CHANGELOG: pending` until then.
+
+### 2026-11-29 · [ad hoc] S467 fold -- the trim's pointer block leaves `HANDOFFS.md` and one row joins `docs/HANDOFFS_ARCHIVE_INDEX.md`
+
+The block (3 lines and the blank after it) became the row `| 1 | 2026-11-28 → 2026-11-28 | HANDOFFS-through-2026-11-28-6.md | v1.8.1 |`, inserted under the index table's last row (the `-5` row). Own commit, as the index's rule says (fork Learning #58). It follows the trim `a4176f12` (four records to three: the shard holds S463 alone and the live file keeps S466, S465 and S464; 54,232 B to 42,660 B before the fold). Nothing was sent to `KJ5HST/methodology`.
+
+### 2026-11-29 · [ad hoc] Ledger trim: `HANDOFFS.md` → `docs/archive/HANDOFFS-through-2026-11-28-6.md` (1 record(s), 54,232 B → 42,660 B)
+
+**Written by:** `methodology_trim.py` v1.8.1 — a tool action, not a session's judgment.
+Moved the oldest **1** record(s) (2026-11-28 → 2026-11-28) out of [`HANDOFFS.md`](../../HANDOFFS.md) into
+[`docs/archive/HANDOFFS-through-2026-11-28-6.md`](../../docs/archive/HANDOFFS-through-2026-11-28-6.md). Losslessness is asserted by L1 (records-zone concatenation), L2 (zone
+pinning) and L3 (record partition), and is **re-derivable** — run [`docs/archive/HANDOFFS-through-2026-11-28-6.md.verify.sh`](../../docs/archive/HANDOFFS-through-2026-11-28-6.md.verify.sh)
+rather than trusting a digest printed here. Live file 54,232 B → 42,660 B (−21.3%).
+
+**Session note (S467):** the one archived record is S463's receipt (read from the shard's `session:` line); `HANDOFFS.md` keeps S466, S465 and S464. Run by the retention policy in that file's front matter (keep three, trim above four; its room was 11,304 B, under the 12,288 B a receipt needs) as `--cut 3 --force`: the force is the policy's own, `SRF_RED` refuses every on-schedule retention trim. The shard proof reads OK on the working tree before this commit. The pointer block the tool left in `HANDOFFS.md` is folded in its own commit next (fork Learning #58). Nothing was sent to `KJ5HST/methodology`.
+
+### 2026-11-29 · [BL-130] S466 correction (2) -- the size figures in the close-out entry below and in the receipt were measured before the receipt's own last edit
+
+The close-out entry below says `HANDOFFS.md` is 53,993 B of 65,536 B; the file read 54,105 B (11,431 B left) once the receipt's `next_steps` was corrected, so the figure was stale on arrival (a figure written into the file it measures is a fixed point). The receipt now says 'about 54 KB' and 'about 11.4 KB' and points at `bin/check-handoff` for the exact room. The decision is unchanged: a fifth receipt does not fit, S467 trims before its claim.
+
+### 2026-11-29 · [BL-130] S466 close-out -- Batch B timing is DECIDED (D9: a trigger plus the backstop date 2026-12-20); nothing pushed or sent
+
+Receipt complete in `HANDOFFS.md` (self 8, predecessor 9; about 11.4 KB of its 12,288 B record budget). The fork's 26 gates read 26/26 pass, 0 fail, 0 unmeasured on a `--no-local` clone of `dbef443a5c94` (results `b6b527e3fe0a`, manifest `597970e9ef98`; 31 min 22 s, load 8 to 25; `tests-sh-passed` 702 against its floor of 702; the tree was clean after); the work commit after it, `5afda710d4d0`, differs by one plan heading line and one ledger entry; `check-links`, `check-ledger` and `check-handoff` exit 0. No row appended to the fork's learnings, so the retirement rule is not triggered. **A count I got wrong and now correct:** the Phase 0 report and the claim entry above said BL-101 P18 had no candidate among 'five' legacy-layout projects; the list had **six** (`claude_work`, `dalia_martinez_funeral`, `data_quality_assurance`, `mts-system`, `Philippians`, `wsfct`), each live or dirty at that moment; the conclusion stands. **Ledger room for the next session:** `HANDOFFS.md` holds four receipts at 53,993 B of 65,536 B, so a fifth does not fit and S467 trims before its claim (`--cut 3 --force`, S463 alone). The local, gitignored `.quality-gates-results.json` now holds this run so the next Phase 0 can confirm the citation. Nothing was pushed, posted, opened or commented; nothing was sent to `KJ5HST/methodology`; the pieces 3 and 11 branches and the commits on local `main` (43 before this close-out commit) are still not on the fork's `origin`.
+
+### 2026-11-29 · [BL-130] S466 correction -- the plan's Batch B heading now words D9's trigger as D9 and the operator's option do
+
+The heading I committed in `dbef443a` said the trigger was 'a maintainer comment or review lands on it'; D9's row, and the option the operator chose ('its head moves in response to review'), say the head moves after one. Found on re-reading the deliverable while the gates ran; the heading now reads 'its head moves after a maintainer comment or review'. One line in `docs/planning/issue100-fixes-plan.md`; nothing else changed. The gate run in progress was cut from `dbef443a`; this commit differs from it by that line and this entry.
+
+### 2026-11-29 · [BL-130] S466 Batch B timing is DECIDED -- decision D9 in `docs/planning/issue100-fixes-plan.md` §4: a trigger plus a backstop date (2026-12-20); nothing sent to KJ5HST/methodology
+
+After the facts and ONE question (three options, each with its consequence), the operator chose 'Trigger plus backstop (Recommended)'. **D9:** Batch B (pieces 8, 9, 10, then 12) starts at the first Phase 0 that reads #99 merged or closed, or a maintainer comment or review on it with its head moved in answer; the maintainer's comment is shown to the operator first and nothing is answered unasked; the piece 7 scripts are re-run at that day's heads before any piece starts; if neither has happened by **2026-12-20** (#99 will then be 51 days old), that day's Phase 0 asks whether to stack on #99's head: the date forces a question, never a build, and is no go-ahead to send. Not taken: the trigger alone (nothing makes the question recur while #99 stays silent) and building now on #99's head `47637be2` (four sessions now, the 63 measured cells re-run if he changes #99, and five of the operator's pull requests are already open with him). **A claim checked before it went in:** the row says his one mention of #99 so far is in passing on #95 (2026-11-26); a scan of all 41 of his issue comments finds exactly that one (the filter's positive control), and #99 has 0 reviews and 0 review comments. The plan changed in three places (the status line, the Batch B heading, the §4 row); the backlog row for BL-130 still reads true ('Batch B waits on #99') and was left alone (97 B of headroom). Live at this point: `upstream/main` `d50ce290`; #103, #102, #99 and #98 OPEN and CLEAN at 0 comments and 0 reviews; #96 DIRTY at 2; `bin/check-links` and `bin/check-ledger` exit 0. Nothing was pushed, posted, opened or commented.
+
+### 2026-11-29 · [BL-130] S466 claim (in progress) -- Batch B timing: the trigger or date for stacking Batch B on #99, one decision row in the issue-100 plan; nothing sent to KJ5HST/methodology
+
+Claimed after 'go', a prose Phase 0 report and one picker ('Batch B timing (Recommended)'; the other three options were: push local `main` and the two piece branches to the fork, a cold read of the texts of pieces 3 and 11, and BL-94's third paid run). Phase 0: 0 undocumented commits, 0 merges, no pending receipt, `check-handoff` and `check-ledger` exit 0, dashboard 72/100 and 0 high risks (the snapshot rides this claim); upstream read live and equal to S465's baseline: `upstream/main` `d50ce290`, the only comment since 2026-11-26 20:19:22Z is KJ5HST's on #96 (already known), #103 `30cfc3d5`, #102 `c93f1feb`, #99 `47637be2` and #98 `63f8cf28` CLEAN at 0 comments and 0 reviews, #96 `b4af3293` DIRTY at 2; the saved read-back and both saved piece-7 measurements re-ran with no difference. No adopter could take BL-101 P18 (the five legacy-layout projects are each live or dirty). `HANDOFFS.md` held four receipts with 10,694 B left, so the trim ran before this claim (`8121216e`, fold `39719e40`). The deliverable is one decision row in the plan's §4, after one question to the operator; Phase 3 close-out follows. `CHANGELOG: pending` until then.
+
+### 2026-11-29 · [ad hoc] S466 fold -- the trim's pointer block leaves `HANDOFFS.md` and one row joins `docs/HANDOFFS_ARCHIVE_INDEX.md`
+
+The block (3 lines and the blank after it) became the row `| 1 | 2026-11-28 → 2026-11-28 | HANDOFFS-through-2026-11-28-5.md | v1.8.1 |`, inserted under the index table's last row (the `-4` row). Own commit, as the index's rule says (fork Learning #58). It follows the trim `8121216e` (four records to three: the shard holds S462 alone and the live file keeps S465, S464 and S463; 54,842 B to 43,129 B before the fold). Nothing was sent to `KJ5HST/methodology`.
+
+### 2026-11-29 · [ad hoc] Ledger trim: `HANDOFFS.md` → `docs/archive/HANDOFFS-through-2026-11-28-5.md` (1 record(s), 54,842 B → 43,129 B)
+
+**Written by:** `methodology_trim.py` v1.8.1 — a tool action, not a session's judgment.
+Moved the oldest **1** record(s) (2026-11-28 → 2026-11-28) out of [`HANDOFFS.md`](../../HANDOFFS.md) into
+[`docs/archive/HANDOFFS-through-2026-11-28-5.md`](../../docs/archive/HANDOFFS-through-2026-11-28-5.md). Losslessness is asserted by L1 (records-zone concatenation), L2 (zone
+pinning) and L3 (record partition), and is **re-derivable** — run [`docs/archive/HANDOFFS-through-2026-11-28-5.md.verify.sh`](../../docs/archive/HANDOFFS-through-2026-11-28-5.md.verify.sh)
+rather than trusting a digest printed here. Live file 54,842 B → 43,129 B (−21.4%).
+
+**Session note (S466):** the one archived record is S462's receipt (read from the shard's `session:` line); `HANDOFFS.md` keeps S465, S464 and S463. Run by the retention policy in that file's front matter (keep three, trim above four; its room was 10,694 B, under the 12,288 B a receipt needs) as `--cut 3 --force`: the force is the policy's own, `SRF_RED` refuses every on-schedule retention trim. The shard proof reads OK on the working tree before this commit. The pointer block the tool left in `HANDOFFS.md` is folded in its own commit next (fork Learning #58). Nothing was sent to `KJ5HST/methodology`.
+
+### 2026-11-29 · [BL-130] S465 close-out -- piece 7 of the issue-100 plan, the re-measure, is DONE and recorded in the plan (ee9065fc); D1 (Y) stands; SAFEGUARDS.md goes 394 B over once #96 merges; nothing pushed or sent
+
+Receipt complete in `HANDOFFS.md` (self 8, predecessor 9; 12,227 B of its 12,288 B record budget). The fork's 26 gates read 26/26 pass, 0 fail, 0 unmeasured on a `--no-local` clone of `ee9065fc9534` (results `b6b527e3fe0a`, manifest `597970e9ef98`; 46 min 7 s, load up to about 190); `check-links`, `check-ledger` and `check-handoff` exit 0. No row appended to the fork's learnings (both lessons are mechanical and held by `piece7-newheads.py` and `piece7-budget-at-heads.sh`; rows considered #18, #43, #55, #76, #94; nothing retired, so the retirement rule is not triggered). Carried to the operator, nothing asked or sent: the two texts' routes and edits, the two choices that change `2ff995d0`, a cold read, the push of local `main` to the fork, and two new questions: whether to tell the maintainer on #96 that merging it makes his own budget tool read `SAFEGUARDS.md` OVER, and whether to set a trigger or a date for stacking Batch B on #99's head. Local to the fork; nothing sent to `KJ5HST/methodology`.
+
+### 2026-11-29 · [BL-130] S465 piece 7 of the issue-100 plan, the re-measure, is DONE -- recorded in `docs/planning/issue100-fixes-plan.md`; D1 (Y) stands; `SAFEGUARDS.md` goes 394 B over once #96 merges; nothing sent to KJ5HST/methodology
+
+The plan's §Words, §0 item 4, §3 (piece 7's result; pieces 9 and 10), §4 D1, §5, §6 (the expectations row recomposed into outcomes, one new row) and §7 are recomposed from `piece7-*` evidence: at the heads `47637be2` (#99), `63f8cf28` (#98, reworked S458), `b4af3293` (#96) the plan's tables are unchanged; against seven heads **#99 hits five Batch B regions, #96 two, and #103, #102, #98 and the local pieces 11 and 3 none**, so Batch B waits for #99 and #96 only; runner headroom with #102, #99, piece 11 and piece 3 merged is 78 B (main's ceiling) and 122 B (#99's); **`SAFEGUARDS.md` is 17,509 B merged with #96 against 17,115 B (upstream's own tool reads it `OVER`), so piece 10 (b) needs a cut of about 1,280 B, not about 750 B**; piece 9's tests go mid-file in `bin/tests.sh`. The expectations were committed first (`d6c91ed7`): E1 to E5, E7, E8 held, E6 (#103 hits a Batch B region) missed. No file but the plan, its evidence folder and the ledgers changed; nothing pushed, posted, opened or commented. Phase 3F records the close-out.
+
+### 2026-11-29 · [BL-130] S465 evidence for piece 7 (2 of 2) -- `piece7-budget-at-heads.sh`: upstream's own budget tool at every head reads `SAFEGUARDS.md` OVER once #96 merges; nothing sent to KJ5HST/methodology
+
+`piece7-budget-at-heads.sh` (read-only; the evidence folder) exports each head with `git archive` and runs that tree's own `starter-kit/context_budget.py --status`: `upstream/main`, #99, #98, #103, #102 and the local pieces 11 and 3 read `OK`; **#96's head reads `OVER`** (`SAFEGUARDS.md` about 6,240 tokens against its 6,100-token ceiling, 17,509 B against 17,115 B) and so does the merged tree of `upstream/main` and #96 (tree `5d076045`). A fact the plan never stated; nothing upstream gates on it and adopters never size-check that file (the seed lists it as `synced`, drift-checked only). Output saved as `piece7-budget-at-heads-output.txt`.
+
+### 2026-11-29 · [BL-130] S465 evidence for piece 7 (1 of 2) -- `plan-evidence.py` re-run at the current heads, and `piece7-newheads.py`: the nine Batch B regions against seven heads; nothing sent to KJ5HST/methodology
+
+`piece7-plan-evidence-output.txt` is `plan-evidence.py`'s output at `PR98` `63f8cf28` and `PR96` `b4af3293` (it differs from the saved `plan-evidence-output.txt` in four lines: three ref hashes and one span in the fork's `bin/sync`; no `[overlap-*]` line). `piece7-newheads.py` (read-only; the evidence folder) reads seven heads (#99, #98, #96, #103, #102 and the local pieces 11 and 3) and prints each Batch B region against each by span arithmetic AND by a `git merge-tree` of the widest edit of the region (an unreachable commit): 63 cells, the two methods agree in every one; #99 hits five regions, #96 two, nothing else hits any. It also prints `bin/tests.sh`'s changed spans per head and the runner's and `SAFEGUARDS.md`'s size and ceiling at every ref, merged in the order #102, #99, piece 11, piece 3 (runner 53,044 B: headroom 78 B and 122 B). Output saved as `piece7-newheads-output.txt`.
+
+### 2026-11-29 · [BL-130] S465 expectations for piece 7 written into the issue-100 plan's register BEFORE any measurement (checkpoint); nothing sent to KJ5HST/methodology
+
+One register row in `docs/planning/issue100-fixes-plan.md` §6 ('piece 7 (expectations, written before any measurement ...)', E1 to E8), committed before `plan-evidence.py` or any merge trial was run this session, so the commit order shows the expectations came first (pieces 11 and 3 each recorded that they wrote none). The row's outcome cell says 'Nothing yet'; the measurement recomposes it.
+
+### 2026-11-29 · [BL-130] S465 claim (in progress) -- piece 7 of the issue-100 plan, re-measure; nothing sent to KJ5HST/methodology
+
+Claimed after 'go', a prose Phase 0 report and one picker ('Piece 7: re-measure (Recommended)'; the other three options were: settle routes for the texts of pieces 3 and 11, push local `main` to the fork, and buy a cold read of a text). Phase 0: 0 undocumented commits, 0 merges, no pending receipt, `check-handoff` and `check-ledger` exit 0, dashboard 72/100 and 0 high risks (the snapshot rides this claim); upstream read live today and equal to S464's baseline: `upstream/main` `d50ce290`, the only comment since 2026-11-26 20:19:22Z is KJ5HST's on #96 (already known), #103 `30cfc3d5`, #102 `c93f1feb`, #99 `47637be2` and #98 `63f8cf28` CLEAN at 0 comments and 0 reviews, #96 `b4af3293` DIRTY at 2, the saved read-back script 0 failed. `HANDOFFS.md` held four receipts, so the trim ran before this claim (`e0c4a402`, fold `42636269`). The deliverable is the re-measurement recorded in the plan and its register; no file but those and the ledgers changes. Phase 3F records the rest.
+
+### 2026-11-29 · [ad hoc] S465 fold -- the trim's pointer block leaves `HANDOFFS.md` and one row joins `docs/HANDOFFS_ARCHIVE_INDEX.md`
+
+The block (3 lines and the blank after it) became the row `| 1 | 2026-11-28 → 2026-11-28 | HANDOFFS-through-2026-11-28-4.md | v1.8.1 |`, inserted under the index table's last row (the `HANDOFFS-through-2026-11-28-3.md` row). Own commit, as the index's rule says (fork Learning #58). It follows the trim `e0c4a402` (four records to three: the shard holds S461 alone, read from its `session:` line, and the live file keeps S464, S463 and S462; 54,639 B to 43,070 B before the fold). The trim was the written retention rule, `--cut 3 --force`, run before the claim because a fifth receipt of the usual 12 KB does not fit under the 65,536 B ceiling; the shard's `.verify.sh` read OK before the trim commit. Local to the fork; nothing sent to `KJ5HST/methodology`.
+
+### 2026-11-29 · [ad hoc] Ledger trim: `HANDOFFS.md` → `docs/archive/HANDOFFS-through-2026-11-28-4.md` (1 record(s), 54,639 B → 43,070 B)
+
+**Written by:** `methodology_trim.py` v1.8.1 — a tool action, not a session's judgment.
+Moved the oldest **1** record(s) (2026-11-28 → 2026-11-28) out of [`HANDOFFS.md`](../../HANDOFFS.md) into
+[`docs/archive/HANDOFFS-through-2026-11-28-4.md`](../../docs/archive/HANDOFFS-through-2026-11-28-4.md). Losslessness is asserted by L1 (records-zone concatenation), L2 (zone
+pinning) and L3 (record partition), and is **re-derivable** — run [`docs/archive/HANDOFFS-through-2026-11-28-4.md.verify.sh`](../../docs/archive/HANDOFFS-through-2026-11-28-4.md.verify.sh)
+rather than trusting a digest printed here. Live file 54,639 B → 43,070 B (−21.2%).
+
+### 2026-11-29 · [BL-130] S464 close-out -- piece 3's pull request text is DRAFTED locally (652b25b1; the commit 2ff995d0 unchanged); nothing pushed or sent
+
+Deliverable: the title and body of the pull request for piece 3 (finding 2 of #100), `docs/planning/issue100-piece3-pr-draft.md`; shown to the operator in full, not sent. Self-assessment 8/10; predecessor (S463) scored 9/10: every command and baseline ran as written and the trim prediction was exact; its list of five differences omitted a sixth (the 3F bullet's conditional) and it did not say the bullet sits after a blank line. Evidence: the fork's 26 gates 26/26 on `652b25b195e0` (results `b6b527e3fe0a`, manifest `597970e9ef98`; 43 min 26 s under a load of 18 to 80); the saved merge-trial and scratch-project scripts re-run equal to their saved output; upstream's 12 gates cited from S463's saved output for the same commit, not re-run. `HANDOFFS.md` holds four receipts of about 12 KB each, 54,639 B of its 65,536 B ceiling, so a fifth of the usual size does not fit: **S465 trims before its claim** (the header's fallback, 'goes back to above three'). No row appended to the fork's learnings (considered #76, which already states the invalid-control lesson this session repeated once; a Monitor's `pgrep` liveness arm reported 'died' twice while the run was alive, an agent habit kept in memory, not a framework learning). Nothing was pushed, posted, opened or commented; local `main` is 30 commits ahead of the fork's `origin` after this commit.
+
+### 2026-11-29 · [BL-130] S464 piece 3's pull request text DRAFTED locally -- `docs/planning/issue100-piece3-pr-draft.md` (the commit, `2ff995d0` on `issue100-piece3`, is unchanged); nothing pushed or sent to KJ5HST/methodology
+
+Title and body for the pull request that would carry piece 3 (finding 2 of #100: Phase 0 step 5 runs `context_budget.py --status`, 3F runs it again, the failure mode #28 Degradation row names it), in the shape of piece 11's draft: 8,046 B between the `PR TEXT` markers, with a facts table beside it. Its second paragraph says it must merge after #103, because a fresh sync reads `OVER` until #95 is fixed. It states three differences from his proposal (the step reports the five-word headline, not exit 2; the 3F bullet is conditional on having grown a measured file; `BOOTSTRAP.md` Step 10 is not in it) and discloses that one of the five cuts is inside failure mode #27's row (his `CLAUDE.md:90`). Every statement was re-derived from the commit, the live heads or a command: `piece3-merge-trials.sh` equals its saved output line for line; `piece3-scratch-projects.sh` equals its saved output except one temporary directory name; the tool reads the runner `ok` at 52,811 B on the commit and 52,839 B on `main`; the gate result is S463's saved output for the same commit, not re-run. Scan for the fork's own words (`fork-word-scan.sh`): block 0 hits, commit message 0, added lines 1 known false hit (failure mode #27's unchanged 'an upstream issue close'); the positive control exits 1 on the final text (the first control was invalid and was redone). One defect in the built commit is recorded and not fixed: the new 3F bullet sits after the blank line that closes its list. The plan's status line, piece 3 block and register record all of it. Shown to the operator, not sent; local to the fork.
+
+### 2026-11-29 · [BL-130] S464 claim (in progress) -- draft the pull-request text for piece 3 of the issue-100 plan locally; nothing sent to KJ5HST/methodology
+
+Claimed after 'go', a prose Phase 0 report and one picker ('Draft piece 3's PR text (Recommended)'; the other two options were: piece 7, re-measure upstream, and push local `main` to the fork). Phase 0: 0 undocumented commits, 0 merges, no pending receipt, `check-handoff` and `check-ledger` exit 0, dashboard 72/100 and 0 high risks (the snapshot rides this claim); upstream read live today and equal to S463's baseline: `upstream/main` `d50ce290`, the only comment since 2026-11-26 20:19:22Z is KJ5HST's on #96 (already known), #103 `30cfc3d5`, #102 `c93f1feb`, #99 `47637be2` and #98 `63f8cf28` CLEAN at 0 comments and 0 reviews, #96 `b4af3293` DIRTY at 2, the saved read-back script 0 failed. `HANDOFFS.md` held five receipts, so the trim ran before this claim (`78a983e8`, fold `247094d3`). The deliverable is the text only (title and body for piece 3, `2ff995d0` on `issue100-piece3`), a local file in `docs/planning/`; it is shown to him and not sent. Phase 3F records the rest.
+
+### 2026-11-29 · [ad hoc] S464 fold -- the trim's pointer block leaves `HANDOFFS.md` and one row joins `docs/HANDOFFS_ARCHIVE_INDEX.md`
+
+The block (3 lines and the blank after it) became the row `| 2 | 2026-11-28 → 2026-11-28 | HANDOFFS-through-2026-11-28-3.md | v1.8.1 |`, inserted under the index table's last row (the `HANDOFFS-through-2026-11-28-2.md` row). Own commit, as the index's rule says (fork Learning #58). It follows the trim `78a983e8` (five records to three: the shard holds S460 and S459, read from its `session:` lines, and the live file keeps S463, S462 and S461; 62,651 B to 42,809 B before the fold). The trim was the written retention rule, `--cut 3 --force`; the shard's `.verify.sh` read OK before the trim commit. Local to the fork; nothing sent to `KJ5HST/methodology`.
+
+### 2026-11-29 · [ad hoc] Ledger trim: `HANDOFFS.md` → `docs/archive/HANDOFFS-through-2026-11-28-3.md` (2 record(s), 62,651 B → 42,809 B)
+
+**Written by:** `methodology_trim.py` v1.8.1 — a tool action, not a session's judgment.
+Moved the oldest **2** record(s) (2026-11-28 → 2026-11-28) out of [`HANDOFFS.md`](../../HANDOFFS.md) into
+[`docs/archive/HANDOFFS-through-2026-11-28-3.md`](../../docs/archive/HANDOFFS-through-2026-11-28-3.md). Losslessness is asserted by L1 (records-zone concatenation), L2 (zone
+pinning) and L3 (record partition), and is **re-derivable** — run [`docs/archive/HANDOFFS-through-2026-11-28-3.md.verify.sh`](../../docs/archive/HANDOFFS-through-2026-11-28-3.md.verify.sh)
+rather than trusting a digest printed here. Live file 62,651 B → 42,809 B (−31.7%).
+
+### 2026-11-28 · [BL-130] S463 close-out -- piece 3 of the issue-100 plan is BUILT locally (2ff995d0 on issue100-piece3, runner -28 B); nothing pushed or sent
+
+The session's one deliverable (the picker's 'Build piece 3 locally (Recommended)') is done and recorded in the entries below: one commit on `upstream/main` `d50ce290`, on the local branch `issue100-piece3`, `starter-kit/SESSION_RUNNER.md` only (Phase 0 step 5 runs `python3 context_budget.py --status` and reports its headline; a 3F bullet; the failure mode #28 Degradation row names the tool), 52,839 B to 52,811 B, 0 conflict regions added against the five open heads or piece 11, upstream's 12 gates 12/12, the step run in seven scratch projects. The fork's 26 gates read 26/26 on `beeb9fd8` (results `b6b527e3fe0a`, the same hash as S462's run; 29 min 52 s). Receipt complete (self 8, predecessor's 9). `HANDOFFS.md` now holds five receipts, so S464 trims before its claim. **No row appended to the fork's learnings:** the lesson (a grep of a sentence's words finds copies, not citations of the place it sits in) is an instance of distributed Learning #7, whose 3F bullet is what caught it; considered fork #29, #68 and #83, none retired. **Not sent, not asked:** its pull request text and its route (it reads `OVER` on a fresh sync until #103 merges); nothing pushed, posted, opened or commented; nothing sent to `KJ5HST/methodology`.
+
+### 2026-11-28 · [BL-130] S463 piece 3 of the issue-100 plan is BUILT locally -- `2ff995d0` on `issue100-piece3` (runner -28 B, 12/12 upstream gates); plan updated; nothing pushed or sent
+
+The deliverable of the S463 picker ('Build piece 3 locally (Recommended)'; D8's trigger, the maintainer's reply on #95, fired 2026-11-26). One commit on `upstream/main` `d50ce290`, built in a scratch clone and brought back as the local branch `issue100-piece3`: `starter-kit/SESSION_RUNNER.md` only (9 added, 7 removed). Phase 0 step 5 runs `python3 context_budget.py --status` and reports its headline (`OK`, `UNMEASURED`, `WARN`, `INSTRUMENT-FAILED`, `OVER`; no config: exit 3, report it and go on, `../methodology/bin/sync .` installs the seed); 3F gains one bullet (run it again after growing a measured file; a file now `OVER` goes in the 3G report); the failure mode #28 Degradation row names the tool beside `wc -l`. Paid for by five cuts (four clauses the runner states again, one anecdote sentence): 52,839 B to 52,811 B, **-28 B**, the tool reads the runner `ok`. Upstream's 12 gates on the commit (a `--no-local` clone, serial, hooks set, 4 min 6 s): 12/12 pass, results `b49e29a9e5ea`, the same hash as the run on piece 11's commit. **Found at 3F's cross-reference check:** the first form cut a sentence from failure mode #17 that `SESSION_RUNNER.md:151` and `RECOMMENDED_SKILLS.md:37` both cite as its home; the cut moved to `:151`'s list and one anecdote sentence paid the difference (the first form was -26 B). Word scan (`fork-word-scan.sh`): one hit, the maintainer's own word `upstream` inside failure mode #27's unchanged text, identical on `upstream/main`; none in the commit message; the control exits 1. `docs/planning/issue100-fixes-plan.md` updated: status line, piece 3 block (the built paragraph, the five ways it differs from the plan), D8 row (asked again, answered), §6 register row, §7 evidence paragraph; `piece3-gates-output.txt` saved. Not done on purpose: its pull request text, and whether and how it is sent (it reads `OVER` on a fresh sync until #103 merges). Local to the fork; nothing sent to `KJ5HST/methodology`.
+
+### 2026-11-28 · [BL-130] S463 evidence for piece 3 -- merge trials (0 regions added against the five open heads) and seven scratch projects, as saved scripts; nothing sent to KJ5HST/methodology
+
+`piece3-merge-trials.sh`: piece 3 (`2ff995d0`, one commit on `upstream/main` `d50ce290`) against #103, #102, #99, #98 and #96 and against piece 11 by `git merge-tree` with the attributes off (GitHub's view): **0 conflict regions added** anywhere (#96's one `CHANGELOG.md` region is its own baseline). The runner alone, merged in the order #102, #99, piece 11, piece 3, is 53,044 B: headroom 78 B under main's ceiling (53,122 B) and 122 B under #99's (53,166 B; #99 sets the runner's bytes per token to 2.813), against 50 B and 94 B without the piece. `piece3-scratch-projects.sh`: the new step's command run in seven scratch projects (stock files from `upstream/main`: exit 2 `OVER`; stock files from #103's head: exit 1 `UNMEASURED`; the template `CLAUDE.md` unedited: exit 1 `WARN`; a hand-written purpose: exit 0 `OK`; an unmeetable structure check: exit 2 `INSTRUMENT-FAILED`; no `../methodology`: exit 1 `UNMEASURED`; no config: exit 3), so every headline word the step names was produced. Both scripts and their saved output are in `docs/planning/issue100-plan-evidence/`. Local to the fork; nothing sent to `KJ5HST/methodology`.
+
+### 2026-11-28 · [BL-130] S463 claim (in progress) -- build piece 3 of the issue-100 plan locally, stacked on #103; nothing sent to KJ5HST/methodology
+
+Claimed after 'go', a prose Phase 0 report and one picker ('Build piece 3 locally (Recommended)'; the other three options were: send piece 11 as its own pull request, fix Phase 0's upstream read-back, buy a cold read of piece 11's text). Phase 0: 0 undocumented commits, 0 merges, no pending receipt, `check-handoff` and `check-ledger` exit 0, dashboard 72/100 and 0 high risks (the snapshot rides this claim); upstream read live today and equal to S462's baseline: `upstream/main` `d50ce290`, the only comment since 2026-11-26 20:19:22Z is KJ5HST's on #96 (already known; the later events on #95 are the fork's own cross-references from #103), #103 `30cfc3d5`, #102 `c93f1feb`, #99 `47637be2` and #98 `63f8cf28` CLEAN at 0 comments and 0 reviews, #96 `b4af3293` DIRTY at 2, the saved read-back script 0 failed. `HANDOFFS.md` held four receipts, so no trim (S464 trims before its claim). The deliverable is piece 3 of `docs/planning/issue100-fixes-plan.md` (finding F2: a session runs the budget tool): the runner's Phase 0 step 5 and 3F wording, one local commit on a local branch, net bytes zero, merge-trialed against the five open heads; its wait (decision D8) ended when the maintainer replied on #95 on 2026-11-26. Phase 3F records the rest.
+
+### 2026-10-24 · [ad hoc] S44 close-out — merged branch feat/sync-manifest-at-ref deleted
+
+- **Action (non-commit):** closes the S44 claim entry. `git branch -d` (the safe form, which refuses an unmerged
+  branch) and `git push origin --delete`; after `fetch --prune` no ref remains, and the GitHub API returns 404 for the
+  branch. Its commits stay reachable from `main` through `e107356`.
+
+### 2026-10-24 · [ad hoc] Delete the merged branch `feat/sync-manifest-at-ref` (in progress)
+
+- **Action:** session S44 claimed on `main`, on the operator's "delete it". The branch is PR #91's (D8), merged at
+  `e107356`; local and origin both point at `9ac2d4b`, 0 commits ahead of `main`.
+
+### 2026-10-24 · [ad hoc] S43 close-out — PR #94 comment posted
+
+- **Action:** S43's receipt completed in `HANDOFFS.md`. Next: wait for rmsharp's `SESSION_NOTES.md` PR and any reply
+  on issue #97.
+
+### 2026-10-24 · [ad hoc] PR #94: comment to rmsharp after the merge — calls (a)–(d) answered
+
+- **Action (non-commit):** S43, with the operator's OK on the full text:
+  [comment](https://github.com/KJ5HST/methodology/pull/94#issuecomment-6390853199), read back from the API
+  (identical). It reports the merge (`d32c6c0`), answers rmsharp's four calls (keep refusing a foreign `PREFIX`; the
+  front-matter warning goes in the second PR; `1670c5d` kept; open the second PR now), lists three wording
+  follow-ups, and points to issue #97.
+
+### 2026-10-24 · [ad hoc] PR #94: comment to rmsharp after the merge (in progress)
+
+- **Action:** session S43 claimed on `main`. Post the operator-approved comment on merged PR #94: answers to
+  rmsharp's calls (a)–(d), three small follow-ups, and a pointer to issue #97.
+
+### 2026-10-24 · [ad hoc] S42 close-out — PRs #92 and #94 merged, issue #97 opened
+
+- **Action:** closes the S42 claim entry (*Merge PRs #92 and #94; open an issue for a trim proof false OK (in
+  progress)*). Three actions, entries below. `main` pushed; GitHub reads both PRs MERGED (2026-10-24T23:06:54Z).
+  Issue #93 stays open: its `SESSION_NOTES.md` shards are the follow-up PR's. A comment to rmsharp on #94 is drafted
+  for the operator, not posted.
+
+### 2026-10-24 · [ad hoc] Opened issue #97 — the trim proof reads OK after a lossy trim if the shard is deleted and restored
+
+- **Action (non-commit):** S42, on the operator's "open the new issue":
+  [issue #97](https://github.com/KJ5HST/methodology/issues/97), read back from the API. The proof's walk
+  (`git log --diff-filter=A -1`) takes the newest commit that added the shard, so after a delete and a restore it
+  judges the restore commit and prints OK. Present since 1.5.0. A self-contained repro is in the issue; taking the
+  oldest add instead gives exit 1 on it (measured).
+
+### 2026-10-24 · [ad hoc] Merge of PR #94 — trimmer 1.8.2 (refs issue #93)
+
+- **Action:** S42. `d32c6c0` merges rmsharp's `fix/trim-verify-false-red-issue93` (range `f34769f..1670c5d`, 14
+  commits, each with its own entry carried by the merge) locally, `--no-ff`, `CHANGELOG.md` by union; every line
+  the branch added to the ledger survives. Not in it: the `SESSION_NOTES.md` ledger entry, which follows in its own
+  PR. Gates on the merged tree, in a clean clone: `quality_ratchet: 12/12 pass · 0 fail · 0 unmeasured · results
+  b49e29a9e5ea · manifest 06181a10ec42`.
+
+### 2026-10-24 · [ad hoc] Merge of PR #92 — v4.2 release documentation
+
+- **Action:** S42. `2e9cad5` merges rmsharp's `docs/release-v4.2` (range `f34769f..8a232bb`, 2 commits; their
+  entries — the release documentation and *Recorded: v4.2 tagged and released by rmsharp* — carried by the merge)
+  locally, `--no-ff`, `CHANGELOG.md` by union. The `v4.2` tag stays at `f34769f`.
+
+### 2026-10-24 · [ad hoc] Merge PRs #92 and #94; open an issue for a trim proof false OK (in progress)
+
+- **Action:** session S42 claimed on `main`, on the operator's "do the merges. open the new issue". Both heads were
+  verified first: #92 at `8a232bb` (rmsharp's three fixes) and #94 at `1670c5d` (all nine review points fixed,
+  `SESSION_NOTES.md` split out). Merge locally, `--no-ff`, #92 first; gates on the merged tree.
+
+### 2026-10-19 · [issue #93] A failed history walk is "the proof did not finish", not a pass; found while testing, not in the review (`TRIM_VERSION` 1.8.2)
+
+- **Action:** not one of the maintainer's nine points; found while writing the tests for the first. The proof finds the trim
+  commit with `git log --diff-filter=A -1 -- <shard>` and discarded both its stderr and its failure. An EMPTY answer means the
+  shard is not in history yet (an uncommitted trim, proved against HEAD); a walk that FAILS, such as a treeless partial clone
+  whose remote is gone or a damaged object store, read the same way, so a committed trim was proved against a working tree
+  that equals HEAD and the proof printed `OK: L1, L2/front-matter, L3 hold` having compared nothing. Measured
+  (`docs/planning/pr94-response-evidence/finding_history_walk_failure.py`): with the parent's root tree deleted from the object
+  store, the proof exits 0 with OK under 1.5.0, 1.8.1 and the tree before this commit. The shell head now ends
+  `|| { ... exit 3; }`: a failed walk is exit 3 with its reason. `tools/test_methodology_trim.py`:
+  `TestAFailedHistoryWalkIsNotAnUncommittedTrim`, 3 tests (a committed trim proved against its commit; an uncommitted one still
+  proved against HEAD; the failed walk at exit 3 with neither OK nor "not yet committed"); 227 tests (2 skipped), up from 224;
+  the `trimmer-unit-tests` gate 224 → 227, a tightening. 2 mutants (the failure ignored, the failure at exit 1) killed. This
+  commit is separable: drop it and the nine points stand. A patch release.
+
+### 2026-10-19 · [issue #93] The timing rule is the one the proof enforces, no stronger (`TRIM_VERSION` 1.8.2)
+
+- **Action:** the first half of the maintainer's fourth point. 1.6.0 to 1.8.1 said "trim while record 0 is complete -- before
+  the claim, or after the finalize is committed -- never in the same commit", and `FRONTIER_PENDING_STUB` advised finalizing
+  first or trimming before the claim. Measured (`verify_points.py` point 4a): a trim committed on its own while record 0 is a
+  pending stub gets a passing proof, exit 0, because record 0 is untouched in that commit; the warning advised against a safe
+  order. The rule is now what the proof enforces: **give the trim a commit of its own, never in the same commit that edits
+  record 0.** One wording, pinned in the same words in `TRIM_TIMING_RULE`, the proof's two notes, both write-time warnings and
+  `FRAMEWORK_APPARATUS.md`, which now also says what is fine (a trim committed on its own while record 0 is a stub).
+  `FRONTIER_PENDING_STUB` says a trim is safe while it stays a stub provided it goes in a commit of its own, and no longer
+  advises "either finalize first or trim before the claim". Wording only: no verdict, no exit status and no finding code
+  changes. The second half of that point, an `ACTIVE TASK` edit in the trim commit failing L2 after the trimmer printed `L2_OK`,
+  concerns `SESSION_NOTES.md`'s mutable front matter and goes with that file's own change. `tools/test_methodology_trim.py`:
+  `TestTheTimingRuleIsTheOneTheProofEnforces`, 3 tests (the passing trim-alone proof; the warning's words; the constant and
+  template carry no retired phrase), and the older pinned-wording tests updated to the new phrase; 224 tests (2 skipped), up
+  from 221; the `trimmer-unit-tests` gate 221 → 224, a tightening. 4 mutants (the old constant, the old warning advice, the old
+  stub note, the old generic note) all killed. A patch release. Historic entries above that quote the old wording are left as
+  written: a committed entry is never edited.
+
+### 2026-10-19 · [issue #93] Every kind of other failure is pinned against the stub label (tests only; `TRIM_VERSION` unchanged)
+
+- **Action:** the maintainer's ninth point. The stub label needs "nothing else failed": `other_fails` is every failure that is
+  not L1 or L3, which is the L2 family in four kinds (a front-matter line lost, a front-matter line leaked into the shard, the
+  footer altered, the footer migrated into the shard). One test pinned the first. Measured on the 1.8.1 tree: narrowing
+  `other_fails` to `L2 FRONT MATTER lost` survived the whole suite (mutants M1 here), and so did "all L2", which is equivalent
+  (every failure string starts with `L1`, `L2` or `L3`, so it selects the same set). No code changes.
+  `tools/test_methodology_trim.py`: `TestTheStubLabelNeedsEveryKindOfOtherFailureToBeAbsent`, 5 tests: for HANDOFFS.md a stub
+  finalize alone (control, exit 4) and with a front-matter line leaked into the shard (exit 1, no label); for a ledger with a
+  footer (the CHANGELOG fixture with a stub marker declared on the frozen proof, because the shipped CHANGELOG.md declares
+  none) the control, the footer altered and the footer migrated into the shard (exit 1, no label). 221 tests (2 skipped), up
+  from 216; the `trimmer-unit-tests` gate 216 → 221, a tightening. 8 mutants of `other_fails` (narrowed to each single kind,
+  to each pair or triple, and emptied) all killed; the equivalent one survives, as it must.
+
+### 2026-10-19 · [issue #93] The frontier note and the record-0 diff are printed only when no other record moved (`TRIM_VERSION` 1.8.2)
+
+- **Action:** the maintainer's eighth point. The generic note ("the only missing record is the frontier one ... the shape a
+  bundled finalize leaves") and the record-0 diff speak about record 0 alone, but were printed whenever record 0 was edited,
+  even when other records were reordered as well: the proof ended at exit 1 with L1 and L3 FAIL lines and a reassuring note,
+  and said nothing of the reorder (reproduced, `verify_points.py` point 8). The stub label already required `rebuilt == br[1:]`
+  (every record but record 0 byte-identical and in order); that condition is now one name, `others_intact`, and gates the
+  generic note and the diff too. When it fails, a note says the other record(s) were reordered, edited or dropped as well, that
+  this is not the bundled-finalize shape, and that no diff is shown because it would hide the rest. No verdict and no exit
+  status changes. `tools/test_methodology_trim.py`: `TestTheFrontierNoteAndDiffAreForTheFrontierAlone`, 3 tests (control:
+  record 0 edited alone keeps note and diff; a reorder beside the edit; a stub finalize beside a reorder, still unlabelled and
+  with no diff); 216 tests (2 skipped), up from 213; the `trimmer-unit-tests` gate 213 → 216, a tightening. 4 mutants (the
+  note back, the diff back, `others_intact` always true, the wrong slice) all killed. A patch release.
+
+### 2026-10-19 · [issue #93] `--reverify` refuses a carriage return or a NUL in a lifted `RECORD_START` (`TRIM_VERSION` 1.8.2)
+
+- **Action:** the maintainer's seventh point. The lift shape for `RECORD_START` excluded only a newline, so a carriage return
+  went into the raw string literal that Python reads from the heredoc: the tokenizer reads a CR as a newline, the proof is a
+  `SyntaxError`, and bash reports the interpreter's exit 1, the FAIL code (reproduced, `verify_points.py` point 7: `--reverify`
+  exit 1 with `SyntaxError: unterminated string literal`). Testing it, a NUL did worse: bash cannot be handed one, and
+  `--reverify` itself died with `ValueError: embedded null byte`. The shape is now `[^"\r\n\x00]*`, so both are
+  `REVERIFY_NOT_LIFTABLE` at exit 3, by name. `REGEN_PATTERNS` and `STUB_PATTERN` go through `repr()`, which escapes both, and
+  the other lifted values have fixed shapes. `tools/test_methodology_trim.py`: `TestReverifyRefusesARecordStartItCannotSplice`,
+  3 tests (control; CR; NUL); 213 tests (2 skipped), up from 210; the `trimmer-unit-tests` gate 210 → 213, a tightening. 3
+  mutants (the old shape, CR allowed, NUL allowed) all killed. A patch release.
+
+### 2026-10-19 · [issue #93] `--reverify` refuses a frozen proof whose link prefix it cannot honour (`TRIM_VERSION` 1.8.2)
+
+- **Action:** the maintainer's sixth point. `--reverify` lifts the grammar lines of a frozen proof and fills today's template
+  with them, but not `PREFIX`, which is a constant of the template (`"../../"`: the writer always puts a shard two directories
+  below the root). A proof written for another depth passes as written and, re-derived under `"../../"`, cannot invert a link
+  and reads exit 1: a verdict about neither. Reproduced (`docs/planning/pr94-response-evidence/verify_points.py`, point 6): a
+  shard one directory down, `PREFIX = "../"`, frozen proof exit 0, `--reverify` exit 1. `lift_grammar` now reads the line and
+  refuses (`REVERIFY_NOT_LIFTABLE`, exit 3) when it is missing, appears twice, is not `PREFIX = "..."`, or is not
+  `REBASE_PREFIX`, naming both values. All 179 frozen proofs of the contributor's fork carry `"../../"` and still lift.
+  `tools/test_methodology_trim.py`: `TestReverifyRefusesAPrefixItCannotHonour`, 4 tests (control: the untouched proof; another
+  depth; no line; another form, and two lines); 210 tests (2 skipped), up from 206; the `trimmer-unit-tests` gate 206 → 210, a
+  tightening. 3 mutants (any value accepted, a missing line not refused, the form check dropped) all killed. A patch release.
+
+### 2026-10-19 · [issue #93] `HANDOFFS.md`'s stub marker is scoped to the receipt's own fence (`TRIM_VERSION` 1.8.2)
+
+- **Action:** the maintainer's fifth point. The marker was `^status: pending\s*$` searched over the whole record, so a COMPLETE
+  receipt with that line anywhere in its record (commentary after the fence, a second fenced block) was read as a stub, and a
+  trim commit that also lost data from it was labelled "a recognised stub finalize" at exit 4 instead of failing plainly at
+  exit 1. Reproduced (`docs/planning/pr94-response-evidence/verify_points.py`, point 5): a complete record 0 with a stray line,
+  its `what_was_done` cut from 34,000 B to 1 B in the trim commit, read exit 4 with "record 0 was a pending stub". The marker
+  is now `\A(`{3,}|~{3,})handoff[^\n]*\n(?:(?!\1)[^\n]*\n)*?status: pending[ \t\r]*$` (multiline): the line must be inside
+  the fence that opens the record, whose own opening run of backticks or tildes closes it; a lazy line-by-line scan, linear in
+  the record (guarded by a test on 400,000 lines). The write-time `FRONTIER_PENDING_STUB` warning keys on the same marker, so
+  it is quiet for such a receipt too. What it does not change: a proof frozen by 1.6.0 to 1.8.1 carries the old marker in its
+  `STUB_PATTERN` line, and `--reverify` lifts what the proof carries. `tools/test_methodology_trim.py`:
+  `TestTheHandoffsStubMarkerIsScopedToItsFence`, 7 tests, and `test_the_proofs_grammar_carries_the_ledgers_stub_pattern` now
+  uses real receipts and gains the bare-line case; 206 tests (2 skipped), up from 199; the `trimmer-unit-tests` gate 199 → 206,
+  a tightening. 6 mutants (the old marker, the fence-closing guard, the trailing-space and CR tolerance, the four-backtick
+  fence, the start anchor, the line-start requirement) all killed. A patch release.
+
+### 2026-10-19 · [issue #93] The generated proof's Python runs isolated, so a module planted in the checked tree does not run (`TRIM_VERSION` 1.8.2)
+
+- **Action:** the maintainer's second requested change. The proof reads the tree it checks, and `python3 -` puts the working
+  directory first on its import path, so a `difflib.py` or `subprocess.py` at the repository root ran inside the proof and the
+  verdict was still exit 0; `--reverify` runs a proof on a tree someone else handed you. Measured with a planted module that
+  writes a marker file and then loads the real one (`docs/planning/pr94-response-evidence/point2_planted_module.py`): under
+  1.5.0 a planted `subprocess.py` ran in the frozen proof (so the exposure is older than this pull request: the 1.5.0 template
+  imports `subprocess`, not `difflib`); under 1.8.1 both ran, in the frozen proof and in `--reverify`; now neither does. In
+  `VERIFY_TEMPLATE` the interpreter line is `python3 -I -` (isolated: no working directory on the path, no `PYTHON*`
+  environment); the proof uses the standard library only, and `LIVE`, `SHARD` and `TRIM_SHA` reach it through the process
+  environment, which `-I` does not touch. Frozen proofs keep their bytes (and so `python3 -`); `--reverify` renders today's
+  template, so it is safe on any shard. `tools/test_methodology_trim.py`: `TestAPlantedModuleDoesNotRunInTheProof`, 3 tests
+  (the fixture proved first, by putting the old interpreter line back and watching both planted modules run at exit 0; a proof
+  written now; `--reverify` of a proof frozen with the old line); 199 tests (2 skipped), up from 196; the
+  `trimmer-unit-tests` gate 196 → 199, a tightening. 3 mutants (plain `python3 -`, `-E`, `-s`) all killed. A patch release.
+
+### 2026-10-19 · [issue #93] Exit 3 is for a ref or object the clone cannot read; a path missing from a readable commit is a FAIL again (`TRIM_VERSION` 1.8.2)
+
+- **Action:** the maintainer's first requested change on the pull request. A trim commit that also `git rm`s the live ledger
+  made the generated proof end `verify: cannot read <commit>:HANDOFFS.md -- the proof did not finish; this is not a
+  verdict (exit 3)`, where 1.5.0 exited 1: a total loss read as "no verdict". Reproduced on the 1.8.1 tree and on 1.5.0
+  (`docs/planning/pr94-response-evidence/point1_removed_ledger.py`). In `VERIFY_TEMPLATE`, `show(ref, path)` now asks three
+  questions in order: can the commit be read (`git rev-parse --verify <ref>^{commit}`), can its tree be read and does the
+  path appear in it (`git ls-tree`), can the blob be read (`git show`). The first and third failing, or the tree unreadable,
+  are `unfinished()` (exit 3, unchanged); the path absent from a readable tree is the new `absent()` (a `FAIL:` line, exit
+  1). `readf()` makes the same cut in the working-tree mode: a file that does not exist is `absent()`; a file that is there
+  and cannot be read (a directory in its place) stays `unfinished()`. `FRAMEWORK_APPARATUS.md`'s exit-3 sentence is
+  qualified the same way. `tools/test_methodology_trim.py`: `TestAPathMissingFromAReadableCommitIsAFail`, 8 tests (the
+  fixture proved first; the deleted live ledger at exit 1 for the frozen proof and for `--reverify`; the live ledger and
+  the shard missing from the working tree at exit 1; the parent commit, a tree and a blob this clone cannot read at exit
+  3), and the existing shard-file test now splits missing (exit 1) from present-and-unreadable (exit 3); 196 tests (2
+  skipped), up from 188; the `trimmer-unit-tests` gate 188 → 196, a tightening. 8 mutants (`absent()` at exit 3, without
+  its FAIL line, the two missing-path sites back to the abort, `readf` treating every `OSError` as missing, the
+  tree-lookup check dropped, an unreadable blob or ref made a FAIL) all killed by the intended test. A patch release.
+
+### 2026-10-18 · [ad hoc] S41 close-out — PR #94 review comment posted
+
+- **Action:** S41's receipt completed in `HANDOFFS.md`. Next: wait for rmsharp's fixes, then merge #92 and #94
+  locally.
+
+### 2026-10-18 · [ad hoc] PR #94: review comment to rmsharp — request changes
+
+- **Action (non-commit):** S41, with the operator's OK on the full text:
+  [comment](https://github.com/KJ5HST/methodology/pull/94#issuecomment-6258571753), read back from the API
+  (identical). It asks for two fixes before merge (exit 3 masks a total loss; `--reverify` imports modules from the
+  checked tree, fix `python3 -I`) and for the `SESSION_NOTES.md` table entry to be split into its own PR, plus
+  items 4–9.
+
+### 2026-10-18 · [ad hoc] PR #94: review comment to rmsharp (in progress)
+
+- **Action:** session S41 claimed on `main`. Post the operator-approved review of PR #94 (head `1082d3b`): request
+  changes. Two fixes before merge (exit 3 masks a total loss; `--reverify` imports modules from the checked tree), and
+  a request to split the `SESSION_NOTES.md` table entry into its own PR.
+
+### 2026-10-18 · [ad hoc] S40 close-out — PR #92 review comment posted
+
+- **Action:** S40's receipt completed in `HANDOFFS.md`; next step is to wait for rmsharp's fixes, then merge locally
+  with one entry and one receipt for the merge.
+
+### 2026-10-18 · [ad hoc] PR #92: review comment to rmsharp — three text fixes before merge; leave the `v4.2` tag
+
+- **Action (non-commit):** S40, with the operator's OK on the full text:
+  [comment](https://github.com/KJ5HST/methodology/pull/92#issuecomment-6257621669), read back from the API (body
+  identical to the approved text). It asks for three fixes before merge: the release notes describe two branch-only
+  defects (`9b69070`) as shipped; the release needs its own ledger entry; and the adopter line should say D8 lives in
+  non-distributed `bin/`. It also answers the PR's question: leave `v4.2` (lightweight) at `f34769f`.
+
+### 2026-10-18 · [ad hoc] PR #92: review comment to rmsharp (in progress)
+
+- **Action:** session S40 claimed on `main`. Post the operator-approved review of PR #92 (head `fa2bb5d`): three text
+  fixes before merge (release notes describe two branch-only defects as shipped; the release has no ledger entry of
+  its own; the adopter line omits that D8 lives in non-distributed `bin/`), and the answer on the tag: leave `v4.2`
+  at `f34769f`.
+
+### 2026-10-17 · [issue #93] An abort before the proof's checks exits 3, "the proof did not finish", not 1, the FAIL code (`TRIM_VERSION` 1.8.1)
+
+- **Action:** closes a gap that a 54-shard `--reverify` sweep of the adopter repository exposed in [issue #93](https://github.com/KJ5HST/methodology/issues/93):
+  the generated proof's `show()` ended in `sys.exit("verify: cannot read ...")`, which prints the text and exits 1, the FAIL
+  code, so a proof that could not read an artifact from git -- and so had compared nothing -- read as a trim that lost
+  something. Seen once in the 54-shard `--reverify` sweep of the adopter repository (`rmsharp/nprcgenekeepr`): a blob fetch
+  from the partial clone's promisor remote failed, `docs/archive/SESSION_NOTES-through-2026-09-26-2.md` read exit 1, and the
+  re-run read 0. In `VERIFY_TEMPLATE` every abort before the checks -- a `git show` that fails, a live or shard file that
+  cannot be read -- now goes through one `unfinished(why)`: the reason to stderr and exit 3, the code the proof's shell head
+  already uses when it cannot reach the repository root and the code `--reverify`'s legend gives "the proof did not finish".
+  Frozen proofs keep their bytes (exit 1 where they always did); `--reverify` renders today's template, so it reads 3 there.
+  Reproduced on that adopter's clone with the promisor remote pointed at a dead path: the frozen proof and `--reverify` under
+  1.8.0 both exit 1 with `verify: cannot read 7a55e19^:SESSION_NOTES.md`; under 1.8.1 `--reverify` exits 3 with the same
+  reason and no `FAIL:` line. `FRAMEWORK_APPARATUS.md`'s `--reverify` sentence gains the case. `tools/test_methodology_trim.py`:
+  `TestAnAbortBeforeTheChecksIsNotAVerdict`, 4 tests on a depth-1 clone of a trimmed repository (the trim commit's parent
+  absent: the field case, not a mock): the fixture proved first (the same proof holds where the parent is readable), the
+  frozen proof at exit 3 with its reason and neither `FAIL:` nor `OK:`, `--reverify` at exit 3, and a shard file that cannot
+  be read as the same abort; 188 tests (2 skipped), up from 184; the `trimmer-unit-tests` gate 184 → 188, a tightening; 6
+  mutants (exit 1 restored in `show()`, `unfinished()` at 1 and at 0, `readf()` unguarded, the reason unprinted, its words
+  dropped) all killed by the intended test. Measured on that adopter's 54 proofs with the remote alive: every shard reads the
+  same code under 1.8.1 as under 1.8.0. A patch release: no verdict on a readable tree changes.
+
+### 2026-10-16 · [issue #93] the proof prints the record-0 diff (`TRIM_VERSION` 1.8.0)
+
+- **Action:** the generated proof, and so `--reverify`, now prints a unified diff of record 0 against the record that
+  replaced it whenever the frontier was edited in the trim commit, for the recognised stub finalize (exit 4) and the
+  generic edit (exit 1) alike and for nothing else: output, not a verdict, so no exit status changes (issue #93's first
+  suggestion). A reader judges in seconds what the proof cannot. `FRAMEWORK_APPARATUS.md`'s timing-rule paragraph names
+  the diff. `tools/test_methodology_trim.py`: `TestTheProofPrintsTheRecord0Diff`, 3 tests (the stub finalize at exit 4
+  with its diff, the generic frontier edit at exit 1 with its diff, and no diff when a record other than the frontier is
+  edited); 184 tests (2 skipped), up from 181; the `trimmer-unit-tests` gate 181 → 184, a tightening. A minor release:
+  new proof output, no verdict changes.
+
+### 2026-10-05 · [issue #93] `methodology_trim.py --reverify <shard>` re-derives a frozen proof under today's template, read-only (`TRIM_VERSION` 1.7.0)
+
+- **Action:** answers the third of the three causes in [issue #93](https://github.com/KJ5HST/methodology/issues/93): a
+  generated `.verify.sh` is a frozen artifact, so a fix to the template never reaches a proof already written, and an
+  adopter holds red proofs of lossless trims with no way to ask what today's template says. `starter-kit/methodology_trim.py`
+  gains `--reverify <shard>` (the shard or its `.verify.sh`): it lifts `LIVE`, `SHARD` and the record grammar out of the
+  frozen proof, fills the CURRENT `VERIFY_TEMPLATE` through the new `render_verify` (`build_verify` is now a spec-to-values
+  wrapper over it, so there is one filler), runs it, and prints the verdict under a banner saying it is a claim about
+  today's logic and not about the artifact that was shipped. It writes nothing and leaves the frozen proof alone. The exit
+  status is the proof's own (0 holds, 1 a FAIL, 4 a recognised stub finalize) or 3 for a shard it will not re-derive; a
+  signal death reads as 3, never as a pass. **The lift is strict**, because the text is spliced into an unquoted shell
+  assignment and into Python the proof executes: each of the six required lines (`LIVE`, `SHARD`, `RECORD_KIND`,
+  `RECORD_START`, `FENCE_INFO`, `FOOTER_MODE`) must match, whole, the form the template writes; `REGEN_PATTERNS` and
+  `STUB_PATTERN` are parsed as literals and never evaluated; paths may not be absolute or contain `..`; anything else is
+  refused by name (`REVERIFY_NOT_LIFTABLE`, `REVERIFY_NO_PROOF`, `REVERIFY_SHARD_MISMATCH`, `REVERIFY_CANNOT_RUN`). A proof
+  that predates a line gets today's value and the banner says so (`REVERIFY_SUBSTITUTED`): no regenerated fields before
+  1.1.2, the stub marker from the ledger table by the live file's basename before 1.6.0. `--reverify` refuses to be
+  combined with any flag that writes or selects a ledger. `FRAMEWORK_APPARATUS.md` names the flag in the timing-rule
+  paragraph. `tools/test_methodology_trim.py`: `TestReverify`, 27 tests, including four payload tests (a shell payload
+  in `LIVE`, a Python payload in `RECORD_START`, an expression in `REGEN_PATTERNS` or `STUB_PATTERN`, a shard file name carrying
+  a shell payload), each with a control showing the payload is live when spliced naively, a writes-nothing snapshot, and a
+  round trip pinning that what the tool writes is unchanged; 181 tests (2 skipped), up from 154; the `trimmer-unit-tests` gate 154 → 181, a
+  tightening. A minor release: a new flag. What it cannot do: it produces a second verdict and changes no frozen proof, so a
+  red proof stays a red artifact.
+
+### 2026-10-05 · [issue #93] A bundled stub finalize is named in the proof (exit 4), warned about before the write, and the timing rule is stated once (`TRIM_VERSION` 1.6.0)
+
+- **Action:** fixes the first of the three causes in [issue #93](https://github.com/KJ5HST/methodology/issues/93): a
+  close-out commit that also trims always read red, because the session's own newest record goes from a `status: pending`
+  claim stub to the full record in the same commit, so its pre-trim bytes exist nowhere afterwards. Three parts, one commit.
+  **The proof** (`starter-kit/methodology_trim.py`): `LedgerSpec` gains an optional `stub_marker`; `HANDOFFS.md` declares
+  `^status: pending\s*$` (a line, `re.M`) and `CHANGELOG.md` declares none, deliberately — its lifecycle is "a committed
+  entry is never edited", so a claim's `(in progress)` entry stays as written when close-out adds its own and is a final
+  record, not a stub. The marker travels in the generated proof as `STUB_PATTERN` beside `REGEN_PATTERNS`. A frontier edit
+  whose pre-trim record 0 matches it, whose replacement no longer does, with no other failure and every other record
+  byte-identical and in order, prints one labelled `FAIL:` (the stub's size, the count of other records) instead of the
+  generic L1/L3 pair, a `NOTE:` stating the timing rule, and exits 4; every near-miss keeps exit 1 and the existing BL-27
+  note. It is still a FAIL, because BL-27's reason stands: a real loss can have this exact shape. A minor release: a new exit
+  status and a new `LedgerSpec` field. **The writer:** `check_stub_frontier` adds two advisory findings (no exit code, the
+  write proceeds): `FRONTIER_PENDING_STUB` when record 0 of the live ledger still matches the marker, and
+  `FRONTIER_FINALIZE_UNCOMMITTED` when HEAD's record 0 was a stub and the working tree no longer holds it. Both state the
+  consequence and the two ways out from one constant, `TRIM_TIMING_RULE`: trim while record 0 is complete, before the claim or
+  after the finalize is committed, never in the commit that finalizes it. **The prose:** `FRAMEWORK_APPARATUS.md` (The
+  Action Ledger, after the paragraph saying a trim earns its own commit) states the same rule, and the note a bundled
+  frontier edit prints no longer calls bundling "this repo's own established practice", which contradicted that prose.
+  `tools/test_methodology_trim.py`: `TestVerifyShNamesAStubFinalize` (8), `TestWriteTimeGuardForAStubFinalize` (12) and
+  `TestTheTimingRuleIsStatedTheSameEverywhere` (5, one anchor phrase pinned in the constant, the prose, both notes, and the
+  retired claim pinned gone); 154 tests (2 skipped), up from 129; the `trimmer-unit-tests` gate 129 → 154, a tightening. A
+  proof already written is frozen and does not change.
+
+### 2026-10-05 · [issue #93] The generated `.verify.sh`'s L2 `leaked` clause tests whole lines, not substrings (`TRIM_VERSION` 1.5.1)
+
+- **Action:** fixes the second of the three causes in [issue #93](https://github.com/KJ5HST/methodology/issues/93).
+  `starter-kit/methodology_trim.py`: `leaked` in `VERIFY_TEMPLATE` tested `ln in sfront or ln in "".join(sr)`, a substring
+  test, so an archived record that merely quoted a front-matter line mid-line read as that line having travelled into the
+  shard — a false red on a lossless trim. It now tests membership in the sets of whole lines of the shard's front matter and
+  of its records, the `> 24` length filter kept. A patch release (1.5.0 → 1.5.1): no new finding code and no exit-status
+  change. `tools/test_methodology_trim.py`: `TestVerifyShLeakedTestsWholeLines`, 5 tests, the clause's first coverage (no
+  test named `leaked` existed): the two that quote a line mid-line fail on 1.5.0 and pass now, and the three controls (a
+  whole line in the shard's front matter, a whole line in an archived record, a line under the length filter) pass on both.
+  129 tests (2 skipped), up from 124; the `trimmer-unit-tests` gate 124 → 129, a tightening. A proof already written is
+  frozen and does not change.
+
+### 2026-10-03 · [ad hoc] v4.2 release documentation — `CLAUDE.md` §Versioning and README What's New
+
+- **Action:** `CLAUDE.md` *Current version* v4.1 → v4.2 and the v4.2 §Versioning entry; `README.md` What's New in
+  v4.2 (PR #91 / D8, which v4.1 named as not yet released). Tag and GitHub Release `v4.2` were created at `f34769f`
+  (261 passed / 0 failed; ratchet 12/12). The release itself: [`CLAUDE.md` §Versioning](../../CLAUDE.md#versioning) v4.2
+  (pointer, not re-narrated).
+
+### 2026-10-03 · [ad hoc] Recorded: v4.2 tagged and released by rmsharp
+
+- **Action (non-commit):** rmsharp tagged `v4.2` at `f34769f` (a lightweight tag; v3.8–v4.1 are annotated) and
+  published its [GitHub Release v4.2](https://github.com/KJ5HST/methodology/releases/tag/v4.2) (created
+  2026-10-03T01:37:10Z, published 02:55:21Z), with the README and §Versioning entries deferred to the release
+  documentation entry above. Gate run at the tagged commit: 261 passed / 0 failed; ratchet 12/12. The tag stays at
+  `f34769f` when those notes merge: a moved tag does not reach clones that already hold it. The release:
+  [`CLAUDE.md` §Versioning](../../CLAUDE.md#versioning) v4.2.
+
