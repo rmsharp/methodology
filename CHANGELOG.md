@@ -311,6 +311,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.10.0.
 
 ## 2026-12
 
+### 2026-12-11 · [ad hoc] S480 close-out -- no open pull request needs augmenting; a 583 B nudge is drafted and not posted; both ledgers trimmed; 27/27 gates on 7aede94b
+
+Deliverable: a review of the six open pull requests on `KJ5HST/methodology` and one short nudge for the maintainer, from the operator's free-text answer at the Phase 0 picker (BL-117 is next session's, by his choice). **Answer:** no pull request needs augmenting and no description is stale; #96, #98 and #99 each hold a question for the maintainer, #102, #103 and #104 wait for review, and he last wrote on 2026-11-26. The draft (583 B, no fork term) is `docs/planning/pr-attention-check-2026-12-11.md` section 4, shown to the operator in full and NOT posted; whether to post it (recommended on #99, with an `@`-mention) and whether to spell out the `SAFEGUARDS.md` choice in it are his, asked after this entry. Section 5 records the measured `SAFEGUARDS.md` figures he asked for (16,965 B on `main`, 16,948 B at #99, 17,509 B at #96, against about 17,115 B) and the recommendation to hold the cutting commit until the maintainer answers. Both ledgers were trimmed as owed, each in its own commit with its own proof: `HANDOFFS.md` `b2586437` (fold `3cf3b7a9`) and `CHANGELOG.md` `7aede94b`. The 27 gates on a `--no-local` clone of `7aede94b`: quality_ratchet: 27/27 pass · 0 fail · 0 unmeasured · results 8b0504c0848f · manifest c4cd5b45bec1 (the same digest as S479's: it hashes only the gates' values, and none changed), 22:50:28Z to 23:18:23Z (27 min 55 s), saved as `docs/planning/pr-attention-check-2026-12-11-evidence/gate-run-output.txt`. No fork-learnings row appended, so the retirement rule is not triggered. S479's handoff scored 9, this session's 8. Nothing was sent to `KJ5HST/methodology`; no push to the fork's `origin` yet (asked after this entry).
+
 ### 2026-12-11 · [ad hoc] Ledger trim: `CHANGELOG.md` → `docs/archive/CHANGELOG-through-2026-12-02.md` (96 record(s), 202,396 B → 99,056 B)
 
 **Written by:** `methodology_trim.py` v1.10.0 — a tool action, not a session's judgment.

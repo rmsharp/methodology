@@ -70,7 +70,28 @@ The wording uses only terms the maintainer already knows from those threads (`--
 `SAFEGUARDS.md` bullet, the `methodology/` folder, "decision"). It carries no session number, backlog code or fork-only
 name.
 
-## 5. Not checked
+## 5. The `SAFEGUARDS.md` choice on #96, measured (asked after the draft was shown)
+
+The operator asked what argues against pushing the further commit our comment of 2026-12-02 offers (it cuts the bullet to fit).
+
+| Fact | Value |
+|---|---|
+| `starter-kit/SAFEGUARDS.md` on `upstream/main` / #99 / #96 | 16,965 B / 16,948 B / 17,509 B |
+| the ceiling (`.context-budget.json`: 6,100 tokens at 2.8058 B/token) | about 17,115 B, so 150 B of room on `main` and 167 B at #99 |
+| the bullet #96 adds | 544 B; to fit it must shrink to about 150 B, losing about 394 B (72%) |
+| #99's change to the file | one path edit 70 lines above the bullet, 17 B shorter: the same cut works in either merge order and the two do not conflict there |
+| the same content elsewhere | `BOOTSTRAP.md` Step 10 (lines 345 to 350 at #96's head) already has the copy instruction and the hook settings; the bullet alone says what `--check FILE` and `--hook` do |
+| the two read-set ceilings (18,900 + 6,100) | sum to the 25,000-token read cap and a test holds the sum, so more room for one means less for the other |
+| gates | none fails on it: #96's gates read 13 of 13 with the budget tool reporting `OVER` |
+
+Against pushing now: it moves a head the maintainer has already merged locally and found clean; it chooses for him among cut, drop
+(point at `BOOTSTRAP.md` only) and re-split; it needs #102, #103, #104, #98 and #99's merge statements about #96's head re-measured
+and #96's gates re-run; nothing is red. For: additive (no force-push), and it removes the one thing known to make him hesitate on
+a 52-day-old pull request. **Recommendation recorded: hold the commit until he answers, and put the choice in the nudge itself**,
+for example "cut it by 394 B in a further commit, or settle it at merge" in place of "what to do about". Whether to change that line
+was asked of the operator and is not yet answered; section 4 is the text as shown.
+
+## 6. Not checked
 
 - Windows, a second machine, GitHub's own merge button beyond the `mergeStateStatus` it reports.
 - Whether GitHub notified the maintainer of the 2026-12-02 and 2026-12-03 comments: not knowable from here; it is the
