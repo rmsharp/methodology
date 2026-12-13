@@ -59,6 +59,13 @@ trim-and-fold no longer grows this front matter. The fold rule is in the index.
      trim commit the shipped .verify.sh fails L2 (fork Learning #58). -->
 
 ```handoff
+session: S482
+date: 2026-12-13
+status: pending
+active_task: **IN PROGRESS: fix the five blockers the maintainer named on pull request #99, on fork `main`.** (1) `bin/tests.sh:1669` does not parse under bash 3.2; (2) `bin/check-layout-literals` `_segment` cuts f-strings wrongly on Python 3.9 and exits 2 on `starter-kit/context_budget.py:823`; (3) the deep-nesting dashboard test demands an abstention that 3.9 does not give; (4) `--reverify` reads exit 3 on a shard `migrate-layout` has moved; (5) `close_out_report.py` and the layout (the fork's copy is checked first: it may already be right). Red test first for 4 and 5; each fix is its own commit; the shell suite and the gates are run under macOS's own bash 3.2.57 and Python 3.9.6 as in `docs/planning/pr99-maintainer-comment-2026-12-12-evidence/`. **Out of scope:** the reply on #99, the rebase of #99's branch, merging `upstream/main`, the #97 port. Nothing is pushed, posted or sent to `KJ5HST/methodology`.
+```
+
+```handoff
 session: S481
 date: 2026-12-12
 status: complete
