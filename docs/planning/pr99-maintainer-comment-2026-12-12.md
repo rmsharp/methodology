@@ -158,13 +158,13 @@ Your two smaller points reproduce. `git log --follow` crosses an R085 rename, an
 
 ## 7. Decisions for the operator, and what comes next
 
-1. **Post the reply, and when?** (a) *Now*: he reads the five fixes through the links, but the branch is unchanged and still
-   conflicting, so he can land nothing, and a second comment is owed at the rebase push. (b) *Hold it and post once, with the rebase
-   push*: one notification that carries a branch he can review. The text converts with four edits (the first paragraph's "not changed
-   yet" and "next", the "For the rebase" paragraph, the 18-gate run in place of "I will run them", and the smaller points' "after the
-   rebase"). **Recommended: (b).** He asked for a rebase, his review time is the scarce resource, and nothing he can act on changes
-   until the rebase exists; (a) costs one extra notification and buys an early read of commits he cannot yet merge. Either way
-   it needs your go-ahead, and the text is shown again in full before it is posted.
+1. **DECIDED 2026-12-13 by the operator: hold the reply until the rebase push, and post it once, with that push.** ('hold it until
+   the rebase push', his words, after S483's close-out.) He chose (b) over posting now: one notification that carries a branch the
+   maintainer can review, rather than an early read of commits he cannot yet merge. **The hold ends at the rebase push**, and
+   ending it is an action of its own: at that push the text is converted with four edits (the first paragraph's "not changed yet"
+   and "next", the "For the rebase" paragraph, the 18-gate run in place of "I will run them", and the smaller points' "after the
+   rebase"), re-checked against the head then, shown to the operator in full, and posted only at his go-ahead. Nothing else waits
+   on it, and nothing is posted before that push.
 2. **The 90% floor** (his smaller point (a)). Recommended: the dry run computes each move's score and says which would roll back,
    and the floor drops to git's own 50 for `--follow`; the alternative keeps 90 and only warns. The reply does not commit to either.
 3. **What the next session is.** The five blockers are done (S482) and the reply is rewritten (S483). Recommended, in order:
