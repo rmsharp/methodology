@@ -59,6 +59,13 @@ trim-and-fold no longer grows this front matter. The fold rule is in the index.
      trim commit the shipped .verify.sh fails L2 (fork Learning #58). -->
 
 ```handoff
+session: S484
+date: 2026-12-13
+status: pending
+active_task: **IN PROGRESS: merge `upstream/main` (`85b8d403`, 23 commits ahead) into fork `main`**, on a work branch, verified under both interpreter sets, then fast-forwarded and committed LOCALLY. The operator's decision: keep `.githooks/commit-msg`, the SAFEGUARDS 'Disclosure Hook' section and the `commit-msg-selftest` gate on the fork (no gate removed). 12 conflicted files, 36 hunks computed at `aeb0781a`. **Out of scope:** any push, the rebase of #99's branch, posting anything, the #97 port. Nothing is pushed, posted or sent to `KJ5HST/methodology`.
+```
+
+```handoff
 session: S483
 date: 2026-12-13
 status: complete
