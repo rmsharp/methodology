@@ -311,6 +311,14 @@ than trusting this sentence. Written by `methodology_trim.py` v1.10.0.
 
 ## 2026-12
 
+### 2026-12-12 · [ad hoc] Ledger trim: `HANDOFFS.md` → `docs/archive/HANDOFFS-through-2026-12-11.md` (2 record(s), 40,936 B → 27,407 B)
+
+**Written by:** `methodology_trim.py` v1.10.0 — a tool action, not a session's judgment.
+Moved the oldest **2** record(s) (2026-12-10 → 2026-12-11) out of [`HANDOFFS.md`](HANDOFFS.md) into
+[`docs/archive/HANDOFFS-through-2026-12-11.md`](docs/archive/HANDOFFS-through-2026-12-11.md). Losslessness is asserted by L1 (records-zone concatenation), L2 (zone
+pinning) and L3 (record partition), and is **re-derivable** — run [`docs/archive/HANDOFFS-through-2026-12-11.md.verify.sh`](docs/archive/HANDOFFS-through-2026-12-11.md.verify.sh)
+rather than trusting a digest printed here. Live file 40,936 B → 27,407 B (−33.0%).
+
 ### 2026-12-13 · [ad hoc] S482 claim (in progress) -- fix the five blockers the maintainer named on pull request #99, on fork `main`; nothing pushed, posted or sent
 
 Claimed after 'go', a Phase 0 report and the task picker's answer 'A: fix #99's five blockers (Recommended)' (the other options were: post the #99 reply, port `9c335f03` as the #97 pull request, merge `upstream/main` into fork `main`). Phase 0 (read 2026-12-13T01:13Z): 0 undocumented commits, 0 merges, no pending receipt, `check-handoff` and `check-ledger` exit 0, S481's gate citation (27/27, results `8b0504c0848f`, manifest `c4cd5b45bec1`) matches `docs/planning/pr99-maintainer-comment-2026-12-12-evidence/gate-run-output.txt`, `CHANGELOG.md` 108,435 B of 196,608 B (`--check`: trigger does not fire), `HANDOFFS.md` 4 receipts (this claim makes five, so the trim follows as its own commit), dashboard 72/100 with 0 high risks (the snapshot rides this claim). **Upstream:** `bin/upstream-news --since 2026-12-12T23:51:49Z` reads 0 events by anyone, 3 threads of 104; #99 (`47637be2`) is the only open pull request, DIRTY, 1 comment (his), 0 reviews; open issues #97 and #100; `upstream/main` is `85b8d403`, 23 commits ahead of fork `main`; fork `origin/main` is `5f08ec5f`, 11 commits behind local. **The two questions S481 left to the operator** (post the reply; the 90% rename floor) were not answered at this task picker and stay open: the reply is not posted. **Scope:** the five blockers of `docs/planning/pr99-maintainer-comment-2026-12-12.md` §2, in that order of severity, each its own commit, a red test first for points 4 and 5; the other eight comments (§5), the rebase (§4), the reply (§6) and the two smaller points are not this session's.
