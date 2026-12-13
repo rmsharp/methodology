@@ -5,6 +5,10 @@ his request for a very short nudge to the maintainer. The check only read `KJ5HS
 posted, edited or sent**. It follows [`pr-attention-check-2026-12-02.md`](pr-attention-check-2026-12-02.md), which
 found three stale descriptions and sent three corrections on 2026-12-03; this one asks what moved after them.
 
+**SUPERSEDED 2026-12-12: do not post the nudge in section 4.** The maintainer merged #96, #98, #102, #103 and #104 on
+2026-12-12 at 21:56Z and answered #99's questions in a comment; the one open pull request is #99, and its next step is
+[`pr99-maintainer-comment-2026-12-12.md`](pr99-maintainer-comment-2026-12-12.md). The sections below are what was true on 2026-12-11.
+
 ## 1. Answer
 
 **No pull request needs augmenting, and no description is out of date.** All six heads and the base are the commits
