@@ -1,0 +1,43 @@
+# python3 starter-kit/quality_ratchet.py --run, in a --no-local clone of 0b0bb4e894ef (hooks set, commit-graph written, serial)
+# PATH=/opt/homebrew/Cellar/node@22/22.23.3_3/bin:/Users/rmsharp/bin:/Users/rmsharp/.local/bin:/Users/rmsharp/miniforge3/bin:/Users/rmsharp/miniforge3/condabin:/opt/local/libexec/gnubin:/usr/local/bin:/opt/local/bin:/opt/local/sbin:/Library/Frameworks/Python.framework/Versions/3.11/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/opt/X11/bin:/Library/Apple/usr/bin:/Library/TeX/texbin:/Applications/quarto/bin:/Applications/iTerm.app/Contents/Resources/utilities:/Users/rmsharp/.docker/bin
+# bash: GNU bash, version 5.2.37(1)-release (aarch64-apple-darwin24.3.0)
+# python3: Python 3.12.15 (/Users/rmsharp/bin/python3)
+# git: git version 2.56.0
+# started 2026-12-13T21:52:14Z
+
+──────────────────────────────────────────────────────────────────────────
+  quality gates — run  27/27 pass · 0 fail · 0 unmeasured · results 3b0bace4353a · manifest c1534e83a551
+──────────────────────────────────────────────────────────────────────────
+  gate                                    rule    measured  status
+  tests-sh-passed                       >= 716         716  pass
+  tests-sh-failed                         <= 0           0  pass
+  dashboard-unit-tests                  >= 397         397  pass
+  context-budget-unit-tests             >= 205         205  pass
+  trimmer-unit-tests                    >= 337         337  pass
+  close-out-report-unit-tests           >= 103         103  pass
+  upstream-news-unit-tests               >= 55          55  pass
+  ratchet-unit-tests                    >= 207         207  pass
+  layout-unit-tests                      >= 79          79  pass
+  checker-layout-unit-tests              >= 18          18  pass
+  sync-layout-unit-tests                >= 101         101  pass
+  migrate-layout-unit-tests             >= 282         282  pass
+  migrate-layout-unit-tests-fail          <= 0           0  pass
+  layout-literals                         <= 0           0  pass
+  check-links                             <= 0           0  pass
+  check-learnings                         <= 0           0  pass
+  check-handoff-all                       <= 0           0  pass
+  check-ledger                            <= 0           0  pass
+  commit-msg-selftest                     <= 0           0  pass
+  pre-commit-selftest                     <= 0           0  pass
+  backlog-completed-proof                 <= 0           0  pass
+  backlog-detail-proof                    <= 0           0  pass
+  backlog-anchors                         <= 0           0  pass
+  plan-size-directory-move            <= 60000       59977  pass
+  plan-size-pr-composition            <= 30000       29996  pass
+  backlog-size                        <= 54000       53881  pass
+  seed-handoffs-size                  <= 16384       13723  pass
+──────────────────────────────────────────────────────────────────────────
+  cite in the receipt: quality_ratchet: 27/27 pass · 0 fail · 0 unmeasured · results 3b0bace4353a · manifest c1534e83a551
+
+
+# done record: exit 0, ended 2026-12-13T22:20:00Z, changed paths in the clone after the run: 0
