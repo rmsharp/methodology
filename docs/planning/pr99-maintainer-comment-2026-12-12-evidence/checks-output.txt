@@ -1,0 +1,69 @@
+### interpreters
+GNU bash, version 3.2.57(1)-release (arm64-apple-darwin26)
+Python 3.9.6
+Python 3.12.15
+git version 2.54.0 (Apple Git-157)
+
+### (1) bash 3.2 parse of bin/tests.sh -- 0 parses, 2 is a syntax error
+d50ce290: exit 0 
+85b8d403: exit 0 
+47637be2: exit 2 tests.47637be2.sh: line 1856: syntax error near unexpected token `('
+fork main (this checkout): exit 2
+the construct at the PR head, line 1669 (a heredoc inside $( ), its body holding \'):
+LINE45="$(python3 - "$BIN/tests.sh" "$M45" <<'PYM45'
+pat = re.compile(r'^(?P<ind>\s*)grep (?P<fl>-[A-Za-z]+) (?P<pat>"[^"]*"|\'[^\']*\') <<< "(?P<var>\$[A-Za-z_][A-Za-z0-9_]
+the maintainer's remedy (the script goes to a temp file first), applied to a COPY:
+patched: 600 bytes of the block become 662
+bash 3.2 parse of the patched copy: exit 0
+
+### (2) bin/check-layout-literals under the two interpreters
+error: starter-kit/context_budget.py: cannot be scanned: 'utf-8' codec can't decode byte 0x89 in position 0: invalid start byte
+check-layout-literals: scanned 15 files; 0 sites (0 path, 0 text); 134 acknowledged; 183 prose not counted
+python 3.9.6: exit 2
+check-layout-literals: scanned 15 files; 0 sites (0 path, 0 text); 138 acknowledged; 194 prose not counted
+python 3.12: exit 0
+the line it refuses (starter-kit/context_budget.py:823):
+        return (f"≈{r['tokens']:,} tok",
+
+### (3) the 'pathologically deep' dashboard test
+FAIL: test_the_reading_ABSTAINS_rather_than_guesses (test_methodology_dashboard.TestBL88P2TrimmerSourceProbe) (case='pathologically deep')
+AssertionError: ['SESSION_NOTES.md'] is not None
+FAILED (failures=1)
+(python 3.9.6 above)
+OK
+(python 3.12 above)
+d50ce290: the case in tools/test_methodology_dashboard.py: 0; _parse_trim_ledgers in the dashboard: 0
+85b8d403: the case in tools/test_methodology_dashboard.py: 0; _parse_trim_ledgers in the dashboard: 0
+47637be2: the case in tools/test_methodology_dashboard.py: 1; _parse_trim_ledgers in the dashboard: 1
+the commit that added both: fbcef390 feat: dashboard 2.21.0 with its tests, the suite's skip primitive and pipeline li
+
+### (5) close_out_report.py
+d50ce290: starter-kit/close_out_report.py present: 0
+85b8d403: starter-kit/close_out_report.py present: 1
+47637be2: starter-kit/close_out_report.py present: 0
+code sites naming HANDOFFS.md by its root path, upstream main 85b8d403:
+108:def live_facts(ledger="HANDOFFS.md", cwd="."):
+217:    ledger = os.path.join(top, "HANDOFFS.md")
+264:    ap.add_argument("--ledger", default="HANDOFFS.md", help="the receipt ledger (default HANDOFFS.md)")
+the hook opens the ledger without a guard (line 217-218), and its docstring says 'May raise: the CLI swallows it':
+211:    forced retry or the stamp shows nothing changed since the last report. May raise: the CLI swallows it.
+217:    ledger = os.path.join(top, "HANDOFFS.md")
+
+### rebase: a trial merge of the PR head into upstream main 85b8d403 (git merge-tree, nothing written to a ref)
+.quality-gates.json
+bin/tests.sh
+starter-kit/methodology_trim.py
+tools/test_methodology_trim.py
+  .quality-gates.json: 4 conflict hunk(s)
+  bin/tests.sh: 1 conflict hunk(s)
+  starter-kit/methodology_trim.py: 3 conflict hunk(s)
+  tools/test_methodology_trim.py: 1 conflict hunk(s)
+commits on the PR branch over its old base: 33; over upstream main now: 33
+gates in .quality-gates.json at the PR head: 18; at upstream main now: 12
+.githooks/commit-msg at the PR head: 1; at upstream main now: 0
+the trimmer's version line: PR head TRIM_VERSION = "1.9.0"   # 1.9.0: a ledger; upstream main TRIM_VERSION = "1.9.0"   # 1.9.0: issue #93, FRONTIER_FRONT_MATTER_UNCOMMITTED -- a third write-time warning, beside
+
+### the 90% rename floor (bin/migrate-layout)
+1278:                if score is None or score < 90:
+is it checked before --apply? lines naming the floor: 4 ; any similarity computation outside the apply path: 1130:def renames_in_index(project): 1273:        renames = renames_in_index(root) 
+a move that edits 8 of 60 lines: git reports R085	L.md	m/, git log --follow reaches: move and edit,add L,

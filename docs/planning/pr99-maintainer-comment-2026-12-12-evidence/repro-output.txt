@@ -1,0 +1,23 @@
+### repro_reverify.py (python 3.12 runs the fixture)
+shards before the move: ['docs/archive/CHANGELOG-through-2026-08-01.md', 'docs/archive/CHANGELOG-through-2026-09-28.md', 'docs/archive/HANDOFFS-through-2026-08-02.md']
+  BEFORE the move, the project's trimmer : CHANGELOG-through-2026-08-01.md (3, ['REVERIFY_NOT_LIFTABLE'])
+  BEFORE the move, the project's trimmer : CHANGELOG-through-2026-09-28.md (0, ['REVERIFY_VERDICT'])
+  BEFORE the move, the project's trimmer : HANDOFFS-through-2026-08-02.md (3, ['REVERIFY_NOT_LIFTABLE'])
+bin/migrate-layout --apply: exit 0 applied
+shards after the move: ['methodology/archive/CHANGELOG-through-2026-08-01.md', 'methodology/archive/CHANGELOG-through-2026-09-28.md', 'methodology/archive/HANDOFFS-through-2026-08-02.md']
+  AFTER  the move, the project's trimmer : CHANGELOG-through-2026-08-01.md (3, ['REVERIFY_NOT_LIFTABLE'])
+  AFTER  the move, the starter-kit copy  : CHANGELOG-through-2026-08-01.md (3, ['REVERIFY_NOT_LIFTABLE'])
+  AFTER  the move, the project's trimmer : CHANGELOG-through-2026-09-28.md (3, ['REVERIFY_SHARD_MISMATCH'])
+  AFTER  the move, the starter-kit copy  : CHANGELOG-through-2026-09-28.md (3, ['REVERIFY_SHARD_MISMATCH'])
+  AFTER  the move, the project's trimmer : HANDOFFS-through-2026-08-02.md (3, ['REVERIFY_NOT_LIFTABLE'])
+  AFTER  the move, the starter-kit copy  : HANDOFFS-through-2026-08-02.md (3, ['REVERIFY_NOT_LIFTABLE'])
+ONE COMPARISON CHANGED (shard compared by file name), the moved shard: CHANGELOG-through-2026-09-28.md -> exit 0
+     [REVERIFY_VERDICT] exit 0 (0: every assertion holds; 1: a FAIL; 4: a recognised stub finalize, still a FAIL; 3: the proof did not finish). The proof's own output:
+     | checked: L1, L2/front-matter, L3
+     | OK: L1, L2/front-matter, L3 hold for docs/archive/CHANGELOG-through-2026-09-28.md
+
+### repro_links.py
+links to docs/methodology/HOW_TO_USE.md in the ledgers, before: {'CHANGELOG.md': 1, 'HANDOFFS.md': 0}  after: {'CHANGELOG.md': 1, 'HANDOFFS.md': 0}
+migrated: exit 0 applied | HOW_TO_USE.md moved: True
+the dry run's only line about ledger links: ledger:  34 mention(s) in 3 file(s)  (a committed entry is never edited; a link in one is relative to where its ledger sat when it was written)
+report['live_links'] (the project's own documents, ledgers excluded): {'count': 0, 'files': 0, 'sites': []}
