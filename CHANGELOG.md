@@ -311,6 +311,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.10.0.
 
 ## 2026-12
 
+### 2026-12-13 · [ad hoc] S483 claim (in progress) -- rewrite the reply to the maintainer's 2026-12-12 comment on pull request #99, from S482's status block; drafted and SHOWN, not posted
+
+Claimed after 'go', a Phase 0 report and the task picker's answer 'A: rewrite the #99 reply (Recommended)' (the other options were: merge `upstream/main` into fork `main` and rebase #99, port `9c335f03` as the #97 pull request, BL-117 Phase 1). Phase 0 (read 2026-12-13T20:2xZ): 0 undocumented commits, 0 merges, no pending receipt, `check-handoff` and `check-ledger` exit 0, S482's gate citation (27/27, results `464adb42cf09`, manifest `885231949db1`) matches `docs/planning/pr99-maintainer-comment-2026-12-12-evidence/gate-run-output-after-fixes.txt`; `upstream-news --since 2026-12-13T01:13:27Z` read 3 threads and found 0 events by anyone but the operator (5 'referenced' entries on #99, from the operator's own pushed commit messages); #99 is the only open PR, DIRTY, one comment (the maintainer's), 0 reviews; `HANDOFFS.md` holds 3 receipts (no trim), `CHANGELOG.md` 125,626 B of 196,608 B (trigger does not fire). Deliverable: ONE rewritten reply, section 6 of `docs/planning/pr99-maintainer-comment-2026-12-12.md`, shown in full to the operator in this turn and not posted; whether to post it is asked in the NEXT turn. Out of scope: posting, any push, the rebase of #99's branch, merging `upstream/main`, the #97 port. Nothing is pushed, posted or sent to `KJ5HST/methodology`.
+
 ### 2026-12-12 · [ad hoc] S482 push -- fork `main` pushed to `origin` at the operator's 'Yes, push fork main (Recommended)': `5f08ec5f..f14136d7`, 23 commits, read back equal
 
 Asked after the close-out receipt, as that receipt's next step (2) says. `origin` is `rmsharp/methodology`; nothing went to `KJ5HST/methodology` directly. Five of the pushed commit messages say `#99` (four of S481's, one of S482's), so upstream #99's timeline gains five 'referenced' entries; that was said in the question. This entry is the push record, pushed under the standing grant for ledger-only push records.
