@@ -207,7 +207,7 @@ def render(m, deliverable, outcome, well, badly, predecessor, nxt):
 
 
 def lint(text, m):
-    """Every rule the report breaks, as strings; [] means clean. R1-R7 are the plan's section 2.1."""
+    """Every rule the report breaks, as strings; [] means clean. R1-R7 are the seven rules of the report's shape."""
     errs = []
     lines = text.rstrip("\n").split("\n")
     nonblank = [x for x in lines if x.strip()]
@@ -245,7 +245,7 @@ def _state_path(gitdir, kind, sid):
 
 
 def _log(gitdir, sid, what):
-    """One line per block, unclean retry or accepted report: the trace the plan's section 2.3 relies on."""
+    """One line per block, unclean retry or accepted report: the trace that shows, after the fact, what the hook did."""
     try:
         with open(os.path.join(gitdir, "close-out-report.log"), "a", encoding="utf-8") as f:
             f.write(f"{datetime.now(timezone.utc).isoformat(timespec='seconds')} {sid} {what}\n")
@@ -258,7 +258,7 @@ def _ident(receipt):
 
 
 def decide(payload):
-    """The Stop / SessionStart decision (plan section 2.2): the block dict, or None to allow.
+    """The Stop / SessionStart decision: the block dict, or None to allow.
 
     SessionStart records the newest receipt once per session_id (resume and compact never overwrite it).
     A close-out is OWED when the newest receipt is complete and is not the one the session began with, or

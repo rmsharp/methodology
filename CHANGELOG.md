@@ -311,6 +311,22 @@ than trusting this sentence. Written by `methodology_trim.py` v1.10.0.
 
 ## 2026-12
 
+### 2026-12-13 · [ad hoc] S484 merge -- `upstream/main` `85b8d403` merged into fork `main` (23 commits: the maintainer's merges of pull requests 96, 98, 102, 103 and 104); on branch `merge-upstream-s484`, nothing sent to `KJ5HST/methodology`
+
+Merge base `d50ce290`. Twelve files conflicted, 36 hunks, the count computed before the merge and found equal; `CHANGELOG.md` and `HANDOFFS.md` merged without a marker and were still wrong. Every hunk was resolved by reading both sides, none by taking a side whole:
+
+- **`starter-kit/methodology_trim.py` is `TRIM_VERSION` 1.12.0.** The fork's 1.9.0 to 1.11.0 (layout, the add-walk fix, the refusal removed, the `--reverify` fix) and upstream's 1.8.3 and 1.9.0 (the reworded messages; the `FRONTIER_FRONT_MATTER_UNCOMMITTED` warning) share no number, so neither side's version could stand; the header comment keeps both histories, each labelled. The messages are upstream's wording on the fork's layout-aware strings. `tools/test_methodology_trim.py` holds both sides' tests (no name in both). The frozen proof template changed in one comment (upstream's exit-3 wording), so `tools/fixtures/trim-verify-template-1.9.1.sh` is regenerated from the merged template and renamed `trim-verify-template-1.12.0.sh` (98% rename; the name is the version at which the template last changed).
+- **`starter-kit/close_out_report.py` and its tests are the fork's.** The fork's 1.2.1 is upstream's 1.1.1 plus the layout resolver; upstream's three docstring rewordings were carried over, and every test name upstream has is in the fork's 103.
+- **`context_budget.py` 1.4.1 and its tests take upstream's changes** (the purpose floor and the line cap counted in bytes; the structure assertion; two tests): 205 tests; the gate's floor is upstream's 190 (the fork's was 174), raised to 205 in the next commit.
+- **Pull request 104's `SESSION_NOTES.md` seed and `CLAUDE_TEMPLATE.md`** are upstream's; the seed no longer carries the fork's `## Session History` heading (nothing reads it).
+- **Pull request 101's removal is NOT taken, by the operator's answer** ('Keep all three on the fork'): `.githooks/commit-msg`, the `SAFEGUARDS.md` Disclosure Hook section and the `commit-msg-selftest` gate stay; the auto-merge had dropped the first two and the gate block, and they were restored byte for byte from `HEAD`. 27 gates, no duplicate; upstream's own `close-out-report-unit-tests` (89) was not added beside the fork's (103).
+- **`CHANGELOG.md`:** the union driver put 1,148 lines in 426 ranges into the middle of entries (51 `check-ledger` findings), because 104 of upstream's 126 entries not in the fork were records the fork had already archived into its shards. The ledger is rebuilt: the fork's 105 entries unchanged, plus upstream's 22 entries that exist in neither the base nor the fork, placed by date; 127 entries, no duplicate heading, `check-ledger` OK.
+- **`HANDOFFS.md`:** the fork's file, plus upstream's complete S45 receipt (2026-11-26; the earlier merge took S41 to S44 the same way). Upstream's S46 is still pending upstream and is NOT copied; it stays readable at `upstream/main:HANDOFFS.md`. Six receipts, 48,469 B of 65,536 B: the next Phase 0 trims (`--cut 3 --write`, its own commit).
+- **`bin/tests.sh`:** the fork's text, with upstream's `--layout legacy` on the commit-mode `bin/sync` call. 62 `Test` headings; upstream added none since the base.
+- **One difference the merge leaves in the documents, not fixed here:** the `README.md`, `BOOTSTRAP.md` Step 10 and `SAFEGUARDS.md` text that came from upstream's pull request 96 calls `close_out_report.py` "canonical-only: copy it", while this fork's `bin/_manifest.py` distributes it (the fifth executable; the operator's parked call of S354 and S355). `CLAUDE.md`'s row for it says so.
+
+Measured on the merged tree before the gate runs: `test_context_budget.py` 205, `test_methodology_trim.py` 337 (2 skipped), `test_close_out_report.py` 103, `test_quality_ratchet.py` 207, `test_upstream_news.py` 55, `test_layout_resolver.py` 79, `test_checker_layouts.py` 18, all OK; `check-links`, `check-ledger`, `check-learnings` OK. The five-file cap of `.githooks/pre-commit` does not apply: a merge commit skips that hook, and it is one atomic operation. Not done, by scope: no push, `main` not yet moved, pull request 99's branch not rebased, the held reply not posted.
+
 ### 2026-12-13 · [ad hoc] S484 claim (in progress) -- merge `upstream/main` into fork `main`, verified, committed locally; nothing pushed, posted or sent
 
 Claimed after a Phase 0 report and the operator's 'merge upstream/main into fork main' (S483's list named it candidate B). Phase 0 (read 2026-12-13T21:11Z): 0 undocumented commits, 0 merges, no pending receipt, `check-handoff` and `check-ledger` exit 0, `HANDOFFS.md` 4 receipts (no trim); `bin/upstream-news --since 2026-12-13T20:37:07Z` read 3 threads and found 0 events by anyone but the operator; `upstream/main` still `85b8d403`, #99 unchanged. **Computed, not predicted:** `git merge-tree --write-tree --name-only HEAD upstream/main` at `aeb0781a` reads 12 conflicted files, 36 hunks (`.quality-gates.json` 4, `CLAUDE.md` 2, `HANDOFFS.md` 1, `bin/tests.sh` 3, `starter-kit/CLAUDE_TEMPLATE.md` 1, `starter-kit/SAFEGUARDS.md` 1, `starter-kit/SESSION_NOTES.md` 1, `starter-kit/close_out_report.py` 7 (add/add), `starter-kit/methodology_trim.py` 3, `tools/test_close_out_report.py` 9, `tools/test_context_budget.py` 3, `tools/test_methodology_trim.py` 1); 23 commits, 18 plain and 5 merged pull requests. **The operator's decision, asked in a picker with a recommendation: KEEP `.githooks/commit-msg`, the 'Disclosure Hook' section of `starter-kit/SAFEGUARDS.md` and the `commit-msg-selftest` gate on the fork** (the option 'Keep all three on the fork (Recommended)'; the other was 'Follow upstream: remove all three', which would have been the plan-mode approval for a gate removal). No gate is loosened by this merge as decided; if a floor cannot hold on the merged tree the session stops and asks. Plan: merge on a work branch, resolve each conflict by content (fork's layout-aware tools and higher floors kept, upstream's additions taken on top), run the whole gate set serially in clean clones under the standard and the bash 3.2 / Python 3.9 interpreters, and only then fast-forward `main`. Out of scope: any push, the rebase of #99's branch, posting anything, the #97 port. Nothing is pushed, posted or sent to `KJ5HST/methodology`.
@@ -406,6 +422,77 @@ The deliverable of the operator's 'Look at upstream PR that is left and propose 
 ### 2026-12-12 · [ad hoc] S481 claim (in progress) -- read the maintainer's 2026-12-12 comment on pull request #99, check his five blockers on the real code, and propose a reply; nothing posted, nothing sent
 
 Claimed after 'go', a Phase 0 report and the task picker's free-text answer: 'Look at upstream PR that is left and propose a response' (the picker had offered BL-117 Phase 1 first; he chose this instead, so BL-117 Phase 1 stays queued). Phase 0 as first read (2026-12-12T00:13Z): 0 undocumented commits, 0 merges, no pending receipt, `check-handoff` and `check-ledger` exit 0, S480's gate citation (27/27, results `8b0504c0848f`) matches `docs/planning/pr-attention-check-2026-12-11-evidence/gate-run-output.txt`, `HANDOFFS.md` 3 receipts (no trim), `CHANGELOG.md` 100,899 B of 196,608 B (`--check`: does not fire), dashboard 72/100, 0 high risks (the snapshot rides this claim). **Upstream moved after that read:** `bin/upstream-news --since 2026-12-11T22:41:56Z` at 2026-12-12T23:51Z counts 46 events by the maintainer, all at 21:56Z to 21:57Z on 2026-12-12: he merged #96, #98, #102, #103 and #104 locally (`upstream/main` is `85b8d403`, was `d50ce290`), closed #95 and #101, and commented on #96, #97, #98, #99, #100, #101, #102, #103 and #104. #99 (`47637be2`) is the one open pull request, now CONFLICTING, with one comment, his, listing five reasons it cannot land and asking for a rebase. Every comment was read in full and shown to the operator. **Deliverable:** one review document, `docs/planning/`, that checks each of his five claims against the code (macOS `/bin/bash` 3.2.57 and `/usr/bin/python3` 3.9.6 are on this Mac), measures the rebase onto `85b8d403`, and holds a draft reply, shown in full and NOT posted. Out of scope, not started: the fixes themselves, the merge of `upstream/main` into fork `main`, sending 9c335f03 as the pull request he asked for on #97, and every other follow-up he named. Nothing is sent to `KJ5HST/methodology`.
+
+### 2026-12-12 · [ad hoc] Ratchet: three floors raised to what the merged tree measures
+
+- **Action:** S46, after PRs #102, #103, #104, #98 and #96. `tests-sh-passed` 262 → 264,
+  `context-budget-unit-tests` 148 → 190, `trimmer-unit-tests` 251 → 280; tightenings only. The other gates already
+  sit at their measured values (dashboard 229, ratchet 45, close-out 89).
+
+### 2026-12-12 · [ad hoc] Merge of PR #96 — `close_out_report.py`: print and lint the Phase 3G close-out report (canonical-only)
+
+- **Action:** S46. This merge takes rmsharp's `feat/close-out-report-tool` (head `b4af329`, 9 files, 3 commits)
+  locally, `--no-ff`, after the #101 removal, which keeps `starter-kit/SAFEGUARDS.md` under its ceiling with the
+  new bullet in. Its base (`f34769f`) put its three entries under a second `## 2026-11` and `## 2026-10` far down
+  the file; they are moved, as one block in branch order, to the end of this ledger's `## 2026-11` section. Adds the
+  `close-out-report-unit-tests` gate (min 89): 12 declared gates. Reviewed in a scratch clone: no false positive on
+  receipts S37–S45, writes only under `.git/`. Nits for a follow-up: the stamp counts commits ahead of upstream, so
+  a push after the report asks for the same report again; R4 accepts a score anywhere in the text; the predecessor
+  label comes from file position; two comments call the tool distributed.
+
+### 2026-12-12 · [issue #93] Merge of PR #98 — trimmer 1.9.0: warn of an uncommitted front-matter edit; two messages and the exit-3 text reworded
+
+- **Action:** S46. This merge takes rmsharp's `feat/trim-session-notes-ledger-issue93` (head `63f8cf2`, 5 files, 2
+  commits, rebased on `main` with the `SESSION_NOTES.md` commit withdrawn under #100 (a)) locally, `--no-ff`. Its two
+  entries keep their branch place, at the head of PR #94's issue-#93 block under `## 2026-10`; the blank line the
+  union drops before them is restored. Reviewed in a scratch clone: the warning fires only where the proof would go
+  red, and the three wording follow-ups from the PR #94 comment now say what is true. Found, older than this PR:
+  following `LEDGER_MONTH_BOUNDARY`'s advice in the trim commit turns the proof red (`L2 FRONT MATTER lost`).
+
+### 2026-12-12 · [issue #95] Merge of PR #103 — the seed files pass the seed `.context-budget.json`; the tool counts bytes
+
+- **Action:** S46. This merge takes rmsharp's `fix/seed-context-budget-issue95` (head `30cfc3d`, 7 files, 3 commits)
+  locally, `--no-ff`; it fixes issue #95 with the three changes asked for on the issue and the `warn` call. A fresh
+  sync now exits 1 (the placeholder warning only) where it exited 2. Fixed in the merge, in the branch's own
+  entries: a second `## 2026-11` heading, a copy of the 2026-11-27 heading with no body, and "(`VERSION` 1.3.2)"
+  in that heading (the code stays 1.3.1). For the next release: counting bytes instead of characters moves one
+  local adopter's notes row from ok to over (three lines of 283–291 B), so it needs a note and a `VERSION` bump.
+
+### 2026-12-12 · [ad hoc] Merge of PR #104 — step 3D replaces the previous session's section of `SESSION_NOTES.md` (refs issue #100)
+
+- **Action:** S46. This merge takes rmsharp's `issue100-piece11` (head `f9af858`, 2 files) locally, `--no-ff`; the
+  branch carries no ledger entry, so this is its record. It writes the operator's answer (a) on #100 into the
+  runner's Phase 3D and the seed's last line: `SESSION_NOTES.md` is transient, and `HANDOFFS.md` is the durable copy
+  (a session's 3A evaluation goes with its section; `predecessor_score` keeps it). The runner gains 17 B of headroom.
+
+### 2026-12-12 · [ad hoc] Merge of PR #102 — warn when a checkout is behind its newest release, and three smaller fixes (refs issue #100)
+
+- **Action:** S46. This merge takes rmsharp's `issue100-batch-a` (head `c93f1fe`, 8 files) locally, `--no-ff`; the
+  branch carries no ledger entry, so this is its record. It covers #100's F1 (`bin/status` and
+  `context_budget.py --remote` compare the checkout with the newest release tag, bounded at 10 s, writing nothing
+  and leaving the exit code alone), F5's sentence (a new task after STOP is a new session), F6's trimmer part (a
+  gitignored ledger is refused with `LEDGER_NOT_IN_GIT`) and SP1 (a trim keeps the ledger's permission bits).
+  Reviewed in a scratch clone: each fix fails on main and passes here. Nits for a follow-up: the "could not read
+  origin" reason quotes git's last stderr line, and `check_remote` assumes a synced file sits one folder below
+  the checkout root.
+
+### 2026-12-12 · [issue #101] Remove the disclosure gate — `.githooks/commit-msg`, SAFEGUARDS §Disclosure Hook, the `commit-msg-selftest` gate
+
+- **Change:** deletes `.githooks/commit-msg` (canonical-only), the "Disclosure Hook" section of
+  `starter-kit/SAFEGUARDS.md` (distributed: adopters lose it on their next `bin/sync`; −769 B), and the
+  `commit-msg-selftest` gate in `.quality-gates.json` (12 → 11 declared gates). No live mention is left stale.
+- **Loosening, on the record:** removing a declared gate is a loosening. The operator approved it in plan mode in
+  S46 (2026-12-12); committed with `--no-verify` because `quality_ratchet.py --precommit` refuses it
+  (SAFEGUARDS.md, Blast Radius Limits). Issue #101 is the public record:
+  https://github.com/KJ5HST/methodology/issues/101.
+- **Why:** a `Co-Authored-By` trailer is credit, not disclosure, and the synced rule outranked adopters who forbid
+  AI attribution. Disclosure, where a project wants it, is that project's own policy.
+
+### 2026-12-12 · [ad hoc] Cleanup: land the six open PRs and settle the four open issues (in progress)
+
+- **Action:** session S46 claimed on `main`, on the operator's "clean all this up … land it all": PRs #96, #98, #99,
+  #102, #103, #104 and issues #95, #97, #100, #101. One cleanup session, nothing new created. Read-only review agents
+  first, then local merges in order, one writer. Each item's comments, closes and push go to the operator as one batch.
 
 ### 2026-12-11 · [ad hoc] S480 close-out -- no open pull request needs augmenting; a 583 B nudge is drafted and not posted; both ledgers trimmed; 27/27 gates on 7aede94b
 
@@ -757,3 +844,150 @@ The two proposed descriptions, derived from the live ones saved in the previous 
 
 DRAFTS, not sent: a comment for #98 (the rework the maintainer asked for on #100 is done; one decision of theirs is open) and proposed descriptions for #99 (three passages: it still cites the head of #98 from before the 2026-11-28 force-push and three commits there) and #102 (two passages: one says finding 4 waits on a question the maintainer has answered), each beside the live text it was derived from. Each is outward and needs the operator's go-ahead.
 
+
+### 2026-11-28 · [issue #95] `bin/tests.sh` holds a day-zero pass-control: a fresh sync with the template as `CLAUDE.md` starts with nothing over budget
+
+- **Action:** issue #95, the test it asks for. `bin/sync` into a new project (`--mode=commit --source=local`), the template copied to
+  `CLAUDE.md` as BOOTSTRAP.md tells the adopter, then `context_budget.py --status --json` read for the rows over and the finding kinds:
+  none over, and the placeholder warning the only finding (the exit is 1, because `LEARNINGS.md` does not exist and that row is
+  unmeasured). A paired control plants a 400-byte line in the seed `SESSION_NOTES.md` and expects the same probe to report `line_bytes`.
+  On 1.3.1's files the same route exits 2 with `instrument`, `line_bytes` and `protected` findings. `bin/tests.sh` passes 261 → 263.
+  No gate floor is raised in this pull request (other open pull requests edit those lines); they can move to 263 and 161 at the merge.
+
+### 2026-11-28 · [issue #95] The seed `SESSION_NOTES.md` and `CLAUDE_TEMPLATE.md` pass the seed `.context-budget.json`
+
+- **Action:** issue #95, findings 1 to 3, with the three changes the maintainer asked for on the issue; the test that holds them is the next
+  commit. The seed `SESSION_NOTES.md` wraps its 321-byte line 5 into three lines. The seed config's two structure checks on that file
+  (`^## ACTIVE TASK` at most once, `^## ` at least twice) become one, `^## ACTIVE TASK` with `expect_min` 1 and `max` 1: the seed has one `##`
+  heading, sessions write `###` records under it, so a file kept to the runner has one, and a restructured file that matches nothing still
+  fails as an instrument. The template's Purpose placeholder sits inside a `budget:protected` fence, and its comment states the 800-byte
+  floor that applies once the placeholder is replaced. Five unit tests (the three seed rows, the guard, the template's floor); unit suite
+  156 → 161; all five red on 1.3.1's seeds and config.
+
+### 2026-11-27 · [issue #95] `context_budget.py` counts the line cap and the purpose floor in bytes, and a placeholder purpose is a warning
+
+- **Action:** issue #95, finding 4 and the alternative under finding 3; the seeds that need them are the next commit. `measure_file`
+  compared `len(l)` with `max_line_bytes` and `len(body.strip())` with `protected_min_bytes`, both counts of characters, and printed "B"
+  after both. Both now count `len(x.encode())`. A byte count is never smaller than a character count, so the purpose floor can only move
+  from refused to passing, the line cap only from passing to refused, and neither moves on an ASCII file. A fenced block that still holds the
+  text named by the new config key `protected_placeholder` is a `warn` row (finding kind `placeholder`, remedy "Write your purpose"): it keeps
+  its size in the table and the floor is not applied to it. A config without the key is judged exactly as before; the seed config names
+  `<project-name>`, which the template's placeholder contains. 8 tests, 4 of them red on 1.3.1 and 4 controls; unit suite 148 → 156.
+  `VERSION` stays 1.3.1 and no gate floor is raised here: other open pull requests edit those lines.
+
+### 2026-11-26 · [ad hoc] S45 close-out — replies posted on #100, #93, #95 and PR #96; #93 closed
+
+- **Action:** S45's receipt completed in `HANDOFFS.md`. All four comments were read back from the API, identical to the
+  approved text apart from a trailing newline, with no attribution lines. Next: wait for rmsharp's #95 PR, the #98
+  rebase and the #96 description fix.
+
+### 2026-11-26 · [ad hoc] PR #96: reply to rmsharp on his fix commit `b4af329`
+
+- **Action (non-commit):** [comment](https://github.com/KJ5HST/methodology/pull/96#issuecomment-7202534268). GitHub's
+  conflict is `CHANGELOG.md` only; with the union driver `b4af329` merges cleanly into `d50ce29`, so no rebase. The
+  commit is not reviewed yet. Asks for the description's test count to be fixed (68 → 89).
+
+### 2026-11-26 · [issue #95] Reply: open the fix PR, `warn`, three changes
+
+- **Action (non-commit):** [comment](https://github.com/KJ5HST/methodology/issues/95#issuecomment-7202533701). Design
+  call `warn`. Changes: rebase on `main` (Test 35's `--layout legacy` exists only in #99); under #100 (a), the guard
+  becomes `^## ACTIVE TASK` with `expect_min: 1, max: 1`; the template states the 800 B purpose floor.
+
+### 2026-11-26 · [issue #93] Closed, with #100 answered (a)
+
+- **Action (non-commit):** [comment](https://github.com/KJ5HST/methodology/issues/93#issuecomment-7202532780), then
+  closed as completed. #94 (trimmer 1.8.2) fixed all three causes for `CHANGELOG.md` and `HANDOFFS.md`; `--reverify`
+  on the adopter's 54 proofs gives 46 exit 0, 1 exit 4 and 7 exit 1. The 7 are `SESSION_NOTES.md` shards, which stay
+  red by design now that the file is transient.
+
+### 2026-11-26 · [issue #100] Reply: `SESSION_NOTES.md` is transient (the operator's answer (a))
+
+- **Action (non-commit):** [comment](https://github.com/KJ5HST/methodology/issues/100#issuecomment-7202532420). Step 3D
+  will replace the previous session's section, `HANDOFFS.md` stays the durable copy, and the seed's last line is
+  reworded to match. Asks rmsharp to withdraw #98's first commit and rebase the other two on `main`.
+
+### 2026-11-26 · [ad hoc] Reply to rmsharp on #100, #95 and PR #96 (in progress)
+
+- **Action:** session S45 claimed on `main`, on the operator's "reply to him" (all three threads). The operator's
+  answer on #100 is (a): `SESSION_NOTES.md` is transient. Drafts are shown to the operator before anything is posted.
+
+### 2026-11-07 · [ad hoc] `close_out_report.py` 1.1.1: read the shipped `HANDOFFS.md` seed the way `bin/check-handoff` does, and excuse Session 1 from a predecessor score
+
+- **Action:** fixes two defects that any project whose `HANDOFFS.md` came from `starter-kit/HANDOFFS.md` hits, and adds 21
+  tests (68 → 89). (1) The receipt scanner was one flat regex, so the four-backtick example in the seed's Format section
+  counted as the newest receipt: the report command refused (`newest receipt (S<N>) is <pending | complete>`) however
+  complete the real newest receipt was, and `--hook` allowed every Stop without saying so. `parse_receipts` now follows
+  `bin/check-handoff`'s block rule: a fenced region opened by anything but a `handoff` fence is skipped whole, to a bare
+  closer at least as long as its opener; a receipt closes at the first bare run of three or more backticks, and one never
+  closed runs to the end. Windows line endings and a trailing blank on the opener now parse too, and a ledger with no
+  receipt at all no longer raises in the hook. (2) The seed tells Session 1 to leave `predecessor_score` out, and the tool
+  refused a newest receipt without one; Session 1 now prints `n/a, first session` and the lint accepts that line. Only an
+  S1 receipt whose key is absent or blank is excused. **Tests:** the tool and the hook run on the real seed and on
+  Session 1; `ParityWithCheckHandoff` fails on the first ledger where the tool and `bin/check-handoff` disagree about what
+  the receipts are, because the scanner is written twice (the checker is canonical-only, the tool is copied); three new
+  hook mutants each break one decision and must turn a named row red. Gate `close-out-report-unit-tests` raised 68 → 89;
+  `tests-sh-passed` is unchanged, since `bin/tests.sh` counts the suite as one pass.
+
+### 2026-10-26 · [issue #93] A third write-time warning: an uncommitted edit to a ledger's front matter (`TRIM_VERSION` 1.9.0)
+
+- **Action:** the maintainer's answer on #94 (b) was to put the front-matter warning in the second pull request; his review had
+  observed that an `ACTIVE TASK` edit in the trim commit fails L2 after the trimmer printed `L2_OK`. The cause: the proof's L2
+  requires every non-blank line of the parent's front matter to survive verbatim in the trim commit (a declared regenerated
+  field's own value excepted), while the writer's `assert_L2` compares the working tree before and after its own run, so an edit
+  above the first record that is uncommitted at write time is invisible to the writer and lost to the proof.
+  `starter-kit/methodology_trim.py` gains `check_front_matter_frontier`, called beside `check_stub_frontier`: it runs the proof's
+  test at write time against HEAD's copy and, when lines are lost, adds `FRONTIER_FRONT_MATTER_UNCOMMITTED` (advisory, exit 0,
+  nothing refused). The finding gives the count, quotes the first lost line, says the proof will end red ("L2 FRONT MATTER lost")
+  although the writer reports `[L2_OK]`, and gives the way out: commit the front-matter edit first, then trim in a commit of its
+  own. It is silent where the proof is: an edit that only adds lines, blank lines, a reorder (whole-line membership), a declared
+  regenerated field's value alone (the `holds **N**` count), converted line endings, a HEAD that holds no version of the ledger
+  and a HEAD the grammar cannot classify. `FRAMEWORK_APPARATUS.md`'s timing-rule paragraph names the third warning.
+  `tools/test_methodology_trim.py`: `TestWriteTimeGuardForAFrontMatterEdit`, 18 tests, and one test that pins the rule's words
+  between the writer and the document. The consequence the finding names is measured, not assumed: the write reports `[L2_OK]`
+  and the committed trim's proof then exits 1 with `L2 FRONT MATTER lost 1 line(s)`, while the advised order exits 0. Mutation
+  round on the new function: 12 mutants, 11 killed; the survivor ignores the regenerated pattern's prefix group, which is literal
+  text in every declared pattern, so it cannot differ between two lines that matched the same pattern (equivalent). 251 tests (2
+  skipped), up from 232; the `trimmer-unit-tests` gate 232 → 251, a tightening. A minor release: a new finding code. Not done
+  here: an edit that was committed together with an earlier trim, and a trim made by hand, are not seen.
+
+### 2026-10-26 · [issue #93] The maintainer's three follow-ups on the merged pull request: two messages and three exit-3 statements say what is true (`TRIM_VERSION` 1.8.3)
+
+- **Action:** after merging #94 the maintainer listed three small follow-ups "for that PR or a separate one"; they go in this
+  pull request. (1) `--reverify`, re-deriving a proof written before the stub label, said "the ledger table declares none for the
+  live basename" for a file the table has no entry for at all; it now says "has no entry for <file>" for that case and "the ledger
+  table's entry for <file> declares no stub marker" for `CHANGELOG.md`, whose entry declares none on purpose. (2) The `PREFIX`
+  refusal's reason read "rebased for a different depth", which does not fit an adopter whose ledgers moved to `methodology/`
+  (`LIVE=methodology/CHANGELOG.md`); it now reads "the proof was written for a different layout". (3) Three statements of what exit
+  3 means were incomplete: the `unfinished` comment in `starter-kit/methodology_trim.py` ("and for nothing else"), the `--reverify`
+  legend (3 only for a shard that cannot be re-derived) and `FRAMEWORK_APPARATUS.md` §The shard convention. They now name an
+  unreadable working-tree file, a failed history walk and an unreachable repository root as well as an unreadable ref or object,
+  and the document says that a proof written before 1.8.1 is frozen and exits 1 where git cannot read the commit or object
+  (measured by running a proof written by each trimmer in a depth-1 clone: 1.8.0 exits 1, 1.8.1 and this version exit 3).
+  `tools/test_methodology_trim.py`: five tests, each red against the old wording first (two for the substitution, one for the
+  `PREFIX` refusal, one for the legend, one pinning the two `FRAMEWORK_APPARATUS.md` sentences); 232 tests (2 skipped), up from
+  227; the `trimmer-unit-tests` gate 227 → 232, a tightening. A patch: wording only, so no exit code, finding code or verdict
+  changes. The front-matter warning the maintainer asked to have in this pull request is the next commit.
+
+### 2026-10-20 · [ad hoc] Phase 3G close-out report tool: where adopters find it (layer 2 of 2)
+
+- **Action:** points adopters at the tool. `starter-kit/SAFEGUARDS.md` §Close-Out Completeness Hook gains one bullet
+  (+544 B): the tool is canonical-only, copy it to the project root; what `--check` and `--hook` do. `starter-kit/BOOTSTRAP.md`
+  Step 10 gains the Claude Code settings snippet (`.claude/settings.local.json`, untracked), checked to parse as JSON.
+  `README.md`'s tree and `CLAUDE.md`'s tables list the tool and its tests. **Deliberately not done:** no
+  `bin/_manifest.py` row, so `bin/sync` does not deliver it. A row fails five checks in `tools/test_methodology_dashboard.py`
+  (the dashboard keeps three cross-references to the manifest), so distributing the tool is a separate, larger change;
+  `SESSION_RUNNER.md` is untouched.
+
+### 2026-10-20 · [ad hoc] Phase 3G close-out report tool: `starter-kit/close_out_report.py`, its tests and its gate (layer 1 of 2)
+
+- **Action:** adds the tool that prints and lints the close-out report `starter-kit/SESSION_RUNNER.md` §3G asks for, so a
+  session no longer hand-formats it. `python3 close_out_report.py --deliverable … --outcome … --well … --badly …
+  --predecessor … --next …` renders the report from the newest `HANDOFFS.md` receipt and from git (session, date, both
+  scores, HEAD, uncommitted count, the gate-run citation); `--check FILE` lints a message against seven shape rules;
+  `--hook` is an optional Claude Code Stop / SessionStart hook that asks a session to print the generated report when its
+  final message is not one (it only ever adds a message: every uncertainty resolves to allow, an internal error exits 0).
+  Python 3 standard library only. 68 tests in `tools/test_close_out_report.py`, including a property test that renders and
+  lints a report for every complete receipt this repository keeps (38 today) and, for the hook, a table of decisions
+  plus mutants that each break one decision and must turn a named row red. Wired into `bin/tests.sh`; gate
+  `close-out-report-unit-tests` (min 68) added and `tests-sh-passed` raised 261 → 262, measured on the tree.
+  Canonical-only: adopters copy it, as with `bin/check-handoff`; the document pointers are layer 2.

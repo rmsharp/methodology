@@ -93,7 +93,7 @@ State your understanding back to the user: *"I'm going to [deliverable] followin
 
 **Also open the close-out receipt in `HANDOFFS.md`.** Prepend a ` ```handoff ` block with `status: pending` and the fields you can fill now (`session`, `date`, `active_task`), and commit it with this claim. A committed `status: pending` receipt is a durable crash breadcrumb — like `CHANGELOG: pending`, but one the next session's Phase 0 reconcile finds even from a fresh clone. Phase 3D overwrites it to `status: complete`. See the block format in `HANDOFFS.md` itself.
 
-**Why this exists:** Ghost sessions — sessions that crash, hit context limits, or end without writing notes — leave zero trace. The next session has no idea what happened, what was attempted, or what state was left behind. By writing a stub FIRST, even a catastrophic failure leaves evidence. This stub is overwritten during Phase 3D with the full handoff. The `CHANGELOG: pending` marker is a best-effort ledger breadcrumb: a session that crashes *before* close-out leaves it in place, so the next session's Phase 0 reconcile (step 6) sees both the `git log` gap and the explicit marker. The always-reliable backstop is the `git log` gap itself — it catches a crash even in the Phase 3D→3F window, after the handoff has overwritten the stub but before the ledger entry is written.
+**Why this exists:** Ghost sessions — sessions that crash, hit context limits, or end without writing notes — leave zero trace. By writing a stub FIRST, even a catastrophic failure leaves evidence. This stub is overwritten during Phase 3D with the full handoff. The `CHANGELOG: pending` marker is a best-effort ledger breadcrumb: a session that crashes *before* close-out leaves it in place, so the next session's Phase 0 reconcile (step 6) sees both the `git log` gap and the explicit marker. The always-reliable backstop is the `git log` gap itself — it catches a crash even in the Phase 3D→3F window, after the handoff has overwritten the stub but before the ledger entry is written.
 
 **This is a structural control, not a suggestion.** Mandatory close-out steps are how clean-delivery streaks don't collapse: each protocol step that gets shaved off makes the next step easier to shave off.
 
@@ -244,7 +244,7 @@ Capture, wherever it lands:
 
 ### 3D: Write Handoff Notes
 
-Update `SESSION_NOTES.md`. **You will be judged on this.** The next session will score your handoff in their Phase 3A, just as you scored your predecessor's. Write notes that would earn a 9 or 10.
+Update `SESSION_NOTES.md`: replace the previous session's section with yours, keeping the ACTIVE TASK block. **You will be judged on this.** The next session will score your handoff in their Phase 3A, just as you scored your predecessor's. Write notes that would earn a 9 or 10.
 
 **Write to files FIRST, then summarize verbally.** A verbal summary that isn't written down is worthless — the next session can't read the conversation.
 
@@ -261,7 +261,7 @@ A handoff that doesn't include ALL of the following is a protocol violation. "Pi
 | 5 | **Gotchas** the next session should watch for | (none) | "Token refresh has a 5s race window — see SessionManager.java:267" |
 | 6 | **Self-assessment score** written to file | (verbal only) | Written to SESSION_NOTES.md with +/- breakdown |
 
-**A handoff missing items 1-5 will score ≤4/10 by the next session.** This directly causes the next session to waste time on discovery that should have been documented.
+**A handoff missing items 1-5 will score ≤4/10 by the next session.**
 
 **Requirements 3 and 5 will contain forward-looking claims — derive them or label them a guess.** "What's next" and "Gotchas" describe a state that does not exist yet: which files the next session will touch, what a merge will conflict in, how long something should take. No file confirms a prediction, so re-reading cannot check one — the countermeasure the other requirements rely on does not reach these two (Learning #13). A wrong prediction is worse than none: it licenses your successor to move *quickly* rather than *carefully*. Where the answer is computable, compute it — for a merge, `git merge-tree --write-tree --name-only <ours> <theirs>` lists the conflicting paths without touching a working tree. Where it is not, say plainly that it is an estimate. This adds no requirement; it constrains how two of the six are written.
 
@@ -298,6 +298,8 @@ Then commit all changes with a descriptive message.
 Run `python3 close_out_report.py` (`--help` lists its inputs) and print its output as your last message: deliverable, self-assessment, predecessor's score and findings, next session.
 
 **Then STOP. The session is over.**
+
+A new task in this conversation is a new session: start again at Phase 0, then 1B.
 
 ---
 

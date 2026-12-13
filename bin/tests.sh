@@ -7,6 +7,9 @@ set -uo pipefail
 BIN="$(cd "$(dirname "$0")" && pwd)"
 METHODOLOGY="$(dirname "$BIN")"
 STARTER="$METHODOLOGY/starter-kit"
+# bin/status asks the remote for the newest release by default; this suite calls it about twenty
+# times from this checkout, and a test run must not depend on the network.
+export METHODOLOGY_REMOTE_CHECK=0
 PASS=0
 FAIL=0
 SKIP=0
@@ -2156,7 +2159,7 @@ j = json.load(open(sys.argv[1]))
 print("over=%d kinds=%s" % (sum(r["status"] == "over" for r in j["files"]),
       ",".join(sorted(f["kind"] for r in j["files"] for f in r["findings"])) or "none"))'
 P="$(mktemp_project)"
-"$BIN/sync" "$P" --layout legacy >/dev/null 2>&1
+"$BIN/sync" "$P" --mode=commit --source=local --layout legacy >/dev/null 2>&1
 cp "$STARTER/CLAUDE_TEMPLATE.md" "$P/CLAUDE.md"
 (cd "$P" && python3 context_budget.py --status --json > "$P/.fresh.json" 2>/dev/null); FRESH_RC=$?
 FRESH_GOT="$(python3 -c "$FRESH_PROBE" "$P/.fresh.json" 2>&1)"
