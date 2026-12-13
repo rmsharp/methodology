@@ -54,7 +54,16 @@ import sys
 import tempfile
 from pathlib import Path
 
-TRIM_VERSION = "1.10.0"  # 1.10.0: the SRF refusal is removed. A trim used to be refused (exit 2,
+TRIM_VERSION = "1.11.0"  # 1.11.0: --reverify reads a shard that the move into methodology/ carried
+                         # from the legacy archive directory to the new one. Its frozen proof names
+                         # the shard where the trim wrote it, so every moved shard was refused
+                         # (exit 3, [REVERIFY_SHARD_MISMATCH]); that one move, same name, is now the
+                         # same shard, re-derived against the paths the proof names and said
+                         # ([REVERIFY_SHARD_MOVED]). Any other difference is still refused. Minor: a
+                         # refusal now proceeds, and there is one new finding code; a trim writes
+                         # what it wrote.
+                         #
+                         # 1.10.0: the SRF refusal is removed. A trim used to be refused (exit 2,
                          # [SRF_RED]) when the file had grown back to its size before the last trim,
                          # and --force overrode it. At a steady retention policy that is every
                          # scheduled trim (trim at X back to Y: relief X - Y, regrowth X - Y, so SRF
@@ -2239,6 +2248,15 @@ def stub_pattern_for(live_rel):
     return spec.stub_marker.pattern if spec is not None and spec.stub_marker else ""
 
 
+def moved_into_new_layout(frozen_rel, now_rel):
+    """True when a shard a proof names at `frozen_rel` sits at `now_rel` only because a legacy project
+    was moved into methodology/: the legacy archive directory became the new one and the name is the
+    same. That move, and no other, leaves it the same shard."""
+    return (posixpath.dirname(frozen_rel) == LEGACY.archive_dir
+            and posixpath.dirname(now_rel) == NEW.archive_dir
+            and posixpath.basename(frozen_rel) == posixpath.basename(now_rel))
+
+
 def reverify(arg, result):
     path = Path(arg)
     if path.name.endswith(".verify.sh"):
@@ -2263,7 +2281,8 @@ def reverify(arg, result):
     except ReverifyRefusal as e:
         result.add(e.code, "%s: %s" % (proof.name, e), exit_code=3)
         return result
-    if g["shard"] != shard_rel:
+    moved = g["shard"] != shard_rel and moved_into_new_layout(g["shard"], shard_rel)
+    if g["shard"] != shard_rel and not moved:
         result.add("REVERIFY_SHARD_MISMATCH",
                    "%s names the shard %s, not %s: its grammar was written for a different file, so "
                    "re-deriving this one from it would be a verdict about neither"
@@ -2277,6 +2296,12 @@ def reverify(arg, result):
                "today's logic against this shard, NOT the artifact that was shipped; the frozen "
                "proof is untouched. Nothing was written."
                % (shard_rel, TOOL, TRIM_VERSION, g["version"] or "?", g["live"], g["kind"], g["footer"]))
+    if moved:
+        result.add("REVERIFY_SHARD_MOVED",
+                   "%s names the shard %s, where the trim wrote it; it is at %s now, where the move "
+                   "into %s/ puts a legacy project's shards, so it is the same shard. It is re-derived "
+                   "against the paths the proof names, as git recorded them at the trim."
+                   % (proof.name, g["shard"], shard_rel, NEW_DIR))
     if "REGEN_PATTERNS" in g["absent"]:
         result.add("REVERIFY_SUBSTITUTED",
                    "REGEN_PATTERNS is not in the frozen proof (it predates the declared regenerated "
