@@ -6,21 +6,20 @@ our six pull requests on 2026-12-12 at 21:56Z and left a comment on every thread
 The checks are scripts, with their saved output, in
 [`pr99-maintainer-comment-2026-12-12-evidence/`](pr99-maintainer-comment-2026-12-12-evidence/).
 
-> **STATUS AFTER S482 (2026-12-12): all five are fixed or held on fork `main`; #99's branch is NOT changed; the reply
-> in section 6 is still NOT posted and is now partly out of date.** (1) `6e1420b9` and `10ec0d73`: **no heredoc inside
-> `$( )` at all**, not only the one at his line: bash 3.2 reads such a body as shell text, and on fork `main` Test 38's
-> passed `bash -n` and mangled at run time (the suite jumped about 2,000 lines and died; `first-run-shell-suite-death.txt`);
-> Test 65 holds the rule. #99's own `bin/tests.sh` has only the one, at his line 1669 (Test 65's scan, run on
-> `47637be2`); Test 65 goes to the branch with the rebase. (2) `45c7825d`: the fix is in `_python`, not `_segment`: a node inside an f-string is read through
-> its outermost f-string, and 3.9 and 3.12 print byte-identical `--all` reports. (3) `8897ba00`: the test accepts `None`
-> or `['SESSION_NOTES.md']`. (4) `67227bd6`, trimmer **1.11.0**: **narrower than "compare by file name"**: only the
-> migration's move (legacy archive directory to `methodology/archive/`, same name) is accepted, the note
-> `[REVERIFY_SHARD_MOVED]` is in `--reverify`'s output, **not in the migration's report**, and a same-named shard
-> elsewhere is still refused. (5) `20922e58`: fork `main`'s copy already followed the move (`a0dd2452`); a new test
-> runs the hook after the real migration and fails with `main`'s copy. So before posting, the reply's points 2, 4 and
-> 5 and its trimmer numbering ("This branch's trimmer then takes 1.10.0") need rewording: the fixes exist, on the
-> fork, and reach the branch at the rebase. The runs under bash 3.2 and Python 3.9 are in the evidence directory
-> (`ratchet-run-under-his-interpreters.txt`). Ledger: `CHANGELOG.md`, the S482 entries.
+> **STATUS AT S483 (2026-12-13): the reply in section 6 is REWRITTEN and current; it is still NOT posted. Sections 1 to 5
+> and 8 are the record of what was reproduced on 2026-12-12, before any fix, and are not updated.** S482 fixed all five
+> blockers on fork `main`, each in a commit of its own: (1) `6e1420b9` and `10ec0d73`, **no heredoc inside `$( )` at all**,
+> wider than his line: bash 3.2 reads such a body as shell text, and on fork `main` Test 38's passed `bash -n` and was
+> mangled at run time (the suite jumped about 2,000 lines and died; `first-run-shell-suite-death.txt`); Test 65 holds the rule,
+> and on #99's head (`47637be2`) its scan finds the one site, his line 1669. (2) `45c7825d`: the fix is in `_python`
+> (`_inside_fstrings`), not `_segment`: a node inside an f-string is read through its outermost f-string; 3.9 and 3.12
+> print byte-identical reports. (3) `8897ba00`: the test accepts `None` or `['SESSION_NOTES.md']`. (4) `67227bd6`, trimmer 1.11.0
+> on the fork: **narrower than "compare by file name"**, only the migration's own move is accepted, a same-named shard
+> elsewhere is still refused, and `[REVERIFY_SHARD_MOVED]` is in `--reverify`'s output, not in the migration's report.
+> (5) `20922e58`: fork `main`'s copy already followed the move (`a0dd2452`); the new test runs its hook after the real
+> migration and fails with `upstream/main`'s copy. **#99's branch (`47637be2`) is NOT changed**: the fixes reach it at the
+> rebase. Floors: `2103bfc6`. The runs under bash 3.2 and Python 3.9 are in the evidence directory
+> (`ratchet-run-under-his-interpreters.txt`). Ledger: `CHANGELOG.md`, the S482 and S483 entries.
 
 ## 1. Answer
 
@@ -129,36 +128,51 @@ Also on `main`: `85b8d403` raises three floors to the merged tree's counts (264,
 
 ## 6. The proposed reply (NOT posted)
 
-Meant as one comment on #99. The text between the markers is exactly what would be posted. Checked: 3,264 B; no
-session number, backlog code or plan name; every `#N` and sha is one he can resolve (`47637be` and `fbcef39` are on the branch,
-`85b8d40` is `main`, `9c335f03` is the one he named); the claims are sections 2 to 4 above. The scan for the
-fork's own words found only the file name `SESSION_NOTES.md`.
+Meant as one comment on #99. The text between the markers is exactly what would be posted. **Rewritten at S483 from the
+status block above, as a whole: it replaces the first draft (3,264 B), which promised the five fixes.** Checked at S483:
+4,247 B; the scan for session numbers, backlog codes, plan and learning words and the fork's own vocabulary finds nothing; the six
+linked commits are on `origin/main` and resolve on GitHub under both `rmsharp/methodology` and the `KJ5HST/methodology` URL;
+`47637be` is #99's head, `85b8d40` is `upstream/main`, `9c335f03` is the one he named in #97. Re-measured for this text: Test 65's scan on
+`47637be2:bin/tests.sh` reads one site, line 1669 (fork `main`: none), and `bash -n` under 3.2.57 exits 2 at its line 1856;
+`bin/check-layout-literals` prints byte-identical reports under 3.9.6 and 3.12.15 (0 sites, 161 acknowledged); the trial merge reads
+4 files and 9 hunks (4, 1, 3 and 1); the saved hook output shows `upstream/main`'s copy silent after the move
+(`hook-after-migrate-output.txt`). **Not read by anyone but the author** (no cold-reader review was run). It states two intentions that
+are outward actions, each of which still needs the operator's go-ahead when it happens: the rebase push, and sending `9c335f03` as
+its own pull request on #97.
 
 <!-- REPLY START -->
-@KJ5HST: thank you for the four answers and for the list. I reproduced all five blockers on this branch's head (`47637be`) with `/bin/bash` 3.2.57, `/usr/bin/python3` 3.9.6 and Apple git 2.54.0, and I will fix them on this branch. What I found:
+@KJ5HST: thank you for the four answers and for the list. I reproduced all five points on this branch's head (`47637be`) with `/bin/bash` 3.2.57, `/usr/bin/python3` 3.9.6 and Apple git 2.54.0, and fixed each one, in a commit of its own, on my fork's `main`. **This branch is not changed yet:** the fixes reach it in the rebase onto `main` (`85b8d40`), which I will do next. The commits are linked so you can read them first.
 
-1. **`bin/tests.sh`.** Bash 3.2 reports the error at line 1856; the cause is the heredoc inside `$(…)` at line 1669. `main`'s copy parses. Writing the script to a temp file first, as you suggest, is enough for the file to parse. With only that change the suite reads 299 passed, 3 failed under 3.2 and 3.9, and the three are your points 2 and 3.
-2. **`bin/check-layout-literals`.** On 3.9 the `≈` in the f-string at `starter-kit/context_budget.py:823` is cut mid-character, so the scanner refuses that file and exits 2 (an error message here, not a traceback). I will make `_segment` right on 3.9 instead of stating a minimum, since 3.9.6 is what macOS ships. The same cause fails two tests in `tools/test_layout_resolver.py` and one in `tools/test_sync_layouts.py`.
-3. **"Pathologically deep".** On 3.9 the parser accepts the 100,000 nested `not`s, and `_parse_trim_ledgers` reads `['SESSION_NOTES.md']`, which is the right reading. The function and the test both arrived with this branch (`fbcef39`). I will make the test accept either that reading or an abstention, so that it no longer depends on the parser.
-4. **`--reverify`.** On a project built by this branch's tests, a shard the current trimmer wrote reads exit 0 before `bin/migrate-layout` and exit 3 (`REVERIFY_SHARD_MISMATCH`) after, with the project's trimmer and with the `starter-kit` copy. Shards from older trimmers read exit 3 (`REVERIFY_NOT_LIFTABLE`) both before and after. Comparing the shard by file name is enough: with that one comparison changed, the moved shard reads exit 0 with the same L1, L2 and L3. I will make that change, add a test that migrates and then re-verifies, and say so in the migration's report.
-5. **`close_out_report.py`.** This branch has no copy of it (it was cut before #96 merged), so the layout work is still to do. `main` names `HANDOFFS.md` at lines 108, 217 and 264, and in `--hook` mode line 217 opens the ledger unguarded, so after a move the error is swallowed and the hook is silent, as you say. I will give it the same layout block as the other tools and test it in both layouts.
+1. **`bin/tests.sh`** ([`6e1420b`](https://github.com/rmsharp/methodology/commit/6e1420b9), [`10ec0d7`](https://github.com/rmsharp/methodology/commit/10ec0d73)). A temp file works, as you say. The trouble is wider than `\'`: bash 3.2 reads a heredoc body inside `$(…)` as shell text, and an odd number of backticks in double quotes can mangle it with exit 0 and a clean `bash -n` (one of my tests did; the run skipped about 2,000 lines and died). A new test refuses every heredoc opened inside `$(…)`. On this branch's head it finds exactly one, your line 1669.
+2. **`bin/check-layout-literals`** ([`45c7825`](https://github.com/rmsharp/methodology/commit/45c7825d)). Before 3.12 the ast gives an f-string's literal parts the whole f-string's span, so on 3.9 the cut at `starter-kit/context_budget.py:823` landed inside the `≈`. `_segment` is unchanged: a node inside an f-string is now read through its outermost f-string, whose span is right on every version. The report on this repository is byte-identical on 3.9.6 and 3.12.15, and a new test compares an older interpreter's report with the running one's. The two failures in `tools/test_layout_resolver.py` and the one in `tools/test_sync_layouts.py` had this cause and are gone.
+3. **The deep dashboard test** ([`8897ba0`](https://github.com/rmsharp/methodology/commit/8897ba00)). On 3.9 the nested `not`s parse, and the reading, `['SESSION_NOTES.md']`, is right. The test accepts that or `None`, and still refuses an exception or any other answer.
+4. **`--reverify`** ([`67227bd`](https://github.com/rmsharp/methodology/commit/67227bd6)). I took your "same file name", narrowed to the one move the migration makes (the legacy archive directory to `methodology/archive/`, same name). That shard reads as the same one and `--reverify` says `[REVERIFY_SHARD_MOVED]`; a same-named shard anywhere else is still refused. A test runs the real `bin/migrate-layout --apply` and then `--reverify`, and the moved shard reads as it did before the move. The note is in `--reverify`'s output, not in the migration's report.
+5. **`close_out_report.py`** ([`20922e5`](https://github.com/rmsharp/methodology/commit/20922e58)). This branch has no copy (it was cut before #96 merged). My fork's copy finds its ledger through the layout block the other tools carry. A new test runs its `--hook` in a project migrated by the real `--apply` and expects it to block an unreported close-out and name `methodology/HANDOFFS.md`. With `main`'s copy it fails: the hook is silent after the move, as you say. The port to `main`'s copy comes with the rebase.
 
-A trial merge of this head into `main` (`85b8d40`) conflicts in four files and nine hunks: `.quality-gates.json` 4, `starter-kit/methodology_trim.py` 3, `bin/tests.sh` 1 and `tools/test_methodology_trim.py` 1. In the rebase I will regenerate `tools/fixtures/trim-verify-template-1.8.2.sh` and number the trimmer after 1.9.0. For #97, I will send `9c335f03` as its own pull request, numbered 1.9.1, first: it is built on my fork's layout trimmer and conflicts with your 1.9.0 in three files, so it needs a port. This branch's trimmer then takes 1.10.0.
+On my fork's `main`, `bin/tests.sh` ends `0 failed` under `/bin/bash` 3.2.57, Python 3.9.6 and Apple git 2.54.0, as does every gate the fork declares, and the same holds under bash 5.2 and Python 3.12. I have not run your 18 gates on a merge of this branch into `main`; I will run them on the rebased head, under the same interpreters, and report here against your 15/18.
 
-Your two smaller points reproduce. `git log --follow` crosses an R085 rename, and the 90% check runs only in `--apply`, so the dry run cannot warn. The ledger header's link to `docs/methodology/HOW_TO_USE.md` stays at the old path, inside the dry run's single "ledger: 34 mention(s)" line. I will take both after the five, and refresh this description after the rebase.
+For the rebase: a trial merge of this head into `main` still conflicts in four files and nine hunks (`.quality-gates.json` 4, `starter-kit/methodology_trim.py` 3, `bin/tests.sh` 1, `tools/test_methodology_trim.py` 1). I will regenerate `tools/fixtures/trim-verify-template-1.8.2.sh` from `main`'s template and number the trimmer after 1.9.0. For #97 I plan to send `9c335f03` as its own pull request, numbered 1.9.1, ahead of this branch, so that this branch's trimmer takes the number after it.
+
+Your two smaller points reproduce. `git log --follow` crosses an R085 rename, and the 90% check runs only in `--apply`, so the dry run cannot warn. The ledger header's link to `docs/methodology/HOW_TO_USE.md` stays at the old path, inside the dry run's single "ledger: 34 mention(s)" line. I will take both after the rebase, and refresh this description then.
 <!-- REPLY END -->
 
 ## 7. Decisions for the operator, and what comes next
 
-1. **Post the reply?** It is an outward action. Recommended: yes, as it stands or edited by you. He answered all four of the description's questions and
-   asked for a rebase, so until we reply #99 waits on us, and every claim in the draft is measured above.
+1. **Post the reply, and when?** (a) *Now*: he reads the five fixes through the links, but the branch is unchanged and still
+   conflicting, so he can land nothing, and a second comment is owed at the rebase push. (b) *Hold it and post once, with the rebase
+   push*: one notification that carries a branch he can review. The text converts with four edits (the first paragraph's "not changed
+   yet" and "next", the "For the rebase" paragraph, the 18-gate run in place of "I will run them", and the smaller points' "after the
+   rebase"). **Recommended: (b).** He asked for a rebase, his review time is the scarce resource, and nothing he can act on changes
+   until the rebase exists; (a) costs one extra notification and buys an early read of commits he cannot yet merge. Either way
+   it needs your go-ahead, and the text is shown again in full before it is posted.
 2. **The 90% floor** (his smaller point (a)). Recommended: the dry run computes each move's score and says which would roll back,
    and the floor drops to git's own 50 for `--follow`; the alternative keeps 90 and only warns. The reply does not commit to either.
-3. **What the next session is.** Recommended, in order: (A) fix the five blockers on fork `main` (red first for 4 and 5, then a run of the suite
-   and the gates under 3.2 and 3.9, as in section 3), because everything else on #99 waits on them; (B) port `9c335f03` as the pull request
-   he asked for on #97: it is small, independent of A, and it settles the trimmer's number before the rebase needs it; (C) merge `upstream/main`
-   into fork `main` and rebase the branch, then refresh the description. BL-117 Phase 1, his choice of last session, stays queued.
-4. **A backlog row** for A, B and C: `BACKLOG.md` has no room (119 B of 54,000 B). Recommended: one row of about 260 B after compacting
+3. **What the next session is.** The five blockers are done (S482) and the reply is rewritten (S483). Recommended, in order:
+   (B) merge `upstream/main` into fork `main` (23 commits ahead; #101's removal of `.githooks/commit-msg`, its SAFEGUARDS section
+   and the `commit-msg-selftest` gate is a loosening that needs plan-mode approval; list the conflicts with
+   `git merge-tree --write-tree --name-only HEAD upstream/main`, do not predict them), then rebase #99 and port fixes 1 to 5 and Test 65;
+   (C) port `9c335f03` as the #97 pull request, which settles the trimmer's number; BL-117 Phase 1 stays queued (its new test takes Test 66).
+4. **A backlog row** for B and C: `BACKLOG.md` has no room (119 B of 54,000 B). Recommended: one row of about 260 B after compacting
    BL-136's, which is fixed and waits only on an upstream decision.
 
 ## 8. Limits
