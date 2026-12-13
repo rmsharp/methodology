@@ -1432,7 +1432,10 @@ echo "== Test 29: CHANGELOG.md Reconcile-on-read entries stay inside the compact
 # conflation `methodology_trim.py`'s classify_empty was widened for (UAT F1). Reading live+archives
 # keeps the presence control meaningful across every future split: the population is the whole
 # ledger, which is where the norm has to hold, not whichever shard happens to be live today.
-RECON_CHECK="$(python3 - "$METHODOLOGY/CHANGELOG.md" "$METHODOLOGY"/docs/archive/CHANGELOG-*.md <<'PY'
+# Written to a temp file and run from there, never inside $( ): bash 3.2 reads a heredoc body
+# inside a command substitution as shell text, and a quote or backtick in it can mangle it (Test 65).
+RECON_PY="$(mktemp)"
+cat > "$RECON_PY" <<'PY'
 import re, sys
 DISCHARGE_BUDGET = 12
 REPAIR_BUDGET = 20
@@ -1458,7 +1461,8 @@ print(count)
 for v in violations:
     print("VIOLATION:", v)
 PY
-)"
+RECON_CHECK="$(python3 "$RECON_PY" "$METHODOLOGY/CHANGELOG.md" "$METHODOLOGY"/docs/archive/CHANGELOG-*.md)"
+rm -f "$RECON_PY"
 RECON_COUNT="$(echo "$RECON_CHECK" | head -1)"
 RECON_VIOLATIONS="$(echo "$RECON_CHECK" | grep -c '^VIOLATION:')"
 if [ "$RECON_COUNT" -gt 0 ] 2>/dev/null && [ "$RECON_VIOLATIONS" = "0" ]; then
@@ -1486,7 +1490,10 @@ cp "$METHODOLOGY/CHANGELOG.md" "$RECON_SCRATCH"
     echo ""
     for i in $(seq 1 20); do echo "Line $i of a body that has regressed back to essay length."; done
 } >> "$RECON_SCRATCH"
-RECON_SCRATCH_CHECK="$(python3 - "$RECON_SCRATCH" <<'PY'
+# Written to a temp file and run from there, never inside $( ): bash 3.2 reads a heredoc body
+# inside a command substitution as shell text, and a quote or backtick in it can mangle it (Test 65).
+RECON_SCRATCH_PY="$(mktemp)"
+cat > "$RECON_SCRATCH_PY" <<'PY'
 import re, sys
 DISCHARGE_BUDGET = 12
 REPAIR_BUDGET = 20
@@ -1506,7 +1513,8 @@ for idx, hi in enumerate(heading_idxs[:-1]):
             violations += 1
 print(violations)
 PY
-)"
+RECON_SCRATCH_CHECK="$(python3 "$RECON_SCRATCH_PY" "$RECON_SCRATCH")"
+rm -f "$RECON_SCRATCH_PY"
 rm -f "$RECON_SCRATCH"
 [ "$RECON_SCRATCH_CHECK" -ge 1 ] 2>/dev/null \
     && pass "reconcile-on-read: a synthetic 20-line discharge entry on a scratch copy is caught (RED observed)" \
@@ -2744,13 +2752,17 @@ restore38
 # prepend-only, so a finding against a receipt nobody may edit has no legal remedy. The frozen
 # population really does contain a record over the budget -- armed by the padding step above, and
 # re-counted from the artifact here -- so a wrong scope shows as red rather than as nothing.
-OVER38="$(python3 - "$FIXFILE38" <<'PY38C'
+# Written to a temp file and run from there, never inside $( ): bash 3.2 reads a heredoc body
+# inside a command substitution as shell text, and a quote or backtick in it can mangle it (Test 65).
+OVER38_PY="$(mktemp)"
+cat > "$OVER38_PY" <<'PY38C'
 import re, sys
 t = open(sys.argv[1], encoding="utf-8").read()
 st = [m.start() for m in re.finditer(r"(?m)^```handoff$", t)] + [len(t)]
 print(sum(1 for i in range(len(st) - 1) if len(t[st[i]:st[i+1]].encode()) > 12288))
 PY38C
-)"
+OVER38="$(python3 "$OVER38_PY" "$FIXFILE38")"
+rm -f "$OVER38_PY"
 [ "${OVER38:-0}" -ge 1 ] \
     && pass "scope control: the frozen population really does hold $OVER38 record(s) over budget" \
     || fail "scope control: fixture holds no over-budget frozen record, so (4) proves nothing"
@@ -4322,8 +4334,8 @@ GOT45="$(python3 "$SCAN45" "$FIX45" | grep -oE 'FLAKE-SITE [0-9]+' | awk '{print
 # name those two lines and no other. The reverting script lives in a heredoc so that its
 # replacement text is not itself a line of this file the scanner reads. The heredoc goes to a
 # temp file and is run from there, not inside a command substitution: macOS's /bin/bash 3.2
-# cannot parse a heredoc inside one whose body holds a backslash-quote, and this body does
-# (Test 65 holds that).
+# reads a heredoc body inside one as shell text, and this body's backslash-quote is a syntax
+# error there (Test 65 holds the rule).
 M45="$(mktemp)"
 MUTPY45="$(mktemp)"
 cat > "$MUTPY45" <<'PYM45'
@@ -5421,7 +5433,10 @@ done
 [ "$n60" = "0" ] && [ "$shards60" -gt 100 ] && [ "$over60" -gt 0 ] \
     && pass "check-handoff: $shards60 frozen shards read with no size finding under --archived ($over60 of them are over the ceiling)" \
     || fail "check-handoff: $n60 size finding(s) across $shards60 shards, $over60 over the ceiling (wanted 0 across more than 100, with at least one over)"
-cb60="$(python3 -I - "$METHODOLOGY/.context-budget.json" <<'PY60'
+# Written to a temp file and run from there, never inside $( ): bash 3.2 reads a heredoc body
+# inside a command substitution as shell text, and a quote or backtick in it can mangle it (Test 65).
+CB60_PY="$(mktemp)"
+cat > "$CB60_PY" <<'PY60'
 import json, sys
 try:
     cfg = json.load(open(sys.argv[1], encoding="utf-8"))
@@ -5429,7 +5444,8 @@ except (OSError, ValueError):
     cfg = {}
 print(next((f.get("max_bytes", "") for f in cfg.get("files", []) if f.get("path") == "HANDOFFS.md"), ""))
 PY60
-)"
+cb60="$(python3 -I "$CB60_PY" "$METHODOLOGY/.context-budget.json")"
+rm -f "$CB60_PY"
 if [ -n "$cb60" ]; then
     [ "$cb60" = "$CEIL60" ] \
         && pass "check-handoff: control: CEILING_BYTES ($CEIL60) equals .context-budget.json's max_bytes for the ledger, so the two copies cannot drift apart" \
@@ -5650,57 +5666,63 @@ t64_git true "$M/bin/sync" "$P" --source=local >/dev/null 2>&1; rc=$?
     || fail "control: with log.follow=true a local edit exits $rc and leaves $(cat "$P/$D")"
 rm -rf "$M" "$P"
 
-echo "== Test 65: this file parses under macOS's /bin/bash 3.2: no heredoc inside a command substitution holds a backslash-quote (RED-first) =="
+echo "== Test 65: no heredoc inside a command substitution: macOS's /bin/bash 3.2 reads its body as shell text (RED-first) =="
 # The maintainer, on pull request #99 (2026-12-12): this file did not parse under bash 3.2, the bash
-# macOS ships as /bin/bash, so on his machine the suite could not start. bash 5 parses it, so here it
-# ran green. Measured: bash 3.2 cannot parse a heredoc inside $( ) whose body holds a backslash-quote;
-# an odd quote or a paren in such a body parses. (a) needs no old bash: a scan finds every heredoc
-# opened inside $( ) and counts the lines of its body that hold the pair, on this file and on two
-# controls. (b) where /bin/bash is 3.x: this file and the clean control parse under it, and the dirty
-# control does not, so the scan's target is what bash 3.2 actually refuses. Elsewhere (b) is a SKIP.
+# macOS ships as /bin/bash, so on his machine the suite could not start; bash 5 parses it, so here it
+# ran green. Measured: bash 3.2 does not read a heredoc body inside $( ) as opaque text, but scans its
+# quotes and backticks as shell. A backslash-quote there is a syntax error `bash -n` sees; a backtick
+# inside double quotes can instead MANGLE the body with exit 0 and a clean `bash -n` (Test 38's count,
+# measured: the run jumped about 2,000 lines and died on an unset variable). So the rule is no heredoc
+# opened inside $( ) at all: write it to a temp file and run that. (a) needs no old bash: a scan counts
+# heredocs opened inside $( ) on their own line, in this file and in two controls. (b) where /bin/bash
+# is bash 3: this file parses under it, and the dirty control runs there with a clean `bash -n` and a
+# wrong answer while the clean control gives the right one. Elsewhere (b) is a SKIP. Not seen: a $( )
+# opened on an earlier line than its heredoc.
 SCAN65="$(mktemp)"; DIRTY65="$(mktemp)"; CLEAN65="$(mktemp)"
 cat > "$SCAN65" <<'PY65'
 import re, sys
-BQ = chr(92) + chr(39)  # the pair, spelled so that this file holds none
-if sys.argv[1] == "--controls":  # write the two control scripts: the pair inside $( ), and in a temp file
-    body = "s = r'" + BQ + "a" + BQ + "'\n"
-    open(sys.argv[2], "w").write('X="$(python3 - <<' + "'PY'\n" + body + 'PY\n)"\necho "(x)"\n')
-    open(sys.argv[3], "w").write('F="$(mktemp)"\ncat > "$F" <<' + "'PY'\n" + body + 'PY\nX="$(python3 "$F")"\necho "(x)"\n')
+if sys.argv[1] == "--controls":  # the same body inside $( ) and through a temp file; it prints 3
+    body = 'print("A' + chr(96) * 3 + 'B".count("' + chr(96) + '"))\n'
+    open(sys.argv[2], "w").write('X="$(python3 - <<' + "'PY'\n" + body + 'PY\n)"\necho "got:$X"\n')
+    open(sys.argv[3], "w").write('F="$(mktemp)"\ncat > "$F" <<' + "'PY'\n" + body
+                                 + 'PY\nX="$(python3 "$F")"\nrm -f "$F"\necho "got:$X"\n')
     sys.exit(0)
 heredoc = re.compile(r"(?<!<)<<(?!<)-?\s*(['\"]?)([A-Za-z_][A-Za-z0-9_]*)\1")
-end, inside, hits = None, False, []
+end, hits = None, []
 for n, ln in enumerate(open(sys.argv[1], encoding="utf-8").read().split("\n"), 1):
     if end is not None:
         if ln.strip() == end:
             end = None
-        elif inside and BQ in ln:
-            hits.append(n)
         continue
     h = heredoc.search(ln)
     if h:
+        end = h.group(2)
         before = ln[:h.start()]
-        end, inside = h.group(2), before.count("$(") > before.count(")")
-print("BQ65-TOTAL %d" % len(hits))
+        if before.count("$(") > before.count(")"):
+            hits.append(n)
+print("HD65-TOTAL %d" % len(hits))
 for n in hits:
-    print("BQ65-SITE %d" % n)
+    print("HD65-SITE %d" % n)
 PY65
 python3 "$SCAN65" --controls "$DIRTY65" "$CLEAN65"
 OUT65="$(python3 "$SCAN65" "$BIN/tests.sh")"
-[ "$OUT65" = "BQ65-TOTAL 0" ] \
-    && pass "scan: no heredoc inside a command substitution in this file holds a backslash-quote" \
-    || fail "scan: a heredoc inside a command substitution holds a backslash-quote, which bash 3.2 cannot parse: $(tr '\n' ' ' <<< "$OUT65")"
+[ "$OUT65" = "HD65-TOTAL 0" ] \
+    && pass "scan: no heredoc in this file is opened inside a command substitution" \
+    || fail "scan: a heredoc is opened inside a command substitution, which bash 3.2 reads as shell text: $(tr '\n' ' ' <<< "$OUT65")"
 DOUT65="$(python3 "$SCAN65" "$DIRTY65")"; COUT65="$(python3 "$SCAN65" "$CLEAN65")"
-[ "$DOUT65" = "$(printf 'BQ65-TOTAL 1\nBQ65-SITE 2')" ] && [ "$COUT65" = "BQ65-TOTAL 0" ] \
-    && pass "control: the scan names the pair's line inside \$( ) and passes the same body written to a temp file" \
+[ "$DOUT65" = "$(printf 'HD65-TOTAL 1\nHD65-SITE 1')" ] && [ "$COUT65" = "HD65-TOTAL 0" ] \
+    && pass "control: the scan names the heredoc opened inside \$( ) and passes the same body written to a temp file" \
     || fail "control: the scan read the dirty control as '$(tr '\n' ' ' <<< "$DOUT65")' and the clean one as '$COUT65'"
 V65="$( { /bin/bash -c 'echo "${BASH_VERSINFO[0]}"'; } 2>/dev/null )"
 if [ "$V65" = "3" ]; then
     /bin/bash -n "$BIN/tests.sh" >/dev/null 2>&1; rc65=$?
     [ "$rc65" = "0" ] && pass "this file parses under /bin/bash $(/bin/bash -c 'echo $BASH_VERSION')" \
         || fail "this file does not parse under /bin/bash $(/bin/bash -c 'echo $BASH_VERSION') (bash -n exits $rc65)"
-    /bin/bash -n "$DIRTY65" >/dev/null 2>&1; d65=$?; /bin/bash -n "$CLEAN65" >/dev/null 2>&1; c65=$?
-    [ "$d65/$c65" = "2/0" ] && pass "control: /bin/bash 3.x refuses the dirty control (exit 2) and parses the clean one" \
-        || fail "control: /bin/bash 3.x read the dirty control with exit $d65 and the clean one with exit $c65, not 2 and 0"
+    /bin/bash -n "$DIRTY65" >/dev/null 2>&1; n65=$?
+    d65="$(/bin/bash "$DIRTY65" 2>/dev/null | head -1)"; c65="$(/bin/bash "$CLEAN65" 2>/dev/null | head -1)"
+    [ "$n65" = "0" ] && [ "$d65" != "got:3" ] && [ "$c65" = "got:3" ] \
+        && pass "control: under /bin/bash 3.x the dirty control passes bash -n and still answers '$d65', the clean one 'got:3'" \
+        || fail "control: under /bin/bash 3.x the dirty control read bash -n $n65 and answered '$d65', the clean one '$c65' (wanted 0, not got:3, got:3)"
 else
     skip "/bin/bash is not bash 3 here (major version '${V65:-none}'): the parse under it and its control are not run"
 fi
