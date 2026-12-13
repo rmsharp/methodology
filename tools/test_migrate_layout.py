@@ -2119,6 +2119,46 @@ class TestAPackagersIgnoreFileIsEvaluated(Adopter):
         self.assertIn(".vscodeignore:", r.out, "an apply prints the list too")
 
 
+class TestTheCloseOutHookAfterTheMove(Adopter):
+    """The maintainer, on pull request #99 (2026-12-12): a close_out_report.py that names HANDOFFS.md by its root
+    path goes silent after the move, because the Stop hook opens a ledger that is no longer there and swallows the
+    error. Measured: that copy, put where this tool moves the shipped one, allows an unreported close-out; the
+    shipped copy, which finds its ledger through the layout resolver, blocks it and names the moved ledger."""
+
+    RECEIPT = ("# Handoffs\n\n```handoff\nsession: S2\ndate: 2026-10-03\nstatus: {status}\nself_score: 8\n"
+               "predecessor_score: 7\nactive_task: demo\n"
+               "runtime_smoke: n/a; quality_ratchet: 1/1 pass · 0 fail · 0 unmeasured · results abc\n```\n\n"
+               "```handoff\nsession: S1\ndate: 2026-10-02\nstatus: complete\nself_score: 7\n"
+               "predecessor_score: 8\nactive_task: x\n```\n")
+
+    def hook(self, tool, event, msg=None):
+        p = {"session_id": "sess-1", "transcript_path": "/x", "cwd": str(self.project), "hook_event_name": event}
+        if event == "SessionStart":
+            p["source"] = "startup"
+        else:
+            p.update({"prompt_id": "p", "permission_mode": "default", "stop_hook_active": False,
+                      "background_tasks": [], "session_crons": [], "last_assistant_message": msg})
+        r = subprocess.run([sys.executable, "-B", str(tool), "--hook"], cwd=str(self.project), input=json.dumps(p),
+                           capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        return json.loads(r.stdout) if r.stdout.strip() else None
+
+    def test_the_moved_hook_still_blocks_an_unreported_close_out_and_names_the_moved_ledger(self):
+        (self.project / "HANDOFFS.md").write_text(self.RECEIPT.format(status="pending"), encoding="utf-8")
+        self.commit("a pending receipt")
+        r = run_migrate(self.project, "--apply")
+        self.assertEqual(r.returncode, 0, r.out)
+        tool, ledger = self.project / "methodology" / "close_out_report.py", self.project / "methodology" / "HANDOFFS.md"
+        self.assertTrue(tool.is_file() and ledger.is_file() and not (self.project / "HANDOFFS.md").exists())
+        self.assertIsNone(self.hook(tool, "SessionStart"))
+        ledger.write_text(self.RECEIPT.format(status="complete"), encoding="utf-8")
+        self.commit("close-out")
+        out = self.hook(tool, "Stop", "Done.")
+        self.assertIsNotNone(out, "the moved hook allowed a close-out with no Phase 3G report: it is silent")
+        self.assertEqual(out["decision"], "block")
+        self.assertIn(os.path.join("methodology", "HANDOFFS.md"), out["reason"])
+
+
 class TestTheChecks(Adopter):
     """Plan 4.7.4: an apply verifies itself, before and after, with the read-only checks: bin/status, the two ledger
     checkers, check-links, every shard's proof (the exit histogram must not change) and the ledger's history across the
