@@ -45,13 +45,14 @@
   "_s476_tightening_issue97": "FORK-ONLY TIGHTENING (S476, 2026-12-07, upstream issue 97): trimmer-unit-tests 265 -> 279. Tightening needs no approval and the hook accepts it. MEASURED by running the suite, not derived: `python3 tools/test_methodology_trim.py` read 'Ran 279 tests in 79.154s ... OK (skipped=2)' with methodology_trim.py at 1.9.1 (commit 9c335f03); both skips are the pre-existing regenerated-count fixtures the live HANDOFFS.md no longer carries. The 14 added tests are TestTheProofJudgesTheTrimNotTheNewestAdd; one test was renamed, none removed.",
   "_s477_tightening_srf_refusal": "FORK-ONLY TIGHTENING (S477, 2026-12-10): trimmer-unit-tests 279 -> 282. Tightening needs no approval and the hook accepts it. MEASURED by running the gate's own command: `python3 tools/test_methodology_trim.py` read 'Ran 282 tests in 106.302s ... OK (skipped=2)' with methodology_trim.py at 1.10.0 (commit 4f060d6b). One test was REMOVED on purpose, test_srf_red_refuses_and_force_overrides, because the refusal it pinned is gone (1.10.0 removes it: at a steady retention policy SRF is 1.00 at every scheduled trim, docs/planning/srf-red-refusal-adjudication.md section 11.1); four were added in its place (a trim at SRF 1.00 or more proceeds without --force; --force changes nothing; the help says it is ignored; the threshold is gone) and two were reworded (the abstention test lost a now-vacuous assertion, the two-boundary test asserts the new wording).",
   "_s478_tightening_bl136": "FORK-ONLY TIGHTENING (S478, 2026-12-10, BL-136): tests-sh-passed 703 -> 712, the nine assertions of bin/tests.sh Test 64. Tightening needs no approval and the hook accepts it. Set before the gate run that measures it.",
+  "_s482_tightening_pr99_blockers": "FORK-ONLY TIGHTENING (S482, 2026-12-12, the maintainer's five blockers on pull request 99): tests-sh-passed 712 -> 716 (bin/tests.sh Test 65's four assertions, the two that run /bin/bash 3.2 included: on a machine whose /bin/bash is not bash 3 they are one SKIP and the count is 714); layout-unit-tests 75 -> 79 (TestAnFStringReadsTheSameOnEveryPython; its cross-interpreter test skips, still counted, where no interpreter older than 3.12 runs); trimmer-unit-tests 282 -> 284 (two reverify tests, trimmer 1.11.0); migrate-layout-unit-tests 280 -> 282 (reverify after the real move, and the close-out hook after it). layout-unit-tests and trimmer-unit-tests were read from their suites' own runs before this edit (79 and 284, under 3.12.15 and 3.9.6); tests-sh-passed and migrate-layout-unit-tests are set before the runs that measure them. Tightening needs no approval and the hook accepts it.",
   "version": 1,
   "results_file": ".quality-gates-results.json",
   "gates": [
     {
       "name": "tests-sh-passed",
       "direction": "min",
-      "threshold": 712,
+      "threshold": 716,
       "command": "bash bin/tests.sh",
       "extract": "== Summary: (\\d+) passed",
       "timeout_seconds": 3600,
@@ -84,7 +85,7 @@
     {
       "name": "trimmer-unit-tests",
       "direction": "min",
-      "threshold": 282,
+      "threshold": 284,
       "command": "python3 tools/test_methodology_trim.py",
       "extract": "Ran (\\d+) tests"
     },
@@ -114,7 +115,7 @@
     {
       "name": "layout-unit-tests",
       "direction": "min",
-      "threshold": 75,
+      "threshold": 79,
       "command": "python3 tools/test_layout_resolver.py",
       "extract": "Ran (\\d+) tests",
       "why": "BL-101 P1 (S274): the layout resolver, the fixture trees in both layouts and the literal scanner's own behaviour on scratch trees. Count never drops; green/red is carried by tests-sh-passed. 62 is measured (Ran 62 tests, OK)."
@@ -138,7 +139,7 @@
     {
       "name": "migrate-layout-unit-tests",
       "direction": "min",
-      "threshold": 280,
+      "threshold": 282,
       "command": "python3 tools/test_migrate_layout.py",
       "extract": "Ran (\\d+) tests",
       "timeout_seconds": 3600,
