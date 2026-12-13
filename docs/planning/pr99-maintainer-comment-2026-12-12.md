@@ -6,6 +6,22 @@ our six pull requests on 2026-12-12 at 21:56Z and left a comment on every thread
 The checks are scripts, with their saved output, in
 [`pr99-maintainer-comment-2026-12-12-evidence/`](pr99-maintainer-comment-2026-12-12-evidence/).
 
+> **STATUS AFTER S482 (2026-12-12): all five are fixed or held on fork `main`; #99's branch is NOT changed; the reply
+> in section 6 is still NOT posted and is now partly out of date.** (1) `6e1420b9` and `10ec0d73`: **no heredoc inside
+> `$( )` at all**, not only the one at his line: bash 3.2 reads such a body as shell text, and on fork `main` Test 38's
+> passed `bash -n` and mangled at run time (the suite jumped about 2,000 lines and died; `first-run-shell-suite-death.txt`);
+> Test 65 holds the rule. #99's own `bin/tests.sh` has only the one, at his line 1669 (Test 65's scan, run on
+> `47637be2`); Test 65 goes to the branch with the rebase. (2) `45c7825d`: the fix is in `_python`, not `_segment`: a node inside an f-string is read through
+> its outermost f-string, and 3.9 and 3.12 print byte-identical `--all` reports. (3) `8897ba00`: the test accepts `None`
+> or `['SESSION_NOTES.md']`. (4) `67227bd6`, trimmer **1.11.0**: **narrower than "compare by file name"**: only the
+> migration's move (legacy archive directory to `methodology/archive/`, same name) is accepted, the note
+> `[REVERIFY_SHARD_MOVED]` is in `--reverify`'s output, **not in the migration's report**, and a same-named shard
+> elsewhere is still refused. (5) `20922e58`: fork `main`'s copy already followed the move (`a0dd2452`); a new test
+> runs the hook after the real migration and fails with `main`'s copy. So before posting, the reply's points 2, 4 and
+> 5 and its trimmer numbering ("This branch's trimmer then takes 1.10.0") need rewording: the fixes exist, on the
+> fork, and reach the branch at the rebase. The runs under bash 3.2 and Python 3.9 are in the evidence directory
+> (`ratchet-run-under-his-interpreters.txt`). Ledger: `CHANGELOG.md`, the S482 entries.
+
 ## 1. Answer
 
 **All five blockers in his comment reproduce, and nothing else fails under his interpreters:** every gate command other than the shell suite was run under 3.9 and the failures are points 2 and 3. I ran everything on

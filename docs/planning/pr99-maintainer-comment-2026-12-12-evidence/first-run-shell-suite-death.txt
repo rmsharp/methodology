@@ -1,0 +1,40 @@
+# The kept output of the shell suite in the first run under his interpreters (2103bfc6), lines 320-345 and its last 12 lines:
+  PASS: no git history needed: an untracked file is not skipped
+  PASS: untracked file: the budget names a non-empty checked population
+18
+  PASS: untracked file: an over-budget row is still CAUGHT (was unreachable before S119)
+  PASS: mutant killed: > widened to >= rejects an at-budget row
+  PASS: M2 control: unmutated checker sees a violation that is not the last row
+  PASS: mutant killed: narrowing the budget's domain misses a non-newest violation
+  PASS: mutant killed: raising the budget stops catching the row it was set for
+== Test 38: check-handoff — the per-RECORD byte budget, scoped to the record being written ==
+  PASS: fixture control: committed baseline is clean
+  PASS: fixture control: HEAD is readable, so the budget REALLY ran (not the skip arm)
+  PASS: fixture control: the prepended record got a derived id (S9002)
+  PASS: new over-budget record caught, with its own id and overage
+  PASS: edge: a record of exactly 12,288 B is within budget
+  PASS: edge: a record of 12,289 B is over budget
+  PASS: unit: trailing prose below the closing fence counts toward the record
+  FAIL: github sync: a '..' dest (exit 1; wanted 1, nothing written outside the project)
+=== stderr ===
+bin/tests.sh: line 4719: bad substitution: no closing `)' in "$(python3 - "$FIXFILE38" <<'PY38C'
+import re, sys
+t = open(sys.argv[1], encoding="utf-8").read()
+st = [m.start() for m in re.finditer(r"(?m)^```handoff$", t)] + [len(t)]
+print(sum(1 for i in range(len(st) - 1) if len(t[st[i]:st[i+1]].encode()) > 12288))
+PY38C
+)"
+[ "${OVER38:-0}" -ge 1 ]     && pass "scope control: the frozen population really does hold $OVER38 record(s) over budget"     || fail "scope control: fixture holds no over-budget frozen record, so (4) proves nothing"
+[...]
+S="$(s34_case relabelled 'SEED = "seed"' 'SEED = "seed-once"')"; P="$(s34_project)"
+OUT="$(s34_sync "$S" "$P")"; RC=$?
+[ "$RC" = 1 ] && grep -q "starter-kit/CHANGELOG.md.*seed-once" <<<"$OUT" && grep -q "my own entry" "$P/CHANGELOG.md"     && [ ! -e "$P/SESSION_RUNNER.md" ]     && pass "github sync refuses a source whose disposition labels differ, naming th
+    || fail "github sync: a relabelled seed (exit $RC; wanted 1 and CHANGELOG.md kept — the old sync overwrote it, exit 0)"
+OUT="$(s34_status "$S" "$P")"; RC=$?
+[ "$RC" = 1 ] && grep -q "starter-kit/CHANGELOG.md.*seed-once" <<<"$OUT" \
+    && pass "github status refuses the same source rather than mis-reporting it" \
+    || fail "github status: a relabelled seed (exit $RC; wanted 1, naming the row)"
+
+S="$(s34_case escapes '"ROADMAP.md", SEED)' '"../ESCAPED.md", SEED)')"
+bin/tests.sh: line 4720: S: unbound variable
+bin/tests.sh: line 4724: T34: unbound variable

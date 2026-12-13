@@ -1,0 +1,30 @@
+# python3 hook_after_migrate.py <repo> [<another copy of close_out_report.py>], at 10ec0d73 (the tool unchanged since 20922e58), under 3.12.15 and 3.9.6
+python 3.12.15
+migrate-layout --apply: exit 0 applied
+moved tool exists: True | moved ledger exists: True | root ledger exists: False
+SessionStart: (0, '')
+Stop with 'Done.': exit 0 | blocked: True | names methodology/HANDOFFS.md: True
+VERDICT: OK, the hook blocks after a real move and names the moved ledger
+
+python 3.9.6
+migrate-layout --apply: exit 0 applied
+moved tool exists: True | moved ledger exists: True | root ledger exists: False
+SessionStart: (0, '')
+Stop with 'Done.': exit 0 | blocked: True | names methodology/HANDOFFS.md: True
+VERDICT: OK, the hook blocks after a real move and names the moved ledger
+
+## positive control: upstream/main's copy (1.1.1) in the moved place
+migrate-layout --apply: exit 0 applied
+tool replaced by <scratch>/upstream_cor.py
+moved tool exists: True | moved ledger exists: True | root ledger exists: False
+SessionStart: (0, '')
+Stop with 'Done.': exit 0 | blocked: False | names methodology/HANDOFFS.md: False
+VERDICT: DEFECT, the hook is silent or names the wrong ledger after a real move
+
+migrate-layout --apply: exit 0 applied
+tool replaced by <scratch>/upstream_cor.py
+moved tool exists: True | moved ledger exists: True | root ledger exists: False
+SessionStart: (0, '')
+Stop with 'Done.': exit 0 | blocked: False | names methodology/HANDOFFS.md: False
+VERDICT: DEFECT, the hook is silent or names the wrong ledger after a real move
+
