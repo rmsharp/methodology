@@ -311,6 +311,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.10.0.
 
 ## 2026-12
 
+### 2026-12-12 · [ad hoc] S482 fold -- the trim's pointer block leaves `HANDOFFS.md`, one row joins `docs/HANDOFFS_ARCHIVE_INDEX.md`
+
+Own commit, after `959bca11` (the trim, whose shard proof reads OK, run on the committed trim: 5 records = 3 retained + 2 archived). Nothing sent to `KJ5HST/methodology`. **Dates:** the claim entry below is headed 2026-12-13, the UTC date of its Phase 0 read (01:13Z); the trimmer and this entry use the local date, 2026-12-12 (CST), as S481's entries did. The claim entry is not edited; the close-out receipt carries the local date.
+
 ### 2026-12-12 · [ad hoc] Ledger trim: `HANDOFFS.md` → `docs/archive/HANDOFFS-through-2026-12-11.md` (2 record(s), 40,936 B → 27,407 B)
 
 **Written by:** `methodology_trim.py` v1.10.0 — a tool action, not a session's judgment.
