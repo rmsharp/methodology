@@ -311,6 +311,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.10.0.
 
 ## 2026-12
 
+### 2026-12-13 · [ad hoc] S484 ratchet -- two floors raised to what the merged tree measures: `context-budget-unit-tests` 190 to 205, `trimmer-unit-tests` 284 to 337
+
+Each is the `Ran N tests` of the gate's own command on merge commit `f843fb34`, measured before the gate runs (`python3 tools/test_context_budget.py`: 205; `python3 tools/test_methodology_trim.py`: 337, 2 skipped). Tightening only; no gate removed or loosened. `close-out-report-unit-tests` (103), `ratchet-unit-tests` (207) and `upstream-news-unit-tests` (55) measure equal to their floors and stay. `tests-sh-passed` (716) is measured by the full run, and raised after it if the merged tree passes more.
+
 ### 2026-12-13 · [ad hoc] S484 merge -- `upstream/main` `85b8d403` merged into fork `main` (23 commits: the maintainer's merges of pull requests 96, 98, 102, 103 and 104); on branch `merge-upstream-s484`, nothing sent to `KJ5HST/methodology`
 
 Merge base `d50ce290`. Twelve files conflicted, 36 hunks, the count computed before the merge and found equal; `CHANGELOG.md` and `HANDOFFS.md` merged without a marker and were still wrong. Every hunk was resolved by reading both sides, none by taking a side whole:

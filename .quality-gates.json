@@ -78,14 +78,14 @@
     {
       "name": "context-budget-unit-tests",
       "direction": "min",
-      "threshold": 190,
+      "threshold": 205,
       "command": "python3 tools/test_context_budget.py",
       "extract": "Ran (\\d+) tests"
     },
     {
       "name": "trimmer-unit-tests",
       "direction": "min",
-      "threshold": 284,
+      "threshold": 337,
       "command": "python3 tools/test_methodology_trim.py",
       "extract": "Ran (\\d+) tests"
     },
