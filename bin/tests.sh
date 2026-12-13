@@ -4320,9 +4320,13 @@ GOT45="$(python3 "$SCAN45" "$FIX45" | grep -oE 'FLAKE-SITE [0-9]+' | awk '{print
 # (3) THE SAME ON THE REAL FILE. Revert two converted sites on a COPY -- never the live file --
 # one on a `&& fail` arm (Rule A) and one on a `&& pass` arm (Rule C alone), and the scanner must
 # name those two lines and no other. The reverting script lives in a heredoc so that its
-# replacement text is not itself a line of this file the scanner reads.
+# replacement text is not itself a line of this file the scanner reads. The heredoc goes to a
+# temp file and is run from there, not inside a command substitution: macOS's /bin/bash 3.2
+# cannot parse a heredoc inside one whose body holds a backslash-quote, and this body does
+# (Test 65 holds that).
 M45="$(mktemp)"
-LINES45="$(python3 - "$BIN/tests.sh" "$M45" <<'PYM45'
+MUTPY45="$(mktemp)"
+cat > "$MUTPY45" <<'PYM45'
 import re, sys
 src, dst = sys.argv[1], sys.argv[2]
 lines = open(src, encoding="utf-8").read().split("\n")
@@ -4351,7 +4355,7 @@ for arm in (r'(?P<tail> && fail .*)$', r'(?P<tail> && pass .*)$'):
 open(dst, "w", encoding="utf-8").write("\n".join(lines))
 print(" ".join(str(h) for h in hits))
 PYM45
-)"
+LINES45="$(python3 "$MUTPY45" "$BIN/tests.sh" "$M45")"
 if [ -n "$LINES45" ] && ! grep -q NONE <<< "$LINES45"; then
     WANT45="$(tr ' ' '\n' <<< "$LINES45" | sort -n | tr '\n' ' ')"
     MUT45="$(python3 "$SCAN45" "$M45")"
@@ -4363,7 +4367,7 @@ if [ -n "$LINES45" ] && ! grep -q NONE <<< "$LINES45"; then
 else
     fail "scanner control mutation DID NOT APPLY -- no converted \`grep -q PAT <<< \"\$VAR\"\` site left to revert on a \`&& fail\` arm and a \`&& pass\` arm ($LINES45)"
 fi
-rm -f "$SCAN45" "$FIX45" "$M45"
+rm -f "$SCAN45" "$FIX45" "$M45" "$MUTPY45"
 
 # upstream's Tests 27-34 = Tests 46-53 here; its Test 26 = Test 41
 echo "== Test 46: --source=github clones its source, so it recognises every version Test 41 does (RED-first) =="
@@ -5645,6 +5649,62 @@ t64_git true "$M/bin/sync" "$P" --source=local >/dev/null 2>&1; rc=$?
 [ "$rc/$(cat "$P/$D")" = "2/v7-local" ] && pass "control: with log.follow=true a real local edit is still refused" \
     || fail "control: with log.follow=true a local edit exits $rc and leaves $(cat "$P/$D")"
 rm -rf "$M" "$P"
+
+echo "== Test 65: this file parses under macOS's /bin/bash 3.2: no heredoc inside a command substitution holds a backslash-quote (RED-first) =="
+# The maintainer, on pull request #99 (2026-12-12): this file did not parse under bash 3.2, the bash
+# macOS ships as /bin/bash, so on his machine the suite could not start. bash 5 parses it, so here it
+# ran green. Measured: bash 3.2 cannot parse a heredoc inside $( ) whose body holds a backslash-quote;
+# an odd quote or a paren in such a body parses. (a) needs no old bash: a scan finds every heredoc
+# opened inside $( ) and counts the lines of its body that hold the pair, on this file and on two
+# controls. (b) where /bin/bash is 3.x: this file and the clean control parse under it, and the dirty
+# control does not, so the scan's target is what bash 3.2 actually refuses. Elsewhere (b) is a SKIP.
+SCAN65="$(mktemp)"; DIRTY65="$(mktemp)"; CLEAN65="$(mktemp)"
+cat > "$SCAN65" <<'PY65'
+import re, sys
+BQ = chr(92) + chr(39)  # the pair, spelled so that this file holds none
+if sys.argv[1] == "--controls":  # write the two control scripts: the pair inside $( ), and in a temp file
+    body = "s = r'" + BQ + "a" + BQ + "'\n"
+    open(sys.argv[2], "w").write('X="$(python3 - <<' + "'PY'\n" + body + 'PY\n)"\necho "(x)"\n')
+    open(sys.argv[3], "w").write('F="$(mktemp)"\ncat > "$F" <<' + "'PY'\n" + body + 'PY\nX="$(python3 "$F")"\necho "(x)"\n')
+    sys.exit(0)
+heredoc = re.compile(r"(?<!<)<<(?!<)-?\s*(['\"]?)([A-Za-z_][A-Za-z0-9_]*)\1")
+end, inside, hits = None, False, []
+for n, ln in enumerate(open(sys.argv[1], encoding="utf-8").read().split("\n"), 1):
+    if end is not None:
+        if ln.strip() == end:
+            end = None
+        elif inside and BQ in ln:
+            hits.append(n)
+        continue
+    h = heredoc.search(ln)
+    if h:
+        before = ln[:h.start()]
+        end, inside = h.group(2), before.count("$(") > before.count(")")
+print("BQ65-TOTAL %d" % len(hits))
+for n in hits:
+    print("BQ65-SITE %d" % n)
+PY65
+python3 "$SCAN65" --controls "$DIRTY65" "$CLEAN65"
+OUT65="$(python3 "$SCAN65" "$BIN/tests.sh")"
+[ "$OUT65" = "BQ65-TOTAL 0" ] \
+    && pass "scan: no heredoc inside a command substitution in this file holds a backslash-quote" \
+    || fail "scan: a heredoc inside a command substitution holds a backslash-quote, which bash 3.2 cannot parse: $(tr '\n' ' ' <<< "$OUT65")"
+DOUT65="$(python3 "$SCAN65" "$DIRTY65")"; COUT65="$(python3 "$SCAN65" "$CLEAN65")"
+[ "$DOUT65" = "$(printf 'BQ65-TOTAL 1\nBQ65-SITE 2')" ] && [ "$COUT65" = "BQ65-TOTAL 0" ] \
+    && pass "control: the scan names the pair's line inside \$( ) and passes the same body written to a temp file" \
+    || fail "control: the scan read the dirty control as '$(tr '\n' ' ' <<< "$DOUT65")' and the clean one as '$COUT65'"
+V65="$( { /bin/bash -c 'echo "${BASH_VERSINFO[0]}"'; } 2>/dev/null )"
+if [ "$V65" = "3" ]; then
+    /bin/bash -n "$BIN/tests.sh" >/dev/null 2>&1; rc65=$?
+    [ "$rc65" = "0" ] && pass "this file parses under /bin/bash $(/bin/bash -c 'echo $BASH_VERSION')" \
+        || fail "this file does not parse under /bin/bash $(/bin/bash -c 'echo $BASH_VERSION') (bash -n exits $rc65)"
+    /bin/bash -n "$DIRTY65" >/dev/null 2>&1; d65=$?; /bin/bash -n "$CLEAN65" >/dev/null 2>&1; c65=$?
+    [ "$d65/$c65" = "2/0" ] && pass "control: /bin/bash 3.x refuses the dirty control (exit 2) and parses the clean one" \
+        || fail "control: /bin/bash 3.x read the dirty control with exit $d65 and the clean one with exit $c65, not 2 and 0"
+else
+    skip "/bin/bash is not bash 3 here (major version '${V65:-none}'): the parse under it and its control are not run"
+fi
+rm -f "$SCAN65" "$DIRTY65" "$CLEAN65"
 
 echo ""
 echo "== Summary: $PASS passed, $FAIL failed, $SKIP skipped =="
