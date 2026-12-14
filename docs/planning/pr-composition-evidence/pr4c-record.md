@@ -72,3 +72,28 @@ The operator read draft 13 and said its descriptions (the 3600 s paragraph was t
 
 **Not done:** no second cold read of the final text; draft 14 has not been compared with the held reply, which still carries the old specifics (`context_budget.py:823`, "34 mention(s)", and now the wording of the 15/18 sentence).
 
+## Draft 14, clarity passes (2026-12-14): four cold reads and the reader's own two complaints
+
+**What started it.** The reader said the deep-dashboard-test point was "very unclear", then that its heading ("a test failed under Python 3.9 because 3.9 gave the right answer") read backwards: the test was wrong, 3.9 was right. Later the reader asked of point 5 ("the hook opened a file that was no longer there, swallowed the error"): doesn't it fail to open a file that is not there? It does. `decide()` opens `HANDOFFS.md` at the root, the open raises, and `main()` catches every exception in `--hook` mode on purpose ("fail quiet: an error must never block a session"), so nothing is printed or logged and the session ends.
+
+**Method.** Each complaint was treated as a defect of its whole class (a word question is a class defect). A cold reader (an Explore agent given only the file, the maintainer's vocabulary and four defect kinds: backwards or contradictory, unexplained name, forward reference, hard sentence) read the file after each pass; every finding was checked against the source before an edit, and the edits are scripted (exact-once, refuse on a miss), one script per pass, chained: `pr4c-draft14-build.py`, `-clarity.py`, `-clarity2.py`, `-clarity3.py`, `-clarity4.py`.
+
+| Pass | Defects found by the read that followed the previous pass | Size after |
+|---|---|---|
+| draft 14 as first built | (reader's complaint, plus 16 gaps and 12 unclear places found earlier) | 40,859 B |
+| `-clarity.py`, 44 edits | 38 | 45,436 B |
+| `-clarity2.py`, 22 edits | about 35, some made by the previous pass | 47,068 B |
+| `-clarity3.py`, 19 edits (point 5, at the reader's question) | 14 | 47,798 B |
+| `-clarity4.py`, 12 edits | 9 | 48,402 B |
+
+The count falls each pass, but it did not reach zero, and a fifth read has not been run: the text after `-clarity4.py` has had no cold read.
+
+**Facts checked before an edit (none of these changed a figure):** the scanner's `_segment` slices bytes at the parser's byte offsets and decodes, so a wrong offset inside the three bytes of the character gives text that does not decode; `moved_into_new_layout` accepts exactly one difference for a moved shard (legacy archive directory to the new one, same file name); `git log 85b8d403..HEAD -- .githooks/pre-commit` names `12b7447` as the commit that changes the hook (two later commits only reword comments); the dashboard's history walk reads the ratchet's gate file through `gate_manifest_rels`; upstream's `TestCliRemedyProportionality` has three tests, the series dropped the class, `2397f9a` restores two; Test 36's own title is "no early-exiting consumer decides a fail arm, so a flake cannot read a defect as a pass"; the dashboard's read limit is `READ_CAP_TOKENS` 25,000 at `MIN_BYTES_PER_TOKEN` 2.27, which is 56,750 B.
+
+**Where a reader's challenge was wrong, and the text was right:** the second reader said "23.5 under" could not follow from an 84 B cut at 2.81 B/token (about 30 tokens). The runner's 11.5 over and 23.5 under are counts from the read tool, not estimates from a ratio, and the cut removed 35 tokens (18,911.5 to 18,876.5). The text now says how it was measured.
+
+**Where the text was wrong and is corrected:** the opening said all five points failed because of macOS's tools (points 4 and 5 are faults in what a migration does, found in the same run); "no gate covers points 4 and 5" was about the old head only; "current" meant the old layout in three places; the 15/18 sentence said nothing about my own per-gate runs, in which four gates fail (`layout-literals`, `layout-unit-tests`, `sync-layout-unit-tests`, `dashboard-unit-tests`) against the three that 15/18 implies, and now says so and says I cannot explain the difference; "about 8 minutes" stood beside 633 s; the dashboard's 17 conflicts stood beside a replay with none in the dashboard (the 17 are a separate trial merge).
+
+**Written in the maintainer's voice, for the operator to keep or strike** (unchanged from the first draft 14 note): "I will add both [smaller points] to this branch unless you would rather have them as a follow-up", and the ledger entry "will be its last commit". New in these passes: the closing sentence of 15/18 ("I cannot say why your count differs from mine") is a statement about my runs, not a commitment.
+
+**Not done:** no cold read of the final text; the held reply still carries the old specifics (`context_budget.py:823`, "34 mention(s)", the 15/18 wording, the old description of point 5); nothing is posted.
