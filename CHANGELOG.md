@@ -311,6 +311,14 @@ than trusting this sentence. Written by `methodology_trim.py` v1.10.0.
 
 ## 2026-12
 
+### 2026-12-13 · [ad hoc] Ledger trim: `HANDOFFS.md` → `docs/archive/HANDOFFS-through-2026-12-12.md` (3 record(s), 58,261 B → 35,457 B)
+
+**Written by:** `methodology_trim.py` v1.12.0 — a tool action, not a session's judgment.
+Moved the oldest **3** record(s) (2026-11-26 → 2026-12-12) out of [`HANDOFFS.md`](HANDOFFS.md) into
+[`docs/archive/HANDOFFS-through-2026-12-12.md`](docs/archive/HANDOFFS-through-2026-12-12.md). Losslessness is asserted by L1 (records-zone concatenation), L2 (zone
+pinning) and L3 (record partition), and is **re-derivable** — run [`docs/archive/HANDOFFS-through-2026-12-12.md.verify.sh`](docs/archive/HANDOFFS-through-2026-12-12.md.verify.sh)
+rather than trusting a digest printed here. Live file 58,261 B → 35,457 B (−39.1%).
+
 ### 2026-12-13 · [ad hoc] S484 close-out -- `upstream/main` merged into fork `main`, verified under both interpreter sets, committed locally, nothing pushed; quality_ratchet: 27/27 pass · 0 fail · 0 unmeasured on 0b0bb4e8
 
 Fork `main` is `0b0bb4e894ef`: `upstream/main` `85b8d403` (23 commits) merged, 0 behind upstream, 31 ahead of the fork's `origin/main`, nothing pushed, posted or sent. **Gate runs** (the whole ratchet in `--no-local` clones of that commit, hooks set, serial): standard (bash 5.2.37, Python 3.12.15) 21:52:14Z to 22:20:00Z, and older (bash 3.2.57, Python 3.9.6, Apple git 2.54.0) 22:20:12Z to 22:54:47Z, both exit 0 with `quality_ratchet: 27/27 pass · 0 fail · 0 unmeasured · results 3b0bace4353a · manifest c1534e83a551`; saved as `s484-gate-run-default-output.txt` and `s484-gate-run-his-output.txt` in `docs/planning/pr99-maintainer-comment-2026-12-12-evidence/`. An earlier run on `fdc1e61c` was stopped about two minutes in, by pid, when the `CLAUDE.md` overage was found (see the correction entry); it produced no result. **Predecessor S483 scored 9; self 8** (the merge verified on both sets and two defects caught before `main` moved; but the `CLAUDE.md` overage was my own addition and cost a gate run, and a first kill missed three pids). **3C: no fork-learnings row appended, so no retirement is owed;** rows considered: 62, 67, 69, 82, 90, 94, each already stating the lesson at least as generally (criterion (b) of `docs/planning/fork-learnings-retirement-rule-plan.md` is about retiring, here nothing is added). **Owed, not done:** the two `CLAUDE.md` rows (about 600 B of room first); a trim of `HANDOFFS.md` (six receipts, 58,261 B) as S485's first Phase 0 act; the documents' 'canonical-only: copy it' text against the manifest (his call); closing BL-79 now that pull request 96 is merged. The 31 unpushed commits are 8 of the fork's own (none names an issue number) and 23 of upstream's own (18 name one), and a push is the operator's go-ahead.
