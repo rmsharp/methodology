@@ -1,0 +1,69 @@
+tools: a90490cc; upstream main: 85b8d403
+
+===== GAP 1: a sync meets an edited framework file =====
+  ERROR: the following files have local modifications that don't match
+  any canonical or historical version and would be overwritten:
+    SAFEGUARDS.md
+
+  The recommended pattern (see plan §3.2) is to move per-project
+  customizations into CLAUDE.md's 'Project-Specific Methodology
+  Adaptations' section, keeping synced files byte-identical to canonical.
+
+  To proceed anyway and overwrite local changes, pass --force.
+  To inspect the drift first:
+    diff <tmp>/p1/SAFEGUARDS.md <head clone>/starter
+exit 2
+
+===== GAP 2 and the first half of GAP 4: tier 1, the budget hook, then the moved dashboard =====
+dashboard at the root: exit 0; history at the root: 1 line
+  installed <tmp>/p2/.git/hooks/pre-commit
+  hooks:   4 mention(s) in 1 file(s)
+    WARNING: 2 hook line(s) run a moved tool: that hook will refuse the migration commit and the run will roll back; update the hook first (hooks are per clone and not part of this plan)
+apply exit 0; APPLIED: one commit, 6e7939c574d9
+moved dashboard: exit 0
+history at the root:    present, 1 line
+history in methodology/: present, 1 line
+
+===== GAP 3: an older-format ledger through the migration =====
+check-ledger: 4 finding(s) in 1 file(s)
+CHANGELOG.md:11: orphaned text outside any entry: The paper is closed at commit `692b502`, tagged `v1.0`. No f
+CHANGELOG.md:13: heading lacks the `### YYYY-MM-DD · ` prefix: ### 2026-05-08 — Session 3 close-out (Phases
+CHANGELOG.md:19: heading lacks the `### YYYY-MM-DD · ` prefix: ### 2026-05-08 — Session 2 close-out (Phases
+CHANGELOG.md:25: heading lacks the `### YYYY-MM-DD · ` prefix: ### 2026-05-08 — Session 1 close-out (Phases
+check-ledger before: exit 1
+apply exit 0; APPLIED: one commit, e688db4dcd12
+headings, in order:
+1:# Changelog
+5:### 2026-12-14 · [ad hoc] Layout migration: the methodology files now live under `methodology/` (
+9:### 2026-10-08 · [ad hoc] Methodology sync, before the layout move
+13:## [v1.0] — 2026-05-08
+17:### 2026-05-08 — Session 3 close-out (Phases 3)
+23:### 2026-05-08 — Session 2 close-out (Phases 2)
+29:### 2026-05-08 — Session 1 close-out (Phases 1)
+check-ledger: 4 finding(s) in 1 file(s)
+methodology/CHANGELOG.md:15: orphaned text outside any entry: The paper is closed at commit `692b502`, tagged 
+methodology/CHANGELOG.md:17: heading lacks the `### YYYY-MM-DD · ` prefix: ### 2026-05-08 — Session 3 close
+methodology/CHANGELOG.md:23: heading lacks the `### YYYY-MM-DD · ` prefix: ### 2026-05-08 — Session 2 close
+methodology/CHANGELOG.md:29: heading lacks the `### YYYY-MM-DD · ` prefix: ### 2026-05-08 — Session 1 close
+check-ledger after: exit 1
+
+===== GAP 4, second half, and GAP 5: the ledger hook as it is on upstream's main =====
+before the move, a commit with no ledger entry: exit 1 (non-zero = refused)
+migration with that hook armed: exit 0
+    WARNING: 1 hook line(s) run a moved tool: that hook will refuse the migration commit and the run will roll back; update the hook first (hooks are per clone and not part of this plan)
+APPLIED: one commit, 3d0c042d760d
+after the move, the same commit: exit 0 (0 = passed with no ledger entry)
+
+===== GAP 5: the same, with the hook of this branch =====
+migration: exit 0; APPLIED: one commit, ad8c02f85108
+after the move, a commit with no ledger entry: exit 1 (non-zero = refused)
+✗ methodology/CHANGELOG.md not staged — failure mode #27 (unrecorded action).
+
+===== GAP 6: files of the project that name a moved file =====
+  scripts: 2 mention(s) in 2 file(s)
+    scripts/read.sh:2  cat SESSION_RUNNER.md | head -1
+    scripts/tool.py:2  open(os.path.join(".", "CHANGELOG.md")).read()
+  other:   1 mention(s) in 1 file(s)
+    NOTES.md:2  See SESSION_RUNNER.md for the procedure; it is not read by any script.
+done
+exit 0

@@ -132,6 +132,26 @@ edit("limit: machine",
      "- **Windows, your machine, a project's own CI:** this repository has no CI, so every check is local.",
      "- **Windows, your machine, a project's own CI:** I ran macOS's own bash 3.2.57, Python 3.9.6 and Apple git 2.54.0 on my machine, not yours; this repository has no CI, so every check is local.")
 
+# ---------------------------------------------------------------- known gaps, each re-run on this head in scratch projects
+edit("gaps intro",
+     "These came from the 12 projects and are open:",
+     "These came from the 12 projects. I re-ran each on this head, in scratch projects built with this branch's tools. All six still hold; the wording of three was wrong or too narrow in my earlier text and is corrected here.")
+edit("gap old ledger",
+     "- On a ledger in the old format (no month headings), the migration appends its entry at the end, out of order; `bin/check-ledger` fails on such a ledger before and after.",
+     "- A ledger in an older format (its entry headings lack the `### YYYY-MM-DD · ` prefix) keeps its four `bin/check-ledger` findings after the move, as it had before; the migration adds its entry above the first dated entry and does not reformat the ledger.")
+edit("gap hook warning",
+     "- For the hook that `context_budget.py install-hook` writes, the migration warns that it \"will refuse the migration commit\". In fact the hook does not refuse it.",
+     "- The migration warns that a hook that runs a moved tool \"will refuse the migration commit and the run will roll back\". In my runs the warning appeared and the migration went through anyway: with the hook that `context_budget.py install-hook` writes (it looks for the tool in both layouts) and with `.githooks/pre-commit` as it is on `main`.")
+edit("gap hook fails open",
+     "- An earlier copy of the ledger pre-commit hook of `SAFEGUARDS.md` keeps looking for the ledger at the root, so once the ledger moves it passes a commit with no ledger entry, without saying so. The migration reports such a hook and leaves it. The hook in this branch (`.githooks/pre-commit`) follows the ledger.",
+     "- The ledger pre-commit hook as it is on `main` (`.githooks/pre-commit`), and any copy of it, looks for the ledger at the root, so once the ledger moves it passes a commit with no ledger entry, without saying so (in a test it refused such a commit before the move and passed it after). The migration reports such a hook and leaves it. The hook in this branch follows the ledger: in the same test it refused the commit after the move.")
+edit("gap own files",
+     "The migration lists the other files whose text mentions a moved name; the list is an upper bound, not the set that breaks.",
+     "The migration lists, by kind (CI, hooks, tests, scripts, configuration, ledger, other), every file whose text mentions a moved name; in a test it listed two scripts that read moved files and a note that only names one, so the list is an upper bound, not the set that breaks.")
+edit("item 1 hook sentence",
+     "One known gap goes with this cost: an earlier copy of the ledger pre-commit hook passes a commit with no ledger entry once the ledger has moved (see \"Known gaps\").",
+     "One known gap goes with this cost: the ledger pre-commit hook as it is on `main`, and any copy of it, passes a commit with no ledger entry once the ledger has moved (see \"Known gaps\").")
+
 # ---------------------------------------------------------------- apply
 text = body
 log = []

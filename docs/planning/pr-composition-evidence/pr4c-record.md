@@ -2,7 +2,7 @@
 
 Fork only; not distributed. **Nothing was posted, edited or sent to `KJ5HST/methodology`.** The text is
 [`pr4c-draft13.md`](pr4c-draft13.md); the description live on #99 before it is [`pr4c-draft12-live-before.md`](pr4c-draft12-live-before.md)
-(22,001 B). Draft 13 is 26,735 B: the live text with 25 exact-once edits, built by [`pr4c-draft13-build.py`](pr4c-draft13-build.py) from
+(22,001 B). Draft 13 is 27,469 B: the live text with 31 exact-once edits, built by [`pr4c-draft13-build.py`](pr4c-draft13-build.py) from
 [`pr4c-numbers.json`](pr4c-numbers.json); the builder refuses unless every old text occurs once and no placeholder is left.
 
 ## What was re-run at the new head (`a90490cc`, upstream `85b8d403`)
@@ -21,7 +21,25 @@ Also re-derived without a script of their own: 117 to 81 relative links in the d
 ## Not done, and why
 
 - **No cold-reader review of draft 13** (draft 12 had one). It is read by its author only.
+- **The Known gaps were carried over unchecked at first and were re-run afterwards** (the operator asked why they were not corrected): see "The six Known gaps, re-run" below. Eighteen of draft 13's 37 paragraphs are word for word draft 12's; apart from the Known gaps they are headings, the two fixture commands and their results (re-run: [`pr4c-fixture-output.txt`](pr4c-fixture-output.txt), [`pr4c-moved-output.txt`](pr4c-moved-output.txt)), the opening definition (18 at the root and 12 under `docs/methodology/`: checked against upstream's manifest, 30 entries) and one sentence on how often the suite was run.
 - **`pr4-first-commit.sh`, `pr4-supersede.sh`, `pr4-oracle.sh` were not re-run**: the sentence the first one supported (the first commit stands alone on `main`) is removed, because the single directory is wanted.
 - **The saved output is not on GitHub.** The description's link is the fork's evidence directory on `main`, which holds the scripts but not these outputs until fork `main` is pushed (18 of its commits name a `#N`: a separate go-ahead). The draft says so: "the output saved there is from the previous head".
 - **A defect found in passing, not in the draft:** `tools/test_layout_resolver.py:429` has `RX = r"CHANGELOG\.md"` inside a non-raw triple-quoted fixture, so Python 3.12 prints a `SyntaxWarning: invalid escape sequence '\.'` on every run of the layout suite (it passes). Fixing it is a new commit on the branch and a push: the operator's call.
-- **The description grows 21%** (22,001 B to 26,735 B): 3.7 KB of it is the new section "What changed since your review" and the answered decisions are kept as costs, not questions.
+- **The description grows 25%** (22,001 B to 27,469 B): 3.7 KB of it is the new section "What changed since your review" and the answered decisions are kept as costs, not questions.
+
+## The six Known gaps, re-run
+
+[`pr4c-gaps.sh`](pr4c-gaps.sh) builds a scratch project for each gap with the head's tools (and upstream's `main` for the hook) and runs the claim; the output is
+[`pr4c-gaps-output.txt`](pr4c-gaps-output.txt). All six still hold; three were worded wrongly or too narrowly in draft 12 and draft 13's first text.
+
+| Gap | Result at `a90490cc` | Change to the text |
+|---|---|---|
+| Sync refuses an edited file | Refuses by name, prints a `diff` command, names no nearest version and no line count; `--force` drops the edit; upstream's does the same | none |
+| Tier 1 writes a second dashboard history | The root history stays at 1 line, `methodology/dashboard_history.jsonl` appears with 1 line | none |
+| Older-format ledger | **The entry goes above the first dated entry, not at the end.** The same 4 `check-ledger` findings before and after (lines shifted by the move). The claim of "at the end, out of order" came from the first rehearsal of the tool and was not true of this head (`insert_entry`, `bin/migrate-layout`, unchanged between the old and the new head) | corrected |
+| "Will refuse the migration commit" warning | Shown for the budget hook and for upstream's `.githooks/pre-commit`; the migration was applied with both armed | widened from the budget hook to both; the line the warning counts in the second hook is not named by the report and was not traced |
+| A hook that follows the ledger | Upstream's `.githooks/pre-commit` refused a no-ledger commit before the move and passed it after; this branch's hook refused it after (failure mode 27). The SAFEGUARDS wording is gone from the text: the hook that fails open is the one on `main` | corrected |
+| A project's own files that name a moved file | Two scripts and a prose note listed (`scripts:` 2, `other:` 1); the note is read by nothing | wording says what the list holds, by kind |
+
+The first attempt at this test used a ledger too small to move (1,305 B: the migration rolled back, "would fall below 90% similarity") and so read as "the migration failed"; it is the 90% floor in the description's open list, not a gap-4 or gap-5 result.
+
