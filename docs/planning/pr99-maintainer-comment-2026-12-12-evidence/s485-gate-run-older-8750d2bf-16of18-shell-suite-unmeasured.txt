@@ -1,0 +1,32 @@
+# python3 starter-kit/quality_ratchet.py --run, in a --no-local clone of 8750d2bf39ae (hooks set, commit-graph written, serial)
+# PATH=/usr/bin:/bin:/usr/sbin:/sbin
+# bash: GNU bash, version 3.2.57(1)-release (arm64-apple-darwin26)
+# python3: Python 3.9.6 (/usr/bin/python3)
+# git: git version 2.54.0 (Apple Git-157)
+# started 2026-12-14T04:39:27Z
+
+──────────────────────────────────────────────────────────────────────────
+  quality gates — run  16/18 pass · 0 fail · 2 unmeasured · results 4a4d9c955db7 · manifest cad3a448ea4b
+──────────────────────────────────────────────────────────────────────────
+  gate                                    rule    measured  status
+  tests-sh-passed                       >= 309           —  unmeasured  timeout (600 s)
+  tests-sh-failed                         <= 0           —  unmeasured  timeout (600 s)
+  dashboard-unit-tests                  >= 397         397  pass
+  context-budget-unit-tests             >= 205         205  pass
+  trimmer-unit-tests                    >= 320         320  pass
+  ratchet-unit-tests                    >= 120         120  pass
+  close-out-report-unit-tests           >= 103         103  pass
+  layout-unit-tests                      >= 80          80  pass
+  checker-layout-unit-tests              >= 11          11  pass
+  sync-layout-unit-tests                 >= 82          82  pass
+  migrate-layout-unit-tests             >= 282         282  pass
+  migrate-layout-unit-tests-fail          <= 0           0  pass
+  layout-literals                         <= 0           0  pass
+  check-links                             <= 0           0  pass
+  check-learnings                         <= 0           0  pass
+  check-handoff-all                       <= 0           0  pass
+  check-ledger                            <= 0           0  pass
+  pre-commit-selftest                     <= 0           0  pass
+──────────────────────────────────────────────────────────────────────────
+  cite in the receipt: quality_ratchet: 16/18 pass · 0 fail · 2 unmeasured · results 4a4d9c955db7 · manifest cad3a448ea4b
+

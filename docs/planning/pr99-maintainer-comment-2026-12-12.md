@@ -20,6 +20,23 @@ The checks are scripts, with their saved output, in
 > migration and fails with `upstream/main`'s copy. **#99's branch (`47637be2`) is NOT changed**: the fixes reach it at the
 > rebase. Floors: `2103bfc6`. The runs under bash 3.2 and Python 3.9 are in the evidence directory
 > (`ratchet-run-under-his-interpreters.txt`). Ledger: `CHANGELOG.md`, the S482 and S483 entries.
+>
+> **STATUS AT S485 (2026-12-13): #99's branch is REBASED LOCALLY, NOT PUSHED, and the reply in section 6 is still NOT posted.**
+> Local branch `feat/methodology-directory` is `a90490cc`: the 33 commits replayed over `upstream/main` `85b8d403` (five stops,
+> 11 hunks in four files, each read on both sides: `.quality-gates.json` 4, `bin/tests.sh` 1, `methodology_trim.py` 4,
+> `tools/test_methodology_trim.py` 2), then nine commits of ours on top: the five fixes (the shell suite, `check-layout-literals`,
+> the deep dashboard case, `--reverify`, `close_out_report.py` 1.2.0 with its tests and one through the real migration), the frozen proof
+> template regenerated from `upstream/main`'s own 1.9.0 (the same call reproduces the old 1.8.2 file byte for byte), six floors raised,
+> and a 3,600 s budget for the two shell-suite gates. 42 commits, 49 files, +18,909 / -1,108; a merge with `upstream/main` is clean.
+> `feat/methodology-directory-before-s485` keeps the old head `47637be2`, which is still what `origin` and #99 hold. **All 18 gates read
+> 18/18, 0 unmeasured, under BOTH interpreter sets on `a90490cc`** (`s485-gate-run-older-a90490cc.txt`, `s485-gate-run-standard-a90490cc.txt`).
+> **The shell suite takes 664 s under bash 3.2 at a moderate load, past the 600 s default**, so before the budget commit the older set read
+> 16/18 with both shell-suite gates unmeasured (`s485-gate-run-older-8750d2bf-16of18-shell-suite-unmeasured.txt`,
+> `s485-shell-suite-under-older-interpreters-8750d2bf.txt`): a fact the reply's 15/18 comparison has to state. Numbers that differ
+> from section 6: the new shell test is Test 38 on this branch (Test 65 on fork `main`); the branch's trimmer is 1.10.0 and the resolver's
+> embedded copies are 12 with `close_out_report.py`; the replay's conflicts are the 11 hunks above, not the net merge's 9.
+> Still owed at the push, each his go-ahead: the four edits to section 6, the description refresh (it names #96, #98, #102 to #104 as open,
+> 33 commits, 12/12 and 18/18 gate counts from the old head, and 11 resolver copies), and the one ledger entry he allowed.
 
 ## 1. Answer
 
