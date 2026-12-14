@@ -22,6 +22,6 @@ Also re-derived without a script of their own: 117 to 81 relative links in the d
 
 - **No cold-reader review of draft 13** (draft 12 had one). It is read by its author only.
 - **`pr4-first-commit.sh`, `pr4-supersede.sh`, `pr4-oracle.sh` were not re-run**: the sentence the first one supported (the first commit stands alone on `main`) is removed, because the single directory is wanted.
-- **The saved output is not on GitHub.** The description's link is the fork's evidence directory on `main`, which holds the scripts but not these outputs until fork `main` is pushed (28 of its commits' lines name a `#N`: a separate go-ahead). The draft says so: "the output saved there is from the previous head".
+- **The saved output is not on GitHub.** The description's link is the fork's evidence directory on `main`, which holds the scripts but not these outputs until fork `main` is pushed (18 of its commits name a `#N`: a separate go-ahead). The draft says so: "the output saved there is from the previous head".
 - **A defect found in passing, not in the draft:** `tools/test_layout_resolver.py:429` has `RX = r"CHANGELOG\.md"` inside a non-raw triple-quoted fixture, so Python 3.12 prints a `SyntaxWarning: invalid escape sequence '\.'` on every run of the layout suite (it passes). Fixing it is a new commit on the branch and a push: the operator's call.
 - **The description grows 21%** (22,001 B to 26,735 B): 3.7 KB of it is the new section "What changed since your review" and the answered decisions are kept as costs, not questions.

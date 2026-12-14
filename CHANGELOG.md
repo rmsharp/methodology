@@ -311,6 +311,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.10.0.
 
 ## 2026-12
 
+### 2026-12-14 · [ad hoc] S485 draft correction -- `pr4c-record.md` said 28 of fork `main`'s commits name a `#N`; the count is 18
+
+The 28 was the number of matching lines of a `git log` grep, not of commits; `git log origin/main..main --grep='#[0-9]'` lists 18 commits, the figure the S485 close-out entry already gave. Only the record changed; the draft description itself never carried the figure. Nothing was posted, edited or sent to `KJ5HST/methodology`.
+
 ### 2026-12-14 · [ad hoc] S485 draft -- the refreshed #99 description (draft 13) written and checked, NOT posted; saved in the evidence directory
 
 At the operator's 'yes; draft the refreshed #99'. The live description was the old head's (33 commits, 12 gates, #96/#98/#102 to #104 open, his four decisions posed as questions). **Method:** the established one: re-run the claims at the new heads (`a90490cc`, upstream `85b8d403`), then exact-once edits to the live text by a builder that refuses on any miss. **Result** (`pr4c-record.md`): 25 edits, 22,001 B to 26,735 B; every hash cited (26) resolves, 24 on the branch, one on `upstream/main`, two on fork `main`; no session number, backlog code or fork vocabulary in the added text; a search of the whole text for the old head's figures finds none left. **The one figure that moved in a way that matters:** the head's `bin/sync` refuses 79 files in 11 of the operator's 12 projects, not 52 in 10 (78 are the fork's own versions, 1 a project's edit); the rest of that paragraph reproduces. **Not done:** no cold-reader review; the saved outputs are not on GitHub until fork `main` is pushed; the description is the operator's to post. **A defect found in passing:** a `SyntaxWarning` at `tools/test_layout_resolver.py:429`, on the branch, harmless to the run. Nothing was posted, edited or sent to `KJ5HST/methodology`.
