@@ -311,6 +311,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.10.0.
 
 ## 2026-12
 
+### 2026-12-13 · [ad hoc] S485 fold -- the trim's pointer block leaves `HANDOFFS.md`, one row joins `docs/HANDOFFS_ARCHIVE_INDEX.md`
+
+Own commit, after `520d5a35` (the trim, whose shard proof reads OK on the committed trim: 6 records = 3 retained + 3 archived; it archived S481, S480 and upstream's S45). The 445 B pointer block is deleted from the front matter and one row (`3 | 2026-11-26 → 2026-12-12 | v1.12.0`) is appended to the table. `HANDOFFS.md` now holds three receipts (S484, S483, S482). Nothing sent to `KJ5HST/methodology`.
+
 ### 2026-12-13 · [ad hoc] Ledger trim: `HANDOFFS.md` → `docs/archive/HANDOFFS-through-2026-12-12.md` (3 record(s), 58,261 B → 35,457 B)
 
 **Written by:** `methodology_trim.py` v1.12.0 — a tool action, not a session's judgment.
