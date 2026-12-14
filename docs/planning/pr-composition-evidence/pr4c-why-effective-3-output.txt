@@ -1,0 +1,22 @@
+== Test 38's scan, extracted from this head's bin/tests.sh (23 lines)
+-- on the old head's bin/tests.sh:
+HD38-TOTAL 1
+HD38-SITE 1669
+-- on this head's bin/tests.sh:
+HD38-TOTAL 0
+== Test 38's controls (the same body inside $( ) and through a temp file)
+dirty38 under /bin/bash 3.2.57(1)-release: bash -n exit 0; output:   File "<stdin>", line 1     print("A```B".count("`") 
+dirty38 under 5.2.37(1)-release: output: got:3 
+clean38 under /bin/bash 3.2.57(1)-release: bash -n exit 0; output: got:3 
+clean38 under 5.2.37(1)-release: output: got:3 
+== bin/check-layout-literals on this head, and on a copy holding upstream main's close_out_report.py
+check-layout-literals: scanned 15 files; 0 sites (0 path, 0 text); 139 acknowledged; 201 prose not counted
+  starter-kit/close_out_report.py:108 [path bare] def live_facts(ledger="HANDOFFS.md", cwd="."):  -> HANDOFFS.md
+  starter-kit/close_out_report.py:217 [path bare] ledger = os.path.join(top, "HANDOFFS.md")  -> HANDOFFS.md
+  starter-kit/close_out_report.py:264 [path bare] ap.add_argument("--ledger", default="HANDOFFS.md", help="the receipt ledger (default HANDOFFS.md)") 
+check-layout-literals: scanned 15 files; 3 sites (3 path, 0 text); 138 acknowledged; 200 prose not counted
+== the four unit-test files against their gates' thresholds (the ratchet reads the number on the 'Ran N tests' line)
+tools/test_context_budget.py: Ran 205 tests in 44.174s OK (skipped=2) | threshold 205
+tools/test_methodology_trim.py: Ran 320 tests in 83.617s OK (skipped=2) | threshold 320
+tools/test_close_out_report.py: Ran 103 tests in 21.776s OK | threshold 103
+tools/test_layout_resolver.py: Ran 80 tests in 3.299s OK | threshold 80
