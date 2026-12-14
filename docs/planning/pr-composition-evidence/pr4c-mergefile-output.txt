@@ -1,0 +1,12 @@
+# bash pr4-mergefile.sh <repo> c8b9ddd 85b8d403 e7b389f <scratch>: the dashboard's two copies read 17 each, as before
+7  .quality-gates.json
+1  bin/check-handoff
+1  bin/tests.sh
+1  starter-kit/BOOTSTRAP.md
+1  starter-kit/close_out_report.py
+17  starter-kit/methodology_dashboard.py
+1  starter-kit/methodology_trim.py
+17  tools/methodology_dashboard.py
+2  tools/test_methodology_dashboard.py
+1  tools/test_methodology_trim.py
+conflict regions: 49 in 10 files (the dashboard's two copies: 34); files that merge clean: 29

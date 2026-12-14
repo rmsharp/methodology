@@ -1,0 +1,9 @@
+# python3 -B docs/planning/pr99-maintainer-comment-2026-12-12-evidence/repro_links.py <clone of a90490cc>; the old head's read 34
+----------------------------------------------------------------------
+Ran 1 test in 4.828s
+
+OK
+links to docs/methodology/HOW_TO_USE.md in the ledgers, before: {'CHANGELOG.md': 1, 'HANDOFFS.md': 0}  after: {'CHANGELOG.md': 1, 'HANDOFFS.md': 0}
+migrated: exit 0 applied | HOW_TO_USE.md moved: True
+the dry run's only line about ledger links: ledger:  35 mention(s) in 3 file(s)  (a committed entry is never edited; a link in one is relative to where its ledger sat when it was written)
+report['live_links'] (the project's own documents, ledgers excluded): {'count': 0, 'files': 0, 'sites': []}

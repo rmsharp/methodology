@@ -2,7 +2,7 @@
 
 Fork only; not distributed. **Nothing was posted, edited or sent to `KJ5HST/methodology`.** The text is
 [`pr4c-draft13.md`](pr4c-draft13.md); the description live on #99 before it is [`pr4c-draft12-live-before.md`](pr4c-draft12-live-before.md)
-(22,001 B). Draft 13 is 27,469 B: the live text with 31 exact-once edits, built by [`pr4c-draft13-build.py`](pr4c-draft13-build.py) from
+(22,001 B). Draft 13 is 27,687 B: the live text with 33 exact-once edits, built by [`pr4c-draft13-build.py`](pr4c-draft13-build.py) from
 [`pr4c-numbers.json`](pr4c-numbers.json); the builder refuses unless every old text occurs once and no placeholder is left.
 
 ## What was re-run at the new head (`a90490cc`, upstream `85b8d403`)
@@ -25,7 +25,7 @@ Also re-derived without a script of their own: 117 to 81 relative links in the d
 - **`pr4-first-commit.sh`, `pr4-supersede.sh`, `pr4-oracle.sh` were not re-run**: the sentence the first one supported (the first commit stands alone on `main`) is removed, because the single directory is wanted.
 - **The saved output is not on GitHub.** The description's link is the fork's evidence directory on `main`, which holds the scripts but not these outputs until fork `main` is pushed (18 of its commits name a `#N`: a separate go-ahead). The draft says so: "the output saved there is from the previous head".
 - **A defect found in passing, not in the draft:** `tools/test_layout_resolver.py:429` has `RX = r"CHANGELOG\.md"` inside a non-raw triple-quoted fixture, so Python 3.12 prints a `SyntaxWarning: invalid escape sequence '\.'` on every run of the layout suite (it passes). Fixing it is a new commit on the branch and a push: the operator's call.
-- **The description grows 25%** (22,001 B to 27,469 B): 3.7 KB of it is the new section "What changed since your review" and the answered decisions are kept as costs, not questions.
+- **The description grows 26%** (22,001 B to 27,687 B): 3.7 KB of it is the new section "What changed since your review" and the answered decisions are kept as costs, not questions.
 
 ## The six Known gaps, re-run
 
@@ -42,4 +42,19 @@ Also re-derived without a script of their own: 117 to 81 relative links in the d
 | A project's own files that name a moved file | Two scripts and a prose note listed (`scripts:` 2, `other:` 1); the note is read by nothing | wording says what the list holds, by kind |
 
 The first attempt at this test used a ledger too small to move (1,305 B: the migration rolled back, "would fall below 90% similarity") and so read as "the migration failed"; it is the 90% floor in the description's open list, not a gap-4 or gap-5 result.
+
+## Other carried-over figures, checked after the gaps
+
+The gaps were not the only unchanged-looking text. A list of every sentence of draft 13 that is new or changed and carries a figure (108) was traced to a source. Found wrong and corrected:
+
+| In the draft | Found | Source |
+|---|---|---|
+| "ledger: 34 mention(s) in 3 file(s)" (the dry run's one line about ledger links) | **35** on this head: new text copied from the held reply, measured on the old head's test project | [`pr4c-repro-links-output.txt`](pr4c-repro-links-output.txt) |
+| the migration suite "takes about 6 minutes" | **472 s** on bash 5.2.37 / Python 3.12.15 and **633 s** on bash 3.2.57 / Python 3.9.6 (282 tests, run alone); the saved older figure was 541 s for 280 tests | [`pr4c-migrate-suite-times.txt`](pr4c-migrate-suite-times.txt) |
+| "the cut at `context_budget.py:823`" | the `≈` f-string is at line **994** on this head; 823 was the old head's line | `sed -n 823p` at `47637be2`, `grep` at `a90490cc` |
+| "about 90 tokens" for the +244 B | **87** (244 / 2.81; the cost run said 87) | [`pr4c-cost-output.txt`](pr4c-cost-output.txt) |
+
+Checked and left as written: "17 places in each of its two copies" ([`pr4c-mergefile-output.txt`](pr4c-mergefile-output.txt), same inputs, 34 in the two dashboard copies); 18 at the root and 12 under `docs/methodology/`, of them 11 tracked and 7 seeds (upstream's `DISTRIBUTION`, 30 rows); "264 to 271" and "229 to 354" (the diff of `518ac08`); the trimmer's 320 and the 282 migration tests (the gate run of `a90490cc`); 81 links across 23 files; the dashboard 2.11.3 to 2.21.0 (the earlier work; the head's is 2.22.0); the R085 point (`bin/migrate-layout` is byte-identical between the old and the new head).
+
+**For the held reply** (not drafted this turn): it carries two of these specifics (`context_budget.py:823` and "34 mention(s)"); fix them when it is drafted.
 
