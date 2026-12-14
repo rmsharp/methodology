@@ -1,0 +1,89 @@
+head: a90490cc; upstream: 85b8d403; old head: 47637be2
+standard set: GNU bash, version 5.2.37(1)-release (aar; Python 3.12.15
+macOS set:    GNU bash, version 3.2.57(1)-release (arm; Python 3.9.6
+
+=== POINT 1: bin/tests.sh parses under bash 3.2
+old head's bin/tests.sh, bash -n under bash 3.2 (expect 2)                             exit 2
+      /var/folders/dg/yk5mzc3n7jj8dfhdj7wspyy80000gn/T/tmp.zabYDG5zF9/old-tests.sh: line 1856: syntax error near unexpected token `('
+      /var/folders/dg/yk5mzc3n7jj8dfhdj7wspyy80000gn/T/tmp.zabYDG5zF9/old-tests.sh: line 1856: `t37_mutant "the new-layout ledger branch disabled" 's.replace("if indexed \"$new_ledger\"; then", "if false; then", 1)' "new layout: ledger not co-staged -> REFUSED (the gate"'
+head's bin/tests.sh, bash -n under bash 3.2 (expect 0)                                 exit 0
+      
+head's bin/tests.sh, bash -n under bash 5 (expect 0)                                   exit 0
+      
+
+=== POINT 2: the layout scanner finishes under Python 3.9 and reads the same as under 3.12
+old head's scanner under Python 3.9 (expect 2, the decoding error)                     exit 2
+      not scanned: bin/tests.sh (the suite encodes the layout and is parameterised over both)
+      not scanned: tools/methodology_dashboard.py (byte-identical twin of starter-kit/methodology_dashboard.py, scanned once)
+      check-layout-literals: scanned 16 files; 0 sites (0 path, 0 text); 136 acknowledged; 195 prose not counted
+      3.9 exit 0
+      3.12 exit 0
+      head's scanner report: byte-identical under 3.9 and 3.12 (389 B)
+      not scanned: tools/methodology_dashboard.py (byte-identical twin of starter-kit/methodology_dashboard.py, scanned once)
+      check-layout-literals: scanned 15 files; 0 sites (0 path, 0 text); 139 acknowledged; 201 prose not counted
+
+=== POINT 3: the dashboard's deep-input test passes on 3.9 and 3.12 (and failed on 3.9 before)
+old head's test class under Python 3.9 (expect failure)                                exit 1
+      Ran 12 tests in 1.563s
+      
+      FAILED (failures=1)
+head's test class under Python 3.9 (expect OK)                                         exit 0
+      Ran 12 tests in 1.414s
+      
+      OK
+head's test class under Python 3.12 (expect OK)                                        exit 0
+      Ran 12 tests in 0.859s
+      
+      OK
+      which answer the dashboard gives for the 100,000-deep file:
+        Python 3.9.6 -> ['SESSION_NOTES.md']
+        Python 3.12.15 -> None
+
+=== POINT 4: --reverify of a shard the migration moved
+[standard] trimmer test, head (expect OK)                                              exit 0
+      Ran 1 test in 0.537s
+      
+      OK
+[standard] real migration then --reverify, head (expect OK)                            exit 0
+      Ran 1 test in 4.387s
+      
+      OK
+[macOS] trimmer test, head (expect OK)                                                 exit 0
+      Ran 1 test in 0.743s
+      
+      OK
+[macOS] real migration then --reverify, head (expect OK)                               exit 0
+      Ran 1 test in 5.669s
+      
+      OK
+CONTROL trimmer test with the OLD HEAD's trimmer (expect failure)                      exit 1
+      Ran 1 test in 0.377s
+      
+      FAILED (failures=1)
+CONTROL real migration then --reverify with the OLD HEAD's trimmer (expect failure)    exit 1
+      Ran 1 test in 3.903s
+      
+      FAILED (failures=1)
+
+=== POINT 5: the close-out hook after a migration
+[standard] hook test in a really migrated project, head (expect OK)                    exit 0
+      Ran 1 test in 3.240s
+      
+      OK
+[macOS] hook test in a really migrated project, head (expect OK)                       exit 0
+      Ran 1 test in 4.276s
+      
+      OK
+CONTROL the same test with UPSTREAM MAIN's close_out_report.py (expect failure)        exit 1
+      Ran 1 test in 3.329s
+      
+      FAILED (failures=1)
+
+done
+
+=== Why each control fails (read from the failure output, re-run once for the reasons)
+point 2, old head's scanner under Python 3.9: "error: starter-kit/context_budget.py: cannot be scanned: 'utf-8' codec can't decode byte 0x89 in position 0: invalid start byte" (exit 2)
+point 3, old head's test class under Python 3.9: FAIL: test_the_reading_ABSTAINS_rather_than_guesses (case='pathologically deep'): AssertionError: ['SESSION_NOTES.md'] is not None
+point 4, old head's trimmer: "Every shard bin/migrate-layout moved read exit 3 [REVERIFY_SHARD_MISMATCH]" (trimmer test); the real-migration test fails at line 2223 with the same code
+point 5, upstream main's close_out_report.py: AssertionError: unexpectedly None : the moved hook allowed a close-out with no Phase 3G report: it is silent
+point 1, old head's bin/tests.sh under bash 3.2: line 1856: syntax error near unexpected token `(' (the heredoc at the 1669 start, read as shell text)
