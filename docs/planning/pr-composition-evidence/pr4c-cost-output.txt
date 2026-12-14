@@ -1,0 +1,46 @@
+== 1. what a session must read whole: bytes, from context_budget.py --status in an export of each tip
+-- upstream 85b8d40
+  starter-kit/SESSION_RUNNER.md         52,811 B           —  ok
+  starter-kit/SAFEGUARDS.md             16,740 B           —  ok
+  read-set total 69,551 B / no ceiling declared
+-- candidate a90490c
+  starter-kit/SESSION_RUNNER.md         53,072 B           —  ok
+  starter-kit/SAFEGUARDS.md             16,723 B           —  ok
+  read-set total 69,795 B / no ceiling declared
+SESSION_RUNNER.md     52811 B ->  53072 B  (+261 B)
+SAFEGUARDS.md         16740 B ->  16723 B  (-17 B)
+both together         69551 B ->  69795 B  (+244 B, +0.35%)
+at the budget tool's densities (2.81 B per token) that is about +87 tokens
+
+== 2. what a session runs: wall and CPU seconds, the two versions alternating, on the same project
+heavy project: 549 commits; light project: 3 commits
+dashboard versions: upstream DASHBOARD_VERSION = "2.11.3", candidate DASHBOARD_VERSION = "2.22.0"
+load average at the start: 4.58, 5.24, 5.61
+dashboard, light project, up                   exit 0  wall  0.17 s  cpu  0.13 s
+dashboard, light project, cand                 exit 0  wall  0.15 s  cpu  0.13 s
+dashboard, light project, up                   exit 0  wall  0.14 s  cpu  0.12 s
+dashboard, light project, cand                 exit 0  wall  0.15 s  cpu  0.14 s
+dashboard, light project, up                   exit 0  wall  0.14 s  cpu  0.12 s
+dashboard, light project, cand                 exit 0  wall  0.15 s  cpu  0.14 s
+dashboard, heavy project, up                   exit 0  wall  1.08 s  cpu  0.98 s
+dashboard, heavy project, cand                 exit 0  wall  0.80 s  cpu  0.73 s
+dashboard, heavy project, up                   exit 0  wall  1.08 s  cpu  0.98 s
+dashboard, heavy project, cand                 exit 0  wall  0.82 s  cpu  0.75 s
+dashboard, heavy project, up                   exit 0  wall  1.11 s  cpu  1.01 s
+dashboard, heavy project, cand                 exit 0  wall  0.81 s  cpu  0.75 s
+trimmer check on a ledger of 109217 B
+trimmer --check, upstream's trimmer            exit 0  wall  0.10 s  cpu  0.09 s
+trimmer --check, the candidate's trimmer       exit 0  wall  0.10 s  cpu  0.09 s
+trimmer --check, upstream's trimmer            exit 0  wall  0.10 s  cpu  0.09 s
+trimmer --check, the candidate's trimmer       exit 0  wall  0.10 s  cpu  0.09 s
+trimmer --check, upstream's trimmer            exit 0  wall  0.10 s  cpu  0.09 s
+trimmer --check, the candidate's trimmer       exit 0  wall  0.10 s  cpu  0.09 s
+context_budget --status, upstream              exit 0  wall  0.05 s  cpu  0.03 s
+context_budget --status, candidate             exit 0  wall  0.05 s  cpu  0.04 s
+context_budget --status, upstream              exit 0  wall  0.04 s  cpu  0.03 s
+context_budget --status, candidate             exit 0  wall  0.05 s  cpu  0.03 s
+context_budget --status, upstream              exit 0  wall  0.04 s  cpu  0.03 s
+context_budget --status, candidate             exit 0  wall  0.05 s  cpu  0.03 s
+load average at the end: 4.41, 5.18, 5.58
+
+pr4-cost done

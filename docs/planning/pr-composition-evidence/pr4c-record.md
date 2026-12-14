@@ -1,0 +1,27 @@
+# PR4c: the refreshed #99 description, draft 13 (2026-12-14): the record
+
+Fork only; not distributed. **Nothing was posted, edited or sent to `KJ5HST/methodology`.** The text is
+[`pr4c-draft13.md`](pr4c-draft13.md); the description live on #99 before it is [`pr4c-draft12-live-before.md`](pr4c-draft12-live-before.md)
+(22,001 B). Draft 13 is 26,735 B: the live text with 25 exact-once edits, built by [`pr4c-draft13-build.py`](pr4c-draft13-build.py) from
+[`pr4c-numbers.json`](pr4c-numbers.json); the builder refuses unless every old text occurs once and no placeholder is left.
+
+## What was re-run at the new head (`a90490cc`, upstream `85b8d403`)
+
+| Script | Output | Result |
+|---|---|---|
+| `pr4b-claims.sh` (clean `--no-local` clones, serial, 38 min) | `pr4c-claims-output.txt` | 49 files +18,909 / -1,108, 42 commits; suite 264 / 0 at upstream, 309 / 0 / 0 at the head; ratchet 12/12 and 18/18 (results `621c0c67e9d3`, manifest `2699b43f0370`, equal to the S485 runs); links 81 in each layout (upstream's tip 117); scanner 0 sites, 139 acknowledged; layout suite 80 OK, 12 copies equal; 42 commits, 0 refusals, 2 warnings, six thresholds raised, 12 to 18 gates. Its section 8 (#98, #96) no longer applies: both merged |
+| `pr4b-facts.sh` | `pr4c-facts-output.txt` | the per-commit table (the new hashes); earlier work 6,883 of 18,909 = 36.4%; trimmer history 22 commits, 1.5.0 to 1.9.0, none without `TRIM_VERSION`; two dashboard tests absent; 27 of 42 commits end with a cherry-pick line; lines naming `docs/methodology/` 38 to 10 |
+| `pr4-distribution.py` | `pr4c-distribution-output.txt` | 19 files +2,564 / -528 reach a project, 3 seed sources, 27 files +16,338 (86.4%) stay |
+| `pr4-fixture.sh`, `pr4-moved.sh` | `pr4c-fixture-output.txt`, `pr4c-moved-output.txt` | unchanged: 30 paths both, 22 of 22 differing files are changed files; upstream writes 0 and this branch 19, 0 seeds changed; on a moved project upstream's sync writes 30 outside `methodology/`, this branch's 0 |
+| `pr4-cost.sh` | `pr4c-cost-output.txt` | +244 B (+0.35%) on the two read-whole files, about 87 tokens; dashboard on a 549-commit project 0.80 to 0.82 s against upstream's 1.08 to 1.11 s |
+| `pr3b-adopters.py` (`--no-local` clones of the 12 projects' committed heads; 335 s) | `pr4c-adopters-output.md` | **the one figure that moved**: the head's `bin/sync` refuses **79 files in 11 projects** (78 fork versions, 1 project edit), where the old text said 52 in 10; after one `--force` a plain run writes 0 at all 12 and changes 0 seeds; upstream's tool on the 7 moved projects still writes 23 framework files outside `methodology/` at each and 41 seeds at the root across six, and two projects' own hooks still refuse the commit |
+
+Also re-derived without a script of their own: 117 to 81 relative links in the distributed documents (the 36); runner and `SAFEGUARDS.md` bytes; the six raised thresholds; `bin/migrate-layout` still 1,457 lines, its suite now 282 tests; the head's `.quality-gates.json` first commit reads 264 to 271 (the old text said 261). The two figures in the old text that this run could not settle and that stay as written because their inputs are unchanged: the dashboard's 17 conflict regions per copy (upstream has not touched the dashboard since the old base) and the migration suite's "about 6 minutes" (not timed alone at this head; 542 s under macOS's Python 3.9.6 at the old head).
+
+## Not done, and why
+
+- **No cold-reader review of draft 13** (draft 12 had one). It is read by its author only.
+- **`pr4-first-commit.sh`, `pr4-supersede.sh`, `pr4-oracle.sh` were not re-run**: the sentence the first one supported (the first commit stands alone on `main`) is removed, because the single directory is wanted.
+- **The saved output is not on GitHub.** The description's link is the fork's evidence directory on `main`, which holds the scripts but not these outputs until fork `main` is pushed (28 of its commits' lines name a `#N`: a separate go-ahead). The draft says so: "the output saved there is from the previous head".
+- **A defect found in passing, not in the draft:** `tools/test_layout_resolver.py:429` has `RX = r"CHANGELOG\.md"` inside a non-raw triple-quoted fixture, so Python 3.12 prints a `SyntaxWarning: invalid escape sequence '\.'` on every run of the layout suite (it passes). Fixing it is a new commit on the branch and a push: the operator's call.
+- **The description grows 21%** (22,001 B to 26,735 B): 3.7 KB of it is the new section "What changed since your review" and the answered decisions are kept as costs, not questions.

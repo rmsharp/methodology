@@ -1,0 +1,131 @@
+upstream 85b8d4031ff709f4b986d737971b7d5a257666be
+candidate a90490cc4ee473691ff7321c0f7e877672536ee6 (42 commits over upstream)
+old candidate 47637be21425e5a5ad3603e85a4a0d4259f8f2e7
+
+== 1. each commit: files, added, removed (git show --shortstat --format=), in series order
+ 1 518ac081   6 files  +6187  -552    feat: dashboard 2.21.0 with its tests, the suite's skip primitive and pipeline lint, and B
+ 2 fd798986   7 files  +1225  -2      feat: the layout resolver, the fixture trees in both layouts and the literal scanner
+ 3 12b74477   6 files  +1035  -113    feat: the ledger hook and the quality ratchet find the files under methodology/
+ 4 7143b893   4 files  +696   -20     feat(quality_ratchet): 1.5.0 -- a gate that outlives its budget is unmeasured, and its com
+ 5 ecdc1e52   4 files  +1247  -105    feat(trim): methodology_trim.py 1.9.0 -- the trimmer finds a ledger at the root or under m
+ 6 5f6c35c3   3 files  +355   -21     feat(budget): context_budget.py 1.4.0 -- the gate finds its config, its history file and i
+ 7 71b88f60   5 files  +1350  -238    feat(dashboard): methodology_dashboard.py 2.22.0 -- the dashboard reads a project that kee
+ 8 3c00f160   1 files  +3     -1      test: Test 15 counts the status table's rows, not every line that names the project
+ 9 b27570c2   5 files  +447   -108    feat(sync): bin/sync, bin/status, bin/check-links and the manifest reader find a project's
+10 f38d77c6   5 files  +1022  -3      test(sync): the sync layer's own suite, its two gates, and the scanner's scope
+11 005f7314   3 files  +134   -19     feat(checkers): bin/check-ledger and bin/check-handoff find a project's ledger at the root
+12 c7a284ea   5 files  +230   -7      test(checkers): the checkers' own suite, its gate, and the layout scanner now reads both
+13 18ae5fa9   5 files  +48    -27     docs(layout): the operating files say where the methodology files sit, and their reference
+14 c82c6c5c   2 files  +4     -4      docs(runner): drop the layout paragraph's duplicate example command; the runner reads unde
+15 716f875b   5 files  +30    -25     docs(layout): the framework documents and the skills index hold in both layouts
+16 3b8cba80   5 files  +6     -6      docs(layout): the workstreams name the runner, the skills index and the safeguards without
+17 2d40a26d   2 files  +2     -2      docs(layout): the workstreams name the runner, the skills index and the safeguards without
+18 0514b212   2 files  +9     -1      test(layout): the distributed documents must resolve in both layouts
+19 097c09d5   3 files  +1461  -1      feat(layout): bin/migrate-layout moves a legacy project's methodology files under methodol
+20 50fae936   3 files  +3022  -1      test(layout): the migration tool's suite, its fast classes in the shell suite and its two 
+21 d0b0244f   2 files  +5     -2      docs(ratchet): a cited gate run that reads unmeasured gates is repaired or names them
+22 922d492d   5 files  +19    -19     docs: drop internal references from the sync layer's comments and docstrings
+23 554a865c   5 files  +40    -40     docs: drop internal references from the shell suite's, the hook's and the checkers' commen
+24 d4282b92   5 files  +55    -60     docs: drop internal references from the layout resolver's, the fixtures' and their tests' 
+25 614fcac8   4 files  +31    -31     docs: drop internal references from the quality ratchet's, the budget gate's and their tes
+26 dc720a78   2 files  +75    -77     docs: drop internal references from the migration tool's and its suite's comments
+27 ea61127a   2 files  +18    -18     docs: drop internal references from the ledger trimmer's and its tests' comments
+28 2c76631c   3 files  +404   -437    docs: drop internal references from the dashboard's and its tests' comments
+29 2c18a366   4 files  +8     -5      docs: correct four statements the series left stale in a gate reason, a comment and a head
+30 2397f9af   2 files  +56    -10     test(dashboard): restore two of upstream's CLI tests the series dropped with their class; 
+31 f37c7523   3 files  +13    -13     docs: drop internal references from the text the migration tool and the layout scanner pri
+32 fc4cfe56   3 files  +17    -17     docs: drop internal references from the text the dashboard prints and its tests assert on
+33 1921a1ec   3 files  +13    -13     docs: drop internal references from the shell suite's titles, the hook's selftest labels a
+34 d4067a9a   1 files  +70    -4      fix(tests): bin/tests.sh parses under macOS's /bin/bash 3.2; Test 38 holds the rule
+35 9e5a6285   2 files  +102   -3      fix(layout): check-layout-literals reads f-strings the same on Python 3.9 as on 3.12
+36 dfc1f608   1 files  +7     -1      test(dashboard): the 'pathologically deep' case accepts the right answer where Python can 
+37 09fd1bae   3 files  +87    -1      fix(trim): --reverify reads a shard the move into methodology/ carried
+38 7dc56597   2 files  +8     -6      test(trim): the frozen proof template is regenerated from the trimmer this series starts f
+39 4a049783   3 files  +238   -8      feat(close-out): close_out_report.py 1.2.0 finds the receipt ledger through the layout res
+40 c6faa4bd   1 files  +41    -0      test(migrate): the moved close-out hook still blocks an unreported close-out after a real 
+41 8750d2bf   1 files  +6     -6      chore(gates): raise six floors to the counts the rebased branch measures
+42 a90490cc   1 files  +3     -1      chore(gates): the shell suite's two gates get the same 3600 s budget as the migration suit
+most files in one commit: 7
+
+== 2. the commits that remove references only my fork can resolve (subject starts 'docs: drop internal references')
+10
+
+== 3. earlier work, not about the directory: the first commit and the ratchet commit (git show --numstat, added lines)
+commits: 518ac081 7143b893 
+added lines in them: 6,883 of 18,909 = 36.4%
+
+== 4. the old candidate's tree against this one: the files that differ (everything else is byte-identical)
+D	.githooks/commit-msg
+M	.quality-gates.json
+M	CHANGELOG.md
+M	CLAUDE.md
+M	FRAMEWORK_APPARATUS.md
+M	HANDOFFS.md
+M	README.md
+M	bin/check-layout-literals
+M	bin/status
+M	bin/tests.sh
+M	docs/tutorials/T8_keeping_current.md
+M	starter-kit/BOOTSTRAP.md
+M	starter-kit/CLAUDE_TEMPLATE.md
+M	starter-kit/SAFEGUARDS.md
+M	starter-kit/SESSION_NOTES.md
+M	starter-kit/SESSION_RUNNER.md
+A	starter-kit/close_out_report.py
+M	starter-kit/context-budget.json
+M	starter-kit/context_budget.py
+M	starter-kit/methodology_trim.py
+R098	tools/fixtures/trim-verify-template-1.8.2.sh	tools/fixtures/trim-verify-template-1.9.0.sh
+A	tools/test_close_out_report.py
+M	tools/test_context_budget.py
+M	tools/test_layout_resolver.py
+M	tools/test_methodology_dashboard.py
+M	tools/test_methodology_trim.py
+M	tools/test_migrate_layout.py
+files differing: 27
+
+== 5. upstream's history of the trimmer: commits that touched it, each with its TRIM_VERSION line
+commits: 22; without a TRIM_VERSION line: 0; distinct versions: 1.5.0 1.5.1 1.6.0 1.7.0 1.8.0 1.8.1 1.8.2 1.8.3 1.9.0 
+
+== 6. the dashboard's own tests: names in upstream's file and not in the candidate's (def test_*)
+upstream distinct names: 228; candidate: 396
+absent from the candidate: test_every_framework_installed_source_name_has_a_signature
+absent from the candidate: test_stale_warning_leads_with_the_project_scoped_remedy
+
+== 7. #98 and the candidate: the trimmer's version at each commit of #98, and whether the candidate carries its content
+candidate TRIM_VERSION 1.10.0
+FRONTIER_FRONT_MATTER_UNCOMMITTED      occurrences in the trimmer: upstream 2, candidate 2, #98 head 2
+"SESSION_NOTES.md"                     occurrences in the trimmer: upstream 0, candidate 0, #98 head 0
+#96 commits over its merge-base with upstream: 0
+
+== 8. git merge-tree --write-tree --name-only, with the repository's attributes (merge=union applies, as in a checkout) and with none (as GitHub merges); controls are upstream's tip
+#98 head 85b8d403
+  upstream tip, attributes   : exit 0
+  upstream tip, no attributes: exit 0
+  candidate, attributes      : exit 0
+  candidate, no attributes   : exit 0
+#96 head 85b8d403
+  upstream tip, attributes   : exit 0
+  upstream tip, no attributes: exit 0
+  candidate, attributes      : exit 0
+  candidate, no attributes   : exit 0
+
+== 9. what a project's documents say about where the framework files are (added after the cold read)
+position of the runner's 'Where the files are' paragraph (line of the file; line 1 is the title): 7
+  starter-kit/BOOTSTRAP.md                          9 ->  8
+  starter-kit/CHANGELOG.md                          1 ->  0
+  starter-kit/HANDOFFS.md                           1 ->  0
+  starter-kit/RECOMMENDED_SKILLS.md                14 ->  0
+  starter-kit/SAFEGUARDS.md                         1 ->  0
+  starter-kit/SESSION_RUNNER.md                    11 ->  1
+lines naming docs/methodology/ in the changed markdown files: upstream 38, candidate 10
+
+== 10. commit messages ending with a (cherry picked from commit ...) line, which names a commit only the fork has
+27 of 42 commits
+
+== 11. the migration tool's own suite: classes that bin/tests.sh also runs
+336:if python3 "$METHODOLOGY/tools/test_migrate_layout.py" TestThePureRules TestUsageAndNothingToDo 
+test(layout): the migration tool's suite, its fast classes in the shell suite and its two gates (2 of 2)
+bin/tests.sh runs only its two fast classes (95 tests, half a second); wired in whole it would
+
+pr4b-facts done
