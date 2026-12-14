@@ -59,6 +59,13 @@ trim-and-fold no longer grows this front matter. The fold rule is in the index.
      trim commit the shipped .verify.sh fails L2 (fork Learning #58). -->
 
 ```handoff
+session: S485
+date: 2026-12-13
+status: pending
+active_task: **IN PROGRESS: rebase #99's branch (`feat/methodology-directory`, head `47637be2`, 33 commits on base `d50ce290`) onto `upstream/main` (`85b8d403`), LOCAL ONLY, port fixes 1 to 5 and Test 65 onto it, verify.** The operator chose candidate A at Phase 0. Nothing is pushed, posted or sent to `KJ5HST/methodology`; the push and the held reply on #99 stay his separate go-aheads. Phase 0 already did the HANDOFFS trim (`520d5a35`) and its fold (`5779bb55`), `bin/tests.sh` 716 passed in a clean clone of the fold.
+```
+
+```handoff
 session: S484
 date: 2026-12-13
 status: complete

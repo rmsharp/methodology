@@ -311,6 +311,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.10.0.
 
 ## 2026-12
 
+### 2026-12-13 · [ad hoc] S485 claim (in progress) -- rebase #99's branch onto `upstream/main`, port fixes 1 to 5 and Test 65, verified, committed locally; nothing pushed, posted or sent
+
+Claimed after a Phase 0 report and the operator's choice of candidate A (S484's list). Phase 0 (read 2026-12-14T02:19Z, local 2026-12-13 20:19 CST): 0 undocumented commits, 0 merges past the frontier, no pending receipt, `check-handoff` and `check-ledger` exit 0; `bin/upstream-news --since 2026-12-13T20:37:07Z` read 3 threads and found 0 events by anyone but the operator; `upstream/main` still `85b8d403`, #99 still `47637be2` (DIRTY, 1 comment, 0 reviews), the only open PR; open issues #97 and #100. **Done before the claim, each its own commit:** the `HANDOFFS.md` trim (`520d5a35`, six receipts to three; shard proof OK) and its fold (`5779bb55`); `bin/tests.sh` read **716 passed, 0 failed** in a clean `--no-local` clone of `5779bb55` (equal to the floor). The local `.quality-gates-results.json` is gitignored and stale (head `2755366d`, 2026-12-03), so S484's cited line was checked against its two saved gate-run outputs instead, which carry it verbatim. **Deliverable:** #99's branch (`feat/methodology-directory`, 33 commits on `d50ce290`) rebased onto `upstream/main`, the five fixes and Test 65 ported onto it with the fork's session and backlog vocabulary left out, verified under both interpreter sets, committed LOCALLY. **Out of scope, each his go-ahead:** pushing the branch, posting the held reply, the #97 port, pushing fork `main`.
+
 ### 2026-12-13 · [ad hoc] S485 fold -- the trim's pointer block leaves `HANDOFFS.md`, one row joins `docs/HANDOFFS_ARCHIVE_INDEX.md`
 
 Own commit, after `520d5a35` (the trim, whose shard proof reads OK on the committed trim: 6 records = 3 retained + 3 archived; it archived S481, S480 and upstream's S45). The 445 B pointer block is deleted from the front matter and one row (`3 | 2026-11-26 → 2026-12-12 | v1.12.0`) is appended to the table. `HANDOFFS.md` now holds three receipts (S484, S483, S482). Nothing sent to `KJ5HST/methodology`.
