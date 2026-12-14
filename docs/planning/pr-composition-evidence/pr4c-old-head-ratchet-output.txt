@@ -1,0 +1,27 @@
+old head: 47637be2; macOS set (PATH=/usr/bin:/bin:/usr/sbin:/sbin: bash 3.2.57, Python 3.9.6); started 17:09, finished 17:32, exit code 2 (the ratchet's code when a gate fails)
+
+──────────────────────────────────────────────────────────────────────────
+  quality gates — run  15/18 pass · 1 fail · 2 unmeasured · results 6ad0acaa59bc · manifest 72583325c300
+──────────────────────────────────────────────────────────────────────────
+  gate                                    rule    measured  status
+  tests-sh-passed                       >= 302           —  unmeasured  extract matched nothing (exit 2)
+  tests-sh-failed                         <= 0           —  unmeasured  extract matched nothing (exit 2)
+  dashboard-unit-tests                  >= 397         397  pass
+  context-budget-unit-tests             >= 163         163  pass
+  trimmer-unit-tests                    >= 265         265  pass
+  ratchet-unit-tests                    >= 120         120  pass
+  layout-unit-tests                      >= 76          76  pass
+  checker-layout-unit-tests              >= 11          11  pass
+  sync-layout-unit-tests                 >= 82          82  pass
+  migrate-layout-unit-tests             >= 280         280  pass
+  migrate-layout-unit-tests-fail          <= 0           0  pass
+  layout-literals                         <= 0           2  fail
+  check-links                             <= 0           0  pass
+  check-learnings                         <= 0           0  pass
+  check-handoff-all                       <= 0           0  pass
+  check-ledger                            <= 0           0  pass
+  commit-msg-selftest                     <= 0           0  pass
+  pre-commit-selftest                     <= 0           0  pass
+──────────────────────────────────────────────────────────────────────────
+  cite in the receipt: quality_ratchet: 15/18 pass · 1 fail · 2 unmeasured · results 6ad0acaa59bc · manifest 72583325c300
+

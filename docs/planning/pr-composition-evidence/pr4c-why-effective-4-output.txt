@@ -1,0 +1,66 @@
+head: a90490cc; upstream: 85b8d403; old head: 47637be2
+standard set: GNU bash, version 5.2.37(1)-release (aar; Python 3.12.15
+macOS set:    GNU bash, version 3.2.57(1)-release (arm; Python 3.9.6
+
+=== POINT 1, fix taken away: the old head's bin/tests.sh under each bash
+old head's bin/tests.sh, bash -n under bash 3.2 (fails)                                    exit 2
+      /var/folders/dg/yk5mzc3n7jj8dfhdj7wspyy80000gn/T/tmp.jzoq2weH76/old-tests.sh: line 1856: syntax error near unexpected token `('
+      /var/folders/dg/yk5mzc3n7jj8dfhdj7wspyy80000gn/T/tmp.jzoq2weH76/old-tests.sh: line 1856: `t37_mutant "the new-layout ledger branch disabled" 's.replace("if indexed \"$new_ledger\"; then", "if false; then", 1)' "new layout: ledger not co-staged -> REFUSED (the gate"'
+old head's bin/tests.sh, bash -n under bash 5 (parses)                                     exit 0
+      
+
+=== POINT 3, fix taken away: the old head's test class under each Python
+old head's test class under Python 3.9 (fails)                                             exit 1
+      Ran 12 tests in 1.439s
+      
+      FAILED (failures=1)
+old head's test class under Python 3.12 (passes)                                           exit 0
+      Ran 12 tests in 0.874s
+      
+      OK
+
+=== POINT 2, the four new tests, with this head's scanner and with the old head's scanner
+[standard] this head's scanner                                                             exit 0
+      Ran 4 tests in 1.108s
+      OK
+[standard] the old head's scanner                                                          exit 1
+      Ran 4 tests in 0.088s
+      FAILED (failures=1)
+      FAIL: test_an_older_python_reads_the_fixture_and_this_repository_the_same
+[macOS] this head's scanner                                                                exit 0
+      Ran 4 tests in 1.360s
+      OK
+[macOS] the old head's scanner                                                             exit 1
+      Ran 4 tests in 1.269s
+      FAILED (failures=2, errors=1)
+      ERROR: test_a_path_fstring_and_a_message_fstring_keep_their_shapes
+      FAIL: test_exactly_the_fstrings_that_name_a_file_are_sites
+      FAIL: test_no_fstring_is_a_problem
+
+=== POINTS 4 and 5, fix taken away, under BOTH sets
+[standard] CONTROL trimmer test with the OLD HEAD's trimmer (fails)                        exit 1
+      Ran 1 test in 0.382s
+      
+      FAILED (failures=1)
+[standard] CONTROL real migration then --reverify, OLD HEAD's trimmer (fails)              exit 1
+      Ran 1 test in 3.960s
+      
+      FAILED (failures=1)
+[standard] CONTROL hook test with UPSTREAM MAIN's close_out_report.py (fails)              exit 1
+      Ran 1 test in 3.422s
+      
+      FAILED (failures=1)
+[macOS] CONTROL trimmer test with the OLD HEAD's trimmer (fails)                           exit 1
+      Ran 1 test in 0.487s
+      
+      FAILED (failures=1)
+[macOS] CONTROL real migration then --reverify, OLD HEAD's trimmer (fails)                 exit 1
+      Ran 1 test in 5.332s
+      
+      FAILED (failures=1)
+[macOS] CONTROL hook test with UPSTREAM MAIN's close_out_report.py (fails)                 exit 1
+      Ran 1 test in 4.443s
+      
+      FAILED (failures=1)
+
+done

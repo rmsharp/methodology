@@ -1,0 +1,8 @@
+old head: 47637be2; GNU bash, version 3.2.57(1)-release (arm; Python 3.9.6
+== tools/test_layout_resolver.py: Ran 76 tests in 2.651s FAILED (failures=2) 
+   FAIL: test_this_repository_scans_the_tools_it_names_and_parses_cleanly
+   FAIL: test_each_resolved_tool_reports_no_site
+== tools/test_sync_layouts.py: Ran 82 tests in 60.087s FAILED (failures=1) 
+   FAIL: test_the_scanner_reads_no_site_in_this_repository
+== tools/test_methodology_dashboard.py: Ran 397 tests in 77.953s FAILED (failures=1) 
+   FAIL: test_the_reading_ABSTAINS_rather_than_guesses
