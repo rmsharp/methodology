@@ -311,6 +311,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.10.0.
 
 ## 2026-12
 
+### 2026-12-15 · [ad hoc] S485 the description of pull request 99 replaced with draft 15 (44,671 B), at the operator's go-ahead; read back equal; the reply is not posted
+
+The operator said "yes" after the order was set out. Just before the edit: #99 open, CLEAN, head `a90490c`, one comment (his), and the live body byte-equal to the saved copy `pr-composition-evidence/pr4c-draft12-live-before.md`; the file to send was the audited one (44,671 B, `pr4c-draft15-audit.py` clean). The edit was `gh api -X PATCH` on the body only, the title unchanged. Read back: the JSON `body` equals the file exactly (44,663 characters, no carriage returns); #99 is otherwise unchanged (head `a90490c`, CLEAN, 42 commits, 49 files, one comment, 0 reviews) and the timeline shows no new event. The live body started and still starts with a mention of the maintainer, so no new mention was made. **The reply is NOT posted: it needs its own go-ahead, a check just before it for a new comment, a changed head or a changed `main`, and a read-back.** The old body stays the revert copy.
+
 ### 2026-12-14 · [ad hoc] S485 fork main pushed to the fork, `f1bed4c0..0f9b0940`, 51 commits, at the operator's go-ahead; the 15 evidence files the description cites all fetch
 
 The operator said "yes, push the fork main" after the order was set out: push the fork, then replace the description, then post the reply. The push was a fast-forward (0 behind, 51 ahead): 23 commits are the maintainer's own merged work, 28 are ours; none of the 28 names a `#N`, and the 18 of the 51 that do are upstream's own (for issue 100, the one thread checked, all ten already show as references). GitHub read the fork's `main` as `0f9b0940`, and each of the 15 evidence files the description and the reply cite, and both directory links, returned 200. Pull request 99 was unchanged by the push (head `a90490c`, clean, one comment). The description is still NOT replaced and the reply is still NOT posted; each needs a separate go-ahead, in that order.
