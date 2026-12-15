@@ -150,6 +150,23 @@ def local_history_blobs(methodology_root: Path, src: str) -> set:
     return blobs
 
 
+class LazyHistoryBlobs:
+    """One source file's blob set, walked the first time classify_target asks whether a blob is in it.
+
+    classify_target asks only for a project file that exists and differs from canonical, and in most runs
+    most files do not. Walking every source before any project file was read made nearly all of the walks
+    for nothing. ``in`` is the one operation classify_target uses, so this stands where the set
+    local_history_blobs returns stood; the walk, its flags and its silent-failure behaviour are the same."""
+
+    def __init__(self, methodology_root: Path, src: str):
+        self._root, self._src, self._blobs = methodology_root, src, None
+
+    def __contains__(self, blob: str) -> bool:
+        if self._blobs is None:
+            self._blobs = local_history_blobs(self._root, self._src)
+        return blob in self._blobs
+
+
 def source_url() -> str:
     return os.environ.get(SOURCE_URL_ENV) or f"https://github.com/{REPO}.git"
 
@@ -513,7 +530,7 @@ def sync_from(project: Path, methodology_root: Path, source: str, origin: str, a
             else:
                 cls = "missing"
         else:  # TRACKED
-            cls = classify_target(target, content, local_history_blobs(methodology_root, src))
+            cls = classify_target(target, content, LazyHistoryBlobs(methodology_root, src))
         entries.append((src, dest, disp, content, cls, beside, legacy_dest))
 
     # The two config seeds name files: in the new layout they are created naming them where this run puts them. A seed

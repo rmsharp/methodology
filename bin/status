@@ -149,6 +149,23 @@ def local_history(methodology_root: Path, src: str) -> dict:
     }
 
 
+class LazyHistory:
+    """One source file's two walks, started the first time something reads them.
+
+    file_status reads a history only for a project file that exists and differs from canonical, and in
+    most runs most files do not. Starting every source's walks before any project was read made nearly
+    all of them for nothing. ``get`` is the one method file_status calls, so this stands where the dict
+    local_history returns stood; the walks, their flags and their silent-failure behaviour are the same."""
+
+    def __init__(self, methodology_root: Path, src: str):
+        self._root, self._src, self._walks = methodology_root, src, None
+
+    def get(self, walk: str, default=None):
+        if self._walks is None:
+            self._walks = local_history(self._root, self._src)
+        return self._walks.get(walk, default)
+
+
 def versions_behind(walk: list, project_sha: str):
     """Distinct versions newer than the first commit carrying project_sha, or None if the walk
     never carries it. Distinct, because a merge that kept one side repeats that side's blob."""
@@ -415,7 +432,7 @@ def report(paths: list, methodology_root: Path, source: str, origin: str) -> int
         if disp != TRACKED:
             continue
         canonical[src] = local_canonical_sha(methodology_root, src)
-        history[src] = local_history(methodology_root, src)
+        history[src] = LazyHistory(methodology_root, src)  # walked when file_status first reads it
     gap = history_gap(methodology_root, source)  # None when the source's history is all there
 
     rows = []

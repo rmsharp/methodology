@@ -5731,6 +5731,89 @@ else
 fi
 rm -f "$SCAN65" "$DIRTY65" "$CLEAN65"
 
+echo "== Test 66: bin/status and bin/sync start a file's history walk only when something reads it (BL-117 target 2, RED-first) =="
+# Both tools walked the history of EVERY tracked source file before reading any project (bin/status report(),
+# bin/sync's entries loop), though a file's history is read only for a project file that exists and differs from
+# canonical (file_status, classify_target). Over the three gates that run the tools most, 19,631 walks were started
+# and 104 read (docs/planning/bl117-target2-plan.md section 3). What is counted here is `git log` calls: a git shim first
+# on PATH records the subcommand of each call and runs the real git, and each tool's output is compared with and without
+# it, because a cheaper walk must not move a verdict. Test 41's fixture serves: a project synced from it is current
+# in every file, and SAFEGUARDS.md has v1 as a past version (3 versions behind), so one edit makes exactly one file differ.
+# A zero needs a control, so the same run is shown to have made git calls at all: the shim was in force.
+F=starter-kit/SAFEGUARDS.md
+D=SAFEGUARDS.md
+T0=1700000000
+mh_fixture
+P="$(mktemp_project)"
+"$M/bin/sync" "$P" --mode=commit --source=local >/dev/null
+T66_DIR="$(mktemp -d)"; T66_LOG="$T66_DIR/calls"; T66_REAL="$(command -v git)"
+cat > "$T66_DIR/git" <<'SHIM'
+#!/bin/sh
+# Record the git subcommand of this call (past `-C <dir>` and `-c <key=value>`), then run the real git.
+sub=""; skip=0
+for a in "$@"; do
+    if [ "$skip" = 1 ]; then skip=0; continue; fi
+    case "$a" in -C|-c) skip=1 ;; -*) ;; *) sub="$a"; break ;; esac
+done
+printf '%s\n' "$sub" >> "$T66_LOG"
+exec "$T66_REAL_GIT" "$@"
+SHIM
+chmod +x "$T66_DIR/git"
+t66_run() {  # t66_run <command...>: the command's output, run with the shim first on PATH; the calls land in $T66_LOG
+    : > "$T66_LOG"
+    PATH="$T66_DIR:$PATH" T66_LOG="$T66_LOG" T66_REAL_GIT="$T66_REAL" "$@" 2>&1
+}
+t66_count() {  # t66_count <git subcommand>: how many calls of it the last t66_run made
+    awk -v s="$1" '$0 == s { n++ } END { print n + 0 }' "$T66_LOG"
+}
+t66_calls() {  # every git call the last t66_run made, whatever its subcommand
+    awk 'END { print NR + 0 }' "$T66_LOG"
+}
+t66_row() {  # t66_row: the verdict row bin/status prints for $D, from the output on stdin
+    awk -v d="$D" '$2 == d { $1 = $2 = $3 = ""; sub(/^ +/, ""); sub(/ +$/, ""); print }'
+}
+# A project whose every file is current: nothing is read, so nothing is walked.
+OUT="$(t66_run "$M/bin/status" --source=local "$P")"
+[ "$(t66_count log)" = "0" ] \
+    && pass "status: a project whose every file is current starts 0 git log walks" \
+    || fail "status: a project whose every file is current starts $(t66_count log) git log walks, not 0"
+[ "$(t66_calls)" -gt 0 ] \
+    && pass "control: the shim was in force, the same status run made $(t66_calls) git call(s) in all, so the 0 is a count" \
+    || fail "control: the shim saw no git call in the status run, so a count of 0 would mean nothing"
+OUT="$(t66_run "$M/bin/sync" "$P" --dry-run --source=local)"
+[ "$(t66_count log)" = "0" ] \
+    && pass "sync --dry-run: a project whose every file is current starts 0 git log walks" \
+    || fail "sync --dry-run: a project whose every file is current starts $(t66_count log) git log walks, not 0"
+[ "$(t66_calls)" -gt 0 ] \
+    && pass "control: the shim was in force, the same sync run made $(t66_calls) git call(s) in all" \
+    || fail "control: the shim saw no git call in the sync run, so a count of 0 would mean nothing"
+# One file differs from canonical and is a past version of it: its history is read, and only its history.
+printf 'v1\n' > "$P/$D"
+OUT="$(t66_run "$M/bin/status" --source=local "$P")"
+[ "$(t66_count log)" = "2" ] \
+    && pass "status: with one edited file it starts 2 git log walks (one source, two walks)" \
+    || fail "status: with one edited file it starts $(t66_count log) git log walks, not 2"
+PLAIN="$("$M/bin/status" --source=local "$P" 2>&1)"
+[ "$OUT" = "$PLAIN" ] \
+    && pass "status: the output is the same with the shim as without it" \
+    || fail "status: the output differs with the shim in force"
+ROW="$(t66_row <<< "$OUT")"
+[ "$ROW" = "3 versions behind" ] \
+    && pass "status: the edited file still reads '3 versions behind'" \
+    || fail "status: the edited file reads '$ROW', not '3 versions behind'"
+OUT="$(t66_run "$M/bin/sync" "$P" --dry-run --source=local)"
+[ "$(t66_count log)" = "1" ] \
+    && pass "sync --dry-run: with one edited file it starts 1 git log walk" \
+    || fail "sync --dry-run: with one edited file it starts $(t66_count log) git log walks, not 1"
+PLAIN="$("$M/bin/sync" "$P" --dry-run --source=local 2>&1)"
+[ "$OUT" = "$PLAIN" ] \
+    && pass "sync --dry-run: the output is the same with the shim as without it" \
+    || fail "sync --dry-run: the output differs with the shim in force"
+[[ "$OUT" == *"$D"* ]] && [[ "$OUT" != *"local modifications"* ]] \
+    && pass "sync --dry-run: the edited past version is named for upgrade, not refused as a local modification" \
+    || fail "sync --dry-run: the edited past version is not named for upgrade, or is refused: $(tr '\n' ' ' <<< "$OUT" | cut -c1-200)"
+rm -rf "$M" "$P" "$T66_DIR"
+
 echo ""
 echo "== Summary: $PASS passed, $FAIL failed, $SKIP skipped =="
 [ "$FAIL" = "0" ]
