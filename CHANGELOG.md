@@ -311,6 +311,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.10.0.
 
 ## 2026-12
 
+### 2026-12-14 · [ad hoc] S485 draft 15: the asks list names the current time budget and explains the 90% rename floor against 50%; 44,671 B; nothing posted
+
+The operator asked for the current time budget in the first ask and for the purpose and effect of the similarity floor in the second. The two shell-suite gates set no budget before `a90490c`, so each ran on the ratchet's 600 s default (now 3600 s). The asks are a numbered list; the floor's meaning, from `bin/migrate-layout` and the saved 85% check, is in ask (2) and item 4: similarity is the share of a moved file left unchanged, the apply rolls back if any file is under 90%, a project with a short ledger fails it because the new ledger entry is a large part of the file, and 50% is git's own default for `--follow`. `pr4c-draft15-build.py` (new asks block and bullet). The text after this change has had no reader. Nothing posted, patched or pushed.
+
 ### 2026-12-14 · [ad hoc] S485 draft 15 second question test, one Fable reader: all 14 correct; seven passages fixed; an audit flaw found; 43,010 B plus 22,035 B; nothing posted
 
 One Fable reader answered the same 14 questions on the fixed text: all correct. The passages it marked were checked before any edit (`pr4c-draft15-build.py`, 7 more exact-once edits): the list of asks gained the ledger-header link choice; three details-document references that pointed into the description now say so; the fourth scanner test is skipped where no older Python exists (read in `tools/test_layout_resolver.py`); "only if", "the runner's text twice" and "the head is 42 commits" were reworded; the commit numbers 22 to 33 and 34 to 42 now carry hashes. The audit script counted `pr4c-record.md` as evidence and so stopped flagging `664` after the record mentioned it; the record is excluded, and the figures it then listed were adjudicated (`117` links at upstream's tip and line 823 are saved in `pr4c-draft15-facts-output.txt`). The text after these fixes has had no reader. Nothing posted, patched or pushed.
