@@ -311,6 +311,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.10.0.
 
 ## 2026-12
 
+### 2026-12-14 · [ad hoc] S485 fork main pushed to the fork, `f1bed4c0..0f9b0940`, 51 commits, at the operator's go-ahead; the 15 evidence files the description cites all fetch
+
+The operator said "yes, push the fork main" after the order was set out: push the fork, then replace the description, then post the reply. The push was a fast-forward (0 behind, 51 ahead): 23 commits are the maintainer's own merged work, 28 are ours; none of the 28 names a `#N`, and the 18 of the 51 that do are upstream's own (for issue 100, the one thread checked, all ten already show as references). GitHub read the fork's `main` as `0f9b0940`, and each of the 15 evidence files the description and the reply cite, and both directory links, returned 200. Pull request 99 was unchanged by the push (head `a90490c`, clean, one comment). The description is still NOT replaced and the reply is still NOT posted; each needs a separate go-ahead, in that order.
+
 ### 2026-12-14 · [ad hoc] S485 the held reply on pull request 99 rewritten for the post-rebase state, 5,585 B; audited; not posted
 
 The reply in section 6 of `docs/planning/pr99-maintainer-comment-2026-12-12.md` was written before the rebase: it said the branch was not changed yet, linked commits of this fork's `main`, counted nine hunks and promised a gate run. It is rewritten as a whole: the branch is rebased and pushed (head `a90490cc`, 42 commits, merge clean), his 15/18 is reproduced on the old head and the head reads 18/18 under both interpreter sets, each of the five points names its commit on the branch (links under `KJ5HST/methodology`, each resolving), the two ratchet commits and the 3600 s budget are stated as a choice of his, and his R088 example is used for the floor. `pr4c-reply-audit.py` checks the links, paths, vocabulary and that every figure also appears in the refreshed description. Read again: #99 open, CLEAN, head `a90490cc`, `upstream/main` still `85b8d403`, one comment (his). Order: PATCH the description, read it back, then post the reply. Read by no one but the author. Nothing posted, patched or pushed.
