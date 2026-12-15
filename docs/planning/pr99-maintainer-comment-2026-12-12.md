@@ -38,6 +38,8 @@ The checks are scripts, with their saved output, in
 > Still owed, each his go-ahead (the push is done): the four edits to section 6, the description refresh (it names #96, #98, #102 to #104 as open,
 > 33 commits, 12/12 and 18/18 gate counts from the old head, and 11 resolver copies), and the one ledger entry he allowed.
 
+> **STATUS AT S485, END (2026-12-15): the description (draft 15) was PATCHED onto #99 at 01:09Z and the reply in section 6 was POSTED at 01:11:58Z as comment 7719625591 (read back exactly equal), each at the operator's go-ahead; what follows in this block is the state before that.**
+>
 > **STATUS AT S485, LATER (2026-12-14): the reply in section 6 is REWRITTEN for the post-rebase state and is still NOT posted; the four edits listed above and in section 7 item 1 are superseded by that rewrite.** The description it points to is `pr-composition-evidence/pr4c-draft15.md` (with `pr4c-draft15-details.md`); it is not posted either. Sequence: PATCH the description and read it back, then post the reply.
 
 ## 1. Answer
