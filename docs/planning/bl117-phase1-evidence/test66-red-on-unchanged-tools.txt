@@ -1,0 +1,13 @@
+== Test 66: bin/status and bin/sync start a file's history walk only when something reads it (BL-117 target 2, RED-first) ==
+  FAIL: status: a project whose every file is current starts 48 git log walks, not 0
+  PASS: control: the shim was in force, the same status run made 74 git call(s) in all, so the 0 is a count
+  FAIL: sync --dry-run: a project whose every file is current starts 24 git log walks, not 0
+  PASS: control: the shim was in force, the same sync run made 49 git call(s) in all
+  FAIL: status: with one edited file it starts 48 git log walks, not 2
+  PASS: status: the output is the same with the shim as without it
+  PASS: status: the edited file still reads '3 versions behind'
+  FAIL: sync --dry-run: with one edited file it starts 24 git log walks, not 1
+  PASS: sync --dry-run: the output is the same with the shim as without it
+  PASS: sync --dry-run: the edited past version is named for upgrade, not refused as a local modification
+
+== Summary: 6 passed, 4 failed, 0 skipped ==

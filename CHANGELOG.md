@@ -315,6 +315,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.12.0.
 
 ## 2026-12
 
+### 2026-12-15 · [ad hoc] S486 evidence A -- Test 66 red and green, and the 12-adopter read-only comparison, saved under `docs/planning/bl117-phase1-evidence/`
+
+Three files. `test66-red-on-unchanged-tools.txt` (the tree at `f016843c`, Test 66's final text: 4 of 10 failed, 48 and 24 `git log` walks over a current project, 74 and 49 git calls in all by the two controls) and `test66-green-on-lazy-tools.txt` (10 of 10). `adopters-output.txt`: `docs/planning/bl117-target2-plan-evidence/adopters_compare.py` over the 12 adopter projects, read-only (`bin/status` writes nothing; `bin/sync` ran `--dry-run`), a `git` shim counting each `log` call, a clone of `f016843c` against a clone of `0117306c`: **`bin/status`** printed an identical 388 lines, exit 0 both, and started **48 walks, 44 lazy**; **`bin/sync --dry-run`**, one project at a time, gave an identical output and exit code for **12 of 12** (exit codes 0 for 11, 2 for 1) and started **288 walks, 145 lazy**. The plan's prototype read 42 and 140; the 12 projects have moved since, and a file that differs from canonical needs its history, which is why an adopter's own run gains 8% (`bin/status`) or 50% (`bin/sync`) and the gates 99%. Nothing sent to `KJ5HST/methodology`.
+
 ### 2026-12-15 · [ad hoc] S486 floor -- `tests-sh-passed` 716 to 726 for Test 66's ten assertions, set before the run that measures it
 
 Its own commit, as the plan's section 5 asks. A tightening: `quality_ratchet.py --precommit` accepts it. If the measured count is not 726 this commit is wrong and is amended before anything cites it. Nothing sent to `KJ5HST/methodology`.
