@@ -137,7 +137,7 @@ def load(d, keep):
     return out
 
 
-mine = load(EV, lambda f: re.match(r"pr4c-.*\.(txt|md)$", f) and not re.match(r"pr4c-draft\d+.*\.md$", f) and "question" not in f)
+mine = load(EV, lambda f: re.match(r"pr4c-.*\.(txt|md)$", f) and not re.match(r"pr4c-draft\d+.*\.md$", f) and "question" not in f and f != "pr4c-record.md")
 other = load(OTHER, lambda f: f.endswith((".txt", ".md"))) if os.path.isdir(OTHER) else {}
 
 

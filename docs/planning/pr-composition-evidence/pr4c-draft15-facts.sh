@@ -25,3 +25,11 @@ items = g if isinstance(g, list) else [dict(name=k, **v) for k, v in g.items()]
 for x in items:
     if x.get('name') in ('tests-sh-passed','dashboard-unit-tests','context-budget-unit-tests','trimmer-unit-tests','ratchet-unit-tests','close-out-report-unit-tests','layout-unit-tests','migrate-layout-unit-tests'):
         print('%-32s min %s' % (x['name'], x.get('min', x.get('threshold'))))"
+echo
+echo "== line 823 of the old head's starter-kit/context_budget.py (the f-string the scanner cut)"
+git show 47637be:starter-kit/context_budget.py | sed -n 823p
+echo
+echo "== bin/check-links on upstream's tip (85b8d40), in a plain export of it"
+T="$(mktemp -d)"; git archive 85b8d40 | tar -x -C "$T"
+( cd "$T" && python3 bin/check-links 2>&1 | tail -1 )
+rm -rf "$T"

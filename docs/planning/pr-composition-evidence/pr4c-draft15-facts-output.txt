@@ -27,3 +27,9 @@ ratchet-unit-tests               min 120
 close-out-report-unit-tests      min 103
 layout-unit-tests                min 80
 migrate-layout-unit-tests        min 282
+
+== line 823 of the old head's starter-kit/context_budget.py (the f-string the scanner cut)
+        return (f"≈{r['tokens']:,} tok",
+
+== bin/check-links on upstream's tip (85b8d40), in a plain export of it
+check-links: OK — 117 relative link(s) across 23 distributed markdown files resolve in the simulated adopter tree.
