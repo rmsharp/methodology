@@ -311,6 +311,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.10.0.
 
 ## 2026-12
 
+### 2026-12-14 · [ad hoc] S485 the held reply on pull request 99 rewritten for the post-rebase state, 5,585 B; audited; not posted
+
+The reply in section 6 of `docs/planning/pr99-maintainer-comment-2026-12-12.md` was written before the rebase: it said the branch was not changed yet, linked commits of this fork's `main`, counted nine hunks and promised a gate run. It is rewritten as a whole: the branch is rebased and pushed (head `a90490cc`, 42 commits, merge clean), his 15/18 is reproduced on the old head and the head reads 18/18 under both interpreter sets, each of the five points names its commit on the branch (links under `KJ5HST/methodology`, each resolving), the two ratchet commits and the 3600 s budget are stated as a choice of his, and his R088 example is used for the floor. `pr4c-reply-audit.py` checks the links, paths, vocabulary and that every figure also appears in the refreshed description. Read again: #99 open, CLEAN, head `a90490cc`, `upstream/main` still `85b8d403`, one comment (his). Order: PATCH the description, read it back, then post the reply. Read by no one but the author. Nothing posted, patched or pushed.
+
 ### 2026-12-14 · [ad hoc] S485 draft 15: the asks list names the current time budget and explains the 90% rename floor against 50%; 44,671 B; nothing posted
 
 The operator asked for the current time budget in the first ask and for the purpose and effect of the similarity floor in the second. The two shell-suite gates set no budget before `a90490c`, so each ran on the ratchet's 600 s default (now 3600 s). The asks are a numbered list; the floor's meaning, from `bin/migrate-layout` and the saved 85% check, is in ask (2) and item 4: similarity is the share of a moved file left unchanged, the apply rolls back if any file is under 90%, a project with a short ledger fails it because the new ledger entry is a large part of the file, and 50% is git's own default for `--follow`. `pr4c-draft15-build.py` (new asks block and bullet). The text after this change has had no reader. Nothing posted, patched or pushed.
