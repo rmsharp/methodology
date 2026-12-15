@@ -1,6 +1,14 @@
 # BL-117 target 2: a plan for cheaper history walks in `bin/status` and `bin/sync`
 
 **A PLAN, written S479 (2026-12-11). Nothing is built: no tool, test, gate or floor changed. Fork only; nothing was sent to `KJ5HST/methodology`.**
+
+> **S486 STATUS (2026-12-15): Phase 1 is BUILT, on fork `main` only; nothing was sent to `KJ5HST/methodology`.** The tools and Test 66 are commit
+> `5d756c81`, the floor (`tests-sh-passed` 716 to 726) is `0117306c`. The test is **66, not 65** (65 was taken at S482). It read 4 of its 10 assertions red
+> on the unchanged tools (48 and 24 `git log` walks over a project whose every file is current, 0 and 0 wanted) and 10 of 10 after. The 27 gates read 27/27 on
+> `0117306c` in a `--no-local` clone under both interpreter sets (standard 19 min 9 s; `/bin/bash` 3.2.57, Python 3.9.6, Apple git 2.54.0, 20 min 54 s; the same results
+> hash). The three gates of section 3 took 1,320 s before and **754 s** after, one run per side (566 s, 43%). Over the 12 adopter projects, read-only, `bin/status`
+> printed an identical 388 lines and `bin/sync --dry-run` an identical output and exit code for 12 of 12; walks fell from 48 to 44 and from 288 to 145 (the prototype
+> read 42 and 140: the projects have moved). The evidence is in [`bl117-phase1-evidence/`](bl117-phase1-evidence/). Phase 2, the upstream decision, is the operator's and is not started.
 BL-117 is the backlog row for the fork's performance work ([`BACKLOG.md`](BACKLOG.md), body in [`BACKLOG-DETAIL.md`](BACKLOG-DETAIL.md#bl-117)).
 Its target 2 ([`bl117-performance-profile.md`](bl117-performance-profile.md) section 4) was *one batched history walk*; S474 measured that
 it gives the same answers ([`bl117-target2-equivalence.md`](bl117-target2-equivalence.md)). This plan asks a question S474 did not:
