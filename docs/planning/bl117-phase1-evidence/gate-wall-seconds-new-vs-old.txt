@@ -1,0 +1,15 @@
+# wall seconds of the three gates, one run per side, serial, stdin closed, standard interpreters
+# bash: GNU bash, version 5.2.37(1)-release (aarch64-apple-darwin24.3.0)
+# python3: Python 3.12.15 (/Users/rmsharp/bin/python3)
+# git: git version 2.56.0
+# load at start: 7.98, 8.16, 11.57
+
+## new: 0117306c  (load 7.98, 8.16, 11.57)
+python3 tools/test_sync_layouts.py  rc=0  15 s  |  Ran 101 tests in 15.284s OK 
+python3 tools/test_migrate_layout.py  rc=0  171 s  |  Ran 282 tests in 170.399s OK 
+bash bin/tests.sh  rc=0  568 s  |  == Summary: 726 passed, 0 failed, 0 skipped == 
+## old: f016843c  (load 6.32, 7.74, 9.68)
+python3 tools/test_sync_layouts.py  rc=0  64 s  |  Ran 101 tests in 63.664s OK 
+python3 tools/test_migrate_layout.py  rc=0  529 s  |  Ran 282 tests in 529.100s OK 
+bash bin/tests.sh  rc=0  727 s  |  == Summary: 716 passed, 0 failed, 0 skipped == 
+# finished 22:58:34Z

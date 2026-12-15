@@ -1,0 +1,43 @@
+# python3 starter-kit/quality_ratchet.py --run, in a --no-local clone of 0117306c67a896fc50af4fc5efd5f3b336d231ac (hooks set, commit-graph written, serial)
+# PATH=/Users/rmsharp/.claude/rm-guard/1bbdd351286a704ee08fc6794c6f4afc:/opt/homebrew/opt/libpq/bin:/opt/homebrew/Cellar/node@22/22.23.3_3/bin:/Users/rmsharp/bin:/Users/rmsharp/.local/bin:/Users/rmsharp/miniforge3/bin:/Users/rmsharp/miniforge3/condabin:/opt/local/libexec/gnubin:/usr/local/bin:/opt/local/bin:/opt/local/sbin:/Library/Frameworks/Python.framework/Versions/3.11/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/opt/X11/bin:/Library/Apple/usr/bin:/Library/TeX/texbin:/Applications/quarto/bin:/Applications/iTerm.app/Contents/Resources/utilities:/Users/rmsharp/.docker/bin
+# bash: GNU bash, version 5.2.37(1)-release (aarch64-apple-darwin24.3.0)
+# python3: Python 3.12.15 (/Users/rmsharp/bin/python3)
+# git: git version 2.56.0
+# started 2026-12-15T21:43:21Z
+
+
+[2m──────────────────────────────────────────────────────────────────────────[0m
+  [1mquality gates — run[0m  [32m[1m27/27 pass · 0 fail · 0 unmeasured · results b79d72d6d5e3 · manifest 457d991d4d1b[0m
+[2m──────────────────────────────────────────────────────────────────────────[0m
+  [2mgate                                    rule    measured  status[0m
+  tests-sh-passed                       >= 726         726  [32mpass[0m
+  tests-sh-failed                         <= 0           0  [32mpass[0m
+  dashboard-unit-tests                  >= 397         397  [32mpass[0m
+  context-budget-unit-tests             >= 205         205  [32mpass[0m
+  trimmer-unit-tests                    >= 337         337  [32mpass[0m
+  close-out-report-unit-tests           >= 103         103  [32mpass[0m
+  upstream-news-unit-tests               >= 55          55  [32mpass[0m
+  ratchet-unit-tests                    >= 207         207  [32mpass[0m
+  layout-unit-tests                      >= 79          79  [32mpass[0m
+  checker-layout-unit-tests              >= 18          18  [32mpass[0m
+  sync-layout-unit-tests                >= 101         101  [32mpass[0m
+  migrate-layout-unit-tests             >= 282         282  [32mpass[0m
+  migrate-layout-unit-tests-fail          <= 0           0  [32mpass[0m
+  layout-literals                         <= 0           0  [32mpass[0m
+  check-links                             <= 0           0  [32mpass[0m
+  check-learnings                         <= 0           0  [32mpass[0m
+  check-handoff-all                       <= 0           0  [32mpass[0m
+  check-ledger                            <= 0           0  [32mpass[0m
+  commit-msg-selftest                     <= 0           0  [32mpass[0m
+  pre-commit-selftest                     <= 0           0  [32mpass[0m
+  backlog-completed-proof                 <= 0           0  [32mpass[0m
+  backlog-detail-proof                    <= 0           0  [32mpass[0m
+  backlog-anchors                         <= 0           0  [32mpass[0m
+  plan-size-directory-move            <= 60000       59977  [32mpass[0m
+  plan-size-pr-composition            <= 30000       29996  [32mpass[0m
+  backlog-size                        <= 54000       53881  [32mpass[0m
+  seed-handoffs-size                  <= 16384       13723  [32mpass[0m
+[2m──────────────────────────────────────────────────────────────────────────[0m
+  [2mcite in the receipt:[0m quality_ratchet: 27/27 pass · 0 fail · 0 unmeasured · results b79d72d6d5e3 · manifest 457d991d4d1b
+
+# finished 2026-12-15T22:02:30Z
