@@ -1,0 +1,29 @@
+== commits on the branch, and its head
+commits: 42   head: a90490c
+
+== 518ac08: lines added and removed per file (git show --numstat)
+2 added, 2 removed  .quality-gates.json
+232 added, 13 removed  bin/tests.sh
+2 added, 2 removed  starter-kit/BOOTSTRAP.md
+1353 added, 210 removed  starter-kit/methodology_dashboard.py
+1353 added, 210 removed  tools/methodology_dashboard.py
+3245 added, 115 removed  tools/test_methodology_dashboard.py
+dashboard, one copy: 1563 changed lines (1353 + 210)
+dashboard tests:     3360 changed lines (3245 + 115)
+
+== the head differs from the commit before the time-budget commit only here
+ .quality-gates.json | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+== the runner's token ceiling in .context-budget.json at the head
+49:      "max_tokens": 18900,
+
+== thresholds the two readings compare (head's .quality-gates.json)
+tests-sh-passed                  min 309
+dashboard-unit-tests             min 397
+context-budget-unit-tests        min 205
+trimmer-unit-tests               min 320
+ratchet-unit-tests               min 120
+close-out-report-unit-tests      min 103
+layout-unit-tests                min 80
+migrate-layout-unit-tests        min 282
