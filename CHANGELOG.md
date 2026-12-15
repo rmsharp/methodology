@@ -315,6 +315,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.12.0.
 
 ## 2026-12
 
+### 2026-12-15 · [ad hoc] S486 claim (in progress) -- BL-117 Phase 1: the lazy history walk in `bin/status` and `bin/sync`, Test 66 red first, fork `main` only; nothing pushed, posted or sent past the two actions below
+
+Claimed after a Phase 0 report and the operator's choice at the picker (BL-117 Phase 1, recommended; the plan is `docs/planning/bl117-target2-plan.md` section 5, and he chose Phase 1 as a next task at S480). Phase 0 (read 2026-12-15T21:35Z): 0 undocumented commits, 0 merges past the frontier, no pending receipt, `check-handoff` and `check-ledger` exit 0; `bin/upstream-news --since 2026-12-15T01:12:00Z` read 3 threads and found 0 events by anyone but the operator; `upstream/main` still `85b8d403`; #99 still `a90490cc`, CLEAN, 2 comments (his 2026-12-12, ours 2026-12-15), 0 reviews; open issues #97 and #100 unchanged. Two actions before this claim, each in its own commit: **(1)** at his yes at the picker, `bf950c2a` (S485's final close-out) pushed to the fork's `origin/main` (`0b4b2f0a..bf950c2a`; its message holds no `#N`); nothing went to `KJ5HST/methodology`. **(2)** `CHANGELOG.md` tripped its byte trigger (198,249 B against 196,608 B), so `methodology_trim.py --write` (no `--cut`) archived 110 of 154 records to `docs/archive/CHANGELOG-through-2026-12-13.md` (98,168 B live), shard proof `L1`, `L2`, `L3` OK, commit `c2f8d9e0`; the trimmer left no pointer block in this ledger, so there is nothing to fold. `HANDOFFS.md` held four receipts (47,188 B), under its trigger; this claim makes five, so S487 trims it (`--cut 3 --write`, own commit, fold apart). Workstream: `workstreams/DEVELOPMENT_WORKSTREAM.md`. Deliverable: Phase 1 of the plan, one reversible intent. Not in it: any send to `KJ5HST/methodology`, the Phase 2 upstream decision, the batched walk (Phase 3, not planned), any change to #99's branch.
+
 ### 2026-12-15 · [ad hoc] Ledger trim: `CHANGELOG.md` → `docs/archive/CHANGELOG-through-2026-12-13.md` (110 record(s), 198,249 B → 98,168 B)
 
 **Written by:** `methodology_trim.py` v1.12.0 — a tool action, not a session's judgment.
