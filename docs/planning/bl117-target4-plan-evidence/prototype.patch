@@ -1,0 +1,188 @@
+diff --git a/.quality-gates.json b/.quality-gates.json
+index 1a9679c0..233c657b 100644
+--- a/.quality-gates.json
++++ b/.quality-gates.json
+@@ -72,69 +72,69 @@
+       "name": "dashboard-unit-tests",
+       "direction": "min",
+       "threshold": 397,
+-      "command": "python3 tools/test_methodology_dashboard.py",
+-      "extract": "Ran (\\d+) tests",
++      "command": "bash bin/tests.sh",
++      "extract": "suite-count: dashboard-unit-tests (\\d+)",
+       "why": "test count never drops; green/red is carried by tests-sh-passed"
+     },
+     {
+       "name": "context-budget-unit-tests",
+       "direction": "min",
+       "threshold": 205,
+-      "command": "python3 tools/test_context_budget.py",
+-      "extract": "Ran (\\d+) tests"
++      "command": "bash bin/tests.sh",
++      "extract": "suite-count: context-budget-unit-tests (\\d+)"
+     },
+     {
+       "name": "trimmer-unit-tests",
+       "direction": "min",
+       "threshold": 337,
+-      "command": "python3 tools/test_methodology_trim.py",
+-      "extract": "Ran (\\d+) tests"
++      "command": "bash bin/tests.sh",
++      "extract": "suite-count: trimmer-unit-tests (\\d+)"
+     },
+     {
+       "name": "close-out-report-unit-tests",
+       "direction": "min",
+       "threshold": 103,
+-      "command": "python3 tools/test_close_out_report.py",
+-      "extract": "Ran (\\d+) tests",
++      "command": "bash bin/tests.sh",
++      "extract": "suite-count: close-out-report-unit-tests (\\d+)",
+       "why": "BL-79 P1 (S253) and P2 (S254): the Phase 3G report generator and lint, and its Stop / SessionStart hook. Count never drops; green/red is carried by tests-sh-passed. 68 is measured (python3 tools/test_close_out_report.py: Ran 68 tests, OK): 31 from P1 (including the property test over every scored complete receipt in the ledger and its shards) plus 37 for the hook -- the plan's decision-table rows, the CLI wiring, and 15 mutants each of which must turn its named row red"
+     },
+     {
+       "name": "upstream-news-unit-tests",
+       "direction": "min",
+       "threshold": 55,
+-      "command": "python3 tools/test_upstream_news.py",
+-      "extract": "Ran (\\d+) tests",
++      "command": "bash bin/tests.sh",
++      "extract": "suite-count: upstream-news-unit-tests (\\d+)",
+       "why": "BL-135 part (1) (S469): bin/upstream-news, the dated read-back of the upstream repository, replayed from fixtures with no network: the 2026-11-26 replies listed by author and time, the operator's own events counted and not listed, an inclusive boundary, a description edit listed with its editor, a failed read that exits 3 and prints no all-clear. Count never drops; green/red is carried by tests-sh-passed. 47 is measured (Ran 47 tests, OK); eleven planted bugs were all killed (docs/planning/bl135-evidence/mutate-output.txt); two of the 47 were added after the tool de-duplicated away same-second events (the unit tests of 45 had not seen it). 55 is measured at S473 (Ran 55 tests, OK): eight tests of the thread selection, with eight planted bugs all killed (docs/planning/bl135-evidence/mutate-thread-selection-output.txt)."
+     },
+     {
+       "name": "ratchet-unit-tests",
+       "direction": "min",
+       "threshold": 207,
+-      "command": "python3 tools/test_quality_ratchet.py",
+-      "extract": "Ran (\\d+) tests"
++      "command": "bash bin/tests.sh",
++      "extract": "suite-count: ratchet-unit-tests (\\d+)"
+     },
+     {
+       "name": "layout-unit-tests",
+       "direction": "min",
+       "threshold": 79,
+-      "command": "python3 tools/test_layout_resolver.py",
+-      "extract": "Ran (\\d+) tests",
++      "command": "bash bin/tests.sh",
++      "extract": "suite-count: layout-unit-tests (\\d+)",
+       "why": "BL-101 P1 (S274): the layout resolver, the fixture trees in both layouts and the literal scanner's own behaviour on scratch trees. Count never drops; green/red is carried by tests-sh-passed. 62 is measured (Ran 62 tests, OK)."
+     },
+     {
+       "name": "checker-layout-unit-tests",
+       "direction": "min",
+       "threshold": 18,
+-      "command": "python3 tools/test_checker_layouts.py",
+-      "extract": "Ran (\\d+) tests",
++      "command": "bash bin/tests.sh",
++      "extract": "suite-count: checker-layout-unit-tests (\\d+)",
+       "why": "BL-101 P4 (S277): the canonical checkers (check-ledger, check-handoff, check-overhead, model-report) run as commands in both layouts, in a tie the runner decides and in a half-migrated tree. Count never drops; green/red is carried by tests-sh-passed. 18 is measured (Ran 18 tests, OK); it started at 13, was 15, and BL-111 (S347) added the three the pull request candidate's suite had and this one lacked: --file in each of check-ledger and check-handoff, and check-ledger's no-ledger report."
+     },
+     {
+       "name": "sync-layout-unit-tests",
+       "direction": "min",
+       "threshold": 101,
+-      "command": "python3 tools/test_sync_layouts.py",
+-      "extract": "Ran (\\d+) tests",
++      "command": "bash bin/tests.sh",
++      "extract": "suite-count: sync-layout-unit-tests (\\d+)",
+       "why": "BL-101 P6 (S279): the manifest's second table (NEW_LAYOUT) and its reader, bin/sync --layout auto|legacy|new (the C1 guard, seeds not shadowed, ignore mode, --source=github), bin/status and bin/check-links in both layouts, each driven as a command in scratch projects, and the literal scanner over this repository. Count never drops; green/red is carried by tests-sh-passed. 101 is measured (Ran 101 tests, OK; it was 89 before BL-131 P3 added the twelve that hold the seeded configs to migration's paths; 82 before BL-110 added the seven that count docs/methodology strings; 81 before BL-105 phase 3 added the companion test), after a mutation pass of 55 mutants, all killed by the final suite (six survived the first two rounds and became tests)."
+     },
+     {
+diff --git a/bin/tests.sh b/bin/tests.sh
+index 2088a29f..b402293e 100755
+--- a/bin/tests.sh
++++ b/bin/tests.sh
+@@ -262,8 +262,21 @@ NMOD="$(echo "$OUT" | grep -c "locally modified")"
+ echo "$OUT" | grep "SESSION_RUNNER.md" | grep -q "locally modified" && pass "status: the stale file is SESSION_RUNNER" || fail "status: wrong file flagged stale"
+ rm -rf "$P"
+ 
++# Runs one test suite, prints its test count on a line of its own for a gate to read, and returns the
++# suite's own exit status. The count is the FIRST "Ran N tests" line, the one a gate's `extract` reads
++# when it runs the suite itself. A here-string, not `echo | sed`: a pipe under pipefail can read as a
++# failure when the reader exits early (the BL-97 / BL-133 flake).
++suite_run() {
++    local gate="$1" out rc n
++    shift
++    out="$("$@" 2>&1 < /dev/null)"
++    rc=$?
++    n="$(sed -n 's/^Ran \([0-9][0-9]*\) tests.*/\1/p;/^Ran [0-9]/q' <<<"$out")"
++    echo "  suite-count: $gate ${n:-none}"
++    return "$rc"
++}
+ echo "== Test 18: dashboard scoring unit tests (BL-5 doc-only reshape) =="
+-if python3 "$METHODOLOGY/tools/test_methodology_dashboard.py" >/dev/null 2>&1; then
++if suite_run dashboard-unit-tests python3 "$METHODOLOGY/tools/test_methodology_dashboard.py"; then
+     pass "dashboard scoring unit tests green"
+ else
+     fail "dashboard scoring unit tests failed"
+@@ -272,7 +285,7 @@ fi
+ # canonical-only; it is not once `bin/sync` installs it at adopter roots, because `bash bin/tests.sh`
+ # would stay green with a shipped executable arbitrarily broken. (Test 18 above is not cover for
+ # this: it loads the real trimmer only for the S38 trim-row couplings, not for the tool's behaviour.)
+-if python3 "$METHODOLOGY/tools/test_methodology_trim.py" >/dev/null 2>&1; then
++if suite_run trimmer-unit-tests python3 "$METHODOLOGY/tools/test_methodology_trim.py"; then
+     pass "ledger trimmer unit tests green"
+ else
+     fail "ledger trimmer unit tests failed"
+@@ -281,28 +294,28 @@ fi
+ # gate's install/sync/selftest surface; until this line its `calibrate()` had no test of
+ # its ARITHMETIC at all, and returned noise on any repo that had merged another lineage of
+ # its regressor while every row here stayed green.
+-if python3 "$METHODOLOGY/tools/test_context_budget.py" >/dev/null 2>&1; then
++if suite_run context-budget-unit-tests python3 "$METHODOLOGY/tools/test_context_budget.py"; then
+     pass "context budget gate unit tests green"
+ else
+     fail "context budget gate unit tests failed"
+ fi
+ # The ratchet is the third shipped executable; same argument. Its --selftest below covers the
+ # install/hook surface in a scratch repo; the unit suite covers the arithmetic every rule rests on.
+-if python3 "$METHODOLOGY/tools/test_quality_ratchet.py" >/dev/null 2>&1; then
++if suite_run ratchet-unit-tests python3 "$METHODOLOGY/tools/test_quality_ratchet.py"; then
+     pass "quality ratchet unit tests green"
+ else
+     fail "quality ratchet unit tests failed"
+ fi
+ # The close-out report generator (BL-79 P1). Canonical-only until P3 gives it a manifest row; its
+ # property test renders a report for every complete receipt in the ledger and its shards.
+-if python3 "$METHODOLOGY/tools/test_close_out_report.py" >/dev/null 2>&1; then
++if suite_run close-out-report-unit-tests python3 "$METHODOLOGY/tools/test_close_out_report.py"; then
+     pass "close-out report generator unit tests green"
+ else
+     fail "close-out report generator unit tests failed"
+ fi
+ # The dated read-back of the upstream repository (BL-135 part 1). Canonical-only, like the checkers. It reads
+ # GitHub, so the suite replays the REST and GraphQL shapes from fixtures and never touches the network.
+-if python3 "$METHODOLOGY/tools/test_upstream_news.py" >/dev/null 2>&1; then
++if suite_run upstream-news-unit-tests python3 "$METHODOLOGY/tools/test_upstream_news.py"; then
+     pass "upstream read-back (bin/upstream-news) unit tests green"
+ else
+     fail "upstream read-back (bin/upstream-news) unit tests failed"
+@@ -310,7 +323,7 @@ fi
+ # The methodology/ directory move (BL-101 P1): the layout resolver, the fixture trees in both layouts and the
+ # literal scanner's own behaviour, on scratch trees. Canonical-only. It tests the scanner; it does NOT run the
+ # scanner over this repository (tools/test_sync_layouts.py does, and the gate layout-literals measures it).
+-if python3 "$METHODOLOGY/tools/test_layout_resolver.py" >/dev/null 2>&1; then
++if suite_run layout-unit-tests python3 "$METHODOLOGY/tools/test_layout_resolver.py"; then
+     pass "layout resolver, fixture trees and literal scanner unit tests green"
+ else
+     fail "layout resolver, fixture trees and literal scanner unit tests failed"
+@@ -319,7 +332,7 @@ fi
+ # model-report, each run as a command in a scratch project with its file at the root, under methodology/, in a
+ # tie the runner decides and in a half-migrated tree. Canonical-only, like the checkers. It drives the tools;
+ # it does not run them over this repository (the real-tree check is the evidence script of the P4 session).
+-if python3 "$METHODOLOGY/tools/test_checker_layouts.py" >/dev/null 2>&1; then
++if suite_run checker-layout-unit-tests python3 "$METHODOLOGY/tools/test_checker_layouts.py"; then
+     pass "canonical checkers (ledger, receipts, overhead, model report) in both layouts unit tests green"
+ else
+     fail "canonical checkers in both layouts unit tests failed"
+@@ -328,7 +341,7 @@ fi
+ # bin/check-links, each run as a command in scratch projects (a legacy tree, a migrated one, an empty one, a
+ # half-migrated one, and --source=github against sources with and without the table), and the literal scanner over
+ # this repository at zero. Canonical-only. Test 53 still holds the reader's refusals of a source's manifest.
+-if python3 "$METHODOLOGY/tools/test_sync_layouts.py" >/dev/null 2>&1; then
++if suite_run sync-layout-unit-tests python3 "$METHODOLOGY/tools/test_sync_layouts.py"; then
+     pass "sync layer (manifest table, bin/sync, bin/status, bin/check-links) in both layouts unit tests green"
+ else
+     fail "sync layer in both layouts unit tests failed"

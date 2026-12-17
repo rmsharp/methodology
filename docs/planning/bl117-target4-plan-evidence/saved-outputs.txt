@@ -1,0 +1,87 @@
+Saved outputs of the S488 measurement (docs/planning/bl117-target4-plan.md section 3). One section per command; the command is in the header.
+
+==================== stamps: the whole-run timestamps and load averages, from run_all.sh
+2026-12-17T21:13:06Z stage1-start load: 2.85, 5.39, 3.87
+stage1 unpatched exit 0
+stage1 prototype exit 0
+2026-12-17T21:35:09Z ratchet-unpatched-start load: 2.08, 2.41, 2.87
+2026-12-17T21:52:58Z ratchet-unpatched-end exit 0 load: 5.33, 3.88, 3.05
+2026-12-17T21:52:58Z ratchet-prototype-start load: 5.33, 3.88, 3.05
+2026-12-17T22:05:18Z ratchet-prototype-end exit 0 load: 2.16, 3.10, 3.33
+
+==================== compare-results-output: python3 compare_results.py results-unpatched.json results-prototype.json
+base : head f748fee0 manifest 457d991d4d1b results 4b535e3db801 summary {'fail': 0, 'pass': 27, 'unmeasured': 0}
+proto: head 9d1cbee9 manifest 6167e2470c50 results 4b535e3db801 summary {'fail': 0, 'pass': 27, 'unmeasured': 0}
+
+gate                                         base            proto  same
+tests-sh-passed                          726 pass         726 pass  =
+tests-sh-failed                            0 pass           0 pass  =
+dashboard-unit-tests                     397 pass         397 pass  =
+context-budget-unit-tests                205 pass         205 pass  =
+trimmer-unit-tests                       337 pass         337 pass  =
+close-out-report-unit-tests              103 pass         103 pass  =
+upstream-news-unit-tests                  55 pass          55 pass  =
+ratchet-unit-tests                       207 pass         207 pass  =
+layout-unit-tests                         79 pass          79 pass  =
+checker-layout-unit-tests                 18 pass          18 pass  =
+sync-layout-unit-tests                   101 pass         101 pass  =
+migrate-layout-unit-tests                282 pass         282 pass  =
+migrate-layout-unit-tests-failed           0 pass           0 pass  =
+layout-literals                            0 pass           0 pass  =
+check-links                                0 pass           0 pass  =
+check-learnings                            0 pass           0 pass  =
+check-handoff-all                          0 pass           0 pass  =
+check-ledger                               0 pass           0 pass  =
+commit-msg-selftest                        0 pass           0 pass  =
+pre-commit-selftest                        0 pass           0 pass  =
+backlog-completed-proof                    0 pass           0 pass  =
+backlog-detail-proof                       0 pass           0 pass  =
+backlog-anchors                            0 pass           0 pass  =
+plan-size-directory-move               59977 pass       59977 pass  =
+plan-size-pr-composition               29996 pass       29996 pass  =
+backlog-size                           53931 pass       53931 pass  =
+seed-handoffs-size                     13723 pass       13723 pass  =
+
+27 of 27 gates read the same measured value and status on both trees; gates only in proto: []
+
+==================== precommit-compare-output: python3 precommit_compare.py <prototype clone>
+refusals: 0; warnings: 18
+  gate 'dashboard-unit-tests': `command` changed
+  gate 'dashboard-unit-tests': `extract` changed
+  gate 'context-budget-unit-tests': `command` changed
+  gate 'context-budget-unit-tests': `extract` changed
+  gate 'trimmer-unit-tests': `command` changed
+  gate 'trimmer-unit-tests': `extract` changed
+  gate 'close-out-report-unit-tests': `command` changed
+  gate 'close-out-report-unit-tests': `extract` changed
+  gate 'upstream-news-unit-tests': `command` changed
+  gate 'upstream-news-unit-tests': `extract` changed
+  gate 'ratchet-unit-tests': `command` changed
+  gate 'ratchet-unit-tests': `extract` changed
+  gate 'layout-unit-tests': `command` changed
+  gate 'layout-unit-tests': `extract` changed
+  gate 'checker-layout-unit-tests': `command` changed
+  gate 'checker-layout-unit-tests': `extract` changed
+  gate 'sync-layout-unit-tests': `command` changed
+  gate 'sync-layout-unit-tests': `extract` changed
+
+==================== controls-output: python3 controls.py <copy of the prototype clone>
+C1 (one injected failing test in test_upstream_news.py):
+     suite-count: upstream-news-unit-tests 56
+     FAIL: upstream read-back (bin/upstream-news) unit tests failed
+   == Summary: 0 passed, 1 failed, 0 skipped ==
+
+C2 gate dashboard-unit-tests: command 'bash bin/tests.sh', extract 'suite-count: dashboard-unit-tests (\\d+)', floor 397
+   the line present, 397                                          -> pass       measured=397.0 
+   the line absent                                                -> unmeasured measured=None extract matched nothing (exit 0)
+   the line says none (no 'Ran N tests' line)                     -> unmeasured measured=None extract matched nothing (exit 1)
+   the count under the floor (396 < 397)                          -> fail       measured=396.0 
+   the line of ANOTHER gate with the number 397                   -> unmeasured measured=None extract matched nothing (exit 0)
+
+C3 a suite that crashes before it prints a count:
+     suite-count: demo none
+   exit 1
+
+==================== shim-count-output: bash shim_count.sh <copy of the prototype clone>
+before (a gate of its own, and inside the shared command): suite started 2 time(s); 2/2 pass · 0 fail · 0 unmeasured
+after  (the count gate shares the command): suite started 1 time(s); 2/2 pass · 0 fail · 0 unmeasured
