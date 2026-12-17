@@ -315,6 +315,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.12.0.
 
 ## 2026-12
 
+### 2026-12-17 · [BL-117] S488 BL-117 row and detail -- target 4 PLANNED (BACKLOG.md 53,931 B to 53,914 B)
+
+`docs/planning/BACKLOG.md` row BL-117 gains the rider **S488: target 4 PLANNED** with a link to the plan, and loses the parenthesis that retold why the row was raised (the detail keeps it), so the file shrinks 17 B (86 B of headroom under its 54,000 B gate). `BACKLOG-DETAIL.md` gains one paragraph at the end of BL-117's section (the numbers, the design, what is and is not decided). The prototype's results file (27/27, results `4b535e3db801`, manifest `6167e2470c50`) is added to the evidence. Checked after the edit: `backlog-detail-proof`, `backlog-anchors` and `backlog-completed-proof` all read OK.
+
 ### 2026-12-17 · [BL-117] S488 target 4 evidence, outputs 4 of 4 -- inventory-output.txt, suite-times-unpatched.txt, suite-times-prototype.txt, results-unpatched.json
 
 Evidence for `docs/planning/bl117-target4-plan.md`: the inventory's saved output, Test 18's ten commands timed one at a time on each clone (the nine suites 329.4 s unpatched, 328.7 s prototype; Test 18 itself 332.8 s and 329.9 s), and the unpatched whole run's results file (27/27, results `4b535e3db801`, manifest `457d991d4d1b`). The prototype's results file follows with the backlog row. Four files plus this ledger file.
