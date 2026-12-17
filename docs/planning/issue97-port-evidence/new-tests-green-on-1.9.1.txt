@@ -1,0 +1,22 @@
+test_a_later_uncommitted_trim_does_not_displace_an_earlier_shards_commit (__main__.TestTheProofJudgesTheTrimNotTheNewestAdd.test_a_later_uncommitted_trim_does_not_displace_an_earlier_shards_commit) ... ok
+test_a_lossless_trim_is_proved_against_its_own_commit_after_a_restore (__main__.TestTheProofJudgesTheTrimNotTheNewestAdd.test_a_lossless_trim_is_proved_against_its_own_commit_after_a_restore) ... ok
+test_a_lossy_trim_stays_red_after_the_shard_is_deleted_and_restored (__main__.TestTheProofJudgesTheTrimNotTheNewestAdd.test_a_lossy_trim_stays_red_after_the_shard_is_deleted_and_restored) ... ok
+test_a_restore_that_also_writes_a_ledger_entry_is_still_passed_over (__main__.TestTheProofJudgesTheTrimNotTheNewestAdd.test_a_restore_that_also_writes_a_ledger_entry_is_still_passed_over) ... ok
+test_a_shard_committed_after_the_records_left_the_ledger_is_not_proved (__main__.TestTheProofJudgesTheTrimNotTheNewestAdd.test_a_shard_committed_after_the_records_left_the_ledger_is_not_proved) ... ok
+test_a_shard_first_added_by_a_merge_commit_is_not_proved_against_itself (__main__.TestTheProofJudgesTheTrimNotTheNewestAdd.test_a_shard_first_added_by_a_merge_commit_is_not_proved_against_itself)
+The walk reads no merge diffs, so it finds no add; the proof then compared HEAD with a ... ok
+test_after_a_revert_an_uncommitted_second_trim_is_the_one_judged (__main__.TestTheProofJudgesTheTrimNotTheNewestAdd.test_after_a_revert_an_uncommitted_second_trim_is_the_one_judged) ... ok
+test_after_a_revert_the_second_trim_is_the_one_judged (__main__.TestTheProofJudgesTheTrimNotTheNewestAdd.test_after_a_revert_the_second_trim_is_the_one_judged) ... ok
+test_control_a_lossless_uncommitted_second_trim_passes_against_head (__main__.TestTheProofJudgesTheTrimNotTheNewestAdd.test_control_a_lossless_uncommitted_second_trim_passes_against_head) ... ok
+test_control_the_lossy_trim_is_red_as_committed (__main__.TestTheProofJudgesTheTrimNotTheNewestAdd.test_control_the_lossy_trim_is_red_as_committed) ... ok
+test_crlf_checkout_of_a_committed_trim_is_still_proved_against_its_commit (__main__.TestTheProofJudgesTheTrimNotTheNewestAdd.test_crlf_checkout_of_a_committed_trim_is_still_proved_against_its_commit)
+The working tree is asked first, so it must not be mistaken for an uncommitted trim when ... ok
+test_in_a_shallow_clone_a_restore_alone_is_not_a_verdict (__main__.TestTheProofJudgesTheTrimNotTheNewestAdd.test_in_a_shallow_clone_a_restore_alone_is_not_a_verdict) ... ok
+test_reverify_reports_it_too (__main__.TestTheProofJudgesTheTrimNotTheNewestAdd.test_reverify_reports_it_too) ... ok
+test_the_log_follow_setting_does_not_move_the_walk (__main__.TestTheProofJudgesTheTrimNotTheNewestAdd.test_the_log_follow_setting_does_not_move_the_walk)
+Under log.follow=true git reads a new shard as a COPY of the ledger, so the add filter ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 8.113s
+
+OK

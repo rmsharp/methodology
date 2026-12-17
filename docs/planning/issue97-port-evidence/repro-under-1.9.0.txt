@@ -1,0 +1,5 @@
+proof after the lossy trim: exit 1
+source : the trim commit 1bf5599
+records: 2 before = 2 retained + 0 archived; added by the trim commit: 3
+OK: L1, L2/front-matter, L3 hold for docs/archive/HANDOFFS-through-2026-01-04.md
+proof after delete + restore: exit 0

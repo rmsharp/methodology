@@ -1,0 +1,115 @@
+test_a_later_uncommitted_trim_does_not_displace_an_earlier_shards_commit (__main__.TestTheProofJudgesTheTrimNotTheNewestAdd.test_a_later_uncommitted_trim_does_not_displace_an_earlier_shards_commit) ... ok
+test_a_lossless_trim_is_proved_against_its_own_commit_after_a_restore (__main__.TestTheProofJudgesTheTrimNotTheNewestAdd.test_a_lossless_trim_is_proved_against_its_own_commit_after_a_restore) ... ok
+test_a_lossy_trim_stays_red_after_the_shard_is_deleted_and_restored (__main__.TestTheProofJudgesTheTrimNotTheNewestAdd.test_a_lossy_trim_stays_red_after_the_shard_is_deleted_and_restored) ... FAIL
+test_a_restore_that_also_writes_a_ledger_entry_is_still_passed_over (__main__.TestTheProofJudgesTheTrimNotTheNewestAdd.test_a_restore_that_also_writes_a_ledger_entry_is_still_passed_over) ... ok
+test_a_shard_committed_after_the_records_left_the_ledger_is_not_proved (__main__.TestTheProofJudgesTheTrimNotTheNewestAdd.test_a_shard_committed_after_the_records_left_the_ledger_is_not_proved) ... FAIL
+test_a_shard_first_added_by_a_merge_commit_is_not_proved_against_itself (__main__.TestTheProofJudgesTheTrimNotTheNewestAdd.test_a_shard_first_added_by_a_merge_commit_is_not_proved_against_itself)
+The walk reads no merge diffs, so it finds no add; the proof then compared HEAD with a ... FAIL
+test_after_a_revert_an_uncommitted_second_trim_is_the_one_judged (__main__.TestTheProofJudgesTheTrimNotTheNewestAdd.test_after_a_revert_an_uncommitted_second_trim_is_the_one_judged) ... FAIL
+test_after_a_revert_the_second_trim_is_the_one_judged (__main__.TestTheProofJudgesTheTrimNotTheNewestAdd.test_after_a_revert_the_second_trim_is_the_one_judged) ... FAIL
+test_control_a_lossless_uncommitted_second_trim_passes_against_head (__main__.TestTheProofJudgesTheTrimNotTheNewestAdd.test_control_a_lossless_uncommitted_second_trim_passes_against_head) ... FAIL
+test_control_the_lossy_trim_is_red_as_committed (__main__.TestTheProofJudgesTheTrimNotTheNewestAdd.test_control_the_lossy_trim_is_red_as_committed) ... ok
+test_crlf_checkout_of_a_committed_trim_is_still_proved_against_its_commit (__main__.TestTheProofJudgesTheTrimNotTheNewestAdd.test_crlf_checkout_of_a_committed_trim_is_still_proved_against_its_commit)
+The working tree is asked first, so it must not be mistaken for an uncommitted trim when ... ok
+test_in_a_shallow_clone_a_restore_alone_is_not_a_verdict (__main__.TestTheProofJudgesTheTrimNotTheNewestAdd.test_in_a_shallow_clone_a_restore_alone_is_not_a_verdict) ... FAIL
+test_reverify_reports_it_too (__main__.TestTheProofJudgesTheTrimNotTheNewestAdd.test_reverify_reports_it_too) ... ok
+test_the_log_follow_setting_does_not_move_the_walk (__main__.TestTheProofJudgesTheTrimNotTheNewestAdd.test_the_log_follow_setting_does_not_move_the_walk)
+Under log.follow=true git reads a new shard as a COPY of the ledger, so the add filter ... ok
+
+======================================================================
+FAIL: test_a_lossy_trim_stays_red_after_the_shard_is_deleted_and_restored (__main__.TestTheProofJudgesTheTrimNotTheNewestAdd.test_a_lossy_trim_stays_red_after_the_shard_is_deleted_and_restored)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/057080034380/scratchpad/exp97/tools/test_methodology_trim.py", line 4886, in test_a_lossy_trim_stays_red_after_the_shard_is_deleted_and_restored
+    self.assertIn("passed over 1 newer commit(s)", v.stdout)
+AssertionError: 'passed over 1 newer commit(s)' not found in 'source : the trim commit 7de841d\nrecords: 6 before = 2 retained + 3 archived; added by the trim commit: 0\n   MISSING: session: S3\nchecked: L1, L2/front-matter, L3\nFAIL: L1 records-zone concatenation is not byte-identical\nFAIL: L3 1 record(s) present before the trim are MISSING from live+shard afterwards\n'
+
+======================================================================
+FAIL: test_a_shard_committed_after_the_records_left_the_ledger_is_not_proved (__main__.TestTheProofJudgesTheTrimNotTheNewestAdd.test_a_shard_committed_after_the_records_left_the_ledger_is_not_proved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/057080034380/scratchpad/exp97/tools/test_methodology_trim.py", line 5007, in test_a_shard_committed_after_the_records_left_the_ledger_is_not_proved
+    self._assert_no_trim_found(self._proof(p, rel))
+  File "/private/tmp/claude-501/s/057080034380/scratchpad/exp97/tools/test_methodology_trim.py", line 4977, in _assert_no_trim_found
+    self.assertEqual(v.returncode, 1, v.stdout)
+AssertionError: 0 != 1 : source : the trim commit 7b0f201
+records: 2 before = 2 retained + 0 archived; added by the trim commit: 3
+   added  : session: S2
+   added  : session: S4
+   added  : session: S5
+checked: L1, L2/front-matter, L3
+OK: L1, L2/front-matter, L3 hold for docs/archive/HANDOFFS-through-2026-01-04.md
+
+
+======================================================================
+FAIL: test_a_shard_first_added_by_a_merge_commit_is_not_proved_against_itself (__main__.TestTheProofJudgesTheTrimNotTheNewestAdd.test_a_shard_first_added_by_a_merge_commit_is_not_proved_against_itself)
+The walk reads no merge diffs, so it finds no add; the proof then compared HEAD with a
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/057080034380/scratchpad/exp97/tools/test_methodology_trim.py", line 4997, in test_a_shard_first_added_by_a_merge_commit_is_not_proved_against_itself
+    self._assert_no_trim_found(self._proof(p, rel))
+  File "/private/tmp/claude-501/s/057080034380/scratchpad/exp97/tools/test_methodology_trim.py", line 4977, in _assert_no_trim_found
+    self.assertEqual(v.returncode, 1, v.stdout)
+AssertionError: 0 != 1 : source : HEAD vs the working tree (trim not yet committed)
+records: 2 before = 2 retained + 0 archived; added by the trim commit: 3
+   added  : session: S2
+   added  : session: S4
+   added  : session: S5
+checked: L1, L2/front-matter, L3
+OK: L1, L2/front-matter, L3 hold for docs/archive/HANDOFFS-through-2026-01-04.md
+
+
+======================================================================
+FAIL: test_after_a_revert_an_uncommitted_second_trim_is_the_one_judged (__main__.TestTheProofJudgesTheTrimNotTheNewestAdd.test_after_a_revert_an_uncommitted_second_trim_is_the_one_judged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/057080034380/scratchpad/exp97/tools/test_methodology_trim.py", line 4953, in test_after_a_revert_an_uncommitted_second_trim_is_the_one_judged
+    self.assertEqual(v.returncode, 1, v.stdout)
+AssertionError: 0 != 1 : source : the trim commit ee99784
+records: 6 before = 2 retained + 4 archived; added by the trim commit: 0
+checked: L1, L2/front-matter, L3
+OK: L1, L2/front-matter, L3 hold for docs/archive/HANDOFFS-through-2026-01-04.md
+
+
+======================================================================
+FAIL: test_after_a_revert_the_second_trim_is_the_one_judged (__main__.TestTheProofJudgesTheTrimNotTheNewestAdd.test_after_a_revert_the_second_trim_is_the_one_judged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/057080034380/scratchpad/exp97/tools/test_methodology_trim.py", line 4939, in test_after_a_revert_the_second_trim_is_the_one_judged
+    self._assert_the_loss_is_reported(self._proof(p, rel), second)
+  File "/private/tmp/claude-501/s/057080034380/scratchpad/exp97/tools/test_methodology_trim.py", line 4862, in _assert_the_loss_is_reported
+    self.assertEqual(v.returncode, 1, v.stdout)
+AssertionError: 0 != 1 : source : the trim commit ee99784
+records: 6 before = 2 retained + 4 archived; added by the trim commit: 0
+checked: L1, L2/front-matter, L3
+OK: L1, L2/front-matter, L3 hold for docs/archive/HANDOFFS-through-2026-01-04.md
+
+
+======================================================================
+FAIL: test_control_a_lossless_uncommitted_second_trim_passes_against_head (__main__.TestTheProofJudgesTheTrimNotTheNewestAdd.test_control_a_lossless_uncommitted_second_trim_passes_against_head)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/057080034380/scratchpad/exp97/tools/test_methodology_trim.py", line 4963, in test_control_a_lossless_uncommitted_second_trim_passes_against_head
+    self.assertIn("not yet committed", v.stdout)
+AssertionError: 'not yet committed' not found in 'source : the trim commit 8fcaa97\nrecords: 6 before = 2 retained + 4 archived; added by the trim commit: 0\nchecked: L1, L2/front-matter, L3\nOK: L1, L2/front-matter, L3 hold for docs/archive/HANDOFFS-through-2026-01-04.md\n'
+
+======================================================================
+FAIL: test_in_a_shallow_clone_a_restore_alone_is_not_a_verdict (__main__.TestTheProofJudgesTheTrimNotTheNewestAdd.test_in_a_shallow_clone_a_restore_alone_is_not_a_verdict)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/057080034380/scratchpad/exp97/tools/test_methodology_trim.py", line 5021, in test_in_a_shallow_clone_a_restore_alone_is_not_a_verdict
+    self.assertEqual(v.returncode, 3, v.stdout)
+AssertionError: 0 != 3 : source : the trim commit f98e6e7
+records: 2 before = 2 retained + 0 archived; added by the trim commit: 4
+   added  : session: S2
+   added  : session: S3
+   added  : session: S4
+   added  : session: S5
+checked: L1, L2/front-matter, L3
+OK: L1, L2/front-matter, L3 hold for docs/archive/HANDOFFS-through-2026-01-04.md
+
+
+----------------------------------------------------------------------
+Ran 14 tests in 6.543s
+
+FAILED (failures=7)

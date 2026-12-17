@@ -1,0 +1,608 @@
+From 37238caac1b42296ac9d737d3243ce4a18b55e57 Mon Sep 17 00:00:00 2001
+From: "R. Mark Sharp" <rmsharp@me.com>
+Date: Thu, 17 Dec 2026 13:14:23 -0600
+Subject: [PATCH] fix(trim): the proof judges the change that moved records
+ into the shard, not the newest add (issue #97; 1.9.1)
+
+The frozen proof took the newest commit that added the shard for the trim commit. After a delete
+and restore that is the restore commit, in which the ledger did not change, so a trim that had lost
+a record printed OK, and `--reverify` read the same. It now judges the newest change that took
+records out of the ledger and put them in the shard: the working tree against HEAD first, then each
+commit that added the shard, newest first. The oldest add, the issue's first suggestion, is not
+used: after a revert and a second trim under the same name it is the reverted trim, and a lossy
+second trim reads OK. With no such change the proof FAILS (it printed OK having compared nothing
+for a shard first added by a merge commit, or after its records had left the ledger); in a shallow
+clone that is exit 3. The walk sets log.follow=false, which otherwise reads a new shard as a copy
+of the ledger.
+
+14 new tests, 11 red on 1.9.0; `trimmer-unit-tests` 280 to 294. The test helpers give their
+commands stdin=/dev/null.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+---
+ .quality-gates.json             |   2 +-
+ CHANGELOG.md                    |  22 +++
+ starter-kit/methodology_trim.py | 151 ++++++++++++++----
+ tools/test_methodology_trim.py  | 272 +++++++++++++++++++++++++++++++-
+ 4 files changed, 410 insertions(+), 37 deletions(-)
+
+diff --git a/.quality-gates.json b/.quality-gates.json
+index ef33066e..7e7744f2 100644
+--- a/.quality-gates.json
++++ b/.quality-gates.json
+@@ -38,7 +38,7 @@
+     {
+       "name": "trimmer-unit-tests",
+       "direction": "min",
+-      "threshold": 280,
++      "threshold": 294,
+       "command": "python3 tools/test_methodology_trim.py",
+       "extract": "Ran (\\d+) tests"
+     },
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index e00b2d06..42dc4358 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -44,6 +44,28 @@ than trusting this sentence. Written by `methodology_trim.py` v1.5.0.
+ 
+ ## 2026-12
+ 
++### 2026-12-17 · [issue #97] The trim proof judges the change that moved records into the shard, not the newest commit that added it (`TRIM_VERSION` 1.9.1)
++
++- **Action:** fixes <https://github.com/KJ5HST/methodology/issues/97>. The frozen proof found the trim commit with
++  `git log --diff-filter=A -1 -- <shard>`, the newest commit that added the shard. After a shard is deleted and restored, the
++  newest add is the restore commit, in which the ledger did not change, so none of the shard's records counted as archived and
++  a trim that had lost a record printed `OK: L1, L2/front-matter, L3 hold`; `--reverify` read the same. In `VERIFY_TEMPLATE`
++  (`starter-kit/methodology_trim.py`) the walk now lists every add (`git -c log.follow=false log --topo-order --diff-filter=A`)
++  and `find_trim` judges the newest change that took records out of the ledger and put them in the shard: the working tree
++  against HEAD first (a trim not yet committed), then each add against its parent, newest first. A restore takes nothing out of
++  the ledger and is passed over, and a note says how many were. The issue's first suggestion, the OLDEST add, was measured and
++  not taken: after a trim is reverted and written again under the same name the oldest add is the reverted trim, and a lossy
++  second trim then reads OK (`test_after_a_revert_the_second_trim_is_the_one_judged` runs that narrowed walk and pins it). With
++  no such change the proof now FAILS where it printed OK having compared nothing: a shard first added by a merge commit (the
++  walk reads no merge diffs), or added after its records had left the ledger; in a shallow clone that is exit 3. `log.follow` is
++  switched off for the walk because under `log.follow=true` git reads a new shard as a copy of the ledger and answers with the
++  commits that added the ledger. Measured with the issue's own repro script: the last proof exits 0 under 1.9.0 and exits 1 under
++  1.9.1, naming the missing record. `tools/test_methodology_trim.py`: `TestTheProofJudgesTheTrimNotTheNewestAdd`, 14 tests, 11
++  red on 1.9.0 and all green; the helpers `sh` and `run_trim` now give their commands `stdin=subprocess.DEVNULL` (a command that
++  reads an inherited stdin once hung a whole run of the file for three days, silently); 294 tests (2 skipped), up from 280; the
++  `trimmer-unit-tests` gate 280 → 294, a tightening. Proofs already written keep the old walk; `--reverify` applies this one. A
++  patch release: no new finding code, and a trim writes what it wrote, its proof apart.
++
+ ### 2026-12-12 · [ad hoc] Ratchet: three floors raised to what the merged tree measures
+ 
+ - **Action:** S46, after PRs #102, #103, #104, #98 and #96. `tests-sh-passed` 262 → 264,
+diff --git a/starter-kit/methodology_trim.py b/starter-kit/methodology_trim.py
+index 12f984a9..3e0cb333 100644
+--- a/starter-kit/methodology_trim.py
++++ b/starter-kit/methodology_trim.py
+@@ -51,7 +51,23 @@ import subprocess
+ import sys
+ from pathlib import Path
+ 
+-TRIM_VERSION = "1.9.0"   # 1.9.0: issue #93, FRONTIER_FRONT_MATTER_UNCOMMITTED -- a third write-time warning, beside
++TRIM_VERSION = "1.9.1"   # 1.9.1: issue #97 -- the proof took the NEWEST commit that added the shard
++                         # for the trim commit, so a shard deleted and restored was judged against
++                         # the restore commit, and a trim that had lost a record printed OK. The
++                         # proof now judges the newest change that took records out of the ledger and
++                         # put them in the shard: the working tree against HEAD first, then each
++                         # commit that added the shard. The OLDEST add, the other obvious choice,
++                         # judges the reverted trim when a trim is reverted and written again under
++                         # the same name (an uncommitted rewrite was already judged that way). With
++                         # no such change the proof FAILS -- a shard first added by a merge commit, or
++                         # added after its records had left the ledger, printed OK having compared
++                         # nothing -- and in a shallow clone that is exit 3. The walk sets
++                         # log.follow=false: under log.follow=true git read a new shard as a copy of
++                         # the ledger and a lossless trim could not be proved. Proofs already written
++                         # keep the old walk; `--reverify` applies this one. Patch, not minor: no new
++                         # finding code, and a trim writes what it wrote, its proof apart.
++                         #
++                         # 1.9.0: issue #93, FRONTIER_FRONT_MATTER_UNCOMMITTED -- a third write-time warning, beside
+                          # FRONTIER_PENDING_STUB and FRONTIER_FINALIZE_UNCOMMITTED. The proof's L2 requires every
+                          # non-blank line of the parent's front matter to survive in the trim commit, while the
+                          # writer's own L2 compares the working tree before and after its run, so an edit above
+@@ -1394,15 +1410,20 @@ set -u
+ cd "$(git rev-parse --show-toplevel)" || exit 3
+ LIVE=@@LIVE@@
+ SHARD=@@SHARD@@
+-# The walk that finds the trim commit. An EMPTY answer means the shard is not in history yet (an
+-# uncommitted trim, which the script below proves against HEAD). A walk that FAILS is a different
+-# thing: with stderr discarded and the failure ignored it read as "empty", and a committed trim was
+-# "proved" against a working tree that equals HEAD and printed OK having compared nothing.
+-TRIM_SHA="$(git log --diff-filter=A -1 --format=%H -- "$SHARD" 2>/dev/null)" || {
++# The walk that lists every commit that ADDED the shard, newest first. Usually there is one, the trim
++# commit. A shard deleted and later restored, or a trim reverted and written again under the same
++# name, gives more, so which of them is the trim is decided below, by what each took out of the
++# ledger: the newest add alone is a restore commit as often as a trim, and judged that way a lossy
++# trim read OK (issue #97); the oldest alone is the reverted trim. log.follow is switched off because
++# under the user setting log.follow=true git reads a new shard as a COPY of the ledger and answers
++# with the commits that added the ledger. A walk that FAILS is not an empty answer: with stderr
++# discarded and the failure ignored it read as "empty", and a committed trim was "proved" against a
++# working tree that equals HEAD and printed OK having compared nothing.
++TRIM_ADDS="$(git -c log.follow=false log --topo-order --diff-filter=A --format=%H -- "$SHARD" 2>/dev/null)" || {
+     echo "verify: cannot walk the history for $SHARD -- the proof did not finish; this is not a verdict (exit 3)" >&2
+     exit 3
+ }
+-export LIVE SHARD TRIM_SHA
++export LIVE SHARD TRIM_ADDS
+ # -I (isolated): no working directory on sys.path and no PYTHON* environment. This script reads the
+ # tree it checks, and a plain `python3 -` would import a difflib.py or subprocess.py planted at
+ # the repository root and still end at exit 0. Standard library only, so nothing needs the path.
+@@ -1563,11 +1584,12 @@ def absent(why):
+     sys.exit(1)
+ 
+ 
+-def show(ref, path):
+-    # Three questions, in this order, because they have three different answers. Can the commit
+-    # be read at all (a shallow clone lacks the trim commit's parent)? Can its tree be read, and
+-    # does the path appear in it? Can the blob be read (a partial clone fetches it on demand)?
+-    # Only the first and the third are "did not finish"; a path missing from a readable tree is a FAIL.
++def committed(ref, path):
++    # `path` as the commit `ref` holds it, or None when `ref` can be read and does not hold it.
++    # Three questions, in this order, because they have different answers. Can the commit be read
++    # at all (a shallow clone lacks the trim commit's parent)? Can its tree be read, and does the
++    # path appear in it? Can the blob be read (a partial clone fetches it on demand)? Only a failure
++    # to READ is "did not finish"; a path missing from a readable tree is an answer.
+     if subprocess.run(["git", "rev-parse", "--verify", "-q", ref + "^{commit}"],
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode:
+         unfinished("cannot read %s:%s" % (ref, path))
+@@ -1576,8 +1598,7 @@ def show(ref, path):
+     if tree.returncode:
+         unfinished("cannot read the tree of %s (for %s)" % (ref, path))
+     if not tree.stdout.strip():
+-        absent("%s is absent from %s, a commit this clone can read: there is nothing to account "
+-               "for the records against" % (path, ref))
++        return None
+     p = subprocess.run(["git", "show", "%s:%s" % (ref, path)], stdout=subprocess.PIPE,
+                        stderr=subprocess.DEVNULL)
+     if p.returncode:
+@@ -1585,24 +1606,91 @@ def show(ref, path):
+     return p.stdout.decode("utf-8")
+ 
+ 
+-def readf(path):
++def show(ref, path):
++    text = committed(ref, path)
++    if text is None:
++        absent("%s is absent from %s, a commit this clone can read: there is nothing to account "
++               "for the records against" % (path, ref))
++    return text
++
++
++def working(path):
++    # `path` as the working tree holds it, or None when it is not there.
+     try:
+         with open(path, "r", encoding="utf-8", newline="") as fh:
+             return fh.read()
+     except FileNotFoundError:
+-        absent("%s does not exist in the working tree" % path)
++        return None
+     except OSError as e:
+         unfinished("cannot read %s (%s)" % (path, e.strerror or e))
+ 
+ 
++def readf(path):
++    text = working(path)
++    if text is None:
++        absent("%s does not exist in the working tree" % path)
++    return text
++
++
++def anchor(rec):
++    # The record's own first content line — its heading for a heading-kind ledger, its first
++    # key: value line for a fence-kind one. Used only to LABEL records in the report; nothing
++    # below decides pass or fail from it.
++    for ln in rec.splitlines():
++        s = ln.rstrip()
++        if s.strip() and not FENCE.match(s):
++            return s.strip()
++    return ""
++
++
++# --- WHICH change is the trim of this shard? (issue #97) --------------------------------------
++#
++# The trim is a change that took records OUT of the ledger and put them in this shard. The working
++# tree against HEAD is asked first (a trim not yet committed, which may reuse the name of a shard
++# history already holds), then each commit that added the shard, newest first, against its parent.
++# A restore takes nothing out of the ledger, so it is passed over; so is a trim of other records.
++# Records are recognised by their first two content lines, not their bytes: a trim that lost or
++# altered a record must still be CHOSEN, so that L1 and L3 can report it, and a checkout that only
++# changed line endings must not look like a change at all.
++def first_two(rec):
++    lines = [ln.strip() for ln in rec.splitlines() if ln.strip() and not FENCE.match(ln.rstrip())]
++    return tuple(lines[:2])
++
++
++def trimmed_into_shard(before, after, shard):
++    if before is None or shard is None:
++        return False
++    left = Counter(map(first_two, zones(before)[1])) - Counter(map(first_two, zones(after or "")[1]))
++    held = set(first_two(invert(r)) for r in zones(shard)[1])
++    return any(key in held for key in left.elements())
++
++
++def find_trim():
++    # (the trim commit, or "" for the working tree; whether one was found; adds passed over)
++    held = working(SHARD)
++    if held is not None and trimmed_into_shard(committed("HEAD", LIVE), working(LIVE), held):
++        return "", True, 0
++    for passed, sha in enumerate(ADDS):
++        if trimmed_into_shard(committed(sha + "^", LIVE), committed(sha, LIVE), committed(sha, SHARD)):
++            return sha, True, passed
++    # No change took records from the ledger into the shard. The checks still run, on the oldest
++    # add or on the working tree, so that what they can see is reported; the verdict is FAIL below.
++    return (ADDS[-1] if ADDS else ""), False, 0
++
++
+ LIVE, SHARD = os.environ["LIVE"], os.environ["SHARD"]
+-TRIM = os.environ["TRIM_SHA"]
++ADDS = os.environ["TRIM_ADDS"].split()
++TRIM, FOUND, PASSED = find_trim()
++if not FOUND and subprocess.run(["git", "rev-parse", "--is-shallow-repository"], stdout=subprocess.PIPE,
++                                stderr=subprocess.DEVNULL).stdout.strip() == b"true":
++    unfinished("this clone is shallow and holds no commit that trimmed records into %s" % SHARD)
+ if TRIM:
+     before, after, shard = show(TRIM + "^", LIVE), show(TRIM, LIVE), show(TRIM, SHARD)
+-    origin = "the trim commit " + TRIM[:7]
++    origin = ("the trim commit " if FOUND else "no trim found; checked the commit ") + TRIM[:7]
+ else:
+     before, after, shard = show("HEAD", LIVE), readf(LIVE), readf(SHARD)
+-    origin = "HEAD vs the working tree (trim not yet committed)"
++    origin = ("HEAD vs the working tree (trim not yet committed)" if FOUND
++              else "no trim found; checked HEAD against the working tree")
+ 
+ bfront, br, bfoot = zones(before)
+ afront, ar, afoot = zones(after)
+@@ -1610,17 +1698,9 @@ sfront, sr, _sfoot = zones(shard)
+ sr_inv = [invert(r) for r in sr]
+ fails = []
+ ran = []
+-
+-
+-def anchor(rec):
+-    # The record's own first content line — its heading for a heading-kind ledger, its first
+-    # key: value line for a fence-kind one. Used only to LABEL records in the report; nothing
+-    # below decides pass or fail from it.
+-    for ln in rec.splitlines():
+-        s = ln.rstrip()
+-        if s.strip() and not FENCE.match(s):
+-            return s.strip()
+-    return ""
++if not FOUND:
++    fails.append("no record left %s for %s, in the working tree or in any commit that added the "
++                 "shard: there is no trim here to prove" % (LIVE, SHARD))
+ 
+ 
+ # --- What the TRIM COMMIT introduced, MEASURED rather than assumed (BL-36) -------------------
+@@ -1773,6 +1853,17 @@ else:
+ # record carrying the same anchor. Still narrow on purpose: an edit to any other record, or one
+ # whose anchor changed, gets no such note.
+ notes = []
++if PASSED:
++    notes.append(
++        "passed over %d newer commit(s) that added the shard and took none of its records out of "
++        "%s (a delete and restore looks like this): the verdict above is about the trim, not about "
++        "a copy of the shard restored later" % (PASSED, LIVE))
++if not FOUND:
++    notes.append(
++        "a trim takes records out of the ledger and puts them in the shard in one change, and none "
++        "is visible: the records may have left the ledger in an earlier commit, the shard may first "
++        "appear in a merge commit (the walk reads no merge diffs), or it may hold none of the "
++        "records it should. Compare it by hand with the ledger from before the trim.")
+ frontier_edit = (len(absent_records) == 1 and br and absent_records[0] == br[0]
+                  and anchor(absent_records[0]) != ""
+                  and any(anchor(a) == anchor(absent_records[0]) for a in added_records))
+diff --git a/tools/test_methodology_trim.py b/tools/test_methodology_trim.py
+index f798a756..0e95c63d 100644
+--- a/tools/test_methodology_trim.py
++++ b/tools/test_methodology_trim.py
+@@ -651,7 +651,10 @@ class TestTrigger(unittest.TestCase):
+ # =============================================================================================
+ 
+ def sh(cwd, *args):
+-    return subprocess.run(list(args), cwd=str(cwd), stdout=subprocess.PIPE,
++    # stdin is /dev/null, never inherited: a command that reads it (`git hash-object --stdin`) then
++    # reads an empty input instead of waiting on whatever the suite was started from. Inherited, it
++    # hung a full run of this file for three days with no output and no error.
++    return subprocess.run(list(args), cwd=str(cwd), stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                           stderr=subprocess.STDOUT, text=True)
+ 
+ 
+@@ -748,7 +751,8 @@ def make_handoff_repo(tmp, n_hf_records=6, hf_body=34000, n_cl_records=3, cl_bod
+ 
+ def run_trim(repo, *args):
+     return subprocess.run([sys.executable, str(TRIM_PY)] + list(args), cwd=str(repo),
+-                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
++                          stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
++                          text=True)
+ 
+ 
+ # =============================================================================================
+@@ -1754,9 +1758,9 @@ class TestVerifyShAppendTamperEvadesSubstringCheck(unittest.TestCase):
+ # status -- the class of 1.1.2 and 1.1.3.
+ #
+ # THE CONTROLS ARE AS LOAD-BEARING AS THE FIX. Every one is built INSIDE the trim commit: the proof
+-# reads the shard as the commit that ADDED it wrote it (`TRIM_SHA` is
+-# `git log --diff-filter=A -1 -- $SHARD`), so a tamper committed afterwards is invisible to it by
+-# design and a control built that way passes for the wrong reason: it can never fail.
++# reads the shard as the commit that trimmed into it wrote it (one of the commits that ADDED the
++# shard, `TRIM_ADDS`), so a tamper committed afterwards is invisible to it by design and a control
++# built that way passes for the wrong reason: it can never fail.
+ # =============================================================================================
+ 
+ # > 24 characters, the length filter's threshold, so the clause is live for it.
+@@ -4748,7 +4752,7 @@ class TestTheTimingRuleIsTheOneTheProofEnforces(unittest.TestCase):
+ # =============================================================================================
+ # Found while testing the maintainer's point 1, and not one of the nine. The proof finds the trim
+ # commit with `git log --diff-filter=A -- <shard>`, discarding stderr. If that walk FAILS (a
+-# treeless partial clone whose remote is gone; a damaged object store) TRIM_SHA is empty, the
++# treeless partial clone whose remote is gone; a damaged object store) the answer is empty, the
+ # proof runs in its "trim not yet committed" mode -- HEAD's copy of the live ledger against the
+ # working tree's, the same file -- and prints OK for a trim that is committed and was never
+ # compared. Present in 1.5.0. A walk that fails is "the proof did not finish", exit 3.
+@@ -4798,6 +4802,262 @@ class TestAFailedHistoryWalkIsNotAnUncommittedTrim(unittest.TestCase):
+             self.assertNotIn("not yet committed", v.stdout, "and must not pretend the trim is uncommitted")
+ 
+ 
++# =============================================================================================
++# Upstream issue #97: the proof found the trim commit with `git log --diff-filter=A -1`, the NEWEST
++# commit that added the shard. Delete a shard and restore it and the newest add is the restore
++# commit; judged that way the ledger did not change, nothing was "archived", the shard's records all
++# counted as "added", and a trim that had lost a record printed OK.
++#
++# The oldest add is not the answer either: the trimmer reuses a shard name once the working tree no
++# longer holds it, so after a trim is reverted and written again the oldest add is the REVERTED
++# trim. What identifies the trim is what a change did: it took records out of the ledger and put
++# them in this shard. The proof judges the newest such change, the uncommitted one first, and when
++# there is none it says so as a FAIL; it never prints OK for a state in which nothing moved.
++# =============================================================================================
++
++class TestTheProofJudgesTheTrimNotTheNewestAdd(unittest.TestCase):
++
++    DROPPED = r"(?s)```handoff\nsession: S3\n.*?(?=```handoff\n)"
++
++    def _commit(self, p, message):
++        sh(p, "git", "add", "-A")
++        r = sh(p, "git", "commit", "-qm", message)
++        self.assertEqual(r.returncode, 0, r.stdout)
++        return sh(p, "git", "rev-parse", "HEAD").stdout.strip()
++
++    def _trim(self, p, *extra):
++        r = run_trim(p, "--file", "HANDOFFS.md", "--write", "--today", "2026-02-01", *(extra or ("--cut", "2")))
++        self.assertIn("[WROTE]", r.stdout, r.stdout)
++        found = sh(p, "git", "ls-files", "--others", "--exclude-standard", "docs/archive").stdout.split()
++        return [f for f in found if f.endswith(".md")][0]
++
++    def _drop(self, p, rel, pattern=DROPPED):
++        """Lose one archived record from the shard."""
++        f = p / rel
++        text = f.read_text(encoding="utf-8")
++        lossy = re.sub(pattern, "", text, count=1)
++        self.assertNotEqual(lossy, text, "fixture: nothing was dropped")
++        f.write_text(lossy, encoding="utf-8")
++
++    def _delete_and_restore(self, p, rel, with_ledger_entry=False):
++        def entry(what):
++            if with_ledger_entry:      # the shape the ledger co-staging hook forces on every commit
++                f = p / "CHANGELOG.md"
++                f.write_text(f.read_text(encoding="utf-8").replace(
++                    "### ", "### 2026-02-02 · [ad hoc] %s\n\nbody\n\n### " % what, 1), encoding="utf-8")
++        held = (p / rel).read_bytes()
++        sh(p, "git", "rm", "-q", rel)
++        entry("delete the shard")
++        self._commit(p, "delete the shard")
++        (p / rel).write_bytes(held)
++        entry("restore the shard")
++        return self._commit(p, "restore the shard")
++
++    def _proof(self, p, rel, script=None):
++        if script is None:
++            return sh(p, "bash", rel + ".verify.sh")
++        return sh(p, "bash", "-c", script)
++
++    def _assert_the_loss_is_reported(self, v, trim_sha):
++        self.assertEqual(v.returncode, 1, v.stdout)
++        self.assertIn("source : the trim commit %s" % trim_sha[:7], v.stdout)
++        self.assertIn("MISSING: session: S3", v.stdout)
++        self.assertNotIn("OK:", v.stdout)
++
++    def test_control_the_lossy_trim_is_red_as_committed(self):
++        with tempfile.TemporaryDirectory() as tmp:
++            p = make_handoff_repo(tmp)
++            rel = self._trim(p)
++            self._drop(p, rel)
++            trim = self._commit(p, "trim, losing a record")
++            self._assert_the_loss_is_reported(self._proof(p, rel), trim)
++
++    def test_a_lossy_trim_stays_red_after_the_shard_is_deleted_and_restored(self):
++        with tempfile.TemporaryDirectory() as tmp:
++            p = make_handoff_repo(tmp)
++            rel = self._trim(p)
++            self._drop(p, rel)
++            trim = self._commit(p, "trim, losing a record")
++            restore = self._delete_and_restore(p, rel)
++            self.assertEqual(sh(p, "git", "log", "--diff-filter=A", "-1", "--format=%H", "--", rel).stdout.strip(),
++                             restore, "control: the newest add really is the restore commit")
++            v = self._proof(p, rel)
++            self._assert_the_loss_is_reported(v, trim)
++            self.assertIn("passed over 1 newer commit(s)", v.stdout)
++
++    def test_reverify_reports_it_too(self):
++        with tempfile.TemporaryDirectory() as tmp:
++            p = make_handoff_repo(tmp)
++            rel = self._trim(p)
++            self._drop(p, rel)
++            self._commit(p, "trim, losing a record")
++            self._delete_and_restore(p, rel)
++            r = run_trim(p, "--reverify", rel)
++            self.assertIn("[REVERIFY_VERDICT] exit 1", r.stdout, r.stdout)
++            self.assertIn("MISSING: session: S3", r.stdout)
++
++    def test_a_lossless_trim_is_proved_against_its_own_commit_after_a_restore(self):
++        with tempfile.TemporaryDirectory() as tmp:
++            p = make_handoff_repo(tmp)
++            rel = self._trim(p)
++            trim = self._commit(p, "trim")
++            self._delete_and_restore(p, rel)
++            v = self._proof(p, rel)
++            self.assertEqual(v.returncode, 0, v.stdout)
++            self.assertIn("source : the trim commit %s" % trim[:7], v.stdout)
++            self.assertIn("6 before = 2 retained + 4 archived", v.stdout)
++
++    def test_a_restore_that_also_writes_a_ledger_entry_is_still_passed_over(self):
++        with tempfile.TemporaryDirectory() as tmp:
++            p = make_repo(tmp)
++            r = run_trim(p, "--file", "CHANGELOG.md", "--write", "--today", "2026-02-01")
++            self.assertIn("[WROTE]", r.stdout, r.stdout)
++            rel = sorted((p / "docs" / "archive").glob("CHANGELOG-through-*.md"))[0].relative_to(p).as_posix()
++            self._drop(p, rel, r"(?s)### \S+ · \[ad hoc\] entry 20\n.*?(?=### )")
++            trim = self._commit(p, "trim, losing an entry")
++            self._delete_and_restore(p, rel, with_ledger_entry=True)
++            v = self._proof(p, rel)
++            self.assertEqual(v.returncode, 1, v.stdout)
++            self.assertIn("source : the trim commit %s" % trim[:7], v.stdout)
++            self.assertIn("entry 20", v.stdout.split("MISSING:", 1)[-1].splitlines()[0])
++
++    def _reverted_then_trimmed_again(self, p, lossy, commit):
++        first = self._trim(p)
++        self._commit(p, "trim 1")
++        r = sh(p, "git", "revert", "--no-edit", "HEAD")
++        self.assertEqual(r.returncode, 0, r.stdout)
++        rel = self._trim(p)
++        self.assertEqual(rel, first, "control: the second trim reuses the first one's shard name")
++        if lossy:
++            self._drop(p, rel)
++        return rel, (self._commit(p, "trim 2") if commit else None)
++
++    def test_after_a_revert_the_second_trim_is_the_one_judged(self):
++        with tempfile.TemporaryDirectory() as tmp:
++            p = make_handoff_repo(tmp)
++            rel, second = self._reverted_then_trimmed_again(p, lossy=True, commit=True)
++            self._assert_the_loss_is_reported(self._proof(p, rel), second)
++            # NARROWED: walking to the OLDEST add, the issue's first suggestion, judges the reverted
++            # trim and passes the loss.
++            script = (p / (rel + ".verify.sh")).read_text(encoding="utf-8")
++            narrowed = script.replace('-- "$SHARD" 2>/dev/null)"', '-- "$SHARD" 2>/dev/null | tail -1)"')
++            self.assertNotEqual(narrowed, script, "fixture: the walk line was not found")
++            v = self._proof(p, rel, narrowed)
++            self.assertEqual(v.returncode, 0, v.stdout)
++
++    def test_after_a_revert_an_uncommitted_second_trim_is_the_one_judged(self):
++        with tempfile.TemporaryDirectory() as tmp:
++            p = make_handoff_repo(tmp)
++            rel, _ = self._reverted_then_trimmed_again(p, lossy=True, commit=False)
++            v = self._proof(p, rel)
++            self.assertEqual(v.returncode, 1, v.stdout)
++            self.assertIn("not yet committed", v.stdout)
++            self.assertIn("MISSING: session: S3", v.stdout)
++
++    def test_control_a_lossless_uncommitted_second_trim_passes_against_head(self):
++        with tempfile.TemporaryDirectory() as tmp:
++            p = make_handoff_repo(tmp)
++            rel, _ = self._reverted_then_trimmed_again(p, lossy=False, commit=False)
++            v = self._proof(p, rel)
++            self.assertEqual(v.returncode, 0, v.stdout)
++            self.assertIn("not yet committed", v.stdout)
++
++    def test_a_later_uncommitted_trim_does_not_displace_an_earlier_shards_commit(self):
++        with tempfile.TemporaryDirectory() as tmp:
++            p = make_handoff_repo(tmp)
++            first = self._trim(p, "--cut", "4")
++            trim = self._commit(p, "trim 1")
++            second = self._trim(p, "--cut", "2", "--force")
++            self.assertNotEqual(first, second, "control: two different shards")
++            v = self._proof(p, first)
++            self.assertEqual(v.returncode, 0, v.stdout)
++            self.assertIn("source : the trim commit %s" % trim[:7], v.stdout)
++
++    def _assert_no_trim_found(self, v):
++        self.assertEqual(v.returncode, 1, v.stdout)
++        self.assertIn("FAIL: no record left HANDOFFS.md for", v.stdout)
++        self.assertNotIn("OK:", v.stdout)
++        self.assertNotIn("source : the trim commit", v.stdout)
++
++    def test_a_shard_first_added_by_a_merge_commit_is_not_proved_against_itself(self):
++        """The walk reads no merge diffs, so it finds no add; the proof then compared HEAD with a
++        working tree equal to it, and said OK."""
++        with tempfile.TemporaryDirectory() as tmp:
++            p = make_handoff_repo(tmp)
++            rel = self._trim(p)
++            self._drop(p, rel)
++            sh(p, "git", "add", "-A")
++            tree = sh(p, "git", "write-tree").stdout.strip()
++            side = sh(p, "git", "commit-tree", "HEAD^{tree}", "-p", "HEAD", "-m", "side").stdout.strip()
++            merge = sh(p, "git", "commit-tree", tree, "-p", "HEAD", "-p", side, "-m", "merge that trims").stdout.strip()
++            self.assertEqual(sh(p, "git", "reset", "-q", "--soft", merge).returncode, 0)
++            self.assertEqual(sh(p, "git", "status", "--porcelain").stdout, "", "control: all committed")
++            self.assertEqual(sh(p, "git", "log", "--diff-filter=A", "--format=%H", "--", rel).stdout, "",
++                             "control: the walk sees no commit that added the shard")
++            self._assert_no_trim_found(self._proof(p, rel))
++
++    def test_a_shard_committed_after_the_records_left_the_ledger_is_not_proved(self):
++        with tempfile.TemporaryDirectory() as tmp:
++            p = make_handoff_repo(tmp)
++            rel = self._trim(p)
++            self._drop(p, rel)
++            sh(p, "git", "add", "HANDOFFS.md", "CHANGELOG.md")
++            self.assertEqual(sh(p, "git", "commit", "-qm", "the ledger half").returncode, 0)
++            self._commit(p, "the shard, later")
++            self._assert_no_trim_found(self._proof(p, rel))
++
++    def test_in_a_shallow_clone_a_restore_alone_is_not_a_verdict(self):
++        with tempfile.TemporaryDirectory() as tmp, tempfile.TemporaryDirectory() as other:
++            p = make_handoff_repo(tmp)
++            rel = self._trim(p)
++            self._commit(p, "trim")
++            self._delete_and_restore(p, rel)
++            clone = Path(other) / "clone"
++            r = sh(other, "git", "clone", "-q", "--depth", "2", p.resolve().as_uri(), str(clone))
++            self.assertEqual(r.returncode, 0, r.stdout)
++            self.assertEqual(sh(clone, "git", "rev-list", "--count", "HEAD").stdout.strip(), "2",
++                             "control: the trim commit is not in the clone")
++            v = self._proof(clone, rel)
++            self.assertEqual(v.returncode, 3, v.stdout)
++            self.assertIn("did not finish", v.stdout)
++            self.assertNotIn("OK:", v.stdout)
++
++    def test_the_log_follow_setting_does_not_move_the_walk(self):
++        """Under log.follow=true git reads a new shard as a COPY of the ledger, so the add filter
++        answered with the commit that added the ledger and a lossless trim could not be proved."""
++        with tempfile.TemporaryDirectory() as tmp:
++            p = make_handoff_repo(tmp)
++            empty = sh(p, "git", "hash-object", "-t", "tree", "-w", "--stdin").stdout.strip()
++            root = sh(p, "git", "commit-tree", empty, "-m", "root").stdout.strip()
++            seed = sh(p, "git", "commit-tree", "HEAD^{tree}", "-p", root, "-m", "seed").stdout.strip()
++            self.assertEqual(sh(p, "git", "reset", "-q", "--soft", seed).returncode, 0)
++            rel = self._trim(p)
++            trim = self._commit(p, "trim")
++            sh(p, "git", "config", "log.follow", "true")
++            self.assertTrue(sh(p, "git", "log", "-1", "--name-status", "--format=", "--", rel).stdout.strip()
++                            .startswith("C"), "control: under the setting git calls the shard a copy")
++            v = self._proof(p, rel)
++            self.assertEqual(v.returncode, 0, v.stdout)
++            self.assertIn("source : the trim commit %s" % trim[:7], v.stdout)
++
++    def test_crlf_checkout_of_a_committed_trim_is_still_proved_against_its_commit(self):
++        """The working tree is asked first, so it must not be mistaken for an uncommitted trim when
++        only its line endings differ from HEAD's."""
++        with tempfile.TemporaryDirectory() as tmp:
++            p = make_handoff_repo(tmp)
++            rel = self._trim(p)
++            trim = self._commit(p, "trim")
++            sh(p, "git", "config", "core.autocrlf", "true")
++            for name in ("HANDOFFS.md", rel):
++                (p / name).unlink()
++            sh(p, "git", "checkout", "-q", "--", "HANDOFFS.md", rel)
++            for name in ("HANDOFFS.md", rel):
++                self.assertIn(b"\r\n", (p / name).read_bytes(), "control: the checkout is CRLF")
++            r = run_trim(p, "--reverify", rel)
++            self.assertIn("[REVERIFY_VERDICT] exit 0", r.stdout, r.stdout)
++            self.assertIn("source : the trim commit %s" % trim[:7], r.stdout)
++
++
+ # =============================================================================================
+ # Issue #93, the third order -- an uncommitted edit to a ledger's FRONT MATTER. The proof's L2
+ # requires every non-blank line of the parent's front matter to survive verbatim in the trim
+-- 
+2.56.0
+

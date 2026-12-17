@@ -1,0 +1,6 @@
+proof after the lossy trim: exit 1
+source : the trim commit b0fd7e0
+records: 6 before = 2 retained + 3 archived; added by the trim commit: 0
+FAIL: L1 records-zone concatenation is not byte-identical
+FAIL: L3 1 record(s) present before the trim are MISSING from live+shard afterwards
+proof after delete + restore: exit 1
