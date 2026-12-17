@@ -315,6 +315,14 @@ than trusting this sentence. Written by `methodology_trim.py` v1.12.0.
 
 ## 2026-12
 
+### 2026-12-17 · [ad hoc] Ledger trim: `HANDOFFS.md` → `docs/archive/HANDOFFS-through-2026-12-13.md` (2 record(s), 58,474 B → 40,552 B)
+
+**Written by:** `methodology_trim.py` v1.12.0 — a tool action, not a session's judgment.
+Moved the oldest **2** record(s) (2026-12-12 → 2026-12-13) out of [`HANDOFFS.md`](HANDOFFS.md) into
+[`docs/archive/HANDOFFS-through-2026-12-13.md`](docs/archive/HANDOFFS-through-2026-12-13.md). Losslessness is asserted by L1 (records-zone concatenation), L2 (zone
+pinning) and L3 (record partition), and is **re-derivable** — run [`docs/archive/HANDOFFS-through-2026-12-13.md.verify.sh`](docs/archive/HANDOFFS-through-2026-12-13.md.verify.sh)
+rather than trusting a digest printed here. Live file 58,474 B → 40,552 B (−30.6%).
+
 ### 2026-12-16 · [ad hoc] S486 close-out (final) -- BL-117 Phase 1 is built, measured and pushed to the fork; nothing sent to `KJ5HST/methodology`; #99 unchanged and waiting on the maintainer
 
 The `HANDOFFS.md` receipt is written whole (`status: complete`, self-score 8, predecessor S485 scored 8). **Actions this session, each its own commit:** `c2f8d9e0` the `CHANGELOG.md` trim (110 of 154 records, 198,249 B to 98,168 B); `f016843c` the claim; `5d756c81` the tools and Test 66; `0117306c` the floor 716 to 726; `ea214842` and `d7407767` the evidence; `ff948212` the plan's status block and the BL-117 row; this commit, the receipt, this entry and `gate-run-ff948212-final-standard.txt`. **Non-commit actions, each at the operator's own yes at a picker:** `bf950c2a` pushed to the fork's `origin/main` at Phase 0 (`0b4b2f0a..bf950c2a`); `ff948212` pushed at close-out (`bf950c2a..ff948212`; no `#N` in any message of either push). **Final whole ratchet** on `ff948212`, `--no-local` clone, hooks set, commit-graph written, serial, stdin closed, standard interpreters: `quality_ratchet: 27/27 pass · 0 fail · 0 unmeasured · results 4b535e3db801 · manifest 457d991d4d1b` in 19 min 10 s (the results hash differs from the two runs on `0117306c` because `backlog-size` reads 53,931 B where it read 53,881 B). **Upstream re-read at 2026-12-16T17:35Z:** `bin/upstream-news --since 2026-12-15T01:12:00Z` read 3 threads, 0 events by anyone but the operator; `upstream/main` `85b8d403`; #99 `a90490cc` CLEAN, 2 comments, 0 reviews; issues #97 and #100 unchanged. **3C:** no fork-learnings row appended, so no retirement owed (rows #70, #56 and #97 considered; Test 66 is the enforcement). `HANDOFFS.md` now holds five receipts: the next session trims it (`--cut 3 --write`, own commit, fold apart). This commit is local.
