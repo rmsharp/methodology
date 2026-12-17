@@ -315,6 +315,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.12.0.
 
 ## 2026-12
 
+### 2026-12-17 · [BL-117] S488 target 4 evidence, scripts 2 of 4 -- setup_clones.sh, run_all.sh, time_suites.py, controls.py
+
+Evidence for `docs/planning/bl117-target4-plan.md`, in `docs/planning/bl117-target4-plan-evidence/`: the scripts that build the two scratch clones, run the serial measurement with hard limits and a done-file, time Test 18's ten commands, and run the three controls. Four files plus this ledger file (the five-file cap); nothing in the tooling changed.
+
 ### 2026-12-17 · [BL-117] S488 target 4 plan written -- run the nine suites once; measured on a scratch-clone prototype; nothing built in the repository, nothing sent to KJ5HST/methodology
 
 Deliverable: `docs/planning/bl117-target4-plan.md`, the plan for BL-117 target 4 (the nine unit-test suites that run once inside `bin/tests.sh` Test 18 and once more as gates). The design: Test 18 prints each suite's count (`  suite-count: <gate> <N>`) and the nine count gates take `bash bin/tests.sh` as their command and read that line, so the ratchet's per-run memo runs each suite once; no existing `pass` line moves, the floor 726 holds, no gate is added or removed, no distributed file changes. **Measured on a prototype in two scratch clones of `f748fee0`:** the second run costs 329 s (30.8% of the run, up from 18.8% since the lazy walk shortened the rest); the whole 27-gate run read 1,069 s unpatched and 740 s with the change, 27 of 27 gates with the same value and status and the same results hash `4b535e3db801`; three controls (a failing suite, a missing count line, a crash) read as before. The prototype lives only in the scratch clones. This commit: the plan, `make_proto.py`, `prototype.patch` and `saved-outputs.txt`; the other evidence files follow in the next three commits (the five-file cap). Phase 1 (build, one session) is NOT started; the three decisions are his (plan section 6).
