@@ -315,6 +315,14 @@ than trusting this sentence. Written by `methodology_trim.py` v1.12.0.
 
 ## 2026-12
 
+### 2026-12-17 · [ad hoc] S487 fold the `HANDOFFS.md` pointer block into the archive index
+
+Followed the trim entry below, in its own commit as the front matter's note requires (inside the
+trim commit the shipped `.verify.sh` fails L2). Deleted the 4-line pointer block the trimmer left in
+[`HANDOFFS.md`](HANDOFFS.md) (58,474 B → 40,552 B at the trim, 40,103 B after the fold) and added one row
+to [`docs/HANDOFFS_ARCHIVE_INDEX.md`](docs/HANDOFFS_ARCHIVE_INDEX.md): 2 records, 2026-12-12 → 2026-12-13,
+`HANDOFFS-through-2026-12-13.md`, trimmer v1.12.0. `HANDOFFS.md` now holds three receipts (S486, S485, S484).
+
 ### 2026-12-17 · [ad hoc] Ledger trim: `HANDOFFS.md` → `docs/archive/HANDOFFS-through-2026-12-13.md` (2 record(s), 58,474 B → 40,552 B)
 
 **Written by:** `methodology_trim.py` v1.12.0 — a tool action, not a session's judgment.
