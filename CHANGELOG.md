@@ -315,6 +315,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.12.0.
 
 ## 2026-12
 
+### 2026-12-17 · [BL-117] S488 target 4 evidence, scripts 3 of 4 -- shim_count.sh, compare_results.py, precommit_compare.py, inventory.sh
+
+Evidence for `docs/planning/bl117-target4-plan.md`: the invocation-counting shim Phase 1 will use (tried on a two-gate manifest: 2 starts before, 1 after), the gate-by-gate comparison of two results files, the ratchet's own `compare()` on the prototype's manifest change (0 refusals, 18 warnings), and the inventory greps. Four files plus this ledger file; nothing in the tooling changed.
+
 ### 2026-12-17 · [BL-117] S488 target 4 evidence, scripts 2 of 4 -- setup_clones.sh, run_all.sh, time_suites.py, controls.py
 
 Evidence for `docs/planning/bl117-target4-plan.md`, in `docs/planning/bl117-target4-plan-evidence/`: the scripts that build the two scratch clones, run the serial measurement with hard limits and a done-file, time Test 18's ten commands, and run the three controls. Four files plus this ledger file (the five-file cap); nothing in the tooling changed.
