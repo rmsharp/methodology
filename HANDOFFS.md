@@ -59,6 +59,13 @@ trim-and-fold no longer grows this front matter. The fold rule is in the index.
      trim commit the shipped .verify.sh fails L2 (fork Learning #58). -->
 
 ```handoff
+session: S488
+date: 2026-12-17
+status: pending
+active_task: **IN PROGRESS: plan BL-117 target 4 (stop running the nine test suites twice in the fork's 27-gate run), plan only, written to `docs/planning/`, no code.** He chose it at the Phase 0 picker (recommended). The plan must keep `tests-sh-passed` at or above its floor without loosening it. Nothing is sent to `KJ5HST/methodology`; the issue-97 branch stays held until #99 is decided.
+```
+
+```handoff
 session: S487
 date: 2026-12-17
 status: complete
