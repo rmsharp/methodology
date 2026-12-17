@@ -59,6 +59,13 @@ trim-and-fold no longer grows this front matter. The fold rule is in the index.
      trim commit the shipped .verify.sh fails L2 (fork Learning #58). -->
 
 ```handoff
+session: S487
+date: 2026-12-17
+status: pending
+active_task: **IN PROGRESS: upstream issue 97, port the trim-proof fix (fork commit `9c335f03`, trimmer 1.9.1) onto `upstream/main` `85b8d403` as its own pull request branch, tests red first, built and shown to the operator.** He chose it at Phase 0. Before the claim, at his go-aheads: `bd3d1ef1` pushed to the fork, `HANDOFFS.md` trimmed to three receipts (`ce61bc1d`) and its pointer block folded (`16127f1f`); the suite read 726 passed. Nothing is sent to `KJ5HST/methodology`.
+```
+
+```handoff
 session: S486
 date: 2026-12-15
 status: complete

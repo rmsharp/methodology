@@ -315,6 +315,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.12.0.
 
 ## 2026-12
 
+### 2026-12-17 · [ad hoc] S487 claim (in progress) -- upstream issue 97: port the trim-proof fix onto `upstream/main` as its own pull request branch, tests red first, built and shown to the operator; nothing sent to `KJ5HST/methodology`
+
+Claimed after a Phase 0 report and the operator's choice at the picker (option A, the issue-97 port, recommended; the fork commit is `9c335f03`, trimmer 1.9.1, and our reply on #99 promises the port as its own pull request). Phase 0 (read 2026-12-17T16:37Z): 0 undocumented commits, 0 merges, no pending receipt, `check-ledger` and `check-handoff` exit 0; `bin/upstream-news --since 2026-12-16T17:36:00Z` read 3 threads and found 0 events by anyone but the operator; `upstream/main` still `85b8d403` (trimmer 1.9.0 there); #99 still `a90490cc`, CLEAN, 2 comments (his 2026-12-12, ours 2026-12-15), 0 reviews, the only open PR; open issues #97 and #100 unchanged. His first answer at the picker asked for a short benefits text instead; it was answered in the conversation and changed no file. Then, at his two go-aheads, each in its own commit and read back: **(1)** `bd3d1ef1` (S486's close-out) pushed to the fork's `origin/main` (`ff948212..bd3d1ef1`; no `#N` in its message); **(2)** `HANDOFFS.md` trimmed 5 to 3, `ce61bc1d` (58,474 B to 40,552 B, proof L1, L2, L3 OK), and its pointer block folded into `docs/HANDOFFS_ARCHIVE_INDEX.md`, `16127f1f`. `bash bin/tests.sh` after both: 726 passed, 0 failed, 0 skipped. Nothing was sent to `KJ5HST/methodology`; the pull request branch stays local until he says otherwise.
+
 ### 2026-12-17 · [ad hoc] S487 fold the `HANDOFFS.md` pointer block into the archive index
 
 Followed the trim entry below, in its own commit as the front matter's note requires (inside the
