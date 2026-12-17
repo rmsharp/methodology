@@ -1,0 +1,35 @@
+
+[2m──────────────────────────────────────────────────────────────────────────[0m
+  [1mquality gates — run[0m  [32m[1m27/27 pass · 0 fail · 0 unmeasured · results 4b535e3db801 · manifest 457d991d4d1b[0m
+[2m──────────────────────────────────────────────────────────────────────────[0m
+  [2mgate                                    rule    measured  status[0m
+  tests-sh-passed                       >= 726         726  [32mpass[0m
+  tests-sh-failed                         <= 0           0  [32mpass[0m
+  dashboard-unit-tests                  >= 397         397  [32mpass[0m
+  context-budget-unit-tests             >= 205         205  [32mpass[0m
+  trimmer-unit-tests                    >= 337         337  [32mpass[0m
+  close-out-report-unit-tests           >= 103         103  [32mpass[0m
+  upstream-news-unit-tests               >= 55          55  [32mpass[0m
+  ratchet-unit-tests                    >= 207         207  [32mpass[0m
+  layout-unit-tests                      >= 79          79  [32mpass[0m
+  checker-layout-unit-tests              >= 18          18  [32mpass[0m
+  sync-layout-unit-tests                >= 101         101  [32mpass[0m
+  migrate-layout-unit-tests             >= 282         282  [32mpass[0m
+  migrate-layout-unit-tests-fail          <= 0           0  [32mpass[0m
+  layout-literals                         <= 0           0  [32mpass[0m
+  check-links                             <= 0           0  [32mpass[0m
+  check-learnings                         <= 0           0  [32mpass[0m
+  check-handoff-all                       <= 0           0  [32mpass[0m
+  check-ledger                            <= 0           0  [32mpass[0m
+  commit-msg-selftest                     <= 0           0  [32mpass[0m
+  pre-commit-selftest                     <= 0           0  [32mpass[0m
+  backlog-completed-proof                 <= 0           0  [32mpass[0m
+  backlog-detail-proof                    <= 0           0  [32mpass[0m
+  backlog-anchors                         <= 0           0  [32mpass[0m
+  plan-size-directory-move            <= 60000       59977  [32mpass[0m
+  plan-size-pr-composition            <= 30000       29996  [32mpass[0m
+  backlog-size                        <= 54000       53931  [32mpass[0m
+  seed-handoffs-size                  <= 16384       13723  [32mpass[0m
+[2m──────────────────────────────────────────────────────────────────────────[0m
+  [2mcite in the receipt:[0m quality_ratchet: 27/27 pass · 0 fail · 0 unmeasured · results 4b535e3db801 · manifest 457d991d4d1b
+
