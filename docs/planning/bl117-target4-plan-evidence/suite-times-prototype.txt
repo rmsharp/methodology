@@ -1,0 +1,39 @@
+load at start: (3.56494140625, 3.333984375, 3.41455078125)
+suite                                         seconds  exit  Ran N tests
+test_methodology_dashboard.py                    69.1     0          397
+test_methodology_trim.py                         90.4     0          337
+test_context_budget.py                           34.5     0          205
+test_quality_ratchet.py                          94.8     0          207
+test_close_out_report.py                         18.8     0          103
+test_upstream_news.py                             0.1     0           55
+test_layout_resolver.py                           2.4     0           79
+test_checker_layouts.py                           3.4     0           18
+test_sync_layouts.py                             15.1     0          101
+test_migrate_layout.py (two fast classes)         0.9     0           95
+the nine full suites                            328.7
+the ten commands                                329.6
+load at end of the ten: (3.69677734375, 3.14208984375, 3.2451171875)
+
+Test 18 as bin/tests.sh runs it: 329.9 s, exit 0
+== Test 18: dashboard scoring unit tests (BL-5 doc-only reshape) ==
+  suite-count: dashboard-unit-tests 397
+  PASS: dashboard scoring unit tests green
+  suite-count: trimmer-unit-tests 337
+  PASS: ledger trimmer unit tests green
+  suite-count: context-budget-unit-tests 205
+  PASS: context budget gate unit tests green
+  suite-count: ratchet-unit-tests 207
+  PASS: quality ratchet unit tests green
+  suite-count: close-out-report-unit-tests 103
+  PASS: close-out report generator unit tests green
+  suite-count: upstream-news-unit-tests 55
+  PASS: upstream read-back (bin/upstream-news) unit tests green
+  suite-count: layout-unit-tests 79
+  PASS: layout resolver, fixture trees and literal scanner unit tests green
+  suite-count: checker-layout-unit-tests 18
+  PASS: canonical checkers (ledger, receipts, overhead, model report) in both layouts unit tests green
+  suite-count: sync-layout-unit-tests 101
+  PASS: sync layer (manifest table, bin/sync, bin/status, bin/check-links) in both layouts unit tests green
+  PASS: migration tool (bin/migrate-layout) rules and usage unit tests green (the command-level suite is the gate migrate-layout-unit-tests)
+== Summary: 10 passed, 0 failed, 0 skipped ==
+load at end: (2.07666015625, 2.408203125, 2.86962890625)

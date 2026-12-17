@@ -1,0 +1,73 @@
+HEAD f748fee004fc
+
+== 1. Test 18's block in bin/tests.sh: its echo line, the ten commands, the pass lines
+block: lines 265 to 346
+2:if python3 "$METHODOLOGY/tools/test_methodology_dashboard.py"
+11:if python3 "$METHODOLOGY/tools/test_methodology_trim.py"
+20:if python3 "$METHODOLOGY/tools/test_context_budget.py"
+27:if python3 "$METHODOLOGY/tools/test_quality_ratchet.py"
+34:if python3 "$METHODOLOGY/tools/test_close_out_report.py"
+41:if python3 "$METHODOLOGY/tools/test_upstream_news.py"
+49:if python3 "$METHODOLOGY/tools/test_layout_resolver.py"
+58:if python3 "$METHODOLOGY/tools/test_checker_layouts.py"
+67:if python3 "$METHODOLOGY/tools/test_sync_layouts.py"
+77:if python3 "$METHODOLOGY/tools/test_migrate_layout.py" TestThePureRules TestUsageAndNothingToDo
+pass lines in the block: 10
+
+== 2. the gates over the same nine suite commands, and the gates that share one command (the ratchet's memo)
+27 gates declared
+  tests-sh-passed                min 726    bash bin/tests.sh   extract='== Summary: (\\d+) passed'
+  tests-sh-failed                max 0      bash bin/tests.sh   extract='== Summary: \\d+ passed, (\\d+) failed'
+  dashboard-unit-tests           min 397    python3 tools/test_methodology_dashboard.py   extract='Ran (\\d+) tests'
+  context-budget-unit-tests      min 205    python3 tools/test_context_budget.py   extract='Ran (\\d+) tests'
+  trimmer-unit-tests             min 337    python3 tools/test_methodology_trim.py   extract='Ran (\\d+) tests'
+  close-out-report-unit-tests    min 103    python3 tools/test_close_out_report.py   extract='Ran (\\d+) tests'
+  upstream-news-unit-tests       min 55     python3 tools/test_upstream_news.py   extract='Ran (\\d+) tests'
+  ratchet-unit-tests             min 207    python3 tools/test_quality_ratchet.py   extract='Ran (\\d+) tests'
+  layout-unit-tests              min 79     python3 tools/test_layout_resolver.py   extract='Ran (\\d+) tests'
+  checker-layout-unit-tests      min 18     python3 tools/test_checker_layouts.py   extract='Ran (\\d+) tests'
+  sync-layout-unit-tests         min 101    python3 tools/test_sync_layouts.py   extract='Ran (\\d+) tests'
+  migrate-layout-unit-tests      min 282    python3 tools/test_migrate_layout.py   extract='Ran (\\d+) tests'
+  migrate-layout-unit-tests-failed max 0      python3 tools/test_migrate_layout.py   extract=None
+commands shared by two gates: {'bash bin/tests.sh': ['tests-sh-passed', 'tests-sh-failed'], 'python3 tools/test_migrate_layout.py': ['migrate-layout-unit-tests', 'migrate-layout-unit-tests-failed']}
+
+== 3. live files that name each of the nine suite files (archives, evidence, ledgers, plans and backlog excluded)
+test_methodology_dashboard   .quality-gates.json CLAUDE.md README.md bin/_manifest.py bin/tests.sh docs/RELEASE_HISTORY.md docs/planning/backlog-interaction-review-2026-10-18.md starter-kit/methodology_dashboard.py tools/methodology_dashboard.py tools/test_layout_resolver.py tools/test_methodology_dashboard.py 
+test_methodology_trim        .quality-gates.json CLAUDE.md README.md bin/tests.sh docs/audits/2026-08-15-bl36-archive-losslessness.md docs/planning/issue100-batch-a-pr-draft.md docs/planning/srf-red-refusal-adjudication.md tools/test_context_budget.py tools/test_methodology_dashboard.py 
+test_context_budget          .context-budget.json .quality-gates.json CLAUDE.md README.md bin/tests.sh docs/FORK_LEARNINGS.md docs/planning/context-budget-status-pr-body.md docs/planning/fork-learnings-adjudication-2026-09-20.md docs/planning/issue100-batch-a-pr-draft.md docs/planning/issue95-pr-draft.md 
+test_quality_ratchet         .quality-gates.json CLAUDE.md README.md bin/tests.sh docs/planning/bl117-performance-profile.md 
+test_close_out_report        .quality-gates.json README.md bin/tests.sh docs/planning/close-out-report-fix-routing.md docs/planning/close-out-report-prototype/p2_live_scenarios.sh starter-kit/close_out_report.py 
+test_upstream_news           .quality-gates.json bin/tests.sh bin/upstream-news 
+test_layout_resolver         .quality-gates.json CLAUDE.md bin/tests.sh docs/planning/upstream-pr-body.md tools/layout_fixtures.py tools/test_layout_resolver.py tools/test_sync_layouts.py 
+test_checker_layouts         .quality-gates.json CLAUDE.md bin/tests.sh tools/test_sync_layouts.py 
+test_sync_layouts            .quality-gates.json CLAUDE.md bin/tests.sh tools/test_migrate_layout.py 
+
+== 4. code that reads bin/tests.sh as text or by its Test 18 lines
+tools/test_context_budget.py:1455:        text = (REPO / "bin" / "tests.sh").read_text(encoding="utf-8")
+(the test at tools/test_context_budget.py:1455 reads bin/tests.sh text for ONE line: the export of METHODOLOGY_REMOTE_CHECK=0)
+
+== 5. is the line token 'suite-count:' used by any live file
+(end)
+
+== 6. the ratchet: a changed command or extract is a WARNING, a lowered floor or a removed gate is REFUSED; one run per command
+428:        for k in ("command", "extract", "timeout_seconds"):
+522:    if memo is not None and cmd in memo:
+338:    def test_two_gates_over_one_command_run_it_once_and_stop_it_once(self):
+585:    def test_two_gates_over_one_command_run_it_once(self):
+88:KEEP_DIR = ".quality-gates-output"   # a gate that did not pass keeps its output here, beside the results file
+
+== 7. upstream/main (85b8d403): the same duplication, for which suites
+tests.sh Test 18 lines:
+239:if python3 "$METHODOLOGY/tools/test_methodology_dashboard.py"
+247:if python3 "$METHODOLOGY/tools/test_methodology_trim.py"
+256:if python3 "$METHODOLOGY/tools/test_context_budget.py"
+263:if python3 "$METHODOLOGY/tools/test_quality_ratchet.py"
+270:if python3 "$METHODOLOGY/tools/test_close_out_report.py"
+gates:
+   tests-sh-passed | bash bin/tests.sh
+   tests-sh-failed | bash bin/tests.sh
+   dashboard-unit-tests | python3 tools/test_methodology_dashboard.py
+   context-budget-unit-tests | python3 tools/test_context_budget.py
+   trimmer-unit-tests | python3 tools/test_methodology_trim.py
+   ratchet-unit-tests | python3 tools/test_quality_ratchet.py
+   close-out-report-unit-tests | python3 tools/test_close_out_report.py

@@ -1,0 +1,230 @@
+{
+ "gates": [
+  {
+   "direction": "min",
+   "measured": 726.0,
+   "name": "tests-sh-passed",
+   "note": "",
+   "status": "pass",
+   "threshold": 726.0
+  },
+  {
+   "direction": "max",
+   "measured": 0.0,
+   "name": "tests-sh-failed",
+   "note": "",
+   "status": "pass",
+   "threshold": 0.0
+  },
+  {
+   "direction": "min",
+   "measured": 397.0,
+   "name": "dashboard-unit-tests",
+   "note": "",
+   "status": "pass",
+   "threshold": 397.0
+  },
+  {
+   "direction": "min",
+   "measured": 205.0,
+   "name": "context-budget-unit-tests",
+   "note": "",
+   "status": "pass",
+   "threshold": 205.0
+  },
+  {
+   "direction": "min",
+   "measured": 337.0,
+   "name": "trimmer-unit-tests",
+   "note": "",
+   "status": "pass",
+   "threshold": 337.0
+  },
+  {
+   "direction": "min",
+   "measured": 103.0,
+   "name": "close-out-report-unit-tests",
+   "note": "",
+   "status": "pass",
+   "threshold": 103.0
+  },
+  {
+   "direction": "min",
+   "measured": 55.0,
+   "name": "upstream-news-unit-tests",
+   "note": "",
+   "status": "pass",
+   "threshold": 55.0
+  },
+  {
+   "direction": "min",
+   "measured": 207.0,
+   "name": "ratchet-unit-tests",
+   "note": "",
+   "status": "pass",
+   "threshold": 207.0
+  },
+  {
+   "direction": "min",
+   "measured": 79.0,
+   "name": "layout-unit-tests",
+   "note": "",
+   "status": "pass",
+   "threshold": 79.0
+  },
+  {
+   "direction": "min",
+   "measured": 18.0,
+   "name": "checker-layout-unit-tests",
+   "note": "",
+   "status": "pass",
+   "threshold": 18.0
+  },
+  {
+   "direction": "min",
+   "measured": 101.0,
+   "name": "sync-layout-unit-tests",
+   "note": "",
+   "status": "pass",
+   "threshold": 101.0
+  },
+  {
+   "direction": "min",
+   "measured": 282.0,
+   "name": "migrate-layout-unit-tests",
+   "note": "",
+   "status": "pass",
+   "threshold": 282.0
+  },
+  {
+   "direction": "max",
+   "measured": 0.0,
+   "name": "migrate-layout-unit-tests-failed",
+   "note": "",
+   "status": "pass",
+   "threshold": 0.0
+  },
+  {
+   "direction": "max",
+   "measured": 0.0,
+   "name": "layout-literals",
+   "note": "",
+   "status": "pass",
+   "threshold": 0.0
+  },
+  {
+   "direction": "max",
+   "measured": 0.0,
+   "name": "check-links",
+   "note": "",
+   "status": "pass",
+   "threshold": 0.0
+  },
+  {
+   "direction": "max",
+   "measured": 0.0,
+   "name": "check-learnings",
+   "note": "",
+   "status": "pass",
+   "threshold": 0.0
+  },
+  {
+   "direction": "max",
+   "measured": 0.0,
+   "name": "check-handoff-all",
+   "note": "",
+   "status": "pass",
+   "threshold": 0.0
+  },
+  {
+   "direction": "max",
+   "measured": 0.0,
+   "name": "check-ledger",
+   "note": "",
+   "status": "pass",
+   "threshold": 0.0
+  },
+  {
+   "direction": "max",
+   "measured": 0.0,
+   "name": "commit-msg-selftest",
+   "note": "",
+   "status": "pass",
+   "threshold": 0.0
+  },
+  {
+   "direction": "max",
+   "measured": 0.0,
+   "name": "pre-commit-selftest",
+   "note": "",
+   "status": "pass",
+   "threshold": 0.0
+  },
+  {
+   "direction": "max",
+   "measured": 0.0,
+   "name": "backlog-completed-proof",
+   "note": "",
+   "status": "pass",
+   "threshold": 0.0
+  },
+  {
+   "direction": "max",
+   "measured": 0.0,
+   "name": "backlog-detail-proof",
+   "note": "",
+   "status": "pass",
+   "threshold": 0.0
+  },
+  {
+   "direction": "max",
+   "measured": 0.0,
+   "name": "backlog-anchors",
+   "note": "",
+   "status": "pass",
+   "threshold": 0.0
+  },
+  {
+   "direction": "max",
+   "measured": 59977.0,
+   "name": "plan-size-directory-move",
+   "note": "",
+   "status": "pass",
+   "threshold": 60000.0
+  },
+  {
+   "direction": "max",
+   "measured": 29996.0,
+   "name": "plan-size-pr-composition",
+   "note": "",
+   "status": "pass",
+   "threshold": 30000.0
+  },
+  {
+   "direction": "max",
+   "measured": 53931.0,
+   "name": "backlog-size",
+   "note": "",
+   "status": "pass",
+   "threshold": 54000.0
+  },
+  {
+   "direction": "max",
+   "measured": 13723.0,
+   "name": "seed-handoffs-size",
+   "note": "",
+   "status": "pass",
+   "threshold": 16384.0
+  }
+ ],
+ "head": "f748fee0",
+ "manifest": "457d991d4d1b",
+ "ran_at": "2026-12-17T21:52:58+00:00",
+ "results": "4b535e3db801",
+ "summary": {
+  "fail": 0,
+  "pass": 27,
+  "unmeasured": 0
+ },
+ "version": "1.7.0"
+}

@@ -315,6 +315,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.12.0.
 
 ## 2026-12
 
+### 2026-12-17 · [BL-117] S488 target 4 evidence, outputs 4 of 4 -- inventory-output.txt, suite-times-unpatched.txt, suite-times-prototype.txt, results-unpatched.json
+
+Evidence for `docs/planning/bl117-target4-plan.md`: the inventory's saved output, Test 18's ten commands timed one at a time on each clone (the nine suites 329.4 s unpatched, 328.7 s prototype; Test 18 itself 332.8 s and 329.9 s), and the unpatched whole run's results file (27/27, results `4b535e3db801`, manifest `457d991d4d1b`). The prototype's results file follows with the backlog row. Four files plus this ledger file.
+
 ### 2026-12-17 · [BL-117] S488 target 4 evidence, scripts 3 of 4 -- shim_count.sh, compare_results.py, precommit_compare.py, inventory.sh
 
 Evidence for `docs/planning/bl117-target4-plan.md`: the invocation-counting shim Phase 1 will use (tried on a two-gate manifest: 2 starts before, 1 after), the gate-by-gate comparison of two results files, the ratchet's own `compare()` on the prototype's manifest change (0 refusals, 18 warnings), and the inventory greps. Four files plus this ledger file; nothing in the tooling changed.

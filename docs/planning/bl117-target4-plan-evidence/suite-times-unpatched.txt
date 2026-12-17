@@ -1,0 +1,30 @@
+load at start: (2.85498046875, 5.38623046875, 3.8701171875)
+suite                                         seconds  exit  Ran N tests
+test_methodology_dashboard.py                    67.1     0          397
+test_methodology_trim.py                         91.6     0          337
+test_context_budget.py                           34.4     0          205
+test_quality_ratchet.py                          95.5     0          207
+test_close_out_report.py                         19.3     0          103
+test_upstream_news.py                             0.1     0           55
+test_layout_resolver.py                           2.5     0           79
+test_checker_layouts.py                           3.5     0           18
+test_sync_layouts.py                             15.4     0          101
+test_migrate_layout.py (two fast classes)         1.0     0           95
+the nine full suites                            329.4
+the ten commands                                330.5
+load at end of the ten: (2.90283203125, 3.68798828125, 3.5537109375)
+
+Test 18 as bin/tests.sh runs it: 332.8 s, exit 0
+== Test 18: dashboard scoring unit tests (BL-5 doc-only reshape) ==
+  PASS: dashboard scoring unit tests green
+  PASS: ledger trimmer unit tests green
+  PASS: context budget gate unit tests green
+  PASS: quality ratchet unit tests green
+  PASS: close-out report generator unit tests green
+  PASS: upstream read-back (bin/upstream-news) unit tests green
+  PASS: layout resolver, fixture trees and literal scanner unit tests green
+  PASS: canonical checkers (ledger, receipts, overhead, model report) in both layouts unit tests green
+  PASS: sync layer (manifest table, bin/sync, bin/status, bin/check-links) in both layouts unit tests green
+  PASS: migration tool (bin/migrate-layout) rules and usage unit tests green (the command-level suite is the gate migrate-layout-unit-tests)
+== Summary: 10 passed, 0 failed, 0 skipped ==
+load at end: (3.56494140625, 3.333984375, 3.41455078125)
