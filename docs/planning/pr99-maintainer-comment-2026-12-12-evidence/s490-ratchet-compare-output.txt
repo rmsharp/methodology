@@ -1,0 +1,14 @@
+ratchet used: starter-kit/quality_ratchet.py at f1fa1d2
+commits compared: 46; refusals: 0; warnings: 2; manifest defects: 0
+  warning a90490c: gate 'tests-sh-passed': `timeout_seconds` changed — the ratchet holds thresholds, not commands; review the diff and the next results file
+  warning a90490c: gate 'tests-sh-failed': `timeout_seconds` changed — the ratchet holds thresholds, not commands; review the diff and the next results file
+gates at upstream tip: 12; at candidate tip: 18; removed: []
+thresholds changed (upstream -> candidate):
+  close-out-report-unit-tests: min 89 -> min 103
+  context-budget-unit-tests: min 190 -> min 205
+  dashboard-unit-tests: min 229 -> min 397
+  ratchet-unit-tests: min 45 -> min 120
+  tests-sh-failed: max 0 -> max 0
+  tests-sh-passed: min 264 -> min 309
+  trimmer-unit-tests: min 280 -> min 320
+added gates: ['checker-layout-unit-tests', 'layout-literals', 'layout-unit-tests', 'migrate-layout-unit-tests', 'migrate-layout-unit-tests-failed', 'sync-layout-unit-tests']

@@ -1,0 +1,39 @@
+candidate f1fa1d237d6a63346aae7035908b72f135420a65 (0 dirty paths)
+python3 here: Python 3.12.15; macOS's: Python 3.9.6
+
+== 4. links and literals, candidate: bin/check-links --layout both ; bin/check-layout-literals
+check-links --layout both exit 0
+check-links: OK — 81 relative link(s) across 23 distributed markdown files resolve in the simulated adopter tree (legacy layout).
+check-links: OK — 81 relative link(s) across 23 distributed markdown files resolve in the simulated adopter tree (new layout).
+check-layout-literals under Python 3.12.15 exit 0  report 389 bytes
+check-layout-literals: scanned 15 files; 0 sites (0 path, 0 text); 143 acknowledged; 204 prose not counted
+check-layout-literals under Python 3.9.6 exit 0  report 389 bytes
+check-layout-literals: scanned 15 files; 0 sites (0 path, 0 text); 143 acknowledged; 204 prose not counted
+the two Pythons' reports are byte-identical
+
+== 5. the resolver block is one block, byte-identical in every tool that embeds it
+layout suite exit 0
+----------------------------------------------------------------------
+Ran 80 tests in 3.353s
+
+OK
+/private/tmp/claude-501/s/325774505251/scratchpad/claims/cand/tools/test_layout_resolver.py:429: SyntaxWarning: invalid escape sequence '\.'
+  RX = r"CHANGELOG\.md"
+   equal     starter-kit/close_out_report.py
+   equal     starter-kit/context_budget.py
+   equal     starter-kit/methodology_dashboard.py
+   equal     starter-kit/methodology_trim.py
+   equal     starter-kit/quality_ratchet.py
+   equal     bin/sync
+   equal     bin/status
+   equal     bin/check-links
+   equal     bin/check-ledger
+   equal     bin/check-handoff
+   equal     bin/migrate-layout
+   equal     tools/methodology_dashboard.py
+files embedding the block: 12; each carries exactly one and equals tools/layout_resolver.py: 12
+
+== 8. a trial merge of the head into upstream's tip: git merge-tree --write-tree (exit 0 clean, 1 conflicts)
+merge-tree of f1fa1d237d6a63346aae7035908b72f135420a65 into 85b8d403 exit 0
+b815728e752e5401ef6f2f103777b2563673c465
+s490-claims-light done

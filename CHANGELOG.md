@@ -315,6 +315,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.12.0.
 
 ## 2026-12
 
+### 2026-12-18 · [ad hoc] S490 evidence, outputs 2 of 5 -- every commit's gate thresholds against its parent's (46 commits, 0 refusals), and the link, scanner, resolver and trial-merge checks on `f1fa1d23`
+
+`s490-ratchet-compare.py` and `s490-ratchet-compare-output.txt`: the branch's 46 commits, each commit's `.quality-gates.json` read by upstream's own ratchet against its parent's: 0 refusals, 2 warnings (both the `timeout_seconds` change of `a90490c`), 0 manifest defects, the gates going from 12 to 18; the same script on the old head (42 commits) is the control: 0 refusals, 2 warnings. `s490-claims-light.sh` and `s490-claims-light-output.txt`: `bin/check-links --layout both` 81 links in both layouts; `bin/check-layout-literals` exit 0, 389 bytes, 0 sites, 143 acknowledged lines, byte-identical under Python 3.12.15 and 3.9.6; `tools/test_layout_resolver.py` 80 tests OK; the 12 resolver copies equal; `git merge-tree` of the head into upstream's tip `85b8d403` exit 0 (no conflict). Both in `docs/planning/pr99-maintainer-comment-2026-12-12-evidence/`.
+
 ### 2026-12-18 · [ad hoc] S490 evidence, outputs 1 of 5 -- the shell suite's own summary on `f1fa1d23` under each set of tools (309 passed, 0 failed, 0 skipped both ways); no time quoted
 
 `s490-suite-run.sh`, `s490-suite-run-older.txt` (macOS's bash 3.2.57 / Python 3.9.6) and `s490-suite-run-newer.txt` (bash 5.2.37 / Python 3.12.15) in `docs/planning/pr99-maintainer-comment-2026-12-12-evidence/`. Both end `Summary: 309 passed, 0 failed, 0 skipped`; the newer run exited 0 in 513 s with 0 changed paths and a load average of 4.6 at its end. The older run was made while the machine's load average was about 12.7/30/25 from programs that are not this repository's, so **its time is not quoted anywhere** and the file carries a trailer saying why (the parent script was stopped once the summary was read, so no further run began). The description therefore keeps 664 s labelled as measured on `8750d2b`.
