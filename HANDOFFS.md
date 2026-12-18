@@ -59,6 +59,13 @@ trim-and-fold no longer grows this front matter. The fold rule is in the index.
      trim commit the shipped .verify.sh fails L2 (fork Learning #58). -->
 
 ```handoff
+session: S489
+date: 2026-12-17
+status: pending
+active_task: **IN PROGRESS: complete the three pieces #99's description promises and its branch lacks, on the LOCAL branch `feat/methodology-directory` (head `a90490cc`), no push.** (1) `bin/migrate-layout` rewrites the ledger-header links that still point at `docs/methodology/` after a move; (2) the dry run warns before an apply that the rename floor would roll back, written against the floor constant (90% until the maintainer answers); (3) the one ledger entry for the whole PR as its last commit. Each test red first; the 27 fork gates and the branch's 18 gates under both interpreter sets. **Nothing is pushed, posted or sent to `KJ5HST/methodology`:** the push, a description refresh and any comment are the operator's go-ahead each time. He chose this at the Phase 0 picker (recommended) after asking why the pieces were not done; the "owed after his answer" gate was a session-authored sequencing choice (S485's plan), not his and not the maintainer's.
+```
+
+```handoff
 session: S488
 date: 2026-12-17
 status: complete

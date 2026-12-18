@@ -315,6 +315,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.12.0.
 
 ## 2026-12
 
+### 2026-12-17 · [ad hoc] S489 claim (in progress) -- #99's three owed pieces, local branch only: the ledger-header link rewrite, the dry-run warning for the rename floor, the one ledger entry last; nothing sent to `KJ5HST/methodology`
+
+Claimed after a Phase 0 report and two rounds at the picker. Phase 0 (read 2026-12-17T21:00Z to 21:40Z): 0 undocumented commits, 0 merges, no pending receipt, `check-ledger` and `check-handoff` exit 0; `bin/upstream-news --since 2026-12-17T22:11:00Z` read 3 threads and found 0 events by anyone but the operator; `upstream/main` still `85b8d403`; #99 still `a90490cc`, CLEAN, MERGEABLE, 2 comments (his 2026-12-12, ours 2026-12-15), 0 reviews, 0 checks, the only open PR; `git merge-tree` of its head with `upstream/main` exits 0. His first answer to the picker was a question (is #99 ready to merge as it stands): it is mergeable but lacks three things its description promises. His second asked why they were not done: the records show S485's plan wrote "owed after his answer on the floor", repeated by S486 to S488; nothing from him or the operator says to wait, and only the floor's constant depends on his answer. He then chose to build them locally (the recommended option). The fork's push was answered "nothing": no push. `HANDOFFS.md` was trimmed 5 to 3 receipts and folded before this claim (the two entries below).
+
 ### 2026-12-17 · [ad hoc] S489 fold the `HANDOFFS.md` pointer block into the archive index
 
 Followed the trim entry below, in its own commit as the front matter's note requires (inside the
