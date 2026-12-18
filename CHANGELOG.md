@@ -315,6 +315,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.12.0.
 
 ## 2026-12
 
+### 2026-12-17 · [ad hoc] S489 evidence, outputs 1 of 2 -- the two whole-ratchet runs on `f1fa1d23` (older and standard interpreter sets) and their done-files
+
+`s489-gate-run-older-f1fa1d23.txt` (macOS's own tools, 18/18, 03:37:27Z to 04:05:51Z) and `s489-gate-run-standard-f1fa1d23.txt` (18/18, 04:06:05Z to 04:29:20Z) in `docs/planning/pr99-maintainer-comment-2026-12-12-evidence/`, each with its `.done.txt` (exit 0, end time, 0 changed paths in the clone). Written by `run_ratchet.sh` from the same directory; the ANSI colour codes are left in, as in the S485 files.
+
 ### 2026-12-17 · [ad hoc] S489 pull request 99's three owed pieces BUILT on the local branch `feat/methodology-directory` (`f1fa1d23`, four commits on `a90490cc`); 18/18 gates under both interpreter sets; nothing pushed, posted or sent to `KJ5HST/methodology`
 
 The description of #99 promises three things its branch lacked; S485's receipt had written them as "owed after his answer", which nobody imposed (the operator's only hold was on the reply text and ended when it was posted; only the rename floor's value depends on the maintainer). Built on the LOCAL branch in a scratch worktree, each test red first: `dda5cdf7` `bin/migrate-layout` re-aims the links in a ledger's header (`CHANGELOG.md`, `HANDOFFS.md`, before the first record, outside fences) at the files' new place (14 tests: 12 of the first 13 red, the 14th by mutation); `51451fa3` the dry run rehearses the commit in a `--shared` clone and names every move below `RENAME_FLOOR` (90), one `weak_moves` for the dry run, the apply and the message (8 tests, all red); `baf09f25` `migrate-layout-unit-tests` 282 to 304; `f1fa1d23` the one ledger entry for the whole pull request, last. 46 commits, 50 files, +19,362 / -1,108; a merge into `upstream/main` `85b8d403` exits 0.

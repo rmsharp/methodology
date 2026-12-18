@@ -1,0 +1,32 @@
+# python3 starter-kit/quality_ratchet.py --run, in a --no-local clone of f1fa1d237d6a (hooks set, commit-graph written, serial)
+# PATH=/Users/rmsharp/.claude/rm-guard/1bbdd351286a704ee08fc6794c6f4afc:/opt/homebrew/opt/libpq/bin:/opt/homebrew/Cellar/node@22/22.23.3_3/bin:/Users/rmsharp/bin:/Users/rmsharp/.local/bin:/Users/rmsharp/miniforge3/bin:/Users/rmsharp/miniforge3/condabin:/opt/local/libexec/gnubin:/usr/local/bin:/opt/local/bin:/opt/local/sbin:/Library/Frameworks/Python.framework/Versions/3.11/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/opt/X11/bin:/Library/Apple/usr/bin:/Library/TeX/texbin:/Applications/quarto/bin:/Applications/iTerm.app/Contents/Resources/utilities:/Users/rmsharp/.docker/bin
+# bash: GNU bash, version 5.2.37(1)-release (aarch64-apple-darwin24.3.0)
+# python3: Python 3.12.15 (/Users/rmsharp/bin/python3)
+# git: git version 2.56.0
+# started 2026-12-18T04:06:05Z
+
+[2m──────────────────────────────────────────────────────────────────────────[0m
+  [1mquality gates — run[0m  [32m[1m18/18 pass · 0 fail · 0 unmeasured · results 860148a40c7d · manifest d4fd537b4d08[0m
+[2m──────────────────────────────────────────────────────────────────────────[0m
+  [2mgate                                    rule    measured  status[0m
+  tests-sh-passed                       >= 309         309  [32mpass[0m
+  tests-sh-failed                         <= 0           0  [32mpass[0m
+  dashboard-unit-tests                  >= 397         397  [32mpass[0m
+  context-budget-unit-tests             >= 205         205  [32mpass[0m
+  trimmer-unit-tests                    >= 320         320  [32mpass[0m
+  ratchet-unit-tests                    >= 120         120  [32mpass[0m
+  close-out-report-unit-tests           >= 103         103  [32mpass[0m
+  layout-unit-tests                      >= 80          80  [32mpass[0m
+  checker-layout-unit-tests              >= 11          11  [32mpass[0m
+  sync-layout-unit-tests                 >= 82          82  [32mpass[0m
+  migrate-layout-unit-tests             >= 304         304  [32mpass[0m
+  migrate-layout-unit-tests-fail          <= 0           0  [32mpass[0m
+  layout-literals                         <= 0           0  [32mpass[0m
+  check-links                             <= 0           0  [32mpass[0m
+  check-learnings                         <= 0           0  [32mpass[0m
+  check-handoff-all                       <= 0           0  [32mpass[0m
+  check-ledger                            <= 0           0  [32mpass[0m
+  pre-commit-selftest                     <= 0           0  [32mpass[0m
+[2m──────────────────────────────────────────────────────────────────────────[0m
+  [2mcite in the receipt:[0m quality_ratchet: 18/18 pass · 0 fail · 0 unmeasured · results 860148a40c7d · manifest d4fd537b4d08
+
