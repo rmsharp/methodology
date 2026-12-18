@@ -315,6 +315,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.12.0.
 
 ## 2026-12
 
+### 2026-12-18 · [ad hoc] S490 evidence, outputs 1 of 5 -- the shell suite's own summary on `f1fa1d23` under each set of tools (309 passed, 0 failed, 0 skipped both ways); no time quoted
+
+`s490-suite-run.sh`, `s490-suite-run-older.txt` (macOS's bash 3.2.57 / Python 3.9.6) and `s490-suite-run-newer.txt` (bash 5.2.37 / Python 3.12.15) in `docs/planning/pr99-maintainer-comment-2026-12-12-evidence/`. Both end `Summary: 309 passed, 0 failed, 0 skipped`; the newer run exited 0 in 513 s with 0 changed paths and a load average of 4.6 at its end. The older run was made while the machine's load average was about 12.7/30/25 from programs that are not this repository's, so **its time is not quoted anywhere** and the file carries a trailer saying why (the parent script was stopped once the summary was read, so no further run began). The description therefore keeps 664 s labelled as measured on `8750d2b`.
+
 ### 2026-12-18 · [ad hoc] S490 claim (in progress) -- draft the refreshed description and one comment for pull request 99, local only; nothing sent to `KJ5HST/methodology`
 
 Claimed after a Phase 0 report and one picker. Phase 0 (read 2026-12-18T06:10Z to 06:25Z): 0 undocumented commits, 0 merges, no pending receipt, `check-ledger` and `check-handoff` exit 0; `HANDOFFS.md` holds 4 receipts (not above 4, so no trim this session; the next one trims); `bin/upstream-news --since 2026-12-18T02:59:00Z` read 3 threads and found 0 events by anyone but the operator; `upstream/main` still `85b8d403`; pull request 99 still `a90490cc`, CLEAN, 2 comments (his 2026-12-12, ours 2026-12-15), 0 reviews, the only open PR; local `feat/methodology-directory` still `f1fa1d23`, `origin/feat/methodology-directory` still `a90490cc`. The operator chose, from three options, to draft the refreshed description and the comment (recommended). The push, the description edit and the comment stay his go-ahead each time, with the full text shown first.
