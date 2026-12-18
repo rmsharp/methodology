@@ -1,0 +1,6 @@
+adopter                      new dry run                          warns  agree  header links  apply
+wsfct                        ok exit 0 17.2s                      0      True   7             applied exit 0
+mts-system                   ok exit 0 6.8s                       0      True   8             applied exit 0
+claude_work                  ok exit 0 4.8s                       0      True   8             applied exit 0
+model_project_constructor    ok exit 0 8.9s                       0      True   4             applied exit 0
+Philippians                  ok exit 0 2.1s                       0      True   2             applied exit 0

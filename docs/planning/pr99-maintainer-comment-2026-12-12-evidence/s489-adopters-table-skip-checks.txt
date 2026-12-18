@@ -1,0 +1,13 @@
+adopter                      new dry run                          warns  agree  header links  apply
+model_project_constructor    ok exit 0 9.1s                       0      True   4             applied exit 0
+feedback-loop-comparison     nothing-to-do exit 0 1.6s            0      None   0             not run (the plan is nothing-to-do)
+nprcgenekeepr                ok exit 0 3.9s                       0      True   0             applied exit 0
+mts-system                   ok exit 0 6.9s                       0      True   8             applied exit 0
+vscode_quarto_ext            nothing-to-do exit 0 11.5s           0      None   0             not run (the plan is nothing-to-do)
+Philippians                  ok exit 0 2.3s                       0      True   2             applied exit 0
+airqino                      nothing-to-do exit 0 1.6s            0      None   0             not run (the plan is nothing-to-do)
+chat_verification            nothing-to-do exit 0 1.6s            0      None   0             not run (the plan is nothing-to-do)
+church_growth                nothing-to-do exit 0 1.5s            0      None   0             not run (the plan is nothing-to-do)
+dalia_martinez_funeral       ok exit 0 2.1s                       0      True   0             applied exit 0
+claude_work                  ok exit 0 4.5s                       0      True   8             applied exit 0
+wsfct                        ok exit 0 17.6s                      0      True   7             applied exit 0

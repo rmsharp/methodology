@@ -315,6 +315,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.12.0.
 
 ## 2026-12
 
+### 2026-12-17 · [ad hoc] S489 evidence, outputs 2 of 2 -- the 12 adopter projects' dry run against the apply (rows and tables, with and without the tool's own checks)
+
+`s489-adopters-rows-skip-checks.json` and `-table-skip-checks.txt` (all 12 projects, `--skip-checks`), `s489-adopters-rows-with-checks.json` and `-table-with-checks.txt` (the five that had header links, the tool's before-and-after checks on: all exit 0) in `docs/planning/pr99-maintainer-comment-2026-12-12-evidence/`, written by `s489-adopters-dry-run-vs-apply.py` from `--no-local` clones of each project's committed HEAD; nothing in a real tree was written. The rows hold file names and link targets only.
+
 ### 2026-12-17 · [ad hoc] S489 evidence, outputs 1 of 2 -- the two whole-ratchet runs on `f1fa1d23` (older and standard interpreter sets) and their done-files
 
 `s489-gate-run-older-f1fa1d23.txt` (macOS's own tools, 18/18, 03:37:27Z to 04:05:51Z) and `s489-gate-run-standard-f1fa1d23.txt` (18/18, 04:06:05Z to 04:29:20Z) in `docs/planning/pr99-maintainer-comment-2026-12-12-evidence/`, each with its `.done.txt` (exit 0, end time, 0 changed paths in the clone). Written by `run_ratchet.sh` from the same directory; the ANSI colour codes are left in, as in the S485 files.

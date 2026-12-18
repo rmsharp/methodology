@@ -1,0 +1,500 @@
+[
+ {
+  "adopter": "model_project_constructor",
+  "sync": "committed with --force (10 file(s) were not current)",
+  "old_dry": {
+   "exit": 0,
+   "status": "ok",
+   "seconds": 7.0
+  },
+  "new_dry": {
+   "exit": 0,
+   "status": "ok",
+   "seconds": 9.1,
+   "check_ran": true,
+   "weak": [],
+   "header_links": 4,
+   "files": [
+    "HANDOFFS.md"
+   ],
+   "links": [
+    [
+     "HANDOFFS.md",
+     172,
+     "docs/archive/HANDOFFS-through-2026-10-03.md",
+     "archive/HANDOFFS-through-2026-10-03.md"
+    ],
+    [
+     "HANDOFFS.md",
+     173,
+     "docs/archive/HANDOFFS-through-2026-10-03.md.verify.sh",
+     "archive/HANDOFFS-through-2026-10-03.md.verify.sh"
+    ],
+    [
+     "HANDOFFS.md",
+     176,
+     "docs/archive/HANDOFFS-through-2026-11-14.md",
+     "archive/HANDOFFS-through-2026-11-14.md"
+    ],
+    [
+     "HANDOFFS.md",
+     177,
+     "docs/archive/HANDOFFS-through-2026-11-14.md.verify.sh",
+     "archive/HANDOFFS-through-2026-11-14.md.verify.sh"
+    ]
+   ]
+  },
+  "refusals": [],
+  "apply": {
+   "exit": 0,
+   "status": "applied",
+   "seconds": 8.3,
+   "ledger_lines_removed": 4
+  },
+  "agree": true,
+  "total_seconds": 32.8
+ },
+ {
+  "adopter": "feedback-loop-comparison",
+  "sync": "committed with --force (10 file(s) were not current)",
+  "old_dry": {
+   "exit": 0,
+   "status": "nothing-to-do",
+   "seconds": 0.5
+  },
+  "new_dry": {
+   "exit": 0,
+   "status": "nothing-to-do",
+   "seconds": 1.6,
+   "check_ran": false,
+   "weak": [],
+   "header_links": 0,
+   "files": [],
+   "links": []
+  },
+  "refusals": [],
+  "apply": "not run (the plan is nothing-to-do)",
+  "total_seconds": 5.3
+ },
+ {
+  "adopter": "nprcgenekeepr",
+  "sync": "committed with --force (10 file(s) were not current)",
+  "old_dry": {
+   "exit": 0,
+   "status": "ok",
+   "seconds": 1.6
+  },
+  "new_dry": {
+   "exit": 0,
+   "status": "ok",
+   "seconds": 3.9,
+   "check_ran": true,
+   "weak": [],
+   "header_links": 0,
+   "files": [],
+   "links": []
+  },
+  "refusals": [],
+  "apply": {
+   "exit": 0,
+   "status": "applied",
+   "seconds": 2.9,
+   "ledger_lines_removed": 0
+  },
+  "agree": true,
+  "total_seconds": 41.2
+ },
+ {
+  "adopter": "mts-system",
+  "sync": "committed with --force (21 file(s) were not current)",
+  "old_dry": {
+   "exit": 0,
+   "status": "ok",
+   "seconds": 4.5
+  },
+  "new_dry": {
+   "exit": 0,
+   "status": "ok",
+   "seconds": 6.9,
+   "check_ran": true,
+   "weak": [],
+   "header_links": 8,
+   "files": [
+    "CHANGELOG.md",
+    "HANDOFFS.md"
+   ],
+   "links": [
+    [
+     "CHANGELOG.md",
+     11,
+     "docs/methodology/FRAMEWORK_APPARATUS.md#the-action-ledger",
+     "FRAMEWORK_APPARATUS.md#the-action-ledger"
+    ],
+    [
+     "CHANGELOG.md",
+     14,
+     "docs/archive/CHANGELOG-through-2026-09-02.md",
+     "archive/CHANGELOG-through-2026-09-02.md"
+    ],
+    [
+     "CHANGELOG.md",
+     15,
+     "docs/archive/CHANGELOG-through-2026-09-02.md.verify.sh",
+     "archive/CHANGELOG-through-2026-09-02.md.verify.sh"
+    ],
+    [
+     "HANDOFFS.md",
+     112,
+     "docs/methodology/FRAMEWORK_APPARATUS.md#the-action-ledger",
+     "FRAMEWORK_APPARATUS.md#the-action-ledger"
+    ],
+    [
+     "HANDOFFS.md",
+     146,
+     "docs/archive/HANDOFFS-through-2026-09-03.md",
+     "archive/HANDOFFS-through-2026-09-03.md"
+    ],
+    [
+     "HANDOFFS.md",
+     147,
+     "docs/archive/HANDOFFS-through-2026-09-03.md.verify.sh",
+     "archive/HANDOFFS-through-2026-09-03.md.verify.sh"
+    ],
+    [
+     "HANDOFFS.md",
+     150,
+     "docs/archive/HANDOFFS-through-2026-09-22.md",
+     "archive/HANDOFFS-through-2026-09-22.md"
+    ],
+    [
+     "HANDOFFS.md",
+     151,
+     "docs/archive/HANDOFFS-through-2026-09-22.md.verify.sh",
+     "archive/HANDOFFS-through-2026-09-22.md.verify.sh"
+    ]
+   ]
+  },
+  "refusals": [],
+  "apply": {
+   "exit": 0,
+   "status": "applied",
+   "seconds": 5.9,
+   "ledger_lines_removed": 8
+  },
+  "agree": true,
+  "total_seconds": 22.7
+ },
+ {
+  "adopter": "vscode_quarto_ext",
+  "sync": "committed with --force (10 file(s) were not current)",
+  "old_dry": {
+   "exit": 0,
+   "status": "nothing-to-do",
+   "seconds": 12.4
+  },
+  "new_dry": {
+   "exit": 0,
+   "status": "nothing-to-do",
+   "seconds": 11.5,
+   "check_ran": false,
+   "weak": [],
+   "header_links": 0,
+   "files": [],
+   "links": []
+  },
+  "refusals": [],
+  "apply": "not run (the plan is nothing-to-do)",
+  "total_seconds": 44.6
+ },
+ {
+  "adopter": "Philippians",
+  "sync": "committed with --force (21 file(s) were not current)",
+  "old_dry": {
+   "exit": 0,
+   "status": "ok",
+   "seconds": 0.7
+  },
+  "new_dry": {
+   "exit": 0,
+   "status": "ok",
+   "seconds": 2.3,
+   "check_ran": true,
+   "weak": [],
+   "header_links": 2,
+   "files": [
+    "CHANGELOG.md",
+    "HANDOFFS.md"
+   ],
+   "links": [
+    [
+     "CHANGELOG.md",
+     11,
+     "docs/methodology/FRAMEWORK_APPARATUS.md#the-action-ledger",
+     "FRAMEWORK_APPARATUS.md#the-action-ledger"
+    ],
+    [
+     "HANDOFFS.md",
+     123,
+     "docs/methodology/FRAMEWORK_APPARATUS.md#the-action-ledger",
+     "FRAMEWORK_APPARATUS.md#the-action-ledger"
+    ]
+   ]
+  },
+  "refusals": [],
+  "apply": {
+   "exit": 0,
+   "status": "applied",
+   "seconds": 2.2,
+   "ledger_lines_removed": 2
+  },
+  "agree": true,
+  "total_seconds": 8.8
+ },
+ {
+  "adopter": "airqino",
+  "sync": "committed with --force (10 file(s) were not current)",
+  "old_dry": {
+   "exit": 0,
+   "status": "nothing-to-do",
+   "seconds": 0.6
+  },
+  "new_dry": {
+   "exit": 0,
+   "status": "nothing-to-do",
+   "seconds": 1.6,
+   "check_ran": false,
+   "weak": [],
+   "header_links": 0,
+   "files": [],
+   "links": []
+  },
+  "refusals": [],
+  "apply": "not run (the plan is nothing-to-do)",
+  "total_seconds": 5.9
+ },
+ {
+  "adopter": "chat_verification",
+  "sync": "committed with --force (10 file(s) were not current)",
+  "old_dry": {
+   "exit": 0,
+   "status": "nothing-to-do",
+   "seconds": 0.5
+  },
+  "new_dry": {
+   "exit": 0,
+   "status": "nothing-to-do",
+   "seconds": 1.6,
+   "check_ran": false,
+   "weak": [],
+   "header_links": 0,
+   "files": [],
+   "links": []
+  },
+  "refusals": [],
+  "apply": "not run (the plan is nothing-to-do)",
+  "total_seconds": 5.3
+ },
+ {
+  "adopter": "church_growth",
+  "sync": "committed with --force (10 file(s) were not current)",
+  "old_dry": {
+   "exit": 0,
+   "status": "nothing-to-do",
+   "seconds": 0.5
+  },
+  "new_dry": {
+   "exit": 0,
+   "status": "nothing-to-do",
+   "seconds": 1.5,
+   "check_ran": false,
+   "weak": [],
+   "header_links": 0,
+   "files": [],
+   "links": []
+  },
+  "refusals": [],
+  "apply": "not run (the plan is nothing-to-do)",
+  "total_seconds": 5.2
+ },
+ {
+  "adopter": "dalia_martinez_funeral",
+  "sync": "committed (22 file(s) were not current)",
+  "old_dry": {
+   "exit": 0,
+   "status": "ok",
+   "seconds": 0.6
+  },
+  "new_dry": {
+   "exit": 0,
+   "status": "ok",
+   "seconds": 2.1,
+   "check_ran": true,
+   "weak": [],
+   "header_links": 0,
+   "files": [],
+   "links": []
+  },
+  "refusals": [],
+  "apply": {
+   "exit": 0,
+   "status": "applied",
+   "seconds": 2.0,
+   "ledger_lines_removed": 0
+  },
+  "agree": true,
+  "total_seconds": 7.2
+ },
+ {
+  "adopter": "claude_work",
+  "sync": "committed with --force (9 file(s) were not current)",
+  "old_dry": {
+   "exit": 0,
+   "status": "ok",
+   "seconds": 2.9
+  },
+  "new_dry": {
+   "exit": 0,
+   "status": "ok",
+   "seconds": 4.5,
+   "check_ran": true,
+   "weak": [],
+   "header_links": 8,
+   "files": [
+    "CHANGELOG.md",
+    "HANDOFFS.md"
+   ],
+   "links": [
+    [
+     "CHANGELOG.md",
+     14,
+     "docs/archive/CHANGELOG-through-2026-11-10.md",
+     "archive/CHANGELOG-through-2026-11-10.md"
+    ],
+    [
+     "CHANGELOG.md",
+     15,
+     "docs/archive/CHANGELOG-through-2026-11-10.md.verify.sh",
+     "archive/CHANGELOG-through-2026-11-10.md.verify.sh"
+    ],
+    [
+     "CHANGELOG.md",
+     18,
+     "docs/archive/CHANGELOG-through-2026-11-30.md",
+     "archive/CHANGELOG-through-2026-11-30.md"
+    ],
+    [
+     "CHANGELOG.md",
+     19,
+     "docs/archive/CHANGELOG-through-2026-11-30.md.verify.sh",
+     "archive/CHANGELOG-through-2026-11-30.md.verify.sh"
+    ],
+    [
+     "HANDOFFS.md",
+     193,
+     "docs/archive/HANDOFFS-through-2026-11-10.md",
+     "archive/HANDOFFS-through-2026-11-10.md"
+    ],
+    [
+     "HANDOFFS.md",
+     194,
+     "docs/archive/HANDOFFS-through-2026-11-10.md.verify.sh",
+     "archive/HANDOFFS-through-2026-11-10.md.verify.sh"
+    ],
+    [
+     "HANDOFFS.md",
+     197,
+     "docs/archive/HANDOFFS-through-2026-11-30.md",
+     "archive/HANDOFFS-through-2026-11-30.md"
+    ],
+    [
+     "HANDOFFS.md",
+     198,
+     "docs/archive/HANDOFFS-through-2026-11-30.md.verify.sh",
+     "archive/HANDOFFS-through-2026-11-30.md.verify.sh"
+    ]
+   ]
+  },
+  "refusals": [],
+  "apply": {
+   "exit": 0,
+   "status": "applied",
+   "seconds": 4.2,
+   "ledger_lines_removed": 8
+  },
+  "agree": true,
+  "total_seconds": 15.5
+ },
+ {
+  "adopter": "wsfct",
+  "sync": "committed with --force (21 file(s) were not current)",
+  "old_dry": {
+   "exit": 0,
+   "status": "ok",
+   "seconds": 13.9
+  },
+  "new_dry": {
+   "exit": 0,
+   "status": "ok",
+   "seconds": 17.6,
+   "check_ran": true,
+   "weak": [],
+   "header_links": 7,
+   "files": [
+    "CHANGELOG.md"
+   ],
+   "links": [
+    [
+     "CHANGELOG.md",
+     11,
+     "docs/methodology/FRAMEWORK_APPARATUS.md#the-action-ledger",
+     "FRAMEWORK_APPARATUS.md#the-action-ledger"
+    ],
+    [
+     "CHANGELOG.md",
+     14,
+     "docs/archive/CHANGELOG-through-2026-08-17.md",
+     "archive/CHANGELOG-through-2026-08-17.md"
+    ],
+    [
+     "CHANGELOG.md",
+     15,
+     "docs/archive/CHANGELOG-through-2026-08-17.md.verify.sh",
+     "archive/CHANGELOG-through-2026-08-17.md.verify.sh"
+    ],
+    [
+     "CHANGELOG.md",
+     18,
+     "docs/archive/CHANGELOG-through-2026-08-21.md",
+     "archive/CHANGELOG-through-2026-08-21.md"
+    ],
+    [
+     "CHANGELOG.md",
+     19,
+     "docs/archive/CHANGELOG-through-2026-08-21.md.verify.sh",
+     "archive/CHANGELOG-through-2026-08-21.md.verify.sh"
+    ],
+    [
+     "CHANGELOG.md",
+     22,
+     "docs/archive/CHANGELOG-through-2026-08-24.md",
+     "archive/CHANGELOG-through-2026-08-24.md"
+    ],
+    [
+     "CHANGELOG.md",
+     23,
+     "docs/archive/CHANGELOG-through-2026-08-24.md.verify.sh",
+     "archive/CHANGELOG-through-2026-08-24.md.verify.sh"
+    ]
+   ]
+  },
+  "refusals": [],
+  "apply": {
+   "exit": 0,
+   "status": "applied",
+   "seconds": 15.8,
+   "ledger_lines_removed": 7
+  },
+  "agree": true,
+  "total_seconds": 73.3
+ }
+]
