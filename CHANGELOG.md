@@ -315,6 +315,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.12.0.
 
 ## 2026-12
 
+### 2026-12-18 · [ad hoc] S490 record, a fourth correction to S489's record: TWO fork-`main` commits name `#99` (`038c7f63` and `587ece32`), not one
+
+The entry above this one says three corrections; there are four. S489's receipt told its successor that ONE fork-`main` commit names `#99` and must be listed or reworded before a push; `git log origin/main..main --format='%h %s%n%b' | grep '#[0-9]'` finds two: `038c7f63` (the S489 claim) and `587ece32` (its close-out, in the subject). A push of the fork's `main` adds one `referenced` entry on thread 99 for each. `s490-record.md` now says so; the fork's `main` is 26 commits ahead of `origin/main`.
+
 ### 2026-12-18 · [ad hoc] S490 record -- what draft 16 of pull request 99's description changes and does not, three corrections to S489's record, and the order of the outward steps; the comment's wording polished
 
 `s490-record.md` in `docs/planning/pr99-maintainer-comment-2026-12-12-evidence/`: what exists, what the four commits made untrue beyond S489's list of 11 statements (43 edits in all), **three corrections to S489's record** (the dry run's cost reads 1.5 to 3.7 s on the 7 plans, not "0.4 to 1.9 s" for the rehearsal alone, and part of it is not the rehearsal; "the lines equal the links" is a comparison of two counts; two cost figures have no saved output and are not quoted), four decisions he may flip, what was not done (no cold read; the 40-minute claims script and the migration suite's time not re-run on the head), and the four outward steps in order, each his go-ahead. The comment `pr4c-draft16-comment.md` now says "you counted 6 such links in the ledgers after a migration" (his own words) and says what dropping one of the two independent commits does to the third.

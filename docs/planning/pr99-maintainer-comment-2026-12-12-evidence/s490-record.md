@@ -32,6 +32,8 @@ The audit (`pr4c-draft16-audit.py`, check 9) greps for every figure the four com
 2. **"The lines the applied commit removed equal the header links the dry run listed"** is a comparison of two COUNTS (`s489-adopters-dry-run-vs-apply.py` counts
    `ledger_lines_removed` and `header_links`; it does not compare lines). The draft says "equals the number", and "the lines were counted, not compared one by one".
 3. **The 0.5 s against 13 s clone cost and the 44-file fixture's 1.83 to 2.60 s** are in S489's record without a saved output; the draft does not quote them.
+4. **S489's receipt says ONE fork-`main` commit names `#99` (`038c7f63`); TWO do:** `038c7f63` (its claim) and `587ece32` (its close-out, in the subject: "#99's three owed pieces built"), read with
+   `git log origin/main..main --format='%h %s%n%b' | grep '#[0-9]'` on 2026-12-18. A push of the fork's `main` adds one `referenced` entry on thread 99 for each.
 
 ## Decisions I made that he may flip
 
@@ -54,8 +56,8 @@ The audit (`pr4c-draft16-audit.py`, check 9) greps for every figure the four com
 ## The outward sequence (each step is his go-ahead, the exact text shown first)
 
 1. Push the four commits to the fork's `feat/methodology-directory`, the lease read from `git rev-parse origin/feat/methodology-directory` (`a90490cc`), never typed. #99 reads the new head at once.
-2. Push the fork's `main`, because the description links to files that exist only there (`pr4c-draft16-details.md` and the evidence files). **List the commits first:** `038c7f63` names `#99`
-   in its message (one `referenced` entry on that thread); this session's commits write "pull request 99". The fork's `main` is 19 commits ahead of `origin/main` before this session's.
+2. Push the fork's `main`, because the description links to files that exist only there (`pr4c-draft16-details.md` and the evidence files). **List the commits first:** `038c7f63` and `587ece32` name `#99`
+   in their messages (one `referenced` entry each on that thread); this session's commits write "pull request 99". The fork's `main` is 26 commits ahead of `origin/main` at this session's close-out.
 3. PATCH the description to `pr4c-draft16.md` with `gh api -X PATCH`, read it back equal (the live body ends with one trailing newline more than the file).
 4. Post the comment `pr4c-draft16-comment.md`, read it back.
 The order matters: steps 3 and 4 name commit `f1fa1d2`, which a reader can open only after step 1, and the details link works only after step 2.
