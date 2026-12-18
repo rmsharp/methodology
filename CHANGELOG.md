@@ -315,6 +315,10 @@ than trusting this sentence. Written by `methodology_trim.py` v1.12.0.
 
 ## 2026-12
 
+### 2026-12-17 · [ad hoc] S489 close-out (final)
+
+One deliverable, done and verified: #99's three owed pieces are built on the LOCAL branch `feat/methodology-directory` (`f1fa1d23`, four commits on `a90490cc`), measured 18/18 under both interpreter sets; the fork's own gates on `289e3319` read 27/27 pass, 0 fail, 0 unmeasured (results `b93a7f1ba939`, manifest `457d991d4d1b`, 18.7 min, 0 changed paths). **Nothing was pushed, posted or sent to `KJ5HST/methodology`; #99 on GitHub is unchanged at `a90490cc`.** Receipt: `HANDOFFS.md` S489, `status: complete`, self-score 8, S488's handoff scored 8 (the gap: its candidates omitted #99's three owed pieces). Phase 3C: no row appended to `docs/FORK_LEARNINGS.md`, so no retirement owed; the recurrence of an unimposed blocker ("owed after his answer", S485) is recorded in memory. The scratch worktree is removed; the four commits live only in the local ref. `HANDOFFS.md` now holds four receipts, so S490 does not trim and S491 does. **His go-ahead, each with the full text shown first:** push the branch (lease read from `origin`), refresh the description (11 stale statements in `s489-record.md`), a comment; the floor (50% or 90%) is the maintainer's.
+
 ### 2026-12-17 · [ad hoc] S489 evidence, outputs 2 of 2 -- the 12 adopter projects' dry run against the apply (rows and tables, with and without the tool's own checks)
 
 `s489-adopters-rows-skip-checks.json` and `-table-skip-checks.txt` (all 12 projects, `--skip-checks`), `s489-adopters-rows-with-checks.json` and `-table-with-checks.txt` (the five that had header links, the tool's before-and-after checks on: all exit 0) in `docs/planning/pr99-maintainer-comment-2026-12-12-evidence/`, written by `s489-adopters-dry-run-vs-apply.py` from `--no-local` clones of each project's committed HEAD; nothing in a real tree was written. The rows hold file names and link targets only.
