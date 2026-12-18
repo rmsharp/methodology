@@ -1,0 +1,52 @@
+== commits on the branch, and its head
+commits: 46   head: f1fa1d2
+
+== the commits after the time-budget commit a90490c: number on the branch, hash, what each changes (git show --shortstat)
+43  dda5cdf  feat(migrate): the move re-aims the links in a ledger's header at the files' new place 2 files changed, 299 insertions(+), 27 deletions(-) 
+44  51451fa  feat(migrate): the dry run rehearses the commit and names every move the apply would roll back 2 files changed, 173 insertions(+), 13 deletions(-) 
+45  baf09f2  chore(gates): migrate-layout-unit-tests 282 to 304, the count the suite now runs 1 file changed, 1 insertion(+), 1 deletion(-) 
+46  f1fa1d2  docs(changelog): one entry for the pull request, a methodology/ directory and bin/migrate-layout 1 file changed, 21 insertions(+) 
+
+== the head differs from a90490c in these files only
+ .quality-gates.json          |   2 +-
+ CHANGELOG.md                 |  21 ++++
+ bin/migrate-layout           | 252 +++++++++++++++++++++++++++++++++++-------
+ tools/test_migrate_layout.py | 258 +++++++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 493 insertions(+), 40 deletions(-)
+
+== bin/migrate-layout at the head: its length, and the line of RENAME_FLOOR
+bin/migrate-layout: 1631 lines; tools/test_migrate_layout.py: 3315 lines
+81:RENAME_FLOOR = 90
+
+== 518ac08: lines added and removed per file (git show --numstat)
+2 added, 2 removed  .quality-gates.json
+232 added, 13 removed  bin/tests.sh
+2 added, 2 removed  starter-kit/BOOTSTRAP.md
+1353 added, 210 removed  starter-kit/methodology_dashboard.py
+1353 added, 210 removed  tools/methodology_dashboard.py
+3245 added, 115 removed  tools/test_methodology_dashboard.py
+dashboard, one copy: 1563 changed lines (1353 + 210)
+dashboard tests:     3360 changed lines (3245 + 115)
+
+== the head differs from the commit before the time-budget commit only here
+ .quality-gates.json | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+== the runner's token ceiling in .context-budget.json at the head (f1fa1d2)
+49:      "max_tokens": 18900,
+
+== thresholds the two readings compare (head's .quality-gates.json)
+tests-sh-passed                  min 309
+dashboard-unit-tests             min 397
+context-budget-unit-tests        min 205
+trimmer-unit-tests               min 320
+ratchet-unit-tests               min 120
+close-out-report-unit-tests      min 103
+layout-unit-tests                min 80
+migrate-layout-unit-tests        min 304
+
+== line 823 of the old head's starter-kit/context_budget.py (the f-string the scanner cut)
+        return (f"≈{r['tokens']:,} tok",
+
+== bin/check-links on upstream's tip (85b8d40), in a plain export of it
+check-links: OK — 117 relative link(s) across 23 distributed markdown files resolve in the simulated adopter tree.

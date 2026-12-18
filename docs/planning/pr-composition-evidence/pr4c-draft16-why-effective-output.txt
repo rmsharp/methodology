@@ -1,0 +1,88 @@
+# pr4c-why-effective.sh run on f1fa1d2 (a clean --no-local clone), with upstream's tip 85b8d40 and the old head 47637be, 2026-12-18: the script's output, then the reasons read once more
+head: f1fa1d23; upstream: 85b8d403; old head: 47637be2
+standard set: GNU bash, version 5.2.37(1)-release (aar; Python 3.12.15
+macOS set:    GNU bash, version 3.2.57(1)-release (arm; Python 3.9.6
+
+=== POINT 1: bin/tests.sh parses under bash 3.2
+old head's bin/tests.sh, bash -n under bash 3.2 (expect 2)                             exit 2
+      /var/folders/dg/yk5mzc3n7jj8dfhdj7wspyy80000gn/T/tmp.GhbMeo8j3T/old-tests.sh: line 1856: syntax error near unexpected token `('
+      /var/folders/dg/yk5mzc3n7jj8dfhdj7wspyy80000gn/T/tmp.GhbMeo8j3T/old-tests.sh: line 1856: `t37_mutant "the new-layout ledger branch disabled" 's.replace("if indexed \"$new_ledger\"; then", "if false; then", 1)' "new layout: ledger not co-staged -> REFUSED (the gate"'
+head's bin/tests.sh, bash -n under bash 3.2 (expect 0)                                 exit 0
+      
+head's bin/tests.sh, bash -n under bash 5 (expect 0)                                   exit 0
+      
+
+=== POINT 2: the layout scanner finishes under Python 3.9 and reads the same as under 3.12
+old head's scanner under Python 3.9 (expect 2, the decoding error)                     exit 2
+      not scanned: bin/tests.sh (the suite encodes the layout and is parameterised over both)
+      not scanned: tools/methodology_dashboard.py (byte-identical twin of starter-kit/methodology_dashboard.py, scanned once)
+      check-layout-literals: scanned 16 files; 0 sites (0 path, 0 text); 140 acknowledged; 198 prose not counted
+      3.9 exit 0
+      3.12 exit 0
+      head's scanner report: byte-identical under 3.9 and 3.12 (389 B)
+      not scanned: tools/methodology_dashboard.py (byte-identical twin of starter-kit/methodology_dashboard.py, scanned once)
+      check-layout-literals: scanned 15 files; 0 sites (0 path, 0 text); 143 acknowledged; 204 prose not counted
+
+=== POINT 3: the dashboard's deep-input test passes on 3.9 and 3.12 (and failed on 3.9 before)
+old head's test class under Python 3.9 (expect failure)                                exit 1
+      Ran 12 tests in 1.474s
+      
+      FAILED (failures=1)
+head's test class under Python 3.9 (expect OK)                                         exit 0
+      Ran 12 tests in 1.474s
+      
+      OK
+head's test class under Python 3.12 (expect OK)                                        exit 0
+      Ran 12 tests in 0.899s
+      
+      OK
+      which answer the dashboard gives for the 100,000-deep file:
+        Python 3.9.6 -> ['SESSION_NOTES.md']
+        Python 3.12.15 -> None
+
+=== POINT 4: --reverify of a shard the migration moved
+[standard] trimmer test, head (expect OK)                                              exit 0
+      Ran 1 test in 0.563s
+      
+      OK
+[standard] real migration then --reverify, head (expect OK)                            exit 0
+      Ran 1 test in 4.478s
+      
+      OK
+[macOS] trimmer test, head (expect OK)                                                 exit 0
+      Ran 1 test in 0.813s
+      
+      OK
+[macOS] real migration then --reverify, head (expect OK)                               exit 0
+      Ran 1 test in 6.227s
+      
+      OK
+CONTROL trimmer test with the OLD HEAD's trimmer (expect failure)                      exit 1
+      Ran 1 test in 0.391s
+      
+      FAILED (failures=1)
+CONTROL real migration then --reverify with the OLD HEAD's trimmer (expect failure)    exit 1
+      Ran 1 test in 4.115s
+      
+      FAILED (failures=1)
+
+=== POINT 5: the close-out hook after a migration
+[standard] hook test in a really migrated project, head (expect OK)                    exit 0
+      Ran 1 test in 3.540s
+      
+      OK
+[macOS] hook test in a really migrated project, head (expect OK)                       exit 0
+      Ran 1 test in 4.631s
+      
+      OK
+CONTROL the same test with UPSTREAM MAIN's close_out_report.py (expect failure)        exit 1
+      Ran 1 test in 3.525s
+      
+      FAILED (failures=1)
+
+done
+
+=== Why each control fails (read from the failure output on f1fa1d2, re-run once for the reasons)
+point 4, old head's trimmer: "Every shard bin/migrate-layout moved read exit 3 [REVERIFY_SHARD_MISMATCH]" (trimmer test, AssertionError: 3 != 0); the real-migration test fails at line 2223 with the same code, naming a proof that names docs/archive/ for a shard in methodology/archive/
+point 5, upstream main's close_out_report.py: AssertionError: unexpectedly None : the moved hook allowed a close-out with no Phase 3G report: it is silent
+points 1 to 3: the old head's files are read by git from the old head's branch and the head's files are the ones of a90490c (the four newest commits touch none of them), so their controls fail as before: point 1 line 1856 syntax error under bash 3.2 (exit 2, above); point 2 the old scanner exits 2 under Python 3.9 (above); point 3 the old test class fails under Python 3.9 (1 failure in 12 tests, above)
