@@ -1,0 +1,55 @@
+ok   section names resolve
+ok   32 backticked hashes resolve
+ok   15 cited test names exist
+ok   35 cited evidence files exist
+ok   no vocabulary the upstream reader cannot resolve
+ok   sum distribution: 2,564 + 7 + 16,791 = 19362
+ok   sum 6,187 + 696 = 6883
+ok   sum 11 + 12 = 23
+ok   sum 11 + 7 = 18
+ok   sum 1,353 + 210 = 1563
+ok   sum 3,245 + 115 = 3360
+ok   sum rebase hunks 4+4+2+1 = 11
+ok   sum new commits 1+1+1+2+2+2+4 = 13
+ok   sum 33 + 13 = 46
+ok   sum 18 + 12 = 30
+ok   sum 11.5 over, 35 tokens cut = 23.5
+ok   sum tests the two new commits add: 14 + 8 = 22
+ok   sum migrate-layout-unit-tests 282 + 22 = 304
+ok   sum header links on 7 projects: 4+0+8+2+0+8+7 = 29
+ok   sum 5 + 24 header links by kind = 29
+ok   backticks balance in every paragraph
+INFO 55 numbers of 3+ digits in the description: 2 only in the other evidence directory, 4 in no saved evidence
+     only in the other directory: 600  (checks-output.txt, s485-gate-run-older-8750d2bf-16of18-shell-suite-unmeasured.txt)
+     only in the other directory: 664  (s485-shell-suite-under-older-interpreters-8750d2bf.txt, s490-suite-run-older.txt)
+     in no saved evidence (a person adjudicates): 104, 256, 900, 25,000
+ok   no stale figure survives
+INFO every `a90490c` in the description and what surrounds it (each must be about the budget commit, the old head, or the 42nd commit):
+     description: ...be` is "the old head", this branch as you reviewed it; `a90490c`, the branch's 42nd commit, was its head after the reba...
+     description: ... each explained where it is cited:  1. Whether to keep `a90490c`. It sets the time budget of the two gates `tests-sh-pa...
+     description: ...(664 s). 3600 s is my choice and yours to change; see "`a90490c` is about time". 2. How much `bin/migrate-layout` may c...
+     description: ...s the same way, and this branch does not change that.  `a90490c` is about time. This branch has 18 gates (`main` has 12...
+     description: ... shell-suite gates unmeasured at the 600 s default | | `a90490c`, with the time budget | 18/18 | | `f1fa1d2`, the head ...
+     description: ...om `518ac08`, the commit count, the four commits after `a90490c` and the runner's token ceiling. Older output there is ...
+     description: ...0cc.txt` and `s485-gate-run-standard-a90490cc.txt` for `a90490c`; `s485-gate-run-older-8750d2bf-16of18-shell-suite-unme...
+     description: ...un-vs-apply.py` is the method). This head differs from `a90490c` in four files only (`bin/migrate-layout`, `tools/test_...
+     description: ...ms.sh` runs them all (about 40 minutes; its output, on `a90490c`, is `pr4c-claims-output.txt`; its last section, a comp...
+     description: ...n `8750d2b`); 18/18 pass, 0 fail, 0 unmeasured. Before `a90490c`: 16/18, the two shell-suite gates unmeasured at the 60...
+     description: ...ble); 2 warnings, both the `timeout_seconds` change of `a90490c` |  Against upstream's tip, six thresholds end higher, ...
+     details: ...2d492` to `1921a1e`, commits 34 to 42 are `d4067a9` to `a90490c`, and commits 43 to 46 are `dda5cdf` to `f1fa1d2`. Of c...
+ok   saved output s490-ratchet-compare-output.txt holds its figures
+ok   saved output s490-claims-light-output.txt holds its figures
+ok   saved output pr4c-draft16-facts-output.txt holds its figures
+ok   saved output pr4c-draft16-distribution-output.txt holds its figures
+ok   saved output s489-gate-run-older-f1fa1d23.txt holds its figures
+ok   saved output s489-gate-run-standard-f1fa1d23.txt holds its figures
+ok   saved output s490-suite-run-older.txt holds its figures
+ok   saved output s490-suite-run-newer.txt holds its figures
+ok   saved output pr4c-migrate-suite-times.txt holds its figures
+ok   saved output pr4c-draft16-why-effective-output.txt holds its figures
+ok   bin/migrate-layout:81 is 'RENAME_FLOOR = 90'
+ok   every #N is a known issue or pull request (#67, #73, #92, #96, #97, #98, #102, #103, #104)
+ok   no framework number is written with a '#'
+ok   the new figures are in the description
+ok   2 links into the fork's tree point at files that exist here
+RESULT: clean
