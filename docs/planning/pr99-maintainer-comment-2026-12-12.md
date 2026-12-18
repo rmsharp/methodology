@@ -42,6 +42,15 @@ The checks are scripts, with their saved output, in
 >
 > **STATUS AT S485, LATER (2026-12-14): the reply in section 6 is REWRITTEN for the post-rebase state and is still NOT posted; the four edits listed above and in section 7 item 1 are superseded by that rewrite.** The description it points to is `pr-composition-evidence/pr4c-draft15.md` (with `pr4c-draft15-details.md`); it is not posted either. Sequence: PATCH the description and read it back, then post the reply.
 
+> **STATUS AT S489 (2026-12-17): the three pieces the description promises are BUILT on the LOCAL branch, nothing pushed, posted or sent.** `feat/methodology-directory` is
+> `f1fa1d23`, four commits on `a90490cc` (46 commits, 50 files, +19,362 / -1,108; a merge into `upstream/main` `85b8d403` exits 0): `dda5cdf7` the move re-aims the links in a ledger's
+> header, `51451fa3` the dry run rehearses the commit in a clone and names every move the apply would roll back, `baf09f25` the migration suite's floor 282 to 304, `f1fa1d23` the one ledger
+> entry, last. **18/18 gates under BOTH interpreter sets on `f1fa1d23`** (same results hash `860148a40c7d`); on the 12 real adopters the dry run and the apply agree on all 7 plans and the header
+> links the dry run lists equal the ledger lines the apply changed (29 links). The floor stays 90% until he answers; the dry run exits 0 when it warns. `origin/feat/methodology-directory` and #99 still
+> hold `a90490cc`: the push (lease pinned to it), the description refresh and a comment are each the operator's go-ahead. **Why they were not built earlier:** S485's receipt wrote
+> "owed after his answer", which nobody imposed; only the floor's value depends on his answer. The record, the 11 statements in the live description that the new head would make false, and the
+> decisions to flip are in [`s489-record.md`](pr99-maintainer-comment-2026-12-12-evidence/s489-record.md).
+
 ## 1. Answer
 
 **All five blockers in his comment reproduce, and nothing else fails under his interpreters:** every gate command other than the shell suite was run under 3.9 and the failures are points 2 and 3. I ran everything on
